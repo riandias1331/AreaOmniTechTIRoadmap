@@ -1,0 +1,8 @@
+{
+  "description": "",
+  "devDependencies": {
+    "prisma": "^5.22.0",
+    "tst": "^7.3.0",
+    "typescript": "^5.6.3"
+  }
+}

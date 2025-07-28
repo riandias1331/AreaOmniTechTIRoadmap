@@ -1,0 +1,12 @@
+1-  A equipe de marketing precisa fazer uma Pesquis sobre nomes mais comuns de seus clientes 
+e precisa do nome e sobrenme de todos os seus clientes que estao cadastrados no sistema
+(first name, last name)
+
+
+2- (a)
+A equipe de produçao de produtos precisa do nome de todas as peças que pesam mais e 500kg mas nao
+mais que 700 kg para inspeçao
+--weight
+
+  (b) Foi pedido pelo marketing um relaçao de todos os empregados(employees) que sao casados 
+  (single=solteiro, married= casado) e sao asalariados(salaried)

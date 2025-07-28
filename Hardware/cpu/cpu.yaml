@@ -1,0 +1,53 @@
+# CPU (Central Processing Unit)
+
+# Introdução
+# A Unidade Central de Processamento (CPU) é o componente principal de um computador responsável por executar instruções de programas. 
+# Ela realiza operações aritméticas, lógicas, de controle e de entrada/saída (I/O) especificadas pelas instruções do programa.
+
+# Componentes Principais
+componentes:
+  - Unidade de Controle (CU): Responsável por buscar, decodificar e executar instruções.
+  - Unidade Lógica e Aritmética (ALU): Realiza operações matemáticas e lógicas.
+  - Registradores: Pequenas áreas de armazenamento rápido usadas para operações temporárias.
+  - Cache: Memória de alta velocidade que armazena dados frequentemente usados para acesso rápido.
+
+# Funcionamento
+# O funcionamento da CPU pode ser dividido em ciclos de busca, decodificação e execução:
+ciclos:
+  - Busca: A CPU busca a próxima instrução da memória.
+  - Decodificação: A instrução é decodificada para determinar quais ações são necessárias.
+  - Execução: A CPU executa a instrução, realizando operações aritméticas, lógicas ou de controle.
+
+# Arquiteturas
+# Existem diferentes arquiteturas de CPU, sendo as mais comuns:
+arquiteturas:
+  - CISC (Complex Instruction Set Computing): Utiliza um conjunto de instruções complexo e variado.
+  - RISC (Reduced Instruction Set Computing): Utiliza um conjunto de instruções simplificado e otimizado.
+
+# Desempenho
+# O desempenho da CPU é medido por vários fatores, incluindo:
+desempenho:
+  - Frequência de Clock: Medida em GHz, indica a velocidade de operação da CPU.
+  - Número de Núcleos: CPUs modernas possuem múltiplos núcleos para executar várias tarefas simultaneamente.
+  - Tamanho do Cache: Memória cache maior pode melhorar o desempenho ao reduzir o tempo de acesso a dados frequentemente usados.
+
+# Conclusão
+# A CPU é um componente essencial em qualquer sistema de computação, desempenhando um papel crucial na execução de programas e no desempenho geral do sistema.
+
+
+
+# 
+
+component: CPU
+name: Central Processing Unit
+description: >
+  A CPU is the brain of the computer. It performs calculations, runs programs,
+  and processes data. It follows instructions from software and coordinates the rest of the hardware.
+main_parts:
+  - ALU: Performs arithmetic and logic operations.
+  - Control Unit: Directs operations and fetches instructions.
+  - Registers: Small fast memory used to store temporary data.
+characteristics:
+  - clock_speed: "Measured in GHz (e.g., 3.6GHz)"
+  - cores: "Multiple cores allow multitasking (dual-core, quad-core, etc.)"
+  - threads: "Logical processors used in parallel computing"

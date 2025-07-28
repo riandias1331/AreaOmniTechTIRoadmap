@@ -1,0 +1,25 @@
+version: '3.8' # Versão do arquivo docker-compose
+
+services:
+  app: # Serviço da aplicação web
+    image: nginx:latest # Imagem do Nginx mais recente
+    ports:
+      - "8080:80" # Mapeia a porta 8080 do host para a porta 80 do container
+    volumes:
+      - ./app:/usr/share/nginx/html:ro # Monta o diretório local ./app como somente leitura no container
+    restart: unless-stopped # Reinicia o container a menos que seja parado manualmente
+
+  db: # Serviço do banco de dados PostgreSQL
+    image: postgres:15 # Imagem do PostgreSQL versão 15
+    environment:
+      POSTGRES_USER: user # Usuário do banco de dados
+      POSTGRES_PASSWORD: password # Senha do banco de dados
+      POSTGRES_DB: appdb # Nome do banco de dados
+    ports:
+      - "5432:5432" # Mapeia a porta 5432 do host para a porta 5432 do container
+    volumes:
+      - db_data:/var/lib/postgresql/data # Volume para persistência dos dados do banco
+    restart: unless-stopped # Reinicia o container a menos que seja parado manualmente
+
+volumes:
+  db_data: # Volume nomeado para armazenar dados do PostgreSQL

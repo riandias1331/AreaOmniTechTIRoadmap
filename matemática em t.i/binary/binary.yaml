@@ -1,0 +1,10 @@
+topic: Binary and Hexadecimal
+description: >
+  Computers use binary (0s and 1s) to represent data. Hexadecimal (base-16) is a compact representation often used in programming and debugging.
+binary:
+  - base: 2
+  - example: "1010 = 10 in decimal"
+hexadecimal:
+  - base: 16
+  - symbols: "0-9, A-F"
+  - example: "0x1A = 26 in decimal"

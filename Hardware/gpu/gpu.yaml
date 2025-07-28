@@ -1,0 +1,18 @@
+
+
+component: GPU
+name: Graphics Processing Unit
+description: >
+  A GPU handles rendering images, video, and 3D graphics. It's essential for gaming,
+  graphic design, and AI tasks like machine learning.
+types:
+  - Integrated: Built into CPU, less powerful.
+  - Dedicated: Separate card with its own memory (VRAM).
+brands:
+  - NVIDIA
+  - AMD
+  - Intel (integrated)
+use_cases:
+  - gaming
+  - video editing
+  - AI and deep learning

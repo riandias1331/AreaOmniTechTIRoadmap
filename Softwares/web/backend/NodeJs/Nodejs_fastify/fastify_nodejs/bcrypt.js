@@ -1,0 +1,27 @@
+
+const User = 'Models'; // Modelo representando a coleção de usuários no banco de dados.
+const bcrypt = require('bcrypt'); // Biblioteca para hashing de senhas.
+
+exports.create = async (req, res) => {
+    try {
+        const { name, email, password } = req.body; // Desestrutura os dados do corpo da requisição.
+        
+        const salt = await bcrypt.genSalt(10); // Gera um salt único para a senha.
+        const hashPassword = await bcrypt.hash(password, salt); // Gera o hash da senha usando o salt.
+        
+        const user = await User.create({
+            name,
+            email,
+            password: hashPassword // Armazena a senha hasheada no banco de dados.
+        });
+        
+        res.status(201).json(user); // Retorna o usuário criado com sucesso.
+    } catch (error) {
+        res.status(400).json({ message: error.message }); // Retorna um erro caso algo falhe.
+    }
+};
+
+
+
+
+

@@ -1,0 +1,1 @@
+const object = { nome, sobrenome, idade }

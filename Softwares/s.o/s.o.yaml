@@ -1,0 +1,12 @@
+topic: Operating Systems
+description: >
+  An operating system (OS) is software that manages computer hardware, software resources, and provides services for computer programs.
+main_os:
+  - Windows: User-friendly, popular for games and office use.
+  - Linux: Open-source, used in servers and programming.
+  - macOS: Used on Apple devices, optimized for Apple hardware.
+functions:
+  - File management
+  - Memory management
+  - Process management
+  - User interface

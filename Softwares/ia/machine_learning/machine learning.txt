@@ -1,0 +1,16 @@
+##
+machine learning clássico
+##
+
+modelo regressao
+
+mdelo de árvres
+scilat learn
+
+metricas e otimizaçao
+
+##
+
+modelo supervisionado vs nao supervisionadoregressao linear
+divisao de dados
+métricas

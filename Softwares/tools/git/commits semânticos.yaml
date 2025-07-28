@@ -1,0 +1,109 @@
+commits:
+  - message: "feat: add POST /users endpoint to register new users"
+  - message: "fix: resolve JWT validation issue in the authentication middleware"
+  - message: "docs: add details about required environment variables in README.md"
+  - message: "style: fix indentation in userController.js"
+  - message: "refactor: move business logic from userController to userService"
+  - message: "perf: use pagination in GET /users endpoint"
+  - message: "chore: add ESLint configuration for the project"
+
+semantic_commits:
+  feat: "Adicionar uma nova funcionalidade."
+  fix: "Corrigir um bug."
+  docs: "Alterações na documentação."
+  style: "Alterações de estilo (espaços, identação, etc.) sem mudar a lógica."
+  refactor: "Alteração no código que não corrige bugs nem adiciona funcionalidades (melhoria do código)."
+  perf: "Melhorias de desempenho."
+  test: "Adicionar ou corrigir testes."
+  chore: "Atualizações de tarefas, dependências ou ferramentas."
+  ci: "Alterações na configuração de CI/CD."
+  build: "Alterações que afetam o sistema de build ou dependências externas."
+
+examples:
+  feat: "git commit -m 'feat: add POST /users endpoint to register new users'"
+  fix: "git commit -m 'fix: resolve JWT validation issue in the authentication middleware'"
+  docs: "git commit -m 'docs: add details about required environment variables in README.md'"
+  style: "git commit -m 'style: fix indentation in userController.js'"
+  refactor: "git commit -m 'refactor: move business logic from userController to userService'"
+  perf: "git commit -m 'perf: use pagination in GET /users endpoint'"
+  test: "git commit -m 'test: add integration tests for POST /login endpoint'"
+  chore: "git commit -m 'chore: add ESLint configuration for the project'"
+
+creation_commits:
+  - "feat: adicionar página inicial"
+  - "feat: criar componente de login"
+  - "feat: implementar funcionalidade de cadastro"
+  - "feat: inicializar configuração do projeto"
+  - "init: setup do ambiente de desenvolvimento"
+
+fix_commits:
+  - "fix: corrigir erro no formulário de login"
+  - "fix: ajustar validação de email"
+  - "fix: corrigir bug de carregamento em navegadores antigos"
+  - "hotfix: corrigir falha crítica no login"
+  - "bugfix: resolver problema na autenticação de usuário"
+
+style_commits:
+  - "style: ajustar espaçamento do layout"
+  - "style: melhorar paleta de cores"
+  - "style: corrigir formatação de código"
+  - "style: alinhar elementos na página inicial"
+
+refactor_commits:
+  - "refactor: simplificar lógica de autenticação"
+  - "refactor: reorganizar estrutura de pastas"
+  - "refactor: otimizar funções de validação"
+  - "refactor: renomear variáveis para melhor legibilidade"
+
+test_commits:
+  - "test: adicionar testes para o controlador de login"
+  - "test: criar testes unitários para funções auxiliares"
+  - "test: corrigir falha nos testes de integração"
+  - "test: configurar ambiente para testes automatizados"
+
+docs_commits:
+  - "docs: atualizar README"
+  - "docs: adicionar instruções para configuração do ambiente"
+  - "docs: corrigir erros de ortografia na documentação"
+  - "docs: documentar arquitetura do projeto"
+
+build_deploy_commits:
+  - "build: configurar webpack para produção"
+  - "build: ajustar scripts de inicialização"
+  - "build: corrigir configuração de ESLint"
+  - "ci: configurar pipeline de integração contínua"
+  - "deploy: publicar aplicação no ambiente de produção"
+
+improvement_commits:
+  - "perf: otimizar tempo de resposta do backend"
+  - "perf: reduzir tamanho do bundle"
+  - "perf: melhorar eficiência da consulta ao banco de dados"
+  - "improve: adicionar feedback visual ao botão de login"
+
+removal_commits:
+  - "chore: remover código morto"
+  - "chore: deletar dependências não utilizadas"
+  - "cleanup: limpar comentários desnecessários"
+  - "remove: excluir arquivo de configuração antigo"
+
+dependency_commits:
+  - "chore: atualizar pacotes do projeto"
+  - "chore: adicionar biblioteca para validação de dados"
+  - "chore: atualizar versão do Node.js"
+  - "chore: migrar para nova versão do MongoDB"
+
+generic_commits:
+  - "update: atualizar estilos da página inicial"
+  - "add: incluir funcionalidade de recuperação de senha"
+  - "change: modificar texto do botão de login"
+  - "fix: corrigir problema com rotas protegidas"
+  - "enhance: aprimorar experiência do usuário"
+  - "merge: realizar merge de branches"
+  - "release: preparar versão para deploy"
+  - "revert: reverter alterações anteriores"
+  - "squash: agrupar commits em um único commit"
+  - "wip: trabalho em progresso (work in progress)"
+  - "temp: adicionar código temporário para teste"
+  - "review: solicitar revisão de código"
+  - "merge: realizar merge de branches"
+  - "resolve: resolver conflitos de merge"

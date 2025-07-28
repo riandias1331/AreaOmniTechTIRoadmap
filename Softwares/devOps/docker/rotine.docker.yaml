@@ -1,0 +1,41 @@
+# rotina_docker_node.yaml
+
+- passo: Crie um arquivo Dockerfile na raiz do projeto
+- passo: Copie e cole o conteúdo abaixo:
+  conteúdo: |
+    FROM node:18
+    WORKDIR /app
+    COPY package*.json ./
+    RUN npm install
+    COPY . .
+    EXPOSE 3000
+    CMD ["node", "server.js"]
+
+- passo: Crie um arquivo docker-compose.yml na raiz do projeto
+- passo: Cole este conteúdo:
+  conteúdo: |
+    version: '3.8'
+    services:
+      app:
+        container_name: node_app
+        build: .
+        ports:
+          - "3000:3000"
+        volumes:
+          - .:/app
+          - /app/node_modules
+        env_file:
+          - .env
+        restart: unless-stopped
+
+- passo: Rode o comando para subir:
+  comando: docker compose up --build
+
+- passo: Para parar o container:
+  comando: docker compose down
+
+- passo: Para ver logs:
+  comando: docker compose logs -f
+
+- passo: Para entrar no container:
+  comando: docker exec -it node_app bash

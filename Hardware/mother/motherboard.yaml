@@ -1,0 +1,14 @@
+component: Motherboard
+name: Placa Mãe (Motherboard)
+description: >
+  The motherboard connects all computer components and allows communication between CPU, RAM, GPU, storage, and peripherals.
+key_parts:
+  - chipset
+  - CPU socket
+  - RAM slots
+  - PCIe slots
+  - SATA and M.2 connectors
+form_factors:
+  - ATX
+  - Micro-ATX
+  - Mini-ITX

@@ -1,0 +1,74 @@
+/* Otávio */
+
+
+/* Angela yu */
+
+        /* Cores básicas com seus códigos hexadecimais */
+        body {
+            background-color: #FFFFFF; /* branco */
+            color: #000000;           /* preto */
+        }
+
+        /* Exemplo com cor vermelha */
+        h1 {
+            color: #FF0000; /* vermelho puro */
+        }
+
+        /* Outros exemplos de cores populares */
+        h2 {
+            color: #0000FF; /* azul */
+        }
+
+        h3 {
+            color: #008000; /* verde */
+        }
+
+        h4 {
+            color: #FFA500; /* laranja */
+        }
+
+        h5 {
+            color: #800080; /* roxo */
+        }
+
+        h6 {
+            color: #808080; /* cinza */
+        }
+
+        /* Tamanhos de texto */
+        p {
+            font-size: 16px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        /* Altura e largura */
+        img {
+            width: 300px;
+            height: auto;
+        }
+
+        /* Flexbox para layout responsivo */
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Grid layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* Estilo de botão */
+        button {
+            background-color: #0000FF; /* azul */
+            color: #FFFFFF;            /* texto branco */
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }

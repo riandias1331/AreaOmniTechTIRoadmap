@@ -1,0 +1,139 @@
+ lista de 10 prompts prontos para cada área que você mencionou. Esses prompts podem ajudar a melhorar nossa interação e tornar nossas conversas mais eficazes:
+
+Estudos
+Como posso organizar meu tempo para estudar [assunto] de forma eficiente?
+Crie um plano de estudos detalhado para [tema específico].
+Quais métodos de estudo são melhores para aprender [assunto]?
+Faça um resumo simples e objetivo sobre [tópico].
+Quais são as melhores ferramentas para acompanhar meu progresso nos estudos?
+Crie um checklist com os conceitos básicos e avançados de [matéria].
+Como aplicar o método Feynman para estudar [tema]?
+Recomende livros e cursos sobre [assunto].
+Quais são os tópicos mais importantes para aprender [área]?
+Como revisar e reter informações sobre [assunto]?
+
+
+Tecnologia (Programação e TI)
+Explique como funciona [tecnologia ou conceito de TI] de forma prática.
+Crie um roadmap para aprender [linguagem ou tecnologia].
+Qual a melhor maneira de praticar [tecnologia ou linguagem]?
+Me ajude a resolver este problema de código: [detalhe do problema].
+Sugira projetos práticos usando [tecnologia].
+Como criar uma aplicação [descrição do projeto] usando [stack ou ferramenta]?
+Quais são as melhores práticas para [conceito ou tecnologia]?
+Explique como implementar [função específica] no meu projeto.
+Como me destacar no mercado de TI como [cargo ou área]?
+Crie um tutorial passo a passo para [ferramenta ou processo].
+
+
+Investimentos
+Quais são os melhores investimentos para um perfil [conservador, moderado ou agressivo]?
+Como criar uma carteira de investimentos diversificada?
+Explique como funcionam [investimento específico, ex.: Tesouro Direto, FIIs].
+Qual é a melhor forma de começar a investir com pouco dinheiro?
+Como acompanhar e analisar meus investimentos ao longo do tempo?
+Qual a diferença entre [dois tipos de investimentos]?
+Crie uma simulação de rendimento para [investimento].
+Quais são os erros mais comuns ao investir e como evitá-los?
+Como alinhar investimentos aos meus objetivos financeiros?
+Qual é a estratégia ideal para investir em [mercado, ex.: ações, criptomoedas]?
+
+
+Empreendedorismo
+Como validar uma ideia de negócio?
+Quais são os passos iniciais para abrir um negócio online?
+Explique como criar um plano de negócios para [setor ou nicho].
+Como escalar um negócio de [nicho ou modelo]?
+Quais ferramentas são essenciais para gerenciar um negócio?
+Como encontrar e entender o público-alvo de [negócio]?
+Quais são os erros comuns que novos empreendedores cometem?
+Sugira ideias de negócios lucrativos no setor de [tema].
+Como aplicar estratégias de marketing digital no meu negócio?
+Quais são as métricas mais importantes para medir o sucesso de [modelo de negócio]?
+Outros (Desenvolvimento Pessoal e Produtividade)
+Quais hábitos diários podem me tornar mais produtivo?
+Como criar uma rotina balanceada entre trabalho, estudos e lazer?
+Recomende livros e cursos sobre desenvolvimento pessoal.
+Como lidar com procrastinação ao estudar ou trabalhar?
+Sugira ferramentas para organizar minha rotina de forma eficiente.
+Como desenvolver disciplina e manter foco em meus objetivos?
+Crie um plano de ação para alcançar [meta pessoal].
+Quais são os melhores métodos de organização para tarefas diárias?
+Como fazer um planejamento semanal eficiente?
+Explique como melhorar minha mentalidade para alcançar mais resultados.
+Se precisar de algum ajuste ou exemplo prático de algum desses prompts, é só me chamar!
+
+
+
+
+
+
+Você disse:
+E tem uma versão mais avançada? Até porquê esses eu já entendo 
+O ChatGPT disse:
+ChatGPT
+Aqui está uma versão mais avançada dos prompts, para te desafiar ainda mais em seus estudos e áreas de interesse:
+
+Estudos (Avançado)
+Desenvolva uma estratégia de aprendizagem intercalada para estudar [tema].
+Quais heurísticas cognitivas podem ser aplicadas para maximizar minha retenção sobre [assunto]?
+Como criar mapas conceituais eficazes para áreas complexas como [tema]?
+Desenvolva um cronograma de estudo focado em resolução de problemas avançados de [área].
+Quais frameworks de produtividade são mais eficazes para organizar estudos de longo prazo?
+Como utilizar técnicas de aprendizado profundo para dominar [tema]?
+Crie um plano de revisão com base no efeito de espaçamento para [assunto].
+Sugira um projeto prático para demonstrar domínio em [área].
+Como mensurar progresso em estudos autodidatas de [tema técnico ou científico]?
+Explique como aprender tópicos interdisciplinares conectados a [assunto principal].
+
+
+Tecnologia (Programação e TI Avançado)
+Como otimizar uma aplicação [stack ou linguagem] para alta escalabilidade e desempenho?
+Explique as diferenças de implementação entre [dois padrões de design] em projetos avançados.
+Como aplicar princípios de SOLID e Clean Code em [tecnologia ou linguagem]?
+Quais técnicas de arquitetura de software são ideais para construir sistemas distribuídos?
+Sugira um projeto full-stack complexo e detalhado usando [stack escolhido].
+Como implementar segurança avançada em APIs RESTful usando [tecnologia]?
+Crie um guia para configurar um CI/CD pipeline em [plataforma].
+Como lidar com problemas de consistência eventual em sistemas baseados em [tecnologia]?
+Explique a integração de múltiplos microserviços com uma abordagem baseada em eventos.
+Como implementar machine learning em produção usando [framework]?
+
+
+Investimentos (Avançado)
+Como criar um modelo de valuation para analisar ações em [setor]?
+Quais estratégias avançadas de hedge podem ser usadas para proteger investimentos?
+Explique a correlação entre ativos de diferentes classes e como isso afeta carteiras complexas.
+Como utilizar análise técnica e fundamentalista em conjunto para decidir investimentos?
+Quais métricas financeiras são mais relevantes para avaliar FIIs de tijolo e papel?
+Desenvolva um plano de investimentos para metas de longo prazo em um cenário inflacionário.
+Como estruturar uma carteira de investimentos com exposição internacional eficiente?
+Quais estratégias de alocação dinâmica podem ser aplicadas em momentos de crise?
+Explique o impacto de juros compostos na estratégia de reinvestimento de dividendos.
+Como integrar análise de dados quantitativos em decisões de investimento?
+
+
+Empreendedorismo (Avançado)
+Como criar um modelo de negócios inovador usando a abordagem de lean startup?
+Explique como aplicar growth hacking em startups baseadas em tecnologia.
+Quais estratégias de precificação podem ser usadas em mercados saturados?
+Como escalar um modelo de SaaS com base em métricas como CAC e LTV?
+Desenvolva um plano de automação para otimizar processos em [nicho ou setor].
+Explique a aplicação de design thinking para identificar problemas complexos no mercado.
+Como criar uma estratégia de entrada em mercados internacionais usando análise de dados?
+Quais são os indicadores-chave para medir o sucesso de um MVP?
+Como estruturar parcerias estratégicas para aumentar o alcance de [tipo de negócio]?
+Explique como gerenciar a liquidez em um negócio altamente alavancado.
+
+
+Outros (Desenvolvimento Pessoal e Produtividade Avançado)
+Como desenvolver um sistema de segunda ordem para gerenciamento de decisões?
+Quais abordagens de mentalidade antifrágil podem ser aplicadas em projetos de longo prazo?
+Explique como integrar objetivos profissionais e pessoais usando OKRs.
+Quais frameworks de produtividade (ex.: GTD, ZTD) podem ser customizados para multitarefas complexas?
+Como aplicar deep work em um ambiente cheio de distrações externas?
+Explique como usar análises retrospectivas para melhorar a eficácia pessoal.
+Quais métricas posso utilizar para avaliar o impacto de hábitos na produtividade?
+Como criar um ciclo de feedback robusto para crescimento pessoal e profissional?
+Explique como implementar hábitos compostos para maximizar resultados em várias áreas da vida.
+Quais estratégias de mental contrasting podem ajudar a superar barreiras em objetivos complexos?

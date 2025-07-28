@@ -1,0 +1,39 @@
+Você é um desenvolvedor backend sênior. Gere uma REST API em Node.js usando Express e PostgreSQL, seguindo estas diretrizes:
+
+1. Estrutura do Projeto  
+   • Organize em pastas: src/controllers, src/models, src/routes, src/services, src/config, src/middlewares, tests.  
+   • Use módulos ES (import/export).  
+
+2. Configuração e Dependências  
+   • Banco: PostgreSQL via `pg` e ORM TypeORM (ou Sequelize, se preferir).  
+   • Variáveis de ambiente com dotenv (.env: DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME, JWT_SECRET).  
+   • Scripts no package.json: start, dev (nodemon), build, test.  
+
+3. Funcionalidades Essenciais  
+   • CRUD completo para um recurso exemplo “users” (campos: id, name, email, password).  
+   • Autenticação JWT: registro, login, route protection via middleware.  
+   • Validação de payloads com Joi ou celebrate.  
+   • Tratamento de erros unificado (middleware de error handler).  
+
+4. Banco de Dados  
+   • Migrations para criar tabela users.  
+   • Seed de usuário admin.  
+   • Pool de conexões configurado.  
+
+5. Qualidade de Código  
+   • Documente a API com Swagger (OpenAPI) no endpoint `/docs`.  
+   • Testes unitários e de integração em Jest + Supertest cobrindo:  
+     – 100% dos controllers de users  
+     – Autenticação e middleware de rota  
+
+6. Segurança e Boas Práticas  
+   • Hash de senha com bcrypt (saltRounds ≥10).  
+   • Rate-limiter no Express (express-rate-limit).  
+   • Helmet para cabeçalhos de segurança.  
+
+7. Entrega Final  
+   • README.md explicando setup, scripts e exemplos de chamadas via cURL.  
+   • Dockerfile e docker-compose.yml para orquestrar app + Postgres.  
+   • Checklist de deploy em Heroku, AWS ou DigitalOcean.  
+
+Gere o código completo, comentários explicativos e três exemplos de teste via cURL para cada endpoint.

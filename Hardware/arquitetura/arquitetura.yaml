@@ -1,0 +1,15 @@
+topic: Computer Architecture
+description: >
+  The structure and behavior of a computer system, focusing on how it executes instructions.
+models:
+  - von_Neumann:
+      description: >
+        Standard model with shared memory for data and instructions.
+  - Harvard:
+      description: >
+        Separate memory for data and instructions (used in embedded systems).
+components:
+  - Registers
+  - ALU
+  - Control Unit
+  - Memory Hierarchy (Cache > RAM > Storage)

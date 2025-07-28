@@ -1,0 +1,15 @@
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\bin\Debug\net8.0\startDotnet.exe
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\bin\Debug\net8.0\startDotnet.deps.json
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\bin\Debug\net8.0\startDotnet.runtimeconfig.json
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\bin\Debug\net8.0\startDotnet.dll
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\bin\Debug\net8.0\startDotnet.pdb
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\startDotnet.GeneratedMSBuildEditorConfig.editorconfig
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\startDotnet.AssemblyInfoInputs.cache
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\startDotnet.AssemblyInfo.cs
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\startDotnet.csproj.CoreCompileInputs.cache
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\startDotnet.sourcelink.json
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\startDotnet.dll
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\refint\startDotnet.dll
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\startDotnet.pdb
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\startDotnet.genruntimeconfig.cache
+E:\user\Documents\RIANMG\study\AreaTI\Programming\languages\roadmaps\csharp\.net\startDotnet\obj\Debug\net8.0\ref\startDotnet.dll

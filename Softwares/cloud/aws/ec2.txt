@@ -1,0 +1,4 @@
+elastic cloud computer
+
+- PM2
+- Nginx

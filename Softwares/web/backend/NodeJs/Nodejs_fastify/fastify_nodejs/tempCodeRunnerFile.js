@@ -1,0 +1,1 @@
+app.use(fastify.urlencoded({ extended: true }));

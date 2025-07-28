@@ -1,0 +1,65 @@
+tutorial:
+  title: "Como conectar React com Node.js"
+  steps:
+    - step: "Configurar o backend com Node.js"
+      description: "Crie um novo projeto Node.js e configure um servidor básico."
+    - step: "Configurar o frontend com React"
+      description: "Crie um novo projeto React e configure um componente básico."
+      commands:
+        - "npx create-react-app frontend"
+        - "cd frontend"
+      code: |
+        // frontend/src/App.js
+        import React, { useEffect, useState } from 'react';
+        import './App.css';
+
+        function App() {
+          const [message, setMessage] = useState('');
+
+          useEffect(() => {
+            fetch('/api')
+              .then(response => response.json())
+              .then(data => setMessage(data.message));
+          }, []);
+
+          return (
+            <div className="App">
+              <header className="App-header">
+                <p>{message}</p>
+              </header>
+            </div>
+          );
+        }
+
+        export default App;
+
+    - step: "Configurar o proxy no React"
+      description: "Adicione um proxy no package.json do React para redirecionar as requisições para o backend."
+      commands:
+        - "cd frontend"
+      code: |
+        // frontend/package.json
+        {
+          "name": "frontend",
+          "version": "0.1.0",
+          "private": true,
+          "dependencies": {
+            "react": "^17.0.2",
+            "react-dom": "^17.0.2",
+            "react-scripts": "4.0.3"
+          },
+          "scripts": {
+            "start": "react-scripts start",
+            "build": "react-scripts build",
+            "test": "react-scripts test",
+            "eject": "react-scripts eject"
+          },
+          "proxy": "http://localhost:5000"
+        }
+
+    - step: "Iniciar os servidores"
+      description: "Inicie os servidores do backend e do frontend."
+      commands:
+        - "cd backend && node index.js"
+        - "cd frontend && npm start"
+      note: "Abra o navegador e acesse http://localhost:3000 para ver a aplicação React conectada ao backend Node.js."

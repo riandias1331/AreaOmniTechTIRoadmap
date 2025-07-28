@@ -1,0 +1,9 @@
+SELECT
+-- sql server, Postgress, mysql
+
+SELECT coluna1, coluna2
+from Tabela
+
+
+SELECT * 
+FROM tabela

@@ -1,0 +1,40 @@
+1. Deploy com Google App Engine (para Node.js)
+O Google App Engine é ideal para Node.js, especialmente para quem quer simplificar o deploy sem se preocupar com gerenciamento de infraestrutura.
+
+Passo a Passo:
+Configurar o Projeto no Google Cloud Console:
+
+Crie um novo projeto em Google Cloud Console e copie o Project ID.
+Instalar e Configurar o Google Cloud SDK:
+
+Instale o Google Cloud SDK em seu computador: Download e instalação.
+Inicialize o SDK:
+bash
+
+gcloud init
+Conecte o SDK ao projeto:
+bash
+
+gcloud auth login
+Criar um app.yaml:
+
+Na raiz do seu projeto Node.js, crie um arquivo app.yaml que define as configurações da aplicação. Por exemplo:
+yaml
+Copiar código
+runtime: nodejs18
+instance_class: F1
+env_variables:
+  NODE_ENV: production
+Deploy no App Engine:
+
+No terminal, faça o deploy da aplicação com:
+bash
+Copiar código
+gcloud app deploy
+Confirme as opções e aguarde a conclusão do deploy.
+Acessar a Aplicação:
+
+Após o deploy, você pode acessar sua aplicação com:
+bash
+
+gcloud app browse

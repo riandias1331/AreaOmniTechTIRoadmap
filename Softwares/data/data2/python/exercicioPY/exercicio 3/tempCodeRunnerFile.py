@@ -1,0 +1,1 @@
+ input('seu salario: ')

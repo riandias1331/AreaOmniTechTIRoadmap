@@ -41,6 +41,24 @@ Pronto! Agora você pode começar a usar TypeScript em seus projetos.
 ## Executando TypeScript Diretamente
 
 
+<!-- // {
+//   "compilerOptions": {
+//     "target": "ES6",
+//     "module": "CommonJS",
+//     "outDir": "./dist",
+//     "rootDir": "./src",
+//     "strict": true,
+//     "esModuleInterop": true,
+//     "skipLibCheck": true,
+//     "forceConsistentCasingInFileNames": true,
+//     "moduleResolution": "node",
+//     "types": ["node", "express"],
+//     "typeRoots": ["./node_modules/@types", "./src/types"]
+//   },
+//   "include": ["src/**/*"],
+//   "exclude": ["node_modules"]
+// } -->
+
 1. Antes de usar o `ts-node`, você pode optar por compilar o arquivo TypeScript manualmente com o comando:
     ```bash
     tsc index.ts
@@ -76,3 +94,4 @@ Embora o uso do `ts-node` elimine a necessidade de compilar manualmente, compila
     ```
 
 Isso é útil para desenvolvimento rápido e testes sem precisar compilar os arquivos manualmente.
+

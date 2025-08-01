@@ -2,6 +2,26 @@
 
 const bcrypt = require('bcryptjs');
 
+
+// recente Mongodb (colocar apenas no model)
+userSchema.pre('save', async function (next) {
+  if (!this.isModified('password')) return next()
+
+  try {
+    const salt = await bcrypt.genSalt(10)
+    this.password = await bcrypt.hash(this.password, salt)
+    next()
+  } catch (err) {
+    next(err)
+  }
+})
+
+// postgresql
+
+
+
+
+
 // Hash de uma senha
 const saltRounds = 10;
 const myPassword = 'minhasenha123';

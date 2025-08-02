@@ -31,10 +31,11 @@ CMD ["node", "main.js"]
 # Doker Comands
 # # Build a Docker image,  na pasta d projeto(se for no back ou no front, separados)
 # //letras minusculas 
-# docker build -t <image_name>:<tag> .
+# docker build -t <image_name>:<tag> .     exemplo: docker build -t server .
 
 # # List all Docker images
 # docker images
+# docker images ls
 
 # # Run a container from an image
 # docker run -d --name <container_name> -p <host_port>:<container_port> <image_name>:<tag>
@@ -101,6 +102,12 @@ CMD ["node", "main.js"]
 # docker network connect <network_name> <container_name> # Connect a container to a network
 # docker network disconnect <network_name> <container_name> # Disconnect a container from a network
 
+# quando ligar seu computador novamente, você pode iniciar o container com este 
+# docker start serverfull
+
+# Se quiser que ele seja iniciado automaticamente junto com o Docker, dá pra usar:
+# docker update --restart unless-stopped serverfull
+
 # -----------------------------------------------
 # Comentários explicativos:
 # FROM: Define a imagem base do container.
@@ -109,6 +116,8 @@ CMD ["node", "main.js"]
 # RUN: Executa comandos durante a construção da imagem.
 # EXPOSE: Informa a porta que será utilizada.
 # CMD: Define o comando padrão de inicialização.
+
+
 
 
 

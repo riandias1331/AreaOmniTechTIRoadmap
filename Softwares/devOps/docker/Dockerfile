@@ -8,6 +8,7 @@
     # Copia apenas os arquivos de dependência
     COPY package*.json ./
 
+    RUN rm -rf node_modules
     # Instala as dependências do projeto
     RUN npm install
 
@@ -42,6 +43,10 @@
 
     # Comando padrão para iniciar o frontend
     CMD ["npm", "run", "dev"]
+
+
+
+    
 # Dockerfile para um projeto Node.js com Express e MongoDB
 
 # O que esse Dockerfile faz:

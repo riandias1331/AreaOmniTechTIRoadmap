@@ -43,3 +43,17 @@
     # Comando padrão para iniciar o frontend
     CMD ["npm", "run", "dev"]
 # Dockerfile para um projeto Node.js com Express e MongoDB
+
+# O que esse Dockerfile faz:
+# | Etapa | Descrição | 
+# | FROM node:20-alpine | Usa uma imagem leve do Node.js | 
+# | WORKDIR /app | Define /app como raiz da aplicação | 
+# | COPY package*.json ./ | Copia os arquivos de dependência | 
+# | RUN npm install | Instala as libs com o npm | 
+# | COPY . . | Copia o restante dos arquivos pro container | 
+# | EXPOSE 3333 | Expõe a porta que sua API usa | 
+# | CMD ["npm", "start"] | Inicia sua aplicação com o comando do package.json | 
+
+
+
+

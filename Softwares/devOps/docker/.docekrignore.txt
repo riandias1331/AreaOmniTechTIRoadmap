@@ -1,0 +1,114 @@
+Exemplos de .dockerignore para diferentes tipos de projeto:
+🌐 Web (MERN)
+node_modules
+npm-debug.log
+.env
+.DS_Store
+.vscode
+build
+dist
+
+🎮 Games (Unity/Unreal)
+Library/
+Temp/
+Build/
+Intermediate/
+Saved/
+*.log
+.DS_Store
+
+
+🤖 Inteligência Artificial
+__pycache__/
+*.pyc
+*.pyo
+*.ipynb_checkpoints
+*.h5
+*.pt
+*.ckpt
+venv/
+datasets/
+.env
+
+
+📊 Data Science / Analyst
+__pycache__/
+*.csv
+*.tsv
+*.xlsx
+*.db
+*.ipynb_checkpoints
+venv/
+.env
+
+
+
+💡 Dicas práticas:
+- Quanto menos arquivos você copiar pro container, mais leve e rápido será o build.
+- Evite copiar diretórios como node_modules ou venv, que podem causar erros ou duplicações.
+- Sempre combine o .dockerignore com COPY . . ou COPY src/ src/ no Dockerfile, pra garantir que só entre o que importa.
+Se quiser, posso gerar um .dockerignore completo e otimizado com base no seu projeto atual. Só me contar qual pasta é copiada no Dockerfile e o que seu app realmente precisa. 🚀
+
+Library/
+Temp/
+Build/
+Intermediate/
+Saved/
+*.log
+.DS_Store
+
+
+
+
+
+Exemplos de .dockerignore para diferentes tipos de projeto:
+🌐 Web (MERN)
+node_modules
+npm-debug.log
+.env
+.DS_Store
+.vscode
+build
+dist
+
+
+📱 Mobile (React Native, Android/iOS)
+node_modules
+android/app/build
+ios/build
+*.apk
+*.keystore
+.env
+.vscode
+
+__pycache__/
+*.pyc
+*.pyo
+*.ipynb_checkpoints
+*.h5
+*.pt
+*.ckpt
+venv/
+datasets/
+.env
+
+
+📊 Data Science / Analyst
+__pycache__/
+*.csv
+*.tsv
+*.xlsx
+*.db
+*.ipynb_checkpoints
+venv/
+.env
+
+
+
+💡 Dicas práticas:
+- Quanto menos arquivos você copiar pro container, mais leve e rápido será o build.
+- Evite copiar diretórios como node_modules ou venv, que podem causar erros ou duplicações.
+- Sempre combine o .dockerignore com COPY . . ou COPY src/ src/ no Dockerfile, pra garantir que só entre o que importa.
+
+
+

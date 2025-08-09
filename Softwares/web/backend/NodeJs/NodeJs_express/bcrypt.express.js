@@ -17,7 +17,22 @@ userSchema.pre('save', async function (next) {
 })
 
 // postgresql
+  // model
 
+import bcrypt from 'bcrypt'
+export const createUserService = async (name, email, password) => {
+    try {
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const result = await pool.query(
+            "INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *",
+            [name, email, hashedPassword]
+        );
+        return result.rows[0];
+    } catch (error) {
+        console.error("Erro ao criar usuário:", error);
+        throw error;
+    }
+};
 
 
 

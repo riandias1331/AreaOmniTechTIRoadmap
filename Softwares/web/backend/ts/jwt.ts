@@ -23,3 +23,14 @@
 //     res.status(403).json({ message: 'Invalid or expired token.' });
 //   }
 // };
+
+
+// import { Request, Response, NextFunction } from 'express';
+
+// export const authMiddleware = (
+//     req: Request,
+//     res: Response,
+//     next: NextFunction
+// ) => {
+//     // implementação
+// };

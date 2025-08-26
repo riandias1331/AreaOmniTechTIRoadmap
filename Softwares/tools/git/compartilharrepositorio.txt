@@ -1,0 +1,47 @@
+Claro, Rian! Aqui está o conteúdo todo organizado e legível para você salvar no seu arquivo .txt com o título "Como compartilhar repositório":
+
+✅ Como Compartilhar Repositório (Unificar Branches)
+📝 Situação Inicial
+- Criei um repositório chamado faculdade no meu PC.
+- A branch principal local era chamada master.
+- Clonei esse repositório no notebook, mas o Git criou a branch main.
+- Fiz alterações no notebook, mas não consegui acessá-las no PC porque estavam em branches diferentes.
+- Objetivo: unificar tudo na branch main e manter os arquivos sincronizados entre os dois dispositivos.
+
+🔄 Solução: Unificar branches e manter sincronização
+🛠️ Etapa 1 – No PC (branch master)
+- Criar e mudar para a branch main:
+git checkout -b main
+- Verificar as branches existentes:
+git branch
+# Saída esperada:
+# * main
+#   master
+- Puxar alterações feitas no notebook (branch main):
+git pull origin main
+
+
+- Isso atualiza os arquivos do PC com as alterações feitas no notebook.
+🧹 Etapa 2 – Apagar a branch master⚠️ Antes de apagar a branch master, é necessário alterar a branch padrão no GitHub.🔧 Mudar a branch padrão no GitHub:- Acesse o repositório no GitHub.
+- Vá em Settings > Branches.
+- Altere a Default branch de master para main.
+🗑️ Apagar a branch master:- Localmente:
+git branch -d master
+
+
+- No GitHub (remotamente):
+git push origin --delete master
+✅ Resultado Final- Agora, tanto o PC quanto o notebook usam a branch main.
+- Todas as alterações são sincronizadas via git pull e git push.
+- O repositório remoto está limpo e padronizado com uma única branch principal.
+Se quiser, posso te ajudar a criar um guia complementar com comandos úteis do Git ou até automatizar esse processo com um script. Só dizer!
+
+
+
+
+Se você estiver alternando entre dois dispositivos com frequência, vale a pena seguir esta rotina:
+# Sempre antes de começar a trabalhar
+git pull origin main
+
+# Depois de terminar e comitar
+git push origin main

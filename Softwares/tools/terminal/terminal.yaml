@@ -135,3 +135,79 @@ workflow_terminal_programador:
     - versionamento_git:
         descrição: "Criar branches para novas funcionalidades sem afetar o código principal."
         comando: "git branch nome-da-feature"
+
+This creates filename.txt with "Hello, World!" as its content.  criação_arquivos_diretorios:
+    descrição: "Criar arquivos e diretórios rapidamente."
+    - criar_diretorio:
+        descrição: "Criar um novo diretório."
+        comandos:
+          - "mkdir <nome_do_diretorio> # Criar um diretório"
+    - criar_arquivo:
+        descrição: "Criar um novo arquivo vazio."
+        comandos:
+          - "touch <nome_do_arquivo> # Criar um arquivo vazio (Linux/macOS)"
+          - "New-Item -Path . -Name \"<nome_do_arquivo>\" -ItemType File # Criar um arquivo vazio (PowerShell)"
+          - "echo $null > <nome_do_arquivo> # Criar um arquivo vazio (PowerShell)"
+          - "\"\" | Out-File <nome_do_arquivo> # Criar um arquivo vazio (PowerShell)"
+          - "echo \"Conteúdo do arquivo\" > <nome_do_arquivo> # Criar um arquivo com conteúdo (PowerShell)"
+  criação_arquivos_diretorios:
+    descrição: "Criar arquivos e diretórios rapidamente."
+    - criar_diretorio:
+        descrição: "Criar um novo diretório."
+        comandos:
+          - "mkdir <nome_do_diretorio> # Criar um diretório"
+    - criar_arquivo:
+        descrição: "Criar um novo arquivo vazio."
+        comandos:
+          - "touch <nome_do_arquivo> # Criar um arquivo vazio (Linux/macOS)"
+          - "New-Item -Path . -Name \"<nome_do_arquivo>\" -ItemType File # Criar um arquivo vazio (PowerShell)"
+          - "echo $null > <nome_do_arquivo> # Criar um arquivo vazio (PowerShell)"
+          - "\"\" | Out-File <nome_do_arquivo> # Criar um arquivo vazio (PowerShell)"
+          - "echo \"Conteúdo do arquivo\" > <nome_do_arquivo> # Criar um arquivo com conteúdo (PowerShell)"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+mkdir paste-name
+New-Item -Path . -Name "filename.txt" -ItemType File
+
+Using New-Item:
+powershell
+
+
+
+New-Item -Path . -Name "filename.txt" -ItemType File
+This creates a file named filename.txt in the current directory.
+Using echo:
+powershell
+
+
+
+echo $null > filename.txt
+This creates an empty file named filename.txt.
+Using Out-File:
+powershell
+
+
+
+"" | Out-File filename.txt
+This also creates an empty file.
+With content:
+powershell
+
+
+
+echo "Hello, World!" > filename.txt
+This creates filename.txt with "Hello, World!" as its content.

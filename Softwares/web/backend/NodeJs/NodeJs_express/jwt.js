@@ -189,11 +189,11 @@ exports.createUser = async (req, res) => {
 
 
 
-///////////////////////////////////////////////
+        ///////////////////////////////////////////////
+        
 
 
-
-const express = require('express');
+        const express = require('express');
 const jwt = require('jsonwebtoken');
 
 const app = express();
@@ -206,7 +206,7 @@ function authenticateToken(req, res, next) {
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
     if (!token) return res.sendStatus(401);
-
+    
     jwt.verify(token, SECRET_KEY, (err, user) => {
         if (err) return res.sendStatus(403);
         req.user = user;
@@ -232,3 +232,26 @@ app.get('/protected', authenticateToken, (req, res) => {
 app.listen(3000, () => {
     console.log('Server running on http://localhost:3000');
 });
+
+
+    ///////////////////////////////////////////////
+
+
+import jwt from'jsonwebtoken';
+// const jwt_secret = process.env.JWT_SECRET;
+
+export const authMiddleware = (req, res, next) => {
+  const token = req.headers.authorization;
+  
+  if (!token) {
+    return res.status(401).json({ message: 'Token not provided.' });
+  }
+
+  try {
+    const decoded = jwt.verify(token.replace('Bearer ', ''), jwt_secret);
+    req.user = decoded; // Adiciona os dados do usuário no objeto req
+    next();
+  } catch (error) {
+    res.status(403).json({ message: 'Invalid or expired token.' });
+  }
+};

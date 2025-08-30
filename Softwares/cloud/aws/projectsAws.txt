@@ -1,0 +1,41 @@
+focados em microsserviços, monitoramento e infraestrutura como código.
+
+Lembre-se de sempre fechar ou encerrar os recursos que você usa para um projeto quando terminar. Não deixe nenhum serviço do AWS em execução ativa por mais de algumas horas para evitar custos inesperados.
+
+Iniciante
+
+Intermediário
+
+Avançado
+
+DevOps
+
+1. Hospedagem de um site estático no Amazon S3
+
+4. Criação de um sistema de processamento de imagens sem servidor
+
+6. Implementação de uma solução completa de detecção de fraudes por aprendizado de máquina usando o Amazon Sagemaker
+
+11. Criar um aplicativo Fullstack usando ECS, Terraform e CodePipeline
+
+2. Implantação de um aplicativo Web Python simples com o AWS Elastic Beanstalk
+
+5. Criando um chatbot com o AWS Lex
+
+7. Criação de um sistema de recomendação usando dados MXNET no Amazon Sagemaker
+
+12. Criação de um sistema automatizado de relatórios de alarmes do CloudWatch
+
+3. Implantação de bancos de dados do SQL Server no Amazon RDS
+
+ 	
+8. Criando um sistema de classificação de imagens com o Amazon Sagemaker
+
+13. Criação de um aplicativo da Web em contêineres usando o Amazon ECS e o AWS Fargate
+
+ 	
+9. Criação de um RAG multimodal usando Foundation Models e AWS
+
+ 
+10. Criando um assistente de LLM autêntico na AWS
+

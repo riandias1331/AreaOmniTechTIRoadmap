@@ -1,0 +1,39 @@
+npm install pg dotenv
+
+//dotenvPGUSER=seu_usuario
+PGPASSWORD=sua_senha
+PGHOST=localhost
+PGPORT=5432
+PGDATABASE=seu_banco
+
+
+//
+import { Pool } from 'pg';
+import 'dotenv/config';
+
+const pool = new Pool();
+
+pool.on('connect', () => {
+  console.log('Conexão estabelecida ao PostgreSQL');
+});
+
+pool.on('error', (err) => {
+  console.error('Erro em pool PostgreSQL:', err);
+});
+
+export default pool;
+
+
+
+
+import pkg from 'pg';
+const { Pool } = pkg;
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL, // Neon te dá a URL do DB
+});
+
+await pool.connect();
+console.log('Conectado ao Neon!');
+
+export default pool;

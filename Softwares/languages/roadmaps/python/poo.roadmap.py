@@ -82,3 +82,38 @@ class Produto:
         self.__preco = novo_preco
 produto = Produto("Notebook", 2500)
 print(produto.preco)  # Acessa o preço usando o getter  
+
+
+
+
+
+
+
+# 
+
+class Pessoa:
+    def __init__(self, nome: str, idade: int):
+        self.nome = nome
+        self.idade = idade
+
+    def apresentar(self):
+        print(f"Olá, meu nome é {self.nome} e tenho {self.idade} anos.")
+
+
+class Estudante(Pessoa):
+    def __init__(self, nome: str, idade: int, curso: str):
+        super().__init__(nome, idade)
+        self.curso = curso
+
+    def apresentar(self):
+        print(f"Olá, sou {self.nome}, tenho {self.idade} anos e estudo {self.curso}.")
+
+
+if __name__ == "__main__":
+    pessoas = [
+        Pessoa("Ana", 30),
+        Estudante("Bruno", 22, "Engenharia")
+    ]
+
+    for pessoa in pessoas:
+        pessoa.apresentar()  # dinamicamente escolhe o método correto

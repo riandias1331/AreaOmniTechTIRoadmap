@@ -100,3 +100,41 @@ let pessoas1: { name: string; age: number, adulto?: boolean} = {
     adulto: true
 }
 console.log(pessoas1.name); // Rian
+
+
+
+
+// Interface para reforçar tipagem
+interface IPessoa {
+  nome: string;
+  idade: number;
+  apresentar(): void;
+}
+
+// Classe base implementa a interface
+class Pessoa implements IPessoa {
+  constructor(public nome: string, public idade: number) {}
+
+  apresentar(): void {
+    console.log(`Olá, meu nome é ${this.nome} e tenho ${this.idade} anos.`);
+  }
+}
+
+// Subclasse Estudante
+class Estudante extends Pessoa {
+  constructor(nome: string, idade: number, public curso: string) {
+    super(nome, idade);
+  }
+
+  apresentar(): void {
+    console.log(`Olá, sou ${this.nome}, tenho ${this.idade} anos e estudo ${this.curso}.`);
+  }
+}
+
+// Uso
+const pessoas2: IPessoa[] = [
+  new Pessoa("Ana", 30),
+  new Estudante("Bruno", 22, "Engenharia")
+];
+
+pessoas2.forEach(p => p.apresentar());

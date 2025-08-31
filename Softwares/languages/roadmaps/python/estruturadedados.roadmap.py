@@ -1,3 +1,12 @@
+# DICA: Quando usar cada estrutura?
+# - Lista: quando precisa de ordem e pode alterar os dados
+# - Tupla: quando precisa de ordem, mas os dados não mudam
+# - Dicionário: quando precisa de associação chave-valor
+# - Set: quando precisa de elementos únicos e não se importa com a ordem
+# - Numpy array: para operações matemáticas eficientes com vetores/matrizes
+
+
+
 # Vetores são arrays unidimensionais.   Matrizes são arrays bidimensionais.
 # Vetor
 vetor = [1, 2, 3, 4]
@@ -40,6 +49,13 @@ vetor[1] = 10          # Modifica o segundo elemento
 del vetor[2]           # Remove o terceiro elemento
 print("Lista (vetor):", vetor)
 
+vetor2 = ["maçã", "banana", "cereja"]
+vetor2.append("laranja") # Adiciona "laranja"
+vetor2.remove("cereja") # Remove "cereja"
+print("Lista de frutas:", vetor2)
+
+
+
 # 2. MATRIZES (arrays bidimensionais) com numpy
 # Matrizes são listas de listas, mas para operações matemáticas, usamos numpy.
 import numpy as np
@@ -77,12 +93,6 @@ primeiro_tupla = tupla[0]  # Acessa elemento
 # tupla[1] = 40  # Isso daria erro, pois tuplas não podem ser alteradas
 print("Tupla:", tupla)
 
-# DICA: Quando usar cada estrutura?
-# - Lista: quando precisa de ordem e pode alterar os dados
-# - Tupla: quando precisa de ordem, mas os dados não mudam
-# - Dicionário: quando precisa de associação chave-valor
-# - Set: quando precisa de elementos únicos e não se importa com a ordem
-# - Numpy array: para operações matemáticas eficientes com vetores/matrizes
 
 # Exemplos extras:
 # List comprehension (criar listas rapidamente)
@@ -97,3 +107,11 @@ for chave, valor in dic.items():
 outro_conjunto = {3, 4, 5, 6}
 print("União:", conjunto | outro_conjunto)
 print("Interseção:", conjunto & outro_conjunto)
+
+
+# 6. Sets são coleções não ordenadas de elementos únicos.
+conjunto = {1, 2, 3, 3, 4}
+conjunto.add(5)          # Adiciona elemento
+conjunto.remove(2)       # Remove elemento
+print("Conjunto (set):", conjunto)
+print("Existe o 3 no conjunto?", 3 in conjunto)

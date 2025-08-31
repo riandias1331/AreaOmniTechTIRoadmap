@@ -104,3 +104,53 @@ public class OrientacaoObjetos {
         meuAnimal.comer(); // Chama o método sobrescrito na classe Cachorro
     }
 }
+
+
+
+
+
+// 
+
+
+// Classe base Pessoa
+public class Pessoa {
+    protected String nome;
+    protected int idade;
+
+    public Pessoa(String nome, int idade) {
+        this.nome = nome;
+        this.idade = idade;
+    }
+
+    public void apresentar() {
+        System.out.println("Olá, meu nome é " + nome + " e tenho " + idade + " anos.");
+    }
+}
+
+// Subclasse Estudante herda de Pessoa
+public class Estudante extends Pessoa {
+    private String curso;
+
+    public Estudante(String nome, int idade, String curso) {
+        super(nome, idade);
+        this.curso = curso;
+    }
+
+    // Polimorfismo: sobrescrita do método apresentar()
+    @Override
+    public void apresentar() {
+        System.out.println("Olá, sou " + nome + ", tenho " + idade +
+                           " anos e estudo " + curso + ".");
+    }
+}
+
+// Testando no main
+public class Main {
+    public static void main(String[] args) {
+        Pessoa p1 = new Pessoa("Ana", 30);
+        Pessoa p2 = new Estudante("Bruno", 22, "Engenharia");
+
+        p1.apresentar();  // chamada de Pessoa.apresentar()
+        p2.apresentar();  // chamada de Estudante.apresentar() (polimorfismo)
+    }
+}

@@ -1,3 +1,80 @@
+Boa pergunta, Rian 👍
+Você já tem um repositório com Git e no GitHub, e agora quer acessar o mesmo repositório pelo notebook, sem criar outra branch nem duplicar.
+
+O passo é simples: você não precisa criar nada novo, apenas clonar o repositório do GitHub no notebook e continuar trabalhando na mesma branch.
+
+Passo a passo
+
+Abra o terminal (ou Git Bash) no notebook
+Vá até a pasta onde quer salvar o projeto.
+
+Clone o repositório do GitHub
+Copie a URL do repositório no GitHub (HTTPS ou SSH).
+
+git clone https://github.com/seu-usuario/seu-repositorio.git
+
+
+Isso cria uma cópia exata do repositório no seu notebook.
+
+Entre na pasta do projeto
+
+cd seu-repositorio
+
+
+Verifique em qual branch está
+
+git branch
+
+
+Se estiver em main (ou master), pronto, você já está na mesma branch do PC.
+
+Antes de começar a trabalhar, sempre atualize
+
+git pull origin main
+
+
+Assim você pega as últimas alterações que fez no outro computador.
+
+Trabalhe normalmente
+
+Adicione arquivos:
+
+git add .
+
+
+Faça commits:
+
+git commit -m "Mensagem do commit"
+
+
+Envie para o GitHub:
+
+git push origin main
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#############
 Claro, Rian! Aqui está o conteúdo todo organizado e legível para você salvar no seu arquivo .txt com o título "Como compartilhar repositório":
 
 ✅ Como Compartilhar Repositório (Unificar Branches)

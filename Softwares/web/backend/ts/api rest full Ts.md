@@ -27,6 +27,14 @@ project-apits/
 ├── .env                    # Variáveis de ambiente
 ├── .gitignore              # Arquivos ignorados pelo Git
 
+
+# Criar pastas
+New-Item -ItemType Directory -Path src, src/controllers, src/models, src/middlewares, src/config, src/utils, src/data -Force
+
+# Criar arquivos
+New-Item -ItemType File -Path src/controllers/userController.ts, src/models/userModel.ts, src/middlewares/auth.ts, src/config/db.ts, src/routes.ts, server.ts, package.json, tsconfig.json, .env, .gitignore -Force
+
+
 Passo a passo para criar a API
 1. Inicialize o projeto
 

@@ -1,5 +1,3 @@
-// npm i --save-dev @types/jsonwebtoken
-
 // import { Request, Response, NextFunction } from 'express';
 // import jwt from 'jsonwebtoken';
 
@@ -22,15 +20,4 @@
 //   } catch (error) {
 //     res.status(403).json({ message: 'Invalid or expired token.' });
 //   }
-// };
-
-
-// import { Request, Response, NextFunction } from 'express';
-
-// export const authMiddleware = (
-//     req: Request,
-//     res: Response,
-//     next: NextFunction
-// ) => {
-//     // implementação
 // };

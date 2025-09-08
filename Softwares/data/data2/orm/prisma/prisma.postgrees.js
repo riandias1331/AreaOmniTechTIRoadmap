@@ -1,4 +1,28 @@
-// create a rest api Users
+// Instale o Prisma CLI e o client:
+
+// npm install prisma --save-devnpm install @prisma/client
+// Inicie o Prisma:
+
+// npx prisma init
+// Isso cria a pasta prisma/ e o arquivo prisma/schema.prisma.
+
+// Configure o datasource no schema.prisma:
+
+// datasource db {  provider = "postgresql"  url      = env("DATABASE_URL")}
+// No seu .env, configure a URL do Postgres:
+
+// DATABASE_URL="postgresql://usuario:senha@localhost:5432/nome_do_banco"
+// Troque usuario, senha e nome_do_banco pelos seus dados.
+
+// Crie seu modelo no schema.prisma e rode a migração:
+
+// npx prisma migrate dev --name init
+// Pronto! O Prisma está configurado para usar PostgreSQL.
+
+// Restore Checkpoint
+
+
+// // create a rest api Users
 
 // npm install prisma @prisma/client
 // npx prisma init

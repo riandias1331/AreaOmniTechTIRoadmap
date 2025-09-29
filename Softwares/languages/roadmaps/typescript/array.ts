@@ -11,6 +11,12 @@ let arrayBooleans: Array<boolean> = [true, false, true];
 let arrayMixed: Array<any> = [1, "two", true, { name: "John" }];
 let arrayOfArrays: Array<Array<number>> = [[1, 2], [3, 4], [5, 6]];
 
+console.log(arrayNumbers); // [1, 2, 3, 4, 5])
+console.log(arrayStrings); // ["one", "two", "three"])
+console.log(arrayBooleans); // [true, false, true])
+console.log(arrayMixed); // [1, "two", true, { name: "John" }])
+console.log(arrayOfArrays); // [[1, 2], [3, 4], [5, 6]])
+
 
 
 // / Working with array methods in TypeScript
@@ -85,3 +91,23 @@ console.log(sorted); // [1, 1, 3, 4, 5, 9]
 // Using reverse to reverse an array
 const reversed = [...numbers].reverse();
 console.log(reversed); // [5, 4, 3, 2, 1]
+
+
+
+
+function multiplicaargs (...args: Array<number>) : number{
+    return args.reduce((ac, valor) => ac * valor, 1);
+}
+
+export function multiplicaargs2 (...args: Array<number>) : number{
+    return args.reduce((ac, valor) => ac * valor, 1);
+}
+
+
+function conactenaStrings(...args: Array<string>) : string{
+    return args.reduce((ac, valor) => ac + valor, "");
+}
+
+
+console.log(conactenaStrings("one", "two", "three")); // onetwothree
+console.log(multiplicaargs(1, 2, 3, 4, 5)); // 120

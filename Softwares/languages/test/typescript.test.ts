@@ -1,3 +1,7 @@
-let age1: number = 30;
+let name2: string="Rian";
+console.log(name2);
 
-console.log(age1)
+
+
+
+

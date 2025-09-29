@@ -26,22 +26,32 @@ EXPOSE 3333
 # Substitua 'main.js' pelo arquivo principal do seu projeto ou coloca src/server.js se for o caso'
 # Se o seu projeto usa TypeScript, você pode precisar compilar antes de iniciar
 # RUN npm run build
-CMD ["node", "main.js"]
+ CMD ["npm", "start"] 
+
 
 # Doker Comands
+
+
 # # Build a Docker image,  na pasta d projeto(se for no back ou no front, separados)
 # //letras minusculas 
 # docker build -t <image_name>:<tag> .     exemplo: docker build -t server .
+## docker build -t gcp-run-api-rest .
+
 
 # # List all Docker images
 # docker images
 # docker images ls
 
 # # Run a container from an image
+# in use: docker run -dp 3333:3333 --name meu-container api-rest
+# docker run -d --name <container_name> <image_name>:<tag>
 # docker run -d --name <container_name> -p <host_port>:<container_port> <image_name>:<tag>
 # docker run -d --name postgres-db -p 5432:5432 postgres:latest
 # docker run -p --name postgres-db -p 5432:5432 postgres:latest
 # docker run -dp --name postgres-db -p 5432:5432 postgres:latest
+#docker run -dp --name backend-app -p 4000:4000 backend-image:latest
+#docker run -dp --name frontend-app -p 5173:5173 frontend-image:latest
+
 ##Diferença entre -d e -dp
 ## -d: roda o container em modo "detached" (em segundo plano).
 ## -p: mapeia a porta do host para a porta do container.
@@ -134,4 +144,4 @@ COPY . .
 EXPOSE 3333
 
 
-CMD ["node", "main.js"]
+ CMD ["npm", "start"]

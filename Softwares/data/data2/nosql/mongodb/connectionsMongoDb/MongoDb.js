@@ -25,13 +25,14 @@ app.on('DataBase', () => {
 // models/User.js
   const mongoose = require('mongoose');
 
-  const userSchema = new mongoose.Schema({
-    name: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
-    age: Number,
-  });
+  const userSchema3 = new mongoose.Schema({
+  name: String,
+  email: String,
+}, { timestamps: true }); //o Mongoose automaticamente adiciona dois campos ao documento:
+// createdAt → data/hora em que o documento foi criado
+// updatedAt → data/hora da última atualização
 
-  const User = mongoose.model('User', userSchema);
+  const User = mongoose.model('User', userSchema3);
 
   module.exports = User;
 

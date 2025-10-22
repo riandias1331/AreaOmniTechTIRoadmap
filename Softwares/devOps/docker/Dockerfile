@@ -218,26 +218,96 @@ CMD ["npm", "start"]
 
 
 
-##
+## docker multi stage build exemplo simples
 
 
-# Use the official Node.js image as the base image
-FROM node:18
+# # Use the official Node.js image as the base image
+# FROM node:18
 
-# Set the working directory inside the container
-WORKDIR /app
+# # Set the working directory inside the container
+# WORKDIR /app
 
-# Copy package.json and package-lock.json to the working directory
-COPY package*.json ./
+# # Copy package.json and package-lock.json to the working directory
+# COPY package*.json ./
 
-# Install dependencies
-RUN npm install
+# # Install dependencies
+# RUN npm install
 
-# Copy the rest of the application code to the working directory
-COPY . .
+# # Copy the rest of the application code to the working directory
+# COPY . .
 
-# Expose the port the app runs on
-EXPOSE 3000
+# # Expose the port the app runs on
+# EXPOSE 3000
 
-# Define the command to run the application
-CMD ["npm", "run", "dev"]
+# # Define the command to run the application
+# CMD ["npm", "run", "dev"]
+
+
+
+
+
+#####################################################################################
+#####################################################################################
+#####################################################################################
+
+
+# 1️⃣ Criação tradicional de imagens
+
+# No Docker normal, você faz algo como:
+
+# FROM node:20
+# WORKDIR /app
+# COPY package*.json ./
+# RUN npm install
+# COPY . .
+# CMD ["node", "server.js"]
+
+
+# Problema: tudo o que você copia e instala entra na imagem final.
+
+# Dependências de build (ex: typescript, webpack) ficam na imagem mesmo depois que não são mais necessárias → aumenta tamanho da imagem.
+
+# 2️⃣ Multi-Stage Build
+
+# Você cria múltiplos “estágios” dentro de um mesmo Dockerfile.
+
+# Primeiro estágio: faz o build completo do app (dependências, compilação, assets).
+
+# Segundo estágio: copia apenas o que é necessário para rodar o app final.
+
+# Exemplo:
+
+# # Stage 1: Build
+# FROM node:20 AS build
+# WORKDIR /app
+# COPY package*.json ./
+# RUN npm install
+# COPY . .
+# RUN npm run build    # por exemplo, transpilar TS para JS
+
+# # Stage 2: Production
+# FROM node:20-slim
+# WORKDIR /app
+# COPY --from=build /app/dist ./dist
+# COPY --from=build /app/package*.json ./
+# RUN npm install --only=production
+# CMD ["node", "dist/server.js"]
+
+
+# --from=build → copia arquivos do estágio de build.
+
+# Resultado: imagem muito menor, sem dependências de desenvolvimento.
+
+# 3️⃣ Diferença principal
+# Tradicional	Multi-Stage Build
+# 1 estágio, tudo entra na imagem	2+ estágios, só o necessário vai pra produção
+# Imagem maior	Imagem menor e mais rápida para deploy
+# Mais simples	Mais complexa, mas eficiente
+# Serve qualquer app	Ideal para apps que precisam de build (Node, Java, Go, etc.)
+# 4️⃣ Quando usar
+
+# Apps que precisam compilar algo antes de rodar (TypeScript, React, Angular, Go).
+
+# Quando você quer reduzir tamanho da imagem e acelerar deploy.
+
+# Projetos que vão para Cloud Run, App Engine, Kubernetes, onde cada MB conta.

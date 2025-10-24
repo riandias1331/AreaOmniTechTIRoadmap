@@ -1,32 +1,67 @@
-# Escolhe a imagem base oficial do Node.js
-FROM node:20-slim
-# ultima versão nodejs
-FROM node:latest 
-# ultima versão nodejs
-FROM anywhere as anything 
+#  Dockerfile Backend Node.js com Express
+        # Escolhe a imagem base oficial do Node.js
+        FROM node:20-slim
+        # ultima versão nodejs
+        FROM node:latest 
+        # ultima versão nodejs
+        FROM anywhere as anything 
 
-# Define o diretório de trabalho dentro do container
-WORKDIR /nome-pasta-projeto
+        # Define o diretório de trabalho dentro do container
+        WORKDIR /nome-pasta-projeto
 
-# Copia os arquivos de dependências para o container
-COPY package*.json ./
+        # Copia os arquivos de dependências para o container
+        COPY package*.json ./
 
-# Remove a pasta node_modules se existir, para evitar conflitos
-RUN rm -rf node_modules
-# Instala as dependências do projeto
-RUN npm install 
+        # Remove a pasta node_modules se existir, para evitar conflitos
+        RUN rm -rf node_modules
+        # Instala as dependências do projeto
+        RUN npm install 
 
-# Copia o restante dos arquivos do projeto para o container
-COPY . .
+        # Copia o restante dos arquivos do projeto para o container
+        COPY . .
 
-# Expõe a porta que a aplicação irá utilizar
-EXPOSE 3333
+        # Expõe a porta que a aplicação irá utilizar
+        EXPOSE 3333
 
-# Define o comando padrão para iniciar a aplicação
-# Substitua 'main.js' pelo arquivo principal do seu projeto ou coloca src/server.js se for o caso'
-# Se o seu projeto usa TypeScript, você pode precisar compilar antes de iniciar
-# RUN npm run build
- CMD ["npm", "start"] 
+        # Define o comando padrão para iniciar a aplicação
+        # Substitua 'main.js' pelo arquivo principal do seu projeto ou coloca src/server.js se for o caso'
+        # Se o seu projeto usa TypeScript, você pode precisar compilar antes de iniciar
+        # RUN npm run build
+        CMD ["npm", "start"] 
+
+
+
+
+# Dockerfile front 
+
+            # Build stage
+            FROM node:18-alpine as build
+
+            WORKDIR /app
+
+            # Copiar package.json
+            COPY package*.json ./
+
+            # Instalar todas as dependências (incluindo dev)
+            RUN npm ci
+
+            # Copiar código e build
+            COPY . .
+            RUN npm run build
+
+            # Production stage
+            FROM nginx:alpine
+
+            # Copiar build do React
+            COPY --from=build /app/dist /usr/share/nginx/html
+
+            # Copiar configuração nginx personalizada
+            COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+            # Expor porta
+            EXPOSE 80
+
+            CMD ["nginx", "-g", "daemon off;"]
 
 
 # Doker Comands

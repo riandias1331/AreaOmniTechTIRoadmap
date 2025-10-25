@@ -1,0 +1,128 @@
+TEMPLATE AVANÇADO PARA CRIAÇÃO DE PROMPTS DE IA (Nível HARD)
+🎯 1. Objetivo do Prompt
+O que você quer que a IA faça?
+Ex.: Gerar código, criar imagem, escrever artigo, simular personagem, analisar dados, gerar música, etc.
+
+📌 2. Contexto e Cenário
+Forneça o máximo de informações de contexto:
+Ex.:
+
+Área de aplicação (negócios, arte, educação, tecnologia, etc.).
+
+Público-alvo.
+
+Nível de profundidade desejado (superficial, técnico, acadêmico).
+
+Requisitos específicos do projeto.
+
+🛠️ 3. Tarefa ou Ação Específica
+Qual a tarefa exata?
+Exemplos:
+
+"Explique o conceito de redes neurais para iniciantes."
+
+"Gere uma ilustração de um dragão futurista em estilo cyberpunk."
+
+"Crie um código em Python que implemente o algoritmo de Dijkstra."
+
+🎨 4. Estilo, Tom e Formato
+Estilo: formal, casual, técnico, criativo, minimalista, maximalista…
+
+Tom: inspirador, humorístico, neutro, crítico…
+
+Formato de saída:
+
+Texto longo
+
+Resumo
+
+Lista com bullet points
+
+Código comentado
+
+JSON
+
+Markdown
+
+Imagem de XxX pixels
+
+Vídeo com duração de Y segundos
+
+🖼️ 5. Exemplo de Resultado Esperado (Opcional, mas recomendado)
+Forneça um ou mais exemplos de como você quer que a resposta se pareça.
+Isso ajuda muito a IA a calibrar o output.
+
+⚠️ 6. Restrições e Limites
+O que não deve ser incluído:
+Ex.:
+
+Não usar termos técnicos.
+
+Não incluir gráficos.
+
+Evitar linguagem ofensiva.
+
+Respeitar normas legais ou éticas.
+
+⚡ 7. Parâmetros Técnicos (Avançado)
+Modelo: GPT-4 Turbo, MidJourney v5, DALL·E 3, etc.
+
+Temperature: (0 = determinístico, 1 = criativo)
+
+Top-p: (controle de amostragem)
+
+Frequency penalty: (para evitar repetição)
+
+Presence penalty: (para incentivar diversidade)
+
+Outros: tamanho máximo de tokens, estilo de sampling, etc.
+
+🧠 8. Prompt Final
+Aqui você junta tudo, criando o prompt final.
+Exemplo:
+
+"Você é um professor de física, especialista em mecânica quântica, explicando para adolescentes de 16 anos. Explique o entrelaçamento quântico de forma simples, utilizando metáforas cotidianas, num tom descontraído e inspirador.
+Formato: parágrafos curtos, estilo de blog."
+
+✅ 9. Checklist de Qualidade
+ O objetivo está claro?
+
+ O contexto está bem definido?
+
+ A tarefa está específica?
+
+ Defini o tom e o formato?
+
+ Listei restrições?
+
+ Adicionei parâmetros técnicos?
+
+ Validei o prompt com exemplos?
+
+💡 DICA PRO:
+→ Sempre que possível, testar e iterar o prompt, ajustando termos, formato e parâmetros até atingir o resultado ideal.
+
+⚡ Exemplo de Uso para Imagem (MidJourney ou DALL·E):
+Objetivo: Criar imagem de uma cidade futurista.
+Contexto: Livro de ficção científica cyberpunk.
+Tarefa: Criar ilustração digital.
+Estilo: Realista, cores frias, luzes de neon.
+Formato: 16:9, resolução 4K.
+Restrições: Não incluir pessoas.
+Prompt Final:
+
+"High-detail illustration of a futuristic cyberpunk cityscape at night, with neon lights reflecting on wet streets, towering skyscrapers with holographic ads, and dense mist. Realistic style, blue and purple hues, ultra-high resolution, no people."
+
+⚡ Exemplo de Uso para Código (Copilot ou GPT-4):
+Objetivo: Criar código para ordenar uma lista.
+Contexto: Algoritmo para app de finanças.
+Tarefa: Escrever função de ordenação em Python.
+Estilo: Código limpo e comentado.
+Formato: Markdown com bloco de código.
+Restrições: Não usar bibliotecas externas.
+Prompt Final:
+
+"Escreva uma função em Python para ordenar uma lista de números inteiros usando o algoritmo de ordenação rápida (QuickSort).
+Inclua comentários explicativos.
+Formato: Markdown."
+

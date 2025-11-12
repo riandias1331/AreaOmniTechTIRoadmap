@@ -55,6 +55,11 @@
     app.set('view engine', 'ejs');
     app.set('views', path.resolve('./src', 'views'));
 
+    // Default route (agora renderiza uma view EJS)
+    app.get('/', (req, res) => {
+        res.render('index', { title: 'Dashboard VM' });
+    });
+
 
 
 //Configuração típica com Express + EJS:

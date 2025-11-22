@@ -8,3 +8,102 @@ hexadecimal:
   - base: 16
   - symbols: "0-9, A-F"
   - example: "0x1A = 26 in decimal"
+
+
+###
+
+
+topic: Master Binary, Hexadecimal and Bitwise Operations
+description: >
+  Dominar representação de números e operações bit-a-bit é essencial para programação de microcontroladores, 
+  entender memória, protocolos (I2C/SPI), flags de registradores e otimização em C/embedded.
+status: "[ ] Concluído | [ ] Em andamento | [ ] Não iniciado"
+priority: Alto (obrigatório para Arduino/AVR/ARM)
+
+binary:
+  base: 2
+  digits: 0 and 1
+  powers: 
+    - "2⁰ = 1"
+    - "2¹ = 2"
+    - "2² = 4"
+    - "2³ = 8"
+    - "2⁴ = 16"
+    - "2⁵ = 32"
+    - "2⁶ = 64"
+    - "2⁷ = 128"
+  examples:
+    - "1010₂ = 10₁₀"
+    - "1111_1111₂ = 255₁₀"
+    - "1111_1111_1111_1111₂ = 65.535₁₀ (16 bits)"
+    - "0b11001010 = 202 em decimal (prefixo C/C++)"
+
+hexadecimal:
+  base: 16
+  digits: "0–9, A=10, B=11, C=12, D=13, E=14, F=15"
+  why_used: "Cada dígito hex = exatamente 4 bits → super compacto"
+  prefix:
+    - C/C++/Arduino: "0xFF"
+    - Python: "0xFF ou 0xFF"
+    - Assembly: "$FF ou #FF"
+  examples:
+    - "0x1A = 26₁₀ = 0001_1010₂"
+    - "0xFF = 255₁₀ = 1111_1111₂"
+    - "0xDEAD = 57.005₁₀"
+    - "0xBEEF = 48.879₁₀"
+    - "0x00FF = 255 (útil em máscaras de 16 bits)"
+
+conversions:
+  decimal_to_binary:
+    method: "Divisão sucessiva por 2, ler restos de baixo pra cima"
+    example: "26 → 11010₂"
+  binary_to_hex:
+    method: "Agrupar 4 bits da direita pra esquerda → converter cada grupo"
+    example: "1101_1010₂ → 0xDA"
+  hex_to_binary:
+    method: "Cada dígito hex → 4 bits"
+    example: "0x3F → 0011_1111₂"
+
+bitwise_operators:
+  - "&"  (AND):  "1 só se os dois bits forem 1"
+  - "|"  (OR):   "1 se pelo menos um for 1"
+  - "^"  (XOR):  "1 se forem diferentes"
+  - "~"  (NOT):  "Inverte todos os bits"
+  - "<<" (Left shift):  "Desloca bits para esquerda (multiplica por 2)"
+  - ">>" (Right shift): "Desloca bits para direita (divide por 2, com sinal em números negativos)"
+
+practical_examples:
+  - "value & 0x01 → pega só o bit 0 (LSB)"
+  - "value & 0xFF → pega os 8 bits menos significativos"
+  - "value | (1 << 3) → força o bit 3 para 1 (liga pino 3)"
+  - "value & ~(1 << 3) → força o bit 3 para 0 (desliga pino 3)"
+  - "value ^= (1 << n) → toggle no bit n"
+  - "byte >> 4 → pega os 4 bits mais altos"
+  - "(high << 8) | low → junta dois bytes em um int de 16 bits"
+
+real_world_arduino:
+  - "PORTB |= (1 << PB5) → liga o pino digital 13 sem biblioteca"
+  - "PINB & (1 << 2) → lê estado do pino D2 diretamente"
+  - "i2c_address << 1 → converte endereço 7-bit para 8-bit (escrita)"
+
+exercises:
+  - [ ] Converter 42, 255, 1024, 0xCAFÉ para todas as bases
+  - [ ] Sem calculadora: 0b1010_1010 & 0xF0 = ?
+  - [ ] Escrever função toggleBit(byte value, int n)
+  - [ ] Ler temperatura do DHT22 (os dados chegam em 5 bytes – precisa de shifts e máscaras!)
+  - [ ] Criar máscara para ler apenas bits 4–7 de um registrador
+
+resources:
+  - Vídeo rápido (12 min): "Bitwise Operations" – Ben Eater (YouTube)
+  - Interativo grátis: https://bitwise.playground.javidx9.net/
+  - Calculadora excelente: https://brianstorti.com/bitwise-operations/
+  - Artigo definitivo: https://graphics.stanford.edu/~seander/bithacks.html
+  - Prática Arduino: registrar manipulando direto (PORTD, DDRB, etc.)
+
+progress:
+  - [ ] Entendo conversões bin ↔ dec ↔ hex de cabeça
+  - [ ] Faço operações & | ^ ~ << >> sem colar
+  - [ ] Consigo ler e escrever em registradores do Arduino sem digitalWrite()
+  - [ ] Completei todos os exercícios acima
+
+deadline_sugerido: 1 semana (máximo 10 horas totais)

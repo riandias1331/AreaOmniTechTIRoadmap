@@ -10,6 +10,13 @@ componentes:
   - Unidade Lógica e Aritmética (ALU): Realiza operações matemáticas e lógicas.
   - Registradores: Pequenas áreas de armazenamento rápido usadas para operações temporárias.
   - Cache: Memória de alta velocidade que armazena dados frequentemente usados para acesso rápido.
+Características:
+-**CPU (Processador)**: Executa instruções
+  - Núcleo → várias CPUs dentro de um chip
+  - Clock → velocidade em Hz/GHz
+  - Cache → memória ultrarrápida (L1, L2, L3)
+  - Registradores → memória mais rápida e cara
+  - Thread → unidade mínima de execução
 
 # Funcionamento
 # O funcionamento da CPU pode ser dividido em ciclos de busca, decodificação e execução:

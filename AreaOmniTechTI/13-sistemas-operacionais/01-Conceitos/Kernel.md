@@ -1,5 +1,5 @@
 # Kernel
-
+O núcleo do sistema. Controla tudo: CPU, memória, drivers, segurança.
 ## O que é o Kernel
 O kernel é o núcleo do sistema operacional, responsável por gerenciar recursos de hardware e software.
 O kernel é o núcleo do sistema operacional, responsável por intermediar o acesso entre **software e hardware**, garantindo que os recursos do sistema sejam usados de forma segura e eficiente.

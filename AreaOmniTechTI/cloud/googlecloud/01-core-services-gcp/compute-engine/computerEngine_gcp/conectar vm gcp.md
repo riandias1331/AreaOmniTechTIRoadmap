@@ -237,3 +237,87 @@ Quer que eu faça isso?
 
 
 
+###
+
+
+
+
+1. Set Up Your Google Cloud VM Instance
+
+The first step in deploying your application is to set up a virtual machine (VM) instance on Google Cloud.
+
+Go to the Google Cloud Console.
+
+Select "Compute Engine" and then "VM Instances."
+
+Click on "Create Instance."
+
+Configure the settings as needed (e.g., choose your machine type, OS, etc.)
+
+Once the instance is running, note down its external IP address.
+
+2. Clone Your Repository to the VM
+
+Now, you will need to clone your Node.js application repository onto the VM instance.
+
+Connect to your VM Instance: Use SSH to connect to your VM. This can be done through the Google Cloud Console.
+
+Clone your repo: Run the following command (replace the URL with your repository link):
+
+[[See Video to Reveal this Text or Code Snippet]]
+
+3. Install Necessary Dependencies
+
+Before starting the server, install the required packages using npm.
+
+[[See Video to Reveal this Text or Code Snippet]]
+
+4. Start Your Node.js Server
+
+Launch your Node.js server by running:
+
+[[See Video to Reveal this Text or Code Snippet]]
+
+By default, this should start your application on port 5000.
+
+Configuration: Setting Firewall Rules
+
+To allow external access to your application, you need to configure your firewall rules.
+
+Go back to the Google Cloud Console.
+
+Navigate to “VPC network” and click on “Firewall Rules.”
+
+Create a new firewall rule.
+
+Set it to allow TCP traffic on port 5000:
+
+Name: allow-nodejs
+
+Target: All instances in the network, or specify your instance name.
+
+Source IP ranges: 0.0.0.0/0 (for public access, use cautiously!)
+
+Protocols and ports: tcp:5000
+
+Understanding the Role of NGINX
+
+While it's not strictly necessary, using NGINX can significantly enhance your deployment by acting as a reverse proxy to handle requests efficiently and serve static content. Here’s a simple NGINX configuration to get you started:
+
+Example NGINX Configuration
+
+Install NGINX on your VM if it’s not already installed:
+
+[[See Video to Reveal this Text or Code Snippet]]
+
+Configure NGINX by editing the configuration file:
+
+[[See Video to Reveal this Text or Code Snippet]]
+
+Add the following configuration:
+
+[[See Video to Reveal this Text or Code Snippet]]
+
+Restart NGINX to apply the changes:
+
+[[See Video to Reveal this Text or Code Snippet]]

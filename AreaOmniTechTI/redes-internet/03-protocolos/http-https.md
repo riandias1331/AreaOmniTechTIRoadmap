@@ -4,6 +4,12 @@ HTTP (HyperText Transfer Protocol) e HTTPS (HTTP Secure) governam a comunicaçã
 
 ---
 
+O que são HTTP e HTTPS (bem direto)
+
+HTTP → comunicação sem criptografia (dados “abertos”).
+
+HTTPS → comunicação criptografada com SSL/TLS (segura)
+
 ## 1. HTTP
 
 - O que é: protocolo para transferência de hipertexto na web.  

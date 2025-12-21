@@ -19,11 +19,6 @@ coverage/
 *.class
 *.pyc
 __pycache__/
-# arquivos pesados / instaladores
-*.exe
-*.msi
-*.zip
-*.iso
 
 # Web Development
 *.html.map

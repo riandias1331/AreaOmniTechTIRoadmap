@@ -1,226 +1,244 @@
-# Deploy de API Node.js na VM do Google Cloud Platform (GCP)
+# Deploy de API Node.js em VM no Google Cloud Platform (GCP)
 
-Este guia mostra todo o processo para criar, configurar e manter uma aplicação Node.js rodando em uma VM do GCP, usando Git, PM2 e acessível externamente. Inclui explicações detalhadas de cada passo.
+Este guia unifica as melhores práticas para um deploy real e persistente em uma VM do Compute Engine (não no Cloud Shell temporário). Cobre desde a criação da VM até o acesso externo e usa PM2 para manter a aplicação rodando 24/7.
 
----
+## 1. Diferença entre Cloud Shell e VM (Importante!)
 
-## 1. Entendendo os ambientes GCP
+| Ambiente | Cloud Shell | VM (Compute Engine) |
+|---|---:|---:|
+| Persistência | Temporário (desaparece ao fechar) | Permanente (roda 24/7) |
+| IP externo | Não tem (usa preview temporário) | Tem IP público |
+| PM2 persistente | Não funciona após fechar sessão | Funciona mesmo após reboot |
+| Recomendado para produção | Não | Sim |
 
-### Cloud Shell
-- Terminal temporário baseado em container.
-- Útil para:
-  - Rodar comandos rápidos do GCP (`gcloud`)
-  - Testar scripts
-  - Clonar repositórios
-- **Não é um servidor real para deploy**
-  - Tudo é temporário e desaparece ao fechar
-  - Você não pode rodar Node.js/PM2 de forma persistente
-- Links como `https://3000-cs-xxxx.cloudshell.dev` são temporários e específicos do Cloud Shell.
-
-### VM (Compute Engine)
-- Um servidor real na nuvem.
-- Possui:
-  - IP público
-  - Persistência 24/7
-  - Total controle (sudo)
-- É aqui que seu Node.js deve rodar para produção.
-
----
+**Conclusão:** use apenas a VM para deploy real.
 
 ## 2. Criando a VM no GCP
 
-1. Vá no **Compute Engine → VM Instances → Create Instance**  
+1. Acesse: Console → Compute Engine → VM instances → Create Instance.
 2. Configurações recomendadas:
+	- Name: `vm-node-api` ou `vm-projectgcp`
+	- Region / Zone: `us-central1-c` (ou região mais próxima)
+	- Machine type: `e2-micro` (elegível para tier gratuito)
+	- Boot disk: Ubuntu 22.04 LTS ou Debian 12
+	- Firewall: marque `Allow HTTP traffic` e `Allow HTTPS traffic`
+	- Outros: desative OS Login se aparecer (para sudo completo)
+3. Clique em Create.
 
-| Campo | Valor |
-|-------|-------|
-| Name | `vm-deploy` |
-| Region/Zone | `us-central1-c` |
-| Machine type | `e2-micro` (gratuito se elegível) |
-| Boot disk | Ubuntu 22.04 ou Debian 12 |
-| Firewall | Marque **Allow HTTP** e **Allow HTTPS** |
+## 3. Acessando a VM via SSH
 
-3. Desative **OS Login** se aparecer, para garantir sudo completo.  
-4. Clique em **Create**.
+- Na lista de VMs → clique em SSH na coluna "Connect".
+- Isso abre um terminal direto na VM (com acesso sudo completo).
 
----
-
-## 3. Acessando a VM
-
-- Vá em **Compute Engine → VM Instances**  
-- Coluna **Connect** → clique **SSH** (botão grande)  
-  - Isso abre o **SSH real da VM**, com acesso completo.
-- Confirme com:
-
+Verificações iniciais:
 ```bash
 whoami
 sudo apt update
-Se sudo apt update funcionar, você está no SSH correto.
+```
 
-4. Instalando pacotes essenciais
-bash
-Copy code
-sudo apt update
-sudo apt upgrade -y
+## 4. Instalando pacotes essenciais na VM
 
-# Instalar Git
+```bash
+sudo apt update && sudo apt upgrade -y
+
+# Instala ferramentas básicas
+sudo apt install -y git nano curl wget build-essential ca-certificates
+
 sudo apt install git -y
 
 # Instalar editor nano
 sudo apt install nano -y
 
-# Instalar Node.js 18 LTS
+# Instala Node.js 18 LTS (recomendado)
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# Verificar versões
-node -v
-npm -v
-5. Clonando o projeto
-bash
-Copy code
+# Opção A — NodeSource (instala a versão atual globalmente via apt):
+curl -fsSL https://deb.nodesource.com/setup_current.x | sudo -E bash -
+sudo apt-get install -y nodejs
+
+# Verifica versões
+node -v   # ex: v18.x.x
+npm -v    # ex: 9.x.x ou superior
+```
+
+> ou depois de dar git clone, rodar npm install.
+
+
+
+## 5. Clonando o projeto
+
+```bash
 git clone https://github.com/riandias1331/vm-projectGcp-apirest.git
 cd vm-projectGcp-apirest
-6. Criando o arquivo .env
-bash
-Copy code
+```
+
+Dica: se o repositório for privado, use chave SSH ou token PAT no lugar de HTTPS.
+
+## 6. Configurando variáveis de ambiente
+
+```bash
 nano .env
+```
+
 Exemplo de conteúdo:
-
-ini
-Copy code
+```
 PORT=3000
-MONGO_URI=mongodb://usuario:senha@localhost:27017/meubanco
-Salvar: CTRL + O → Enter → CTRL + X
+DB_USER=seu_usuario
+DB_PASSWORD=sua_senha
+MONGO_URI=mongodb://usuario:senha@host:27017/nome_banco
+# Outras variáveis necessárias
+```
 
-7. Instalando dependências do Node.js
-bash
-Copy code
+Salvar: Ctrl + O → Enter → Ctrl + X
+
+## 7. Instalando dependências
+
+```bash
 npm install
-8. Ajustando o server.js para acesso externo
-No seu server.js:
+```
 
-Antes:
-js
-Copy code
-app.listen(port, () => {
-    console.log(`Server is running in localhost:${port}`);
-});
-Depois (obrigatório para acesso externo):
-js
-Copy code
-app.listen(port, "0.0.0.0", () => {
-    console.log(`Server is running on 0.0.0.0:${port}`);
-});
-"localhost" → só funciona na VM
-"0.0.0.0" → aceita conexões externas
+## 8. Ajustando o `server.js` para acesso externo (OBRIGATÓRIO)
 
-9. Testando a API
-bash
-Copy code
-node src/server.js
-Dentro da VM:
-bash
-Copy code
+Abra o arquivo principal:
+```bash
+nano src/server.js
+```
+Procure a linha do `app.listen` e altere de:
+```javascript
+app.listen(3000, () => { ... });
+// ou
+app.listen(port, () => { ... });
+```
+Para:
+```javascript
+app.listen(3000, '0.0.0.0', () => {
+  console.log('Server is running on port 3000 (accessible externally)');
+});
+// ou usando variável
+app.listen(process.env.PORT || 3000, '0.0.0.0', () => { ... });
+```
+
+Salvar e sair.
+
+Por quê? `localhost` só aceita conexões internas da VM. `0.0.0.0` permite conexões externas.
+
+## 9. Testando localmente na VM
+
+```bash
+npm start    # ou node src/server.js
+```
+
+Verifique:
+```bash
+curl http://localhost:3000
+# ou
 curl http://0.0.0.0:3000
-No navegador externo:
-cpp
-Copy code
-http://EXTERNAL_IP:3000
-EXTERNAL_IP = IP público da VM (Compute Engine → VM Instances)
+```
 
-10. Configurando PM2 para rodar em background
-bash
-Copy code
-# Instalar PM2 globalmente
+Pare com Ctrl + C.
+
+## 10. Instalando e configurando PM2 (para rodar em background)
+
+```bash
+# Instalar globalmente (use sudo se necessário)
 sudo npm install -g pm2
 
-# Rodar a API com PM2
-pm2 start src/server.js --name api
+# Iniciar a aplicação
+pm2 start src/server.js --name "vm-projectgcp-api"
 
-# Salvar processo
+# Salvar configuração atual
 pm2 save
 
-# Configurar startup automático
+# Configurar inicialização automática na boot da VM
 pm2 startup
-Copie e execute o comando que o PM2 gerar.
+# → Copie e execute o comando que o PM2 gerar (ex: sudo env PATH=... pm2 startup systemd ...)
+```
 
-11. Liberando a porta 3000 no firewall
-Vá em VPC Network → Firewall → Create rule
+Verificações:
+```bash
+pm2 list          # deve mostrar status "online"
+pm2 logs          # logs em tempo real
+pm2.restart vm-projectgcp-api   # reiniciar se necessário
+```
 
-Configuração:
+## 11. Liberando a porta 3000 no Firewall do GCP
 
-Campo	Valor
-Name	allow-node-3000
-Targets	All instances
-Source IP ranges	0.0.0.0/0
-Protocols and ports	TCP:3000
+1. Console → VPC network → Firewall → Create firewall rule
+2. Configuração sugerida:
+	- Name: `allow-node-3000`
+	- Network: `default`
+	- Targets: `All instances in the network`
+	- Source IP ranges: `0.0.0.0/0`
+	- Protocols and ports: `tcp:3000`
+3. Clique em Create.
 
-12. Verificando PM2 e logs
-bash
-Copy code
-# Lista processos PM2
-pm2 list
+## 12. Obtendo o IP externo e acessando a API
 
-# Ver logs em tempo real
-pm2 logs api
+- Na lista de VMs → coluna External IP.
+- Acesse:
+```
+http://SEU_IP_EXTERNO:3000
+```
 
-# Parar ou reiniciar
-pm2 stop api
-pm2 restart api
-13. Acessando de outros dispositivos
-Use o mesmo IP público:
+Funciona de qualquer dispositivo. Atenção: o IP pode mudar ao parar/ligar a VM. Para IP fixo: transforme em Static IP (custo extra).
 
-cpp
-Copy code
-http://EXTERNAL_IP:3000
-Funciona em: notebook, celular, outro PC.
+## 13. Atualizando o projeto no futuro
 
-Não usar HTTPS ainda (Node não tem SSL configurado)
-
-14. Reinício da VM
-PM2 com startup inicia a API automaticamente após reiniciar a VM
-
-Não é necessário rodar node src/server.js manualmente
-
-15. Resumo de boas práticas
-Sempre use SSH da VM, nunca Cloud Shell para produção
-
-Use PM2 para manter a aplicação online
-
-Sempre liberar portas no firewall para acesso externo
-
-Configure server.js para 0.0.0.0 se quer acesso público
-
-Para HTTPS real: usar NGINX + Let’s Encrypt (opcional)
-
-Para atualizar projeto:
-
-bash
-Copy code
+```bash
+cd vm-projectGcp-apirest
 git pull
+npm install          # se houver novas dependências
+pm2 restart vm-projectgcp-api
+```
+
+## 14. Boas práticas e dicas finais
+
+- Nunca use Cloud Shell para rodar a aplicação em produção.
+- PM2 mantém tudo rodando mesmo se você fechar o SSH.
+- Após reboot da VM, o PM2 inicia automaticamente (após executar o comando gerado por `pm2 startup`).
+- Para HTTPS: instale NGINX como reverse proxy + Certificado Let's Encrypt.
+- Monitore com `pm2 monit` ou logs do GCP.
+- Use `pm2 stop all` e `pm2 delete all` para limpar se necessário.
+
+## Itens que podem ser adicionados para aumentar a segurança/robustez
+
+- Criar um usuário não-root para rodar a aplicação (evitar executar Node como root).
+- Proteger o `.env` (permissões restritas) ou usar Secret Manager do GCP.
+- Habilitar `unattended-upgrades` e políticas de atualização/backup.
+- Incluir instruções explícitas do comando que `pm2 startup` retorna (o usuário precisa colar e executar).
+- Exemplo de configuração NGINX como reverse proxy e passos para obter certificado com `certbot`.
+- Reservar um External Static IP pelo Console para evitar mudanças de IP.
+- Monitoramento integrado com Cloud Monitoring / Stackdriver.
+
+## Resumo rápido dos comandos principais (copie e cole na VM)
+
+```bash
+# Após SSH na VM
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y git nano
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+
+git clone https://github.com/riandias1331/vm-projectGcp-apirest.git
+cd vm-projectGcp-apirest
+
+nano .env                     # configure suas variáveis
 npm install
-pm2 restart api
-✅ Parabéns!
-Agora você tem:
 
-VM funcionando como servidor real
+# Edite src/server.js → app.listen(3000, '0.0.0.0', ...)
+nano src/server.js
 
-Node.js rodando 24/7
+sudo npm install -g pm2
+pm2 start src/server.js --name "vm-projectgcp-api"
+pm2 save
+pm2 startup                   # execute o comando gerado
 
-PM2 mantendo a aplicação
-
-Firewall configurado
-
-API acessível via IP externo
-
-Deploy reproduzível e atualizado facilmente
-
-yaml
-Copy code
+# Crie regra de firewall no Console (porta 3000)
+# Acesse via http://IP_EXTERNO:3000
+```
 
 ---
 
-Se quiser, posso criar **uma versão “super prática”**, apenas com **todos os comandos prontos**, que você copia e cola na VM e já deixa tudo funcionando, sem precisar abrir manualmente arquivos `.env` e `.js`.  
+**Status:** Conteúdo convertido e gravado neste arquivo.
 
-Quer que eu

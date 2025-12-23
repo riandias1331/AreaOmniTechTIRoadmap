@@ -1,3 +1,11 @@
+/**
+ * https://github.com/settings/applications/new
+ * Create a new OAuth App on GitHub to get client ID and secret.
+ *
+ * Set the Authorization callback URL to:
+ * http://localhost:4001/auth/github/callback
+ */
+
 // .env file should contain your GitHub OAuth credentials
 // GITHUB_CLIENT_ID=your_github_client_id
 // GITHUB_CLIENT_SECRET=your_github_client_secret

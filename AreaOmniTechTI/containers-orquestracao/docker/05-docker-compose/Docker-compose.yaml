@@ -1,30 +1,141 @@
 ##DOCKERCOMPOOSE
+# docker-compose.yml
+# Versão recomendada (compatível com Docker Compose v2)
+version: '3.9'
 
-version: '3.8' # Versão do arquivo docker-compose
-
+# Definição dos serviços (containers) que vão rodar
 services:
-  app: # Serviço da aplicação web
-    image: nginx:latest # Imagem do Nginx mais recente
+  
+  # Serviço da aplicação Node.js (backend)
+  api:
+    # Usa o Dockerfile que você criar na raiz do projeto
+    build:
+      context: .                # pasta atual (onde está o Dockerfile)
+      dockerfile: Dockerfile    # nome do arquivo (crie um Dockerfile simples)
+    
+    container_name: minha-api   # nome fácil de lembrar
+    
+    # Mapeia a porta 3000 do host para 3000 do container
     ports:
-      - "8080:80" # Mapeia a porta 8080 do host para a porta 80 do container
+      - "3000:3000"
+    
+    # Hot-reload: mapeia todo o código do host para o container
     volumes:
-      - ./app:/usr/share/nginx/html:ro # Monta o diretório local ./app como somente leitura no container
-    restart: unless-stopped # Reinicia o container a menos que seja parado manualmente
-
-  db: # Serviço do banco de dados PostgreSQL
-    image: postgres:15 # Imagem do PostgreSQL versão 15
+      - .:/app                  # todo o projeto entra no /app do container
+      - /app/node_modules       # ignora node_modules do host (evita conflitos)
+    
+    # Variáveis de ambiente (melhor usar .env na vida real)
     environment:
-      POSTGRES_USER: user # Usuário do banco de dados
-      POSTGRES_PASSWORD: password # Senha do banco de dados
-      POSTGRES_DB: appdb # Nome do banco de dados
-    ports:
-      - "5432:5432" # Mapeia a porta 5432 do host para a porta 5432 do container
-    volumes:
-      - db_data:/var/lib/postgresql/data # Volume para persistência dos dados do banco
-    restart: unless-stopped # Reinicia o container a menos que seja parado manualmente
+      - NODE_ENV=development
+      - PORT=3000
+      # Conexão com bancos (use os nomes dos serviços)
+      - DATABASE_URL=postgresql://postgres:postgres@db-postgres:5432/estudos
+      - MONGO_URL=mongodb://db-mongo:27017/estudos
+    
+    # Espera os bancos estarem prontos antes de iniciar
+    depends_on:
+      db-postgres:
+        condition: service_healthy
+      db-mongo:
+        condition: service_healthy
+    
+    # Rede interna para comunicação entre containers
+    networks:
+      - estudos-network
 
+  # Banco PostgreSQL (relacional)
+  db-postgres:
+    image: postgres:16-alpine     # imagem leve e oficial
+    container_name: db-postgres
+    restart: unless-stopped       # reinicia automaticamente se cair
+    
+    # Persistência: cria volume para não perder dados
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: estudos
+    
+    ports:
+      - "5432:5432"               # permite acessar do host (ex: DBeaver)
+    
+    # Healthcheck: verifica se o banco está pronto
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    
+    networks:
+      - estudos-network
+
+  # MongoDB (NoSQL)
+  db-mongo:
+    image: mongo:7                # versão atual e estável
+    container_name: db-mongo
+    restart: unless-stopped
+    
+    # Persistência de dados
+    volumes:
+      - mongo_data:/data/db
+    
+    ports:
+      - "27017:27017"             # acessar do host (ex: MongoDB Compass)
+    
+    # Healthcheck simples
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+    
+    networks:
+      - estudos-network
+
+# Definição das redes (comunicação interna)
+networks:
+  estudos-network:
+    driver: bridge                # padrão e seguro para desenvolvimento
+
+# Definição dos volumes (persistência de dados)
 volumes:
-  db_data: # Volume nomeado para armazenar dados do PostgreSQL
+  postgres_data:                  # volume nomeado para Postgres
+  mongo_data:                     # volume nomeado para MongoDB
+
+
+
+
+
+
+# ##DOCKERCOMPOOSE
+
+# version: '3.8' # Versão do arquivo docker-compose
+
+# services:
+#   app: # Serviço da aplicação web
+#     image: nginx:latest # Imagem do Nginx mais recente
+#     ports:
+#       - "8080:80" # Mapeia a porta 8080 do host para a porta 80 do container
+#     volumes:
+#       - ./app:/usr/share/nginx/html:ro # Monta o diretório local ./app como somente leitura no container
+#     restart: unless-stopped # Reinicia o container a menos que seja parado manualmente
+
+#   db: # Serviço do banco de dados PostgreSQL
+#     image: postgres:15 # Imagem do PostgreSQL versão 15
+#     environment:
+#       POSTGRES_USER: user # Usuário do banco de dados
+#       POSTGRES_PASSWORD: password # Senha do banco de dados
+#       POSTGRES_DB: appdb # Nome do banco de dados
+#     ports:
+#       - "5432:5432" # Mapeia a porta 5432 do host para a porta 5432 do container
+#     volumes:
+#       - db_data:/var/lib/postgresql/data # Volume para persistência dos dados do banco
+#     restart: unless-stopped # Reinicia o container a menos que seja parado manualmente
+
+# volumes:
+#   db_data: # Volume nomeado para armazenar dados do PostgreSQL
 
 
 

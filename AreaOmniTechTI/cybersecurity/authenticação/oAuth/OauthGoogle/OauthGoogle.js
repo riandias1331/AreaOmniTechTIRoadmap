@@ -1,3 +1,8 @@
+/**
+ * Example of Google OAuth 2.0 authentication using Node.js and Express.
+ * https://console.cloud.google.com/apis/credentials
+*/
+
 // .env file should contain your GitHub and Google OAuth credentials
 // GOOGLE_CLIENT_ID=your_google_client_id
 // GOOGLE_CLIENT_SECRET=your_google_client_secret

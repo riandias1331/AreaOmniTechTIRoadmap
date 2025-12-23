@@ -2,6 +2,10 @@ Um Pull Request (PR) é uma solicitação para que um conjunto de alterações f
 
 Ele é usado principalmente em plataformas como GitHub, GitLab, Bitbucket, etc.
 
+Pull Request (PR) é uma solicitação para que alguém revise e incorpore suas alterações de código em um repositório principal (geralmente a branch main ou master).
+Resumo em poucas palavras:
+"Peça de revisão e merge do seu código antes de entrar na versão principal." 🚀
+
 ✅ O que é um Pull Request
 
 É um pedido formal:

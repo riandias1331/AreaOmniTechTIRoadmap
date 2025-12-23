@@ -532,3 +532,13 @@ Quando usar PostgreSQL:
 ✅ Migrações de schema controladas
 
 ✅ SQL avançado e reporting
+
+
+
+
+Explicação das principais diferenças:
+
+
+
+
+ItemMongoDB (seu schema original)PostgreSQL (versão acima)ProvidermongodbpostgresqlIDString @id @default(auto()) @db.ObjectIdInt @id @default(autoincrement())Nome da tabelaAutomático (geralmente minúsculo)Recomendado usar @@map("clientes")Tipos de dadosMesmos (String, Int)Mesmos, mas Postgres é relacional (mais rígido)Campos automáticosNão tem por padrãocreatedAt e updatedAt são comuns

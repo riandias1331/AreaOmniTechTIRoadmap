@@ -17,7 +17,7 @@ namespace Hello
                 Console.WriteLine("Menor de idade");
             }
 
-            // Também existe o if/else if/else:
+            // if/else if/else:
             int nota = 7;
 
             if (nota >= 7)

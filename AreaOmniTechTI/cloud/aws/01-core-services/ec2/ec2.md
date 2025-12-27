@@ -38,7 +38,7 @@ PowerShell# conectar-aws.ps1
 
         # parte2
         $keyPath = "E:\USER\Documents\RIANMG\AreaTI\learn\AreaOmniTechTIRoadmap\AreaOmniTechTI\cloud\aws\Aws-key-ssh.pem"
-        $instance = "ubuntu@18.223.121.246"   # <--- IP novo aqui (sem o DNS antigo)
+        $instance = "ubuntu@18.191.248.160"   # <--- IP novo aqui (sem o DNS antigo)
 
         # Ajusta permissões
         icacls.exe $keyPath /reset
@@ -76,8 +76,14 @@ ssh -i "Aws-key-ssh.pem" ubuntu@seu-ip-da-aws.amazonaws.com
 #
 
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y git curl build-essential
 
+sudo apt update
+sudo apt install -y nano
+nano --version
+
+## git
+sudo apt install -y git curl build-essential
+git --version
 ##
 
 # Instala Node.js 20 (LTS atual em 2025)
@@ -137,6 +143,9 @@ pm2 start src/server.js --name "minha-api"
 # Salve e configure boot automático
 pm2 save
 pm2 startup   # cole o comando que ele gerar
+ou
+pm2 start src/server.js --name minha-api
+
 
 pm2 list          # deve mostrar "minha-api" online
 pm2 logs minha-api # veja os logs em tempo real
@@ -154,7 +163,7 @@ pm2 list
 
 7. Abra a porta da aplicação na Security Group da AWS
 
-Vá no console AWS → EC2 → Security Groups → selecione o da sua instância
+Localize o nome do security group da instancia na parte de parar ou iniciar a instância(exemplo: launch-wizard-4), Vá no console AWS → EC2 → Security Groups → selecione o da sua instância
 Adicione regra de entrada:
 Type: Custom TCP
 Port: 3000 (ou a que você usa)

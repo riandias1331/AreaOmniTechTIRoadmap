@@ -175,7 +175,26 @@ git clone https://github.com/riandias1331/vm-projectGcp-apirest.git
 cd vm-projectGcp-apirest
 ```
 
+> Quando fizer alterações, rode git pull ou git pull origin master.
+
+
 🔐 Repositório privado? Use **SSH key** ou **GitHub Token (PAT)**.
+se não tiver login, Apague a pasta atual e clone de novo:
+bash
+
+# Volte para a pasta pai
+cd ~
+
+# Apague a pasta TechShop
+rm -rf TechShop
+
+# Clone o repositório novamente
+git clone https://github.com/riandias1331/TechShop.git
+
+# Entre na pasta
+cd TechShop
+
+
 
 ---
 ---
@@ -253,6 +272,7 @@ Caminho:
 
 ```bash
 npm install
+nano .env (ctrl o + enter + crtl x para sair)
 npm start # ou node src/server.js
 curl http://0.0.0.0:3000/health
 ```
@@ -296,11 +316,10 @@ newgrp docker
 docker run --rm hello-world
 ```
 
+docker --version
+
 ---
 
-#  Docker (outra opção para testar)
-sudo apt install -y docker.io docker-compose
-sudo systemctl enable --now docker
 ```
 
 Exemplo de `Dockerfile` para Node.js:
@@ -334,6 +353,8 @@ Rodar:
 ```bash
 docker compose up -d --build
 ```
+docker compose down -v
+docker compose up --build
 
 Observação: não é necessário usar `pm2` dentro do container quando cada container executa um único processo.
 
@@ -435,3 +456,9 @@ docker compose up -d --build
 - Gerar playbook NGINX + Certbot para domínio real
 
 Diga qual desses você quer que eu gere primeiro.
+
+
+
+
+
+

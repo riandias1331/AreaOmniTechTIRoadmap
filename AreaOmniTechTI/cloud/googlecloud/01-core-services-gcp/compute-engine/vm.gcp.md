@@ -351,10 +351,10 @@ services:
 Rodar:
 
 ```bash
-docker compose up -d --build
-```
 docker compose down -v
 docker compose up --build
+```
+
 
 Observação: não é necessário usar `pm2` dentro do container quando cada container executa um único processo.
 

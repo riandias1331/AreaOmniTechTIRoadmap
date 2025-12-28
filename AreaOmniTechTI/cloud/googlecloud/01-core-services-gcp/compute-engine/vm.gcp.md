@@ -175,7 +175,26 @@ git clone https://github.com/riandias1331/vm-projectGcp-apirest.git
 cd vm-projectGcp-apirest
 ```
 
+> Quando fizer alterações, rode git pull ou git pull origin master.
+
+
 🔐 Repositório privado? Use **SSH key** ou **GitHub Token (PAT)**.
+se não tiver login, Apague a pasta atual e clone de novo:
+bash
+
+# Volte para a pasta pai
+cd ~
+
+# Apague a pasta TechShop
+rm -rf TechShop
+
+# Clone o repositório novamente
+git clone https://github.com/riandias1331/TechShop.git
+
+# Entre na pasta
+cd TechShop
+
+
 
 ---
 ---
@@ -437,3 +456,9 @@ docker compose up -d --build
 - Gerar playbook NGINX + Certbot para domínio real
 
 Diga qual desses você quer que eu gere primeiro.
+
+
+
+
+
+

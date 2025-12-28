@@ -11,7 +11,8 @@
                 >>  docker compose down -v
                 >> docker compose up --build
 
-
+                docker compose down -v
+                docker compose up --build
                 --
 
                 docker compose down -v   # para tudo + remove volumes (zera db local, se tiver)

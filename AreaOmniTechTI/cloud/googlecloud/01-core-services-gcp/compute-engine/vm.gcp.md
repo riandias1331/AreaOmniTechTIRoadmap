@@ -253,6 +253,7 @@ Caminho:
 
 ```bash
 npm install
+nano .env (ctrl o + enter + crtl x para sair)
 npm start # ou node src/server.js
 curl http://0.0.0.0:3000/health
 ```
@@ -296,11 +297,10 @@ newgrp docker
 docker run --rm hello-world
 ```
 
+docker --version
+
 ---
 
-#  Docker (outra opção para testar)
-sudo apt install -y docker.io docker-compose
-sudo systemctl enable --now docker
 ```
 
 Exemplo de `Dockerfile` para Node.js:
@@ -334,6 +334,8 @@ Rodar:
 ```bash
 docker compose up -d --build
 ```
+docker compose down -v
+docker compose up --build
 
 Observação: não é necessário usar `pm2` dentro do container quando cada container executa um único processo.
 

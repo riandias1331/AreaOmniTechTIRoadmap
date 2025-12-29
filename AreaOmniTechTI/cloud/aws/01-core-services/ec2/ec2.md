@@ -1,3 +1,104 @@
+
+## Resumo dos comandos principais (cole isso num bloco de notas)
+Bash# SSH na EC2
+ssh -i sua-chave.pem ubuntu@seu-ip
+
+# Dentro da EC2:
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y git curl build-essential
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+
+cd ~/apps
+git clone https://github.com/seu-usuario/seu-repo.git
+cd seu-repo
+npm install
+
+# PM2
+sudo npm i -g pm2
+pm2 start npm --name "minha-api" -- start
+pm2 save
+pm2 startup
+
+
+
+
+
+
+
+
+
+# 🚀 Deploy em VM do Google Cloud (Compute Engine)
+
+Guia prático e consolidado para publicar uma API Node.js (ou um projeto MERN) em uma VM do Google Compute Engine. Cobre criação da VM, acesso SSH, configuração de node, PM2, Docker, firewall e boas práticas de produção.
+
+**Nome sugerido para a VM:** `vm-node-api-gcp` (alternativas: `vm-node-api`, `gcp-vm-node-api`).
+
+---
+
+## 1️⃣  Por que usar EC2 e não CloudShell/AWS Cloud9
+Item	CloudShell / Cloud9	EC2 (Instância)
+Persistência 24/7	❌ Temporário/Sessão	✅ Permanente
+IP público fixo	❌ Não	✅ Sim (com Elastic IP)
+PM2 / Docker	❌ Não persiste após sessão	✅ Sobrevive a reboot
+Custo para produção	❌ Modelo de sessão	✅ Previsível (por hora)
+Controle total	❌ Limitado	✅ Root/Sudo completo
+AWS CloudShell e Cloud9 são para testes rápidos e desenvolvimento. Deploy real sempre deve ser feito em uma Instância EC2.
+
+
+> Cloud Shell é apenas para testes rápidos. Deploy real sempre deve ser feito em uma **VM**.
+
+
+---
+
+## 2️⃣ Criando a Instância EC2
+
+Console → EC2 Dashboard → Launch Instance
+
+Recomendações rápidas:
+- **Name:** `ec2-node-api`
+- **AMI (Boot):** `Ubuntu Server 22.04 LTS (HVM)` (recomendado)
+  - Alternativa: `Amazon Linux 2023` (otimizado para AWS)
+- **Instance type:** `t2.micro` (teste / Free Tier) ou `t3.small` (produção leve)
+- **Key pair:** crie `ec2-node-api-key` (RSA). Baixe o `.pem` (Mac/Linux) ou converta para `.ppk` para PuTTY/Windows.
+- **Network:** VPC `default`, Subnet: qualquer disponível, **Auto-assign Public IP:** Enable
+- **Security Group:** permitir SSH (preferencialmente `My IP`), HTTP/HTTPS (0.0.0.0/0) e **Custom TCP 3000** (0.0.0.0/0) para sua API — restrinja o SSH quando possível
+- **Storage:** 8 GiB (teste / Free Tier) — 30 GiB para produção; **Volume Type:** `gp3`
+
+Resumo em tabela:
+
+| Campo | Valor |
+| ----- | ----- |
+| Name | `ec2-node-api` |
+| AMI | `Ubuntu Server 22.04 LTS (HVM)` |
+| Instance type | `t2.micro` (teste) / `t3.small` (produção leve) |
+| Key pair | `ec2-node-api-key` — baixe o arquivo `.pem` (salve em local seguro) |
+| Network | VPC: `default`; Public IP: Enabled |
+| Security Group | SSH (My IP), HTTP, HTTPS, TCP:3000 |
+| Storage | 8–30 GiB, `gp3` |
+
+Observações rápidas:
+- Salve o `.pem` em local seguro — sem ele você perde acesso.
+- Para Windows: converta `.pem` para `.ppk` com PuTTYgen se usar PuTTY.
+- Evite abrir SSH para `0.0.0.0/0` em produção; prefira seu IP.
+
+Passo final: clique em **Launch Instance** e confirme usando o par de chaves criado.
+
+## 3️⃣ Acessando a VM via SSH
+
+Escolha o método que preferir — do mais simples ao profissional. Não apague nada: as três abordagens abaixo são complementares.
+
+---
+
+### Método rápido — Console da GCP (recomendado para iniciantes)
+
+- Vá em: Google Cloud Console → Compute Engine → VM instances
+- Clique no botão azul **SSH** ao lado da sua VM
+
+Isso abre um terminal no navegador já autenticado — pronto, você está dentro da VM.
+
+---
+
 # ☁️ Guia de Acesso SSH à AWS EC2 (Windows)
 
 Este guia descreve o processo de configuração de permissões e conexão via SSH em instâncias AWS utilizando o PowerShell.
@@ -73,135 +174,339 @@ chmod 400 "Aws-key-ssh.pem"
 ssh -i "Aws-key-ssh.pem" ubuntu@seu-ip-da-aws.amazonaws.com
 
 
-#
+---
 
+
+### Segurança — boas práticas rápidas
+
+| Dica | Explicação |
+|------|-----------|
+| 🔑 Use chaves SSH | Muito mais seguro que senha |
+| 🚫 Evite deixar 22 aberto | Restringir ao seu IP quando possível |
+| 🕒 Remova chaves antigas | Reduza vetores de acesso |
+| 💾 Backup da chave privada | Perder a chave = perder acesso |
+
+---
+
+---
+
+
+
+## 4️⃣ Preparando o sistema (comandos principais)
+
+```bash
 sudo apt update && sudo apt upgrade -y
+sudo apt install -y git curl build-essential nano ca-certificates
 
-sudo apt update
-sudo apt install -y nano
-nano --version
 
-## git
+# git
+# sudo apt install -y git nano curl wget build-essential ca-certificates
 sudo apt install -y git curl build-essential
 git --version
-##
 
-# Instala Node.js 20 (LTS atual em 2025)
+# Node 
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# Verifique
-node -v   # deve mostrar v20.x.x
-npm -v
+node -v && npm -v
+```
 
-##
+---
 
-mkdir -p ~/apps
-cd ~/apps
+## 5️⃣ Clonando o projeto
 
-# Clone (substitua pelo seu link)
-git clone https://github.com/seu-usuario/seu-repo.git
-# ou com SSH (mais seguro, veja abaixo)
-git clone git@github.com:seu-usuario/seu-repo.git
+```bash
+git clone https://github.com/riandias1331/vm-projectGcp-apirest.git
+cd vm-projectGcp-apirest
+```
+
+> Quando fizer alterações, rode git pull ou git pull origin master.
 
 
-Se for repositório privado, configure SSH key:
+🔐 Repositório privado? Use **SSH key** ou **GitHub Token (PAT)**.
+se não tiver login, Apague a pasta atual e clone de novo:
+bash
 
-Gere uma chave SSH nova na EC2:Bashssh-keygen -t ed25519 -C "deploy@ec2"
-Copie a chave pública:Bashcat ~/.ssh/id_ed25519.pub
-Adicione essa chave no GitHub → Settings → SSH and GPG keys → New SSH key
-Teste:Bashssh -T git@github.com
+# Volte para a pasta pai
+cd ~
 
-4. Entre no projeto e instale dependências
-Bashcd seu-repo
+# Apague a pasta TechShop
+rm -rf TechShop
 
-# Instale dependências
-npm install
+# Clone o repositório novamente
+git clone https://github.com/riandias1331/TechShop.git
 
-# Se usar Prisma, faça migrate
-npx prisma generate
-npx prisma migrate deploy   # ou dev se for ambiente de teste
-5. Configure variáveis de ambiente (.env)
-Crie ou copie o .env:
-Bashnano .env
-Exemplo para uma API Node.js:
-textPORT=3000
-DATABASE_URL=postgresql://user:pass@seu-host:5432/dbname
+# Entre na pasta
+cd TechShop
+
+
+
+---
+---
+
+## 6️⃣ Variáveis de ambiente
+
+```bash
+nano .env
+```
+
+Exemplo mínimo:
+
+```
+PORT=3000
+MONGO_URI=mongodb://usuario:senha@host:27017/meubanco
 NODE_ENV=production
-6. Inicie a aplicação com PM2 (para manter rodando)
-Bash# Instale PM2 globalmente
-sudo npm install -g pm2
-pm2 --version
+```
 
-# Inicie (substitua pelo seu comando de start)
+Proteja o `.env` com permissões restritas ou use Secret Manager.
 
-pm2 start npm --name "minha-api" -- start
+---
 
-# Ou se for script específico
-pm2 start src/server.js --name "minha-api"
+## 7️⃣ Ajuste obrigatório: ouvir em 0.0.0.0
 
-# Salve e configure boot automático
-pm2 save
-pm2 startup   # cole o comando que ele gerar
-ou
-pm2 start src/server.js --name minha-api
+No arquivo principal (`src/server.js` ou `server.js`) troque `app.listen(port)` por:
 
+```js
+app.listen(process.env.PORT || 3000, '0.0.0.0', () => {
+  console.log(`Server running on ${process.env.PORT || 3000}`);
+});
+```
 
-pm2 list          # deve mostrar "minha-api" online
-pm2 logs minha-api # veja os logs em tempo real
-pm2 monit         # monitor interativo (muito legal!)
+`localhost` aceita só conexões locais; `0.0.0.0` permite acesso externo.
 
+---
 
-## Resumo dos comandos que você precisa rodar agora (copie e cole um por um):
-sudo npm install -g pm2
-pm2 --version
-cd ~/nodejspostgresAws
-pm2 start npm --name "minha-api" -- start
-pm2 save
-pm2 startup   # cole o comando longo que aparecer
-pm2 list
+## 🔒 Firewall e UFW
 
-7. Abra a porta da aplicação na Security Group da AWS
+No Console GCP: VPC Network → Firewall → Create rule
 
-Localize o nome do security group da instancia na parte de parar ou iniciar a instância(exemplo: launch-wizard-4), Vá no console AWS → EC2 → Security Groups → selecione o da sua instância
-Adicione regra de entrada:
-Type: Custom TCP
-Port: 3000 (ou a que você usa)
-Source: 0.0.0.0/0 (para testes) ou seu IP para segurança
+Exemplo (porta 3000):
+- Name: `allow-node-3000`
+- Targets: All instances (ou tags específicas)
+- Source IP ranges: `0.0.0.0/0` (restrinja se possível)
+- Protocols and ports: `tcp:3000`
 
+Na VM (opcional): configurar UFW
 
-8. Teste se está funcionando
-
-No seu computador local:Bashcurl http://seu-ip-publico-ec2:3000ou abra no navegador: http://seu-ip-publico-ec2:3000
-Na EC2 (opcional):Bashcurl http://localhost:3000
-
-9. Dicas finais de produção (faça depois do teste)
-
-Use Nginx como reverse proxy (porta 80/443 + HTTPS)
-Configure firewall (ufw) na EC2:Bashsudo ufw allow OpenSSH
-sudo ufw allow 80
-sudo ufw allow 443
+```bash
+sudo apt install -y ufw
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw allow 3000/tcp
 sudo ufw enable
-Monitore com pm2 monit
-Faça deploy automático com GitHub Actions (opcional)
+```
 
-## Resumo dos comandos principais (cole isso num bloco de notas)
-Bash# SSH na EC2
-ssh -i sua-chave.pem ubuntu@seu-ip
+---
 
-# Dentro da EC2:
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y git curl build-essential
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt install -y nodejs
+## 1️⃣1️⃣ Liberando a porta no Firewall
 
-cd ~/apps
-git clone https://github.com/seu-usuario/seu-repo.git
-cd seu-repo
+<!-- Caminho:
+**VPC Network → Firewall → Create rule**
+
+| Campo            | Valor           |
+| ---------------- | --------------- |
+| Name             | allow-node-3000 |
+| Targets          | All instances   |
+| Source IP ranges | 0.0.0.0/0       |
+| Protocols        | TCP:3000        | -->
+
+
+
+
+---
+
+## 8️⃣ Teste local no ec2
+
+```bash
 npm install
+nano .env (ctrl o + enter + crtl x para sair)
+npm start # ou node src/server.js
+curl http://0.0.0.0:3000/health
+```
 
-# PM2
-sudo npm i -g pm2
-pm2 start npm --name "minha-api" -- start
+No navegador: `http://IP_EXTERNO:3000` (ver seção Firewall abaixo).
+
+---
+
+## 9️⃣ Rodando com PM2 (opção sem Docker)
+
+```bash
+sudo npm install -g pm2
+pm2 start src/server.js --name vm-node-api
+pm2.save || true
 pm2 save
 pm2 startup
+# execute o comando que o pm2 startup retornar (colar e rodar)
+```
+
+Comandos úteis: `pm2 list`, `pm2 logs vm-node-api`, `pm2 restart vm-node-api`.
+
+Nota: após reboot, o comando que o `pm2 startup` retornar precisa ser executado uma vez.
+
+---
+
+## 🔥 Docker (recomendado para produção)
+
+Instalar Docker na VM (Ubuntu / Debian):
+
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y ca-certificates curl gnupg lsb-release
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+docker run --rm hello-world
+```
+
+docker --version
+
+---
+
+```
+
+Exemplo de `Dockerfile` para Node.js:
+
+```dockerfile
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --production
+COPY . .
+EXPOSE 3000
+CMD ["npm","start"]
+```
+
+Exemplo `docker-compose.yml`:
+
+```yaml
+version: '3.9'
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    restart: unless-stopped
+```
+
+Rodar:
+
+```bash
+docker compose down -v
+docker compose up --build
+```
+
+
+Observação: não é necessário usar `pm2` dentro do container quando cada container executa um único processo.
+
+---
+
+
+
+## HTTPS (NGINX + Certbot)
+
+Instalar NGINX e Certbot, depois usar Certbot para emitir certs:
+
+```bash
+sudo apt install -y nginx certbot python3-certbot-nginx
+sudo certbot --nginx -d example.com -d www.example.com
+```
+
+Usar NGINX como reverse-proxy para o backend (proxy_pass para `http://127.0.0.1:3000`).
+
+---
+
+## Backup, monitoramento e segurança
+
+- Backups: `mongodump` para Mongo local ou usar MongoDB Atlas.
+- Logs: usar `pm2 logs` (sem-Docker) ou enviar logs para Cloud Logging.
+- Monitoramento: Cloud Monitoring, Prometheus+Grafana ou SaaS.
+- Segurança: SSH keys, desabilitar senha, `fail2ban`, atualizar sistema, não rodar Node como root.
+
+---
+
+## CI/CD (exemplo rápido GitHub Actions)
+
+Workflow simples que builda e publica uma imagem Docker:
+
+```yaml
+name: Build and Push
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: |
+          docker build -t youruser/yourapp:latest .
+      - name: Push
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USER }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - run: docker push youruser/yourapp:latest
+```
+
+No final do job você pode executar um `ssh` para a VM e rodar `docker pull` + `docker compose up -d --build`.
+
+---
+
+
+## . Próximos passos / roadmap (futuros)
+- Dockerize completamente backend e frontend.
+- Criar `docker-compose` de produção e secrets com `env_file`/Vault.
+- Migrar para Kubernetes (GKE) + Helm.
+- Usar Load Balancer HTTP(S) e certificados gerenciados.
+- Implementar CI/CD com deploy automatizado (Cloud Build / ArgoCD / GitHub Actions).
+- Monitoramento: Prometheus + Grafana + alerting.
+- Implementar WAF, CDN (Cloud CDN), e políticas de rede (VPC) para segurança.
+
+
+---
+
+## Resumo rápido (copiar e colar na VM)
+
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y git curl build-essential
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+
+git clone https://github.com/riandias1331/vm-projectGcp-apirest.git
+cd vm-projectGcp-apirest
+nano .env
+npm install
+
+# opção 1 - PM2
+sudo npm install -g pm2
+pm2 start src/server.js --name vm-node-api
+pm2 save
+pm2 startup
+
+# opção 2 - Docker
+docker compose up -d --build
+```
+
+---
+
+## Próximos passos que posso fazer por você
+
+- Gerar `Dockerfile` e `docker-compose.yml` prontos para o repositório
+- Criar workflow do GitHub Actions para build+deploy
+- Gerar playbook NGINX + Certbot para domínio real
+
+Diga qual desses você quer que eu gere primeiro.
+
+
+
+
+
+

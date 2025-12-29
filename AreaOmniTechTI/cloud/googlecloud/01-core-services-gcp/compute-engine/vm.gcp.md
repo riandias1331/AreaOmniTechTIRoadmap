@@ -43,7 +43,7 @@ Desative `OS Login` se precisar de sudo local.
 | Boot disk     | Ubuntu 22.04 LTS ou Debian 12           |
 | Firewall      | ✅ Allow HTTP / HTTPS                    |
 
-🔹 Desative **OS Login** se aparecer (para garantir `sudo` completo).
+🔹 Desative **OS Login** se aparecer (para garantir `sudo` completo). Ou não use a versão minimal
 
 Clique em **Create**.
 ---

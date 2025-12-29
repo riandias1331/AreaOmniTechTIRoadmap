@@ -422,7 +422,33 @@ Observação: não é necessário usar `pm2` dentro do container quando cada con
 
 ---
 
+# Este comando faz o Docker iniciar automaticamente ao ligar a VM
+sudo systemctl enable docker
 
+# Verifique se está configurado corretamente
+sudo systemctl is-enabled docker  # Deve retornar: "enabled"
+
+# Execute na sua VM após instalar o Docker:
+sudo systemctl enable docker && \
+docker compose down && \
+docker compose up -d && \
+echo "✅ Docker habilitado no boot e containers iniciados" && \
+echo "🔍 Verificando status:" && \
+sleep 3 && \
+docker compose ps
+
+
+## Diferença entre unless-stopped vs always
+Política	Comportamento	Quando usar
+-unless-stopped	Reinicia sempre, exceto se você parar manualmente com docker stop	✅ RECOMENDADO - Mais controle
+-always	Reinicia SEMPRE, mesmo após docker stop	Use apenas para serviços críticos
+-on-failure	Só reinicia se sair com erro (código ≠ 0)	Para debugging
+-no	Nunca reinicia (padrão)	Apenas desenvolvimento
+Para produção, use unless-stopped.
+
+sudo systemctl enable docker  # Configura Docker para iniciar no boot
+docker compose up -d          # Inicia os containers em background
+---
 
 ## HTTPS (NGINX + Certbot)
 

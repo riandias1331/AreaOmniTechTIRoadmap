@@ -299,18 +299,32 @@ sudo ufw enable
 
 ---
 
-## 1️⃣1️⃣ Liberando a porta no Firewall
+## 1️⃣1️⃣ Configurar Security Group (Firewall da AWS)
 
-<!-- Caminho:
+No Console AWS EC2:
+Vá para Security Groups
+Encontre o security group da sua instância
+Clique em Edit inbound rules
+
 **VPC Network → Firewall → Create rule**
 
 | Campo            | Valor           |
 | ---------------- | --------------- |
-| Name             | allow-node-3000 |
-| Targets          | All instances   |
-| Source IP ranges | 0.0.0.0/0       |
+| Tipo             | Custom TCP      |
+| Porta            | 3000            |
+| Origem           | 0.0.0.0/0 ou ip |
 | Protocols        | TCP:3000        | -->
+ 
 
+
+# Instalar e configurar UFW (firewall do sistema)
+sudo apt install -y ufw
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw allow 3000/tcp
+sudo ufw --force enable
+sudo ufw status
 
 
 

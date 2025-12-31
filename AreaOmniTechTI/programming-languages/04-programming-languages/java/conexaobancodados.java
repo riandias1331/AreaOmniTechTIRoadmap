@@ -5,7 +5,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class ConexaoJDBC {
+public class conexaobancodados {
     // Dados de conexão (substitua com seus dados)
     private static final String URL = "jdbc:mysql://localhost:3306/seubanco";
     private static final String USUARIO = "usuario";

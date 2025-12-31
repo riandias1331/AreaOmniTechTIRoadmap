@@ -9,7 +9,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
-public class TrabalhandoArquivos {
+public class files{
     public static void main(String[] args) {
         // Escrevendo em arquivo
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("exemplo.txt"))) {

@@ -366,10 +366,10 @@ sudo systemctl enable docker
 # Verifique se está configurado corretamente
 sudo systemctl is-enabled docker  # Deve retornar: "enabled"
 
-# Execute na sua VM após instalar o Docker:
+# Execute na sua VM a
 sudo systemctl enable docker && \
-docker compose down && \
-docker compose up -d && \
+docker compose down  && \
+docker compose up -d --build && \
 echo "✅ Docker habilitado no boot e containers iniciados" && \
 echo "🔍 Verificando status:" && \
 sleep 3 && \

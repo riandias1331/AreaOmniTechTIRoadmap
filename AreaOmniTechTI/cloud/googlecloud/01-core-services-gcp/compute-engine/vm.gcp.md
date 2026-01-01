@@ -361,6 +361,52 @@ Observação: não é necessário usar `pm2` dentro do container quando cada con
 ---
 
 
+> Atenção: aperte D para detach e 'liberar o terminal'
+
+---
+
+quando parar a instância, rodar:
+
+cd ~/TechShop
+docker compose up -d
+
+---
+
+fazer subir automaticamente ao ligar a VM (RECOMENDADO)
+Usar restart: unless-stopped no docker-compose.yml
+
+No seu docker-compose.yml, em cada serviço, adicione:
+
+services:
+  backend:
+    restart: unless-stopped
+
+  frontend:
+    restart: unless-stopped
+
+  postgres:
+    restart: unless-stopped
+
+
+Exemplo completo (trecho):
+
+services:
+  postgres:
+    image: postgres:15
+    restart: unless-stopped
+
+  backend:
+    build: ./back
+    restart: unless-stopped
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./front/react-auth-app
+    restart: unless-stopped
+
+
+
 
 ## HTTPS (NGINX + Certbot)
 

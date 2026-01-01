@@ -2,6 +2,8 @@ public class condicionais{
     public static void main(String[] args) {
     // Estruturas de controle
         // if-else
+        int a = 19;
+        int b = 50;
         if (a > b) {
             System.out.println("a é maior que b");
         } else {

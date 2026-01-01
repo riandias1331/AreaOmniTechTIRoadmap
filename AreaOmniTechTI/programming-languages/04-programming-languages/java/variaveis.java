@@ -1,7 +1,7 @@
-public class Main{
+public class variaveis{
     public static void main (String[] args){
         int age = 3;
-        age = 35
-        System.out.println(age)
+        age = 35;
+        System.out.println(age);
     }
 }

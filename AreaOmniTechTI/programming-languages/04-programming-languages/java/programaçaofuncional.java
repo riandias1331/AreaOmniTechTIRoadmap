@@ -7,7 +7,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class ProgramacaoFuncional {
+public class programaçaofuncional {
     public static void main(String[] args) {
         // Interfaces funcionais
         // Predicate

@@ -1,4 +1,4 @@
-public class TiposDados {
+public class tiposdados {
     public static void main(String[] args) {
         // Tipos primitivos
         byte meuByte = 127;
@@ -26,11 +26,8 @@ public class TiposDados {
         System.out.println("String: " + minhaString);
         System.out.println("Integer: " + meuInteger);
         System.out.println("Double: " + meuDoubleObj);
-    }
-}
 
-public class TiposPrimitivos {
-    public static void main(String[] args) {
+
         // Tipos inteiros
         byte byteVar = 127;               // 8 bits (-128 a 127)
         short shortVar = 32767;            // 16 bits (-32,768 a 32,767)
@@ -53,38 +50,38 @@ public class TiposPrimitivos {
         System.out.println("double: " + doubleVar);
         System.out.println("char: " + charVar);
         System.out.println("boolean: " + booleanVar);
-    }
-}
 
-public class ConversaoTipos {
-    public static void main(String[] args) {
+    // conversão tipos
         // String para números
         String strNum = "123";
         int numInt = Integer.parseInt(strNum);
         double numDouble = Double.parseDouble("123.45");
-        
+
         System.out.println("Inteiro: " + numInt);
         System.out.println("Double: " + numDouble);
-        
+
         // Números para String
         String intStr = Integer.toString(456);
         String doubleStr = Double.toString(456.78);
-        
+
         System.out.println("String do int: " + intStr);
         System.out.println("String do double: " + doubleStr);
-        
+
         // Conversão entre tipos numéricos
         int i = 100;
         long l = i; // conversão implícita (widening)
         double d = i; // conversão implícita
-        
+
         double d2 = 100.04;
         long l2 = (long) d2; // conversão explícita (narrowing) com cast
         int i2 = (int) d2; // conversão explícita
-        
+
         System.out.println("long: " + l);
         System.out.println("double: " + d);
         System.out.println("long2: " + l2);
         System.out.println("int2: " + i2);
     }
 }
+
+
+

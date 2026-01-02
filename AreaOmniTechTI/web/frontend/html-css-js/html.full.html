@@ -70,6 +70,81 @@
         <input type="text" id="nome" name="nome">
         <button type="submit">Enviar</button>
     </form>
+    Accessible Forms (HTML & CSS)
+Criar um formulário acessível garante que usuários de tecnologias assistivas (leitores de tela) consigam navegar e entender os campos.
+
+🏗️ 1. HTML Semântico (A base)
+O uso de <label>, fieldset e legend é fundamental.
+
+HTML
+
+<form action="#" method="POST">
+  <fieldset>
+    <legend>Personal Information</legend>
+
+    <div class="form-group">
+      <label for="full-name">Full Name:</label>
+      <input 
+        type="text" 
+        id="full-name" 
+        name="full-name" 
+        required 
+        aria-required="true"
+        placeholder="Ex: John Doe">
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address:</label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email" 
+        aria-describedby="email-helper">
+      <small id="email-helper">We'll never share your email.</small>
+    </div>
+
+    <div class="form-group">
+      <button type="submit" aria-label="Submit Form Data">Send</button>
+    </div>
+  </fieldset>
+</form>
+        <!-- 🔍 Atributos de Acessibilidade:
+        for + id: Conecta o label ao input (clicar no texto foca no campo).
+
+        aria-required: Avisa ao leitor de tela que o campo é obrigatório.
+
+        aria-describedby: Conecta o input a um texto de ajuda/instrução extra.
+
+        aria-label: Fornece um rótulo de texto quando não há um visível na tela.
+
+        🎨 2. CSS para Acessibilidade
+        O CSS deve garantir contraste e indicadores visuais de foco claros.
+
+        CSS
+
+        /* Garante que o indicador de foco seja visível para navegação via teclado */
+        input:focus, 
+        button:focus {
+        outline: 3px solid #4A90E2;
+        outline-offset: 2px;
+        }
+
+        /* Estilo para campos inválidos (feedback visual) */
+        input:invalid {
+        border-color: #e74c3c;
+        }
+
+        /* Esconder labels apenas visualmente, mas manter para leitores de tela */
+        .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+        } -->
 
     <!-- Divisão para layout -->
     <div class="container">

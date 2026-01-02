@@ -72,3 +72,119 @@
             border: none;
             border-radius: 5px;
         }
+
+
+
+        /*
+  ==============================================
+  CSS ROADMAP – BÁSICO AO AVANÇADO (2026)
+  ==============================================
+*/
+
+/* 1. Básico – Seletores e Propriedades */
+p { color: red; }                    /* Seletor por tag */
+.classe { background: yellow; }      /* Seletor por classe */
+#id-unico { font-size: 20px; }        /* Seletor por ID */
+
+/* Cores e Texto */
+body {
+  color: #333;
+  background-color: #f0f0f0;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* Box Model – Essencial! */
+.box {
+  width: 300px;
+  height: 200px;
+  padding: 20px;
+  margin: 40px auto;
+  border: 5px solid blue;
+  box-sizing: border-box;            /* Inclui padding e border no width/height */
+}
+
+/* Unidades */
+.responsive {
+  width: 100%;                       /* Percentual */
+  max-width: 800px;
+  font-size: 1.5rem;                 /* rem = relativo à root */
+  height: 50vh;                      /* viewport height */
+}
+
+/* 2. Intermediário – Layout */
+
+/* Flexbox */
+.container-flex {
+  display: flex;
+  justify-content: center;           /* horizontal */
+  align-items: center;               /* vertical */
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.item-flex {
+  flex: 1;                           /* cresce igualmente */
+}
+
+/* Grid */
+.container-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.item-grid {
+  grid-column: span 2;               /* ocupa 2 colunas */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3. Avançado – Animações e Variáveis */
+:root {
+  --primary: #0066ff;
+  --spacing: 20px;
+}
+
+.btn {
+  background: var(--primary);
+  padding: var(--spacing);
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+.btn:hover {
+  background: darken(var(--primary), 10%);
+  transform: scale(1.05);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.animated {
+  animation: pulse 2s infinite;
+}
+
+/* Pseudo-classes */
+a:hover { color: var(--primary); }
+input:focus { outline: 2px solid var(--primary); }
+
+/* 4. Expert – Boas práticas */
+.dark-mode {
+  background: #121212;
+  color: #eee;
+}
+
+@media (prefers-color-scheme: dark) {
+  body { background: #121212; color: #eee; }
+}
+
+/* Fim do roadmap – agora pratique diariamente! */

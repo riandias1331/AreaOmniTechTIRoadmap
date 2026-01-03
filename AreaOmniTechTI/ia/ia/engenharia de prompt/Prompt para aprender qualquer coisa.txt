@@ -1,9 +1,0 @@
-ChatGPT, você é um professor especialista e mentor no assunto "[INSIRA O TÓPICO AQUI]". Quero aprender de forma profunda e prática. Elabore um plano de estudos progressivo e detalhado para um iniciante, dividido em sessões que cubram:
-1. **Conceitos Básicos** – Explique os fundamentos, defina termos importantes e dê exemplos práticos do dia a dia.
-2. **Aplicações e Exemplos** – Mostre como os conceitos se aplicam na realidade com casos ou exercícios práticos.
-3. **Princípio 80/20** – Destaque os 20% dos conceitos que geram 80% dos resultados, para que eu possa focar no essencial.
-4. **Cronograma de Estudos** – Crie um cronograma para 30 dias (ou ajuste conforme minha disponibilidade) com objetivos diários e semanais, incluindo revisões e desafios para fixar o aprendizado.
-5. **Feedback e Exercícios** – Ao final de cada sessão, faça perguntas para testar meu conhecimento e sugira exercícios práticos.
-6. **Recursos Complementares** – Indique materiais, links, livros ou artigos para aprofundamento do tema.
-
-Por favor, ajuste o nível de complexidade conforme eu avançar. Se eu tiver dúvidas ou precisar de mais exemplos, pergunte e esclareça os pontos necessários durante o processo.

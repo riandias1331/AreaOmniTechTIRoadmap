@@ -6,9 +6,9 @@ HTTP (HyperText Transfer Protocol) e HTTPS (HTTP Secure) governam a comunicaçã
 
 O que são HTTP e HTTPS (bem direto)
 
-HTTP → comunicação sem criptografia (dados “abertos”).
+HTTP → comunicação sem criptografia (dados “abertos”). port 80
 
-HTTPS → comunicação criptografada com SSL/TLS (segura)
+HTTPS → comunicação criptografada com SSL/TLS (segura). port 443
 
 ## 1. HTTP
 

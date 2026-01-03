@@ -108,6 +108,35 @@ Edite o arquivo tsconfig.json com as seguintes configurações:
   "exclude": ["node_modules", "dist"]
 }
 
+---
+
+
+{
+  "compilerOptions": {
+    /* Base */
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "lib": ["ES2020"],
+    
+    /* Caminhos */
+    "outDir": "./dist",
+    "rootDir": "./src",        // Mova seus arquivos .ts para uma pasta /src
+    
+    /* Rigor */
+    "strict": true,
+    "esModuleInterop": true,   // Permite: import express from 'express'
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    
+    /* Extras úteis */
+    "resolveJsonModule": true, // Permite importar arquivos .json
+    "removeComments": true
+  },
+  "include": ["src/**/*"],     // Compila apenas o que estiver na src
+  "exclude": ["node_modules", "dist", "**/*.spec.ts"]
+}
+
 
 O ts-node usa essas configurações, mas ignora o outDir durante o desenvolvimento, já que não gera a pasta dist.
 
@@ -140,7 +169,8 @@ dist/
 4. Crie o servidor (server.ts)
 Crie o arquivo server.ts na raiz do projeto:
 import dotenv from 'dotenv';
-import express, { Express, Request, Response, NextFunction } from 'express';
+import express, { Express, Request, Response, NextFunction } from 'express'; //import express, { Express } from "express"
+
 import mongoose from 'mongoose';
 import cors from 'cors';
 import routes from './routes';

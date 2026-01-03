@@ -8,6 +8,30 @@
 // - Installing TypeScript (npm install -g typescript)
 // - Compiling TypeScript (tsc file.ts)
 
+
+// 1. Você pode executar arquivos TypeScript diretamente sem compilá-los manualmente usando o `ts-node`. Primeiro, instale o `ts-node` globalmente ou como dependência de desenvolvimento:
+//     ```bash
+//     npm install -g ts-node
+//     ```
+//     Ou, para instalar localmente no projeto:
+//     ```bash
+//     npm install --save-dev ts-node
+//     ```
+
+// 2. Execute o arquivo TypeScript diretamente com o comando:
+//     ```bash
+//     ts-node index.ts
+//     ```
+
+// 3. Alternativamente, você pode usar o `npx` para executar o `ts-node` sem instalá-lo globalmente:
+//     ```bash
+//     npx ts-node index.ts
+//     ```
+
+// Isso é útil para desenvolvimento rápido e testes sem precisar compilar os arquivos manualmente.
+
+
+
 // 2. Basic Types
 let isDone: boolean = false;
 let age: number = 25;

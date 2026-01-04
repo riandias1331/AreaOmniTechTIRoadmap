@@ -296,3 +296,99 @@ Após a instalação bem-sucedida, você pode:
 3. Explorar o Docker Compose
 4. Criar suas próprias imagens Docker
 
+
+
+
+
+----
+
+
+## 🔥 Docker (recomendado para produção)
+
+Instalar Docker na VM (Ubuntu / Debian):
+
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y ca-certificates curl gnupg lsb-release
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+docker run --rm hello-world
+```
+
+docker --version
+
+---
+
+```
+
+Exemplo de `Dockerfile` para Node.js:
+
+```dockerfile
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --production
+COPY . .
+EXPOSE 3000
+CMD ["npm","start"]
+```
+
+Exemplo `docker-compose.yml`:
+
+```yaml
+version: '3.9'
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    restart: unless-stopped
+```
+
+Rodar:
+
+```bash
+docker compose down -v
+docker compose up --build
+```
+
+
+Observação: não é necessário usar `pm2` dentro do container quando cada container executa um único processo.
+
+---
+
+# Este comando faz o Docker iniciar automaticamente ao ligar a VM
+sudo systemctl enable docker
+
+# Verifique se está configurado corretamente
+sudo systemctl is-enabled docker  # Deve retornar: "enabled"
+
+# Execute na sua VM após instalar o Docker:
+sudo systemctl enable docker && \
+docker compose down && \
+docker compose up -d --build && \
+echo "✅ Docker habilitado no boot e containers iniciados" && \
+echo "🔍 Verificando status:" && \
+sleep 3 && \
+docker compose ps
+
+
+## Diferença entre unless-stopped vs always
+Política	Comportamento	Quando usar
+-unless-stopped	Reinicia sempre, exceto se você parar manualmente com docker stop	✅ RECOMENDADO - Mais controle
+-always	Reinicia SEMPRE, mesmo após docker stop	Use apenas para serviços críticos
+-on-failure	Só reinicia se sair com erro (código ≠ 0)	Para debugging
+-no	Nunca reinicia (padrão)	Apenas desenvolvimento
+Para produção, use unless-stopped.
+
+sudo systemctl enable docker  # Configura Docker para iniciar no boot
+docker compose up -d          # Inicia os containers em background
+---

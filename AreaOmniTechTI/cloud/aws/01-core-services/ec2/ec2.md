@@ -417,10 +417,17 @@ docker compose down -v
 docker compose up --build
 ```
 
+>se reiniciar:  docker compose up -d    Sempre que reiniciar a VM.	Sobe os containers existentes em segundo plano
+
 
 Observação: não é necessário usar `pm2` dentro do container quando cada container executa um único processo.
 
 ---
+
+# Este comando faz o Docker iniciar automaticamente ao ligar a VM
+Se você não quer ter que digitar esse comando toda vez que reiniciar a VM, adicione a instrução restart: always ou restart: unless-stopped para cada serviço dentro do seu arquivo docker-compose.yml.
+restart: unless-stopped
+
 
 # Este comando faz o Docker iniciar automaticamente ao ligar a VM
 sudo systemctl enable docker

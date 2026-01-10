@@ -1,33 +1,3 @@
-
-## Resumo dos comandos principais (cole isso num bloco de notas)
-Bash# SSH na EC2
-ssh -i sua-chave.pem ubuntu@seu-ip
-
-# Dentro da EC2:
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y git curl build-essential
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt install -y nodejs
-
-cd ~/apps
-git clone https://github.com/seu-usuario/seu-repo.git
-cd seu-repo
-npm install
-
-# PM2
-sudo npm i -g pm2
-pm2 start npm --name "minha-api" -- start
-pm2 save
-pm2 startup
-
-
-
-
-
-
-
-
-
 # 🚀 Deploy em VM do Google Cloud (Compute Engine)
 
 Guia prático e consolidado para publicar uma API Node.js (ou um projeto MERN) em uma VM do Google Compute Engine. Cobre criação da VM, acesso SSH, configuração de node, PM2, Docker, firewall e boas práticas de produção.

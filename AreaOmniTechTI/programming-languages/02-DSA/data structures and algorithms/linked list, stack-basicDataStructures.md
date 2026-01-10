@@ -295,3 +295,34 @@ class StackTS {
 ---
 
 Se quiser, posso adicionar **Queue**, **Tree**, **Graph**, ou uma estrutura mais avançada como **Trie** ou **Hash Table**.
+
+
+
+
+LINKED LIST — DOMÍNIO TOTAL
+📌 Reverse (obrigatório)
+prev = None
+cur = head
+while cur:
+    nxt = cur.next
+    cur.next = prev
+    prev = cur
+    cur = nxt
+
+
+📌 Fast & Slow Pointer
+Usado para:
+Detectar ciclo
+
+
+Encontrar meio
+
+
+slow = fast = head
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+
+
+📌 Detect Cycle (Floyd)
+Se fast == slow → ciclo existe.

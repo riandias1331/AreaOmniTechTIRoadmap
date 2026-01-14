@@ -58,18 +58,19 @@ npx tsc --init
 Edite o arquivo tsconfig.json com as seguintes configurações:
 {
   "compilerOptions": {
-    "target": "es2016",
-    "module": "commonjs",
-    "outDir": "./dist",
-    "rootDir": "./",
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "target": "es2016",                       // Define para qual versão do JavaScript o TypeScript será compilado (ES2016 neste caso)
+    "module": "commonjs",                     // Define o sistema de módulos usado (CommonJS é padrão em Node.js)
+    "outDir": "./dist",                       // Pasta onde os arquivos compilados (JS) serão gerados
+    "rootDir": "./",                          // Define a pasta raiz do código fonte (nesse caso, o diretório atual)
+    "strict": true,                           // Ativa todas as verificações estritas de tipo para maior segurança
+    "esModuleInterop": true,                  // Permite importar módulos CommonJS usando sintaxe ES6 (import x from '...')
+    "skipLibCheck": true,                     // Ignora checagem de tipos em arquivos de definição (.d.ts) para acelerar compilação
+    "forceConsistentCasingInFileNames": true  // Garante consistência de maiúsculas/minúsculas nos nomes de arquivos importados
   },
-  "include": ["./**/*.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["./**/*.ts"],                   // Define quais arquivos serão incluídos na compilação (todos .ts dentro da pasta)
+  "exclude": ["node_modules", "dist"]         // Define quais pastas serão ignoradas na compilação
 }
+
 
 
 O ts-node usa essas configurações, mas ignora o outDir durante o desenvolvimento, já que não gera a pasta dist.

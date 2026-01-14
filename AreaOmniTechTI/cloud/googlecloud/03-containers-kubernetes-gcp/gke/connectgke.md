@@ -1,0 +1,1 @@
+gcloud container clusters get-credentials cluster-1 --zone us-central1-a --project ace-mote-481815-j4

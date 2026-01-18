@@ -239,7 +239,7 @@ Exemplo (porta 3000):
 - Name: `allow-node-3000`
 - Targets: All instances (ou tags específicas)
 - Source IP ranges: `0.0.0.0/0` (restrinja se possível)
-- Protocols and ports: `tcp:3000`
+- Protocols and ports: `tcp:3000`   // 3000, 5000
 
 Na VM (opcional): configurar UFW
 

@@ -1,4 +1,75 @@
 // Db.ts
+// import { Pool, PoolConfig } from 'pg';
+// import mongoose from 'mongoose';
+// import dotenv from 'dotenv';
+
+// dotenv.config();
+
+// // ==============================================
+// // CONFIGURAÇÃO PARA POSTGRES LOCAL (Docker/Compose)
+// // ==============================================
+// // Use esta seção para desenvolvimento local com Docker Compose
+// const localPoolConfig: PoolConfig = {
+//   host: process.env.DB_HOST || 'localhost',
+//   port: parseInt(process.env.DB_PORT || '5432'),
+//   database: process.env.DB_NAME,
+//   user: process.env.DB_USER,
+//   password: process.env.DB_PASSWORD,
+//   // Para desenvolvimento local, connectionTimeoutMillis pode ser menor
+//   connectionTimeoutMillis: 5000,
+//   idleTimeoutMillis: 30000,
+//   max: 20, // Conexões máximas no pool
+//   // SSL não é necessário para localhost
+//   ssl: false
+// };
+
+// // ==============================================
+// // CONFIGURAÇÃO PARA NEON (Cloud PostgreSQL)
+// // ==============================================
+// // Use esta seção para produção/staging com Neon
+// const neonPoolConfig: PoolConfig = {
+//   // Usando connection string do Neon (disponível no dashboard)
+//   connectionString: process.env.NEON_DATABASE_URL,
+//   // Neon requer SSL
+//   ssl: {
+//     rejectUnauthorized: false
+//   },
+//   // Configurações otimizadas para cloud
+//   connectionTimeoutMillis: 10000,
+//   idleTimeoutMillis: 60000,
+//   max: 50, // Neon permite mais conexões simultâneas
+//   // Keep-alive para conexões persistentes
+//   keepAlive: true
+// };
+// export const testPgConnection = async () => {
+//   const result = await pool.query('SELECT NOW()');
+//   return result.rows[0];
+// };
+
+//server.ts
+// 🔥 Conecta nos bancos
+// (async () => {
+//   await connectMongo();
+
+//   // testar postgres
+//   await pool.query('SELECT 1');
+//   console.log('✅ PostgreSQL testado');
+
+//     // Cria tabela de usuários se não existir
+//     await createUserTable();
+// })();
+
+
+
+
+
+
+
+
+
+
+
+// Db.ts
         // import { Pool, PoolConfig } from 'pg';
         // import dotenv from 'dotenv';
 

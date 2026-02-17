@@ -1,4 +1,8 @@
-## DOCKERCOMPOOSE real project fullstack
+Dockerfile: Sempre o "D" maiúsculo e o resto minúsculo.
+
+docker-compose.yml: Sempre tudo minúsculo.
+
+## dOCKERCOMPOOSE real project fullstack
 # version: '3.8'
 
 # services:

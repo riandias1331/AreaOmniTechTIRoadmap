@@ -1,3 +1,5 @@
+docker-compose.yml
+
 🔄 COMPARAÇÃO RÁPIDA:
 Comando	Faz o que?	Quando usar?
 build:	Cria imagem Docker	Após mudar código/Dockerfile

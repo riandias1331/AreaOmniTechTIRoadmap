@@ -175,6 +175,12 @@ git clone https://github.com/riandias1331/vm-projectGcp-apirest.git
 cd vm-projectGcp-apirest
 ```
 
+
+--- 
+rode ls 
+---
+
+
 > Quando fizer alterações, rode git pull ou git pull origin master.
 
 

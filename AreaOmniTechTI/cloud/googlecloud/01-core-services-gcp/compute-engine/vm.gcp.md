@@ -285,6 +285,20 @@ curl http://0.0.0.0:3000/health
 
 No navegador: `http://IP_EXTERNO:3000` (ver seção Firewall abaixo).
 
+
+## Frontend
+# .env (desenvolvimento)
+VITE_API_URL=http://localhost:4000
+
+# .env.production (produção - não comitar no GitHub)
+VITE_API_URL=http://3.137.92.46:4000
+
+# .env (desenvolvimento)
+VITE_API_URL=http://localhost:3333
+
+# .env.production (produção - não comitar no GitHub)
+# VITE_API_URL=http://3.137.92.46:4000
+
 ---
 
 ## 9️⃣ Rodando com PM2 (opção sem Docker)
@@ -306,7 +320,7 @@ Nota: após reboot, o comando que o `pm2 startup` retornar precisa ser executado
 
 ## 🔥 Docker (recomendado para produção)
 
-Instalar Docker na VM (Ubuntu / Debian):
+Instalar Docker na VM (Ubuntu / Debian):   na raiz (exe: riancloudgcp@instance-20260312-000113:~$)
 
 ```bash
 sudo apt update && sudo apt upgrade -y

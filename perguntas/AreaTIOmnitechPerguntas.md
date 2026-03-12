@@ -1,209 +1,118 @@
-🟢 NÍVEL 1 — FUNDAMENTOS (1–20)
-
-O que é uma variável em programação?
-
-Qual a diferença entre int e float?
-
-O que é um loop for?
-
-O que é uma função?
-
-O que significa orientação a objetos?
-
-O que é um array?
-
-O que é um algoritmo?
-
-O que é HTML?
-
-O que é CSS?
-
-O que é JavaScript?
-
-O que é um compilador?
-
-O que é um interpretador?
-
-O que é Git?
-
-O que é um banco de dados?
-
-Diferença entre SQL e NoSQL?
-
-O que é API?
-
-O que é JSON?
-
-O que é um IP?
-
-O que é CPU?
-
-O que é RAM?
-
-🟡 NÍVEL 2 — LÓGICA E ESTRUTURAS (21–40)
-
-Explique Big-O.
-
-Diferença entre stack e heap.
-
-O que é recursão?
-
-O que é uma lista ligada?
-
-Diferença entre fila e pilha.
-
-O que é árvore binária?
-
-O que é busca binária?
-
-O que é hash table?
-
-O que é normalização de banco de dados?
-
-O que é REST?
-
-O que significa HTTP 404?
-
-O que é autenticação vs autorização?
-
-O que é criptografia?
-
-O que é DNS?
-
-O que é virtualização?
-
-O que é Docker?
-
-O que é CI/CD?
-
-O que é multithreading?
-
-O que é garbage collector?
-
-O que é herança em OOP?
-
-🟠 NÍVEL 3 — DESENVOLVEDOR PROFISSIONAL (41–65)
-
-Diferença entre GET e POST.
-
-O que é JWT?
-
-O que é CORS?
-
-O que é XSS?
-
-O que é SQL Injection?
-
-O que é ORM?
-
-O que é index em banco?
-
-O que é microserviço?
-
-O que é monolito?
-
-O que é cache?
-
-O que é CDN?
-
-O que é WebSocket?
-
-O que é WebRTC?
-
-O que é lazy loading?
-
-O que é programação assíncrona?
-
-Diferença entre thread e processo.
-
-O que é deadlock?
-
-O que é Kubernetes?
-
-O que é escalabilidade horizontal vs vertical?
-
-O que é um design pattern?
-
-Explique SOLID.
-
-O que é refatoração?
-
-O que é TDD?
-
-O que é clean architecture?
-
-O que é event-driven architecture?
-
-🔵 NÍVEL 4 — OMNITECH AVANÇADO (66–85)
-
-Explique como funciona o protocolo TCP.
-
-Diferença entre TCP e UDP.
-
-O que é consenso em Blockchain?
-
-Diferença entre Proof of Work e Proof of Stake?
-
-O que é um Smart Contract?
-
-O que é overfitting em IA?
-
-Diferença entre Machine Learning e Deep Learning.
-
-O que é backpropagation?
-
-O que é normalização de dados em ML?
-
-O que é pipeline de dados?
-
-Diferença entre Data Engineer e Data Scientist?
-
-O que é ETL?
-
-O que é sharding?
-
-O que é CAP Theorem?
-
-O que é load balancer?
-
-O que é serverless?
-
-O que é edge computing?
-
-O que é ray tracing em jogos?
-
-O que é engine de jogo?
-
-O que é compilação JIT?
-
-🔴 NÍVEL 5 — ENGENHEIRO / ARQUITETO (86–100)
-
-Como você projetaria um sistema tipo WhatsApp?
-
-Como escalar um sistema para 10 milhões de usuários?
-
-Como funciona o garbage collector da JVM?
-
-Como evitar race condition em sistemas distribuídos?
-
-Como proteger uma API pública de ataques massivos?
-
-Como projetar um banco de dados para alta disponibilidade?
-
-Como funciona um processador moderno (pipeline + cache L1/L2/L3)?
-
-Explique memória virtual e paginação.
-
-Como funciona criptografia assimétrica?
-
-Como funciona o TLS handshake?
-
-Como projetar um jogo multiplayer online?
-
-Como criar uma blockchain do zero?
-
-Como treinar um modelo de IA do zero?
-
-Como projetar um sistema 100% tolerante a falhas?
-
-O que separa um desenvolvedor comum de um arquiteto de software de elite?
+# ?? Perguntas de TI - �rea OmniTech
+
+Este documento organiza quest�es cl�ssicas de entrevistas e estudo t�cnico por n�veis de dificuldade, do b�sico ao avan�ado, facilitando revis�o e memoriza��o.
+
+---
+
+## ?? N�vel 1 � Fundamentos (1�20)
+* O que � uma vari�vel em programa��o?
+* Qual a diferen�a entre **int** e **float**?
+* O que � um **loop for**?
+* O que � uma fun��o?
+* O que significa **orienta��o a objetos**?
+* O que � um **array**?
+* O que � um **algoritmo**?
+* O que � **HTML**?
+* O que � **CSS**?
+* O que � **JavaScript**?
+* O que � um **compilador**?
+* O que � um **interpretador**?
+* O que � **Git**?
+* O que � um **banco de dados**?
+* Diferen�a entre **SQL** e **NoSQL**?
+* O que � **API**?
+* O que � **JSON**?
+* O que � um **IP**?
+* O que � **CPU**?
+* O que � **RAM**?
+
+---
+
+## ?? N�vel 2 � L�gica e Estruturas (21�40)
+* Explique **Big-O**.
+* Diferen�a entre **stack** e **heap**.
+* O que � **recurs�o**?
+* O que � uma **lista ligada**?
+* Diferen�a entre **fila** e **pilha**.
+* O que � **�rvore bin�ria**?
+* O que � **busca bin�ria**?
+* O que � **hash table**?
+* O que � **normaliza��o** de banco de dados?
+* O que � **REST**?
+* O que significa **HTTP 404**?
+* O que � **autentica��o** vs **autoriza��o**?
+* O que � **criptografia**?
+* O que � **DNS**?
+* O que � **virtualiza��o**?
+* O que � **Docker**?
+* O que � **CI/CD**?
+* O que � **multithreading**?
+* O que � **garbage collector**?
+* O que � **heran�a** em OOP?
+
+---
+
+## ?? N�vel 3 � Desenvolvedor Profissional (41�65)
+* Diferen�a entre **GET** e **POST**.
+* O que � **JWT**?
+* O que � **CORS**?
+* O que � **XSS**?
+* O que � **SQL Injection**?
+* O que � **ORM**?
+* O que � **index** em banco?
+* O que � **microservi�o**?
+* O que � **monolito**?
+* O que � **cache**?
+* O que � **CDN**?
+* O que � **WebSocket**?
+* O que � **WebRTC**?
+* O que � **lazy loading**?
+* O que � **programa��o ass�ncrona**?
+* Diferen�a entre **thread** e **processo**.
+* O que � **deadlock**?
+* O que � **Kubernetes**?
+* O que � **escalabilidade horizontal vs vertical**?
+* O que � um **design pattern**?
+* Explique **SOLID**.
+* O que � **refatora��o**?
+* O que � **TDD**?
+* O que � **clean architecture**?
+* O que � **event-driven architecture**?
+
+---
+
+## ?? N�vel 4 � OmniTech Avan�ado (66�85)
+* Explique como funciona o protocolo **TCP**.
+* Diferen�a entre **TCP** e **UDP**.
+* O que � **consenso** em **Blockchain**?
+* Diferen�a entre **Proof of Work** e **Proof of Stake**?
+* O que � um **Smart Contract**?
+* O que � **overfitting** em IA?
+* Diferen�a entre **Machine Learning** e **Deep Learning**.
+* O que � **backpropagation**?
+* O que � **normaliza��o de dados** em ML?
+* O que � **pipeline de dados**?
+* Diferen�a entre **Data Engineer** e **Data Scientist**?
+* O que � **ETL**?
+* O que � **sharding**?
+* O que � **CAP Theorem**?
+* O que � **load balancer**?
+* O que � **serverless**?
+* O que � **edge computing**?
+* O que � **ray tracing** em jogos?
+* O que � **engine de jogo**?
+* O que � **compila��o JIT**?
+
+---
+
+## ?? N�vel 5 � Engenheiro / Arquiteto (86�100)
+* Como voc� projetaria um sistema tipo **WhatsApp**?
+* Como escalar um sistema para **10 milh�es de usu�rios**?
+* Como funciona o **garbage collector** da JVM?
+* Como evitar **race condition** em sistemas distribu�dos?
+* Como proteger uma **API p�blica** de ataques massivos?
+* Como projetar um **banco de dados para alta disponibilidade**?
+* Como funciona um **processador moderno** (pipeline + cache L1/L2/L3)?
+* Explique **mem�ria virtual** e **pagina��o**.
+* Como funciona **criptografia assim�trica**?
+* Como funciona o **TLS handshake**?

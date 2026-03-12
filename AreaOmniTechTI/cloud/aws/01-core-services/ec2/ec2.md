@@ -318,6 +318,19 @@ No navegador: `http://IP_EXTERNO:3000` (ver seção Firewall abaixo).
 
 ---
 
+
+# .env (desenvolvimento)
+VITE_API_URL=http://localhost:4000
+
+# .env.production (produção - não comitar no GitHub)
+VITE_API_URL=http://3.137.92.46:4000
+
+# .env (desenvolvimento)
+VITE_API_URL=http://localhost:3333
+
+# .env.production (produção - não comitar no GitHub)
+# VITE_API_URL=http://3.137.92.46:4000
+
 ## 9️⃣ Rodando com PM2 (opção sem Docker)
 
 ```bash

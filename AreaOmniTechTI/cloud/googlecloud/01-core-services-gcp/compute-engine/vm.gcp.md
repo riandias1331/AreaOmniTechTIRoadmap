@@ -333,9 +333,7 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
 sudo systemctl enable --now docker
 sudo usermod -aG docker $USER
 newgrp docker
-docker run --rm hello-world
-```
-
+docker run --rm hello-worl
 docker --version
 
 ---

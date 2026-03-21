@@ -122,3 +122,4 @@ A Álgebra Linear é uma linguagem poderosa para descrever o mundo.
 Dominar seus conceitos abre portas para entender algoritmos modernos, manipular dados e criar soluções computacionais avançadas.
 
 > “A álgebra linear é para a matemática o que a gramática é para o idioma.” — Gilbert Strang
+

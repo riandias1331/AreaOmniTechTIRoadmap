@@ -1,4 +1,4 @@
-public class ManipulacaoStrings {
+public class strings {
     public static void main(String[] args) {
         // Declaração de strings
         String str1 = "Hello";

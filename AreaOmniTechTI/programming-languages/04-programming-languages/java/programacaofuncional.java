@@ -7,7 +7,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class programaçaofuncional {
+public class programacaofuncional {
     public static void main(String[] args) {
         // Interfaces funcionais
         // Predicate
@@ -25,15 +25,15 @@ public class programaçaofuncional {
         // Streams
         List<Integer> numeros = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
         
-        System.out.println("\nNúmeros pares:");
-        numeros.stream()
-               .filter(isPar)
-               .forEach(imprimir);
+        // System.out.println("\nNúmeros pares:");
+        // numeros.stream()
+        //        .filter(isPar)
+        //        .forEach(imprimir);
                
-        System.out.println("\nNúmeros ao quadrado:");
-        numeros.stream()
-               .map(quadrado)
-               .forEach(imprimir);
+        // System.out.println("\nNúmeros ao quadrado:");
+        // numeros.stream()
+        //        .map(quadrado)
+        //        .forEach(imprimir);
                
         System.out.println("\nSoma dos números: " + 
             numeros.stream()

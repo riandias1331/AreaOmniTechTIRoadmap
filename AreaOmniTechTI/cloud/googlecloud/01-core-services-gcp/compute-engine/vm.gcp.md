@@ -166,6 +166,9 @@ sudo apt install -y nodejs
 node -v && npm -v
 ```
 
+git --version
+node -v && npm -v
+
 ---
 
 ## 5️⃣ Clonando o projeto
@@ -271,6 +274,9 @@ Caminho:
 | Targets          | All instances   |
 | Source IP ranges | 0.0.0.0/0       |
 | Protocols        | TCP:3000        |
+
+
+3000, 3333, 5000, 5173..... pode colocar vários usando a vírgula
 
 ---
 

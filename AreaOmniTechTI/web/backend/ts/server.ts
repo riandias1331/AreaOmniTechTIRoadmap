@@ -1,65 +1,118 @@
-// import express, { Express } from 'express';
+// import express, { Express, Request, Response } from 'express';
 // import cors from 'cors';
+// import mongoose from 'mongoose';
 // import dotenv from 'dotenv';
-// import routes from "./routes/userRoutes"
-// import auth from './routes/authRoutes';
-// import pool, { connectMongo } from './config/db';
-// import createUserTable from './data/createUserTable';
-// // import errorHandler from './middlewares/errorHandler'
-// import path from "path"
+// import pool, { connectMongo, testPgConnection, closePool } from './config/db';
+// import path from 'node:path';
+// import authRoutes from "./routes/authRoutes";
+// import userRoutes from "./routes/userRoutes";
+// import createUserTable from './data/createUserTable';         (fica aqui?)
+// // import errorHandler from './middlewares/errorHandler' (fica aqui?)
 // // import axios from "axios"
 
-// // Configuring environment variables
+// // ==============================================
+// //  Configuring environment variables
+// // ==============================================
 // dotenv.config();
 // const app: Express = express();
-// const PORT = process.env.PORT ? Number(process.env.PORT) : 8080;
+// const PORT = process.env.PORT ? Number(process.env.PORT) : 5000;
 
+
+// // ==============================================
 // // Middlewares
-// app.use(cors());
-// app.use(express.json());
-// app.use(express.urlencoded({ extended: true }));
+// // ==============================================
+
 // app.use(cors({
-//     // origin: 'http://localhost:5173',
-//     // origin: process.env.NODE_ENV === 'production' ? 'https://seu-dominio.com' : '*',
 //     origin: '*',
 //     methods: ['GET', 'POST', 'PUT', 'DELETE'],
 //     allowedHeaders: ['Content-Type', 'Authorization']
 // }));
+// app.use(express.json());
+// app.use(express.urlencoded({ extended: true }));
 
+// // ==============================================
 // // Serve static files (if needed)
-// // app.use('/static', express.static(path.join(__dirname, 'public')));  
-// app.set('views', path.resolve(__dirname, 'src', 'views')) // define o caminho das views (arquivos que renderizam na tela)
-// app.set('view engine', 'ejs') // define o EJS como engine para renderizar HTML
+// // ==============================================
 
+// app.set('views', path.resolve(__dirname, 'views'));
+// app.set('view engine', 'ejs');
+
+// // ==============================================
 // // Routes
-// app.use('/api/auth', auth)
-// app.use(routes);
-// app.get('/', (req, res) => {
-//     res.send('Express + TypeScript Server');
-//     // res.render('index')
-// });
-// app.get('/health/db', async (_req, res) => {
-//   try {
-//     await pool.query('SELECT 1');
-//     res.status(200).json({ postgres: 'ok' });
-//   } catch (error) {
-//      res.status(500).json({ postgres: (error as Error).message })
-//   }
-// });
+// // ==============================================
 
 
-// // 🔥 Conecta nos bancos
+// app.get('/', (req: Request, res: Response) => {
+//     // Agora usamos .render em vez de .send
+//     // O primeiro parâmetro é o nome do arquivo (sem o .ejs)
+//     // O segundo é um objeto com dados que você quer passar para o HTML
+//     res.render('index', { title: 'Mert-Frontend' });
+// });
+
+// // ==============================================
+// // DataBases
+// // ==============================================
 // (async () => {
-//   await connectMongo();
-
-//   // testar postgres
-//   await pool.query('SELECT 1');
-//   console.log('✅ PostgreSQL testado');
-
-//    // Cria tabela de usuários se não existir
-//    await createUserTable();
+//     await connectMongo();        // MongoDB
+//     await testPgConnection();    // PostgreSQL (nome corrigido!)
+//     console.log('✅ Todos bancos conectados!');
 // })();
 
-// app.listen(PORT, '0.0.0.0', () => {
-//   console.log(`🚀 Server rodando na porta ${PORT}`);
+// // HEALTH CHECK
+// app.get('/health', async (req, res) => {
+//     const pgStatus = await testPgConnection().catch(() => null);
+//     res.json({
+//         status: 'ok',
+//         postgres: pgStatus ? 'connected' : 'error',
+//         mongodb: mongoose.connection.readyState === 1 ? 'connected' : 'error'
+//     });
 // });
+
+// // GRACEFUL SHUTDOWN
+// process.on('SIGTERM', async () => {
+//     await closePool();
+//     await mongoose.disconnect();
+//     process.exit(0);
+// });
+
+// // ==============================================
+// // Start Server
+// // ==============================================
+// app.listen(PORT, '0.0.0.0', () => {
+//     console.log(`🚀 Server rodando na porta ${PORT}`);
+//     console.log(`🔗 Local: http://localhost:${PORT}`);
+// }); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -55,7 +55,7 @@ npx tsc --init
 
 ```bash
 # Criar pastas
-mkdir -p src/controllers src/models src/middlewares src/config src/utils src/data src/routes
+mkdir -p src/controllers src/models src/middlewares src/config src/utils src/data src/routes joi
 
 # Criar arquivos
 touch src/controllers/userController.ts src/models/userModel.ts src/middlewares/auth.ts src/config/db.ts src/routes/routes.ts src/routes/authRoutes.ts src/server.ts package.json tsconfig.json .env .gitignore Dockerfile
@@ -65,10 +65,10 @@ touch src/controllers/userController.ts src/models/userModel.ts src/middlewares/
 
 ```bash
 # Dependências principais
-npm install express mongoose cors dotenv bcrypt jsonwebtoken
+npm install express mongoose cors dotenv bcrypt jsonwebtoken pg ejs
 
 # Dependências de desenvolvimento
-npm install --save-dev typescript @types/node @types/express @types/mongoose @types/cors @types/bcrypt @types/jsonwebtoken nodemon ts-node
+npm install --save-dev typescript @types/node @types/express @types/mongoose @types/pg @types/cors @types/bcrypt @types/jsonwebtoken @types/ejs  @types/joi nodemon ts-node
 ```
 
 ### 4. Configurar package.json

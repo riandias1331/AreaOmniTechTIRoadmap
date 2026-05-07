@@ -1,28 +1,46 @@
-public class Main { // Class com o nome do arquivo + public é obrigatório
-    // Inteiros
-    byte minhaVarByte = 127;         // Limite máximo do byte
-    short minhaVarShort = 255;
-    int age = 13;                    // 32 bits - O mais comum
-    long minhaVarLong = 1111111L;    // Use 'L' no final para indicar que é Long
-
-    // Números Decimais
-    float minhaVarFloat = 1.2f;      // Opcional: 'f' obrigatório para float
-    double minhaVarDouble = 3.4434;  // Apenas UM ponto decimal
-
-    // Tipos de Texto e Lógicos
-    String name = "Rian";            // Aspas duplas para Strings
-    char minhaVarChar = '1';         // Aspas simples para um único caractere
-    boolean isAtivo = true;          // Nomes intuitivos ajudam na lógica
-
+public class Main {
     public static void main(String[] args) {
-        // Para executar algo, o código precisa estar dentro do método main
-        System.out.println("Código do Rian corrigido e rodando!");
-    }
 
-    // condicionais
-    if (10 > 1){
-        System.out.println("aa");
-    } else {
-        System.out.println("aa");
+
+         // Método principal (entry point) do programa Java.
+        // public: acessível pela JVM
+        // static: executa sem precisar criar objeto
+        // void: não retorna valor
+        // main: nome obrigatório reconhecido pelo Java
+        // String[] args: argumentos passados via linha de comando
+
+        byte minhaVarByte = 127;
+
+        short minhaVarShort = 255;
+        System.out.println("Short: " + minhaVarShort);
+
+        int age = 13;
+        System.out.println("Idade: " + age);
+        
+
+        long minhaVarLong = 1111111L;
+        long soma = minhaVarLong + 10;
+
+        System.out.println(soma);
+
+        float minhaVarFloat = 1.2f;
+        System.out.println("Float: " + minhaVarFloat);
+
+
+        double minhaVarDouble = 3.4434;
+        System.out.println("Double: " + minhaVarDouble);
+
+        String name = "Rian";
+        char minhaVarChar = '1';
+        boolean isAtivo = true;
+        System.out.println("Nome: " + name + ", Char: " + minhaVarChar + ", Ativo? " + isAtivo);
+
+        System.out.println("Código do Rian corrigido e rodando!");
+
+        if (minhaVarByte > 100) {
+            System.out.println("aa");
+        } else {
+            System.out.println("bb");
+        }
     }
 }

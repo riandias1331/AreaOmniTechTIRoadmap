@@ -55,7 +55,7 @@ npx tsc --init
 
 ```bash
 # Criar pastas
-mkdir -p src/controllers src/models src/middlewares src/config src/utils src/data src/routes joi
+mkdir -p src/controllers src/models src/middlewares src/config src/utils src/data src/routes 
 
 # Criar arquivos
 touch src/controllers/userController.ts src/models/userModel.ts src/middlewares/auth.ts src/config/db.ts src/routes/routes.ts src/routes/authRoutes.ts src/server.ts package.json tsconfig.json .env .gitignore Dockerfile

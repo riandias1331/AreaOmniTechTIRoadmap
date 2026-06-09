@@ -65,10 +65,10 @@ touch src/controllers/userController.ts src/models/userModel.ts src/middlewares/
 
 ```bash
 # Dependências principais
-npm install express mongoose cors dotenv bcrypt jsonwebtoken pg ejs joi
+npm install express mongoose cors dotenv bcrypt jsonwebtoken pg ejs joi 
 
 # Dependências de desenvolvimento
-npm install --save-dev typescript @types/node @types/express @types/mongoose @types/pg @types/cors @types/bcrypt @types/jsonwebtoken @types/ejs  @types/joi nodemon ts-node
+npm install --save-dev typescript @types/node @types/express @types/mongoose @types/pg @types/cors @types/bcrypt @types/jsonwebtoken @types/ejs  @types/joi nodemon ts-node @types/nodemon
 ```
 
 ### 4. Configurar package.json

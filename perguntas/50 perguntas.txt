@@ -1,0 +1,373 @@
+🚀 50 Perguntas para Backend Júnior
+🧠 Fundamentos de Programação
+O que é uma variável?
+Qual a diferença entre let, const e var?
+O que é uma função?
+O que é escopo?
+O que são tipos primitivos?
+O que é tipagem dinâmica vs estática?
+O que é imutabilidade?
+O que é recursão?
+O que é um array e como manipulá-lo?
+O que é complexidade de tempo (Big O)?
+🌐 HTTP / Web
+O que é HTTP?
+Diferença entre GET, POST, PUT, DELETE?
+O que são status codes (200, 404, 500)?
+O que é uma API REST?
+O que é JSON?
+O que é CORS?
+O que é um header HTTP?
+O que é idempotência?
+Diferença entre query params e body?
+O que é HTTPS e por que é importante?
+⚙️ Backend / Node.js
+O que é Node.js?
+O que é o event loop?
+O que é programação assíncrona?
+Diferença entre async/await e .then()?
+O que é um middleware?
+O que é o Express?
+Como funciona o req e res?
+O que é um controller?
+O que é um service?
+O que é MVC?
+🗄️ Banco de Dados
+Diferença entre SQL e NoSQL?
+O que é uma tabela?
+O que é uma chave primária?
+O que é uma chave estrangeira?
+O que é um índice?
+O que é normalização?
+O que é uma query?
+O que é ORM?
+Diferença entre find e findOne?
+O que é transação?
+🔐 Autenticação / Segurança
+O que é autenticação?
+O que é autorização?
+O que é JWT?
+O que é hash de senha?
+O que é bcrypt?
+O que é SQL Injection?
+O que é XSS?
+O que é HTTPS (SSL/TLS)?
+O que são tokens?
+O que é sessão vs token?
+🧩 Como usar isso (estratégia real)
+
+Se você quiser evoluir rápido:
+
+Estude 5 por dia
+Responda sem olhar
+Depois escreva resposta no Notion
+E implemente em código quando possível
+⚡ Nível acima (o que te diferencia de júnior comum)
+
+Se você souber responder bem essas + demonstrar:
+
+Criar API com autenticação
+CRUD completo
+Conectar banco
+Subir projeto (Docker + deploy)
+
+Você já sai da média.
+
+Se quiser, posso:
+
+transformar isso em checklist de estudos estilo roadmap
+ou 
+montar respostas prontas nível entrevista (tipo gabarito)
+ou ainda 
+simular uma entrevista backend contigo
+
+Só me fala 👍
+
+meu super Roadmap area TI:
+
+# IT Learning Roadmap 2026 Simplificado
+
+**Phase 0: Mathematical Foundations** (4 semanas)
+Fundamentos Matemáticos (Álgebra Linear Básica: vetores, matrizes, autovalores; Estatística: média, variância, distribuições de probabilidade; Matemática Discreta: conjuntos, lógica, grafos básicos)
+
+**Phase 1: IT Foundations** (4-6 semanas)
+
+- Hardware e Arquitetura de Computadores (Componentes: CPU, RAM, GPU, armazenamento; Arquitetura von Neumann; Binário/Hexadecimal; Troubleshooting básico)
+- Sistemas Operacionais e Virtualização (Funcionamento do SO: kernel, processos, memória, arquivos; Linux CLI: navegação, arquivos, permissões, processos, pipes, grep/sed/awk; Comparação Windows/Linux/macOS; VMs: VirtualBox, VMware, Proxmox; Dual-boot Linux; Administração básica: apt/snap/flatpak, systemd, logs, usuários)
+- Terminal e Linux Basics (Comandos essenciais; Scripts Bash para automação; Troubleshooting avançado)
+- Internet e Networking (Modelos OSI/TCP-IP; Endereçamento IP e subnetting; Protocolos: HTTP/HTTPS, DNS, TCP; Dispositivos de rede: routers, switches, firewalls; Análise com Wireshark; Segurança básica: VPNs, proxies)
+- Programming and Logic (Variáveis, tipos, operadores; Estruturas de controle: if, loops; OOP: classes, herança, polimorfismo; Estruturas de dados básicas: arrays, listas encadeadas, stacks, queues; Async/await e error handling)
+- Hardware e Embedded Systems (Opcional) (Componentes em profundidade; Eletrônica básica: Ohm’s law, breadboards; Microcontroladores: Arduino/ESP32/Raspberry Pi Pico; Programação C/C++/MicroPython; Sensores e atuadores; Comunicação: UART, I2C, SPI; Projetos IoT: estação meteorológica, monitor de plantas)
+
+**Phase 2: Core Programming Skills** (8-10 semanas)
+
+- Data Structures and Algorithms (Análise Big-O; Arrays, Strings, Two Pointers; Linked Lists; Stacks, Queues, Deques, Priority Queues; Hash Maps; Árvores Binárias e BST; Heaps; Graphs: DFS/BFS; Binary Search variações; Sorting: Merge/Quick; Topological Sort, Union-Find; Blind 75 + NeetCode 150 + LeetCode contests)
+- Version Control with Git & GitHub (Init, commit, branch, merge, push/pull; .gitignore, README; Contribuição open-source)
+
+**Phase 3: Front-End Web Development** (6-8 semanas)
+
+- HTML, CSS e JavaScript (HTML semântico e acessível; Flexbox/Grid; Media queries responsivas; DOM manipulation; Events; Fetch API async/await)
+- React e Next.js (Componentes JSX, props, state: useState/useEffect; React Router; Next.js static sites; TailwindCSS/styled-components; Forms: react-hook-form + Zod; Deploy: Vercel/Firebase)
+
+**Phase 4: Back-End Development** (6-8 semanas)
+
+- Node.js e Express (Rotas MVC; Middlewares: cors, helmet, morgan; Validação: zod/joi; JWT auth; Bcrypt passwords; File uploads: multer; Testes: Jest/Supertest)
+- TypeScript for Back-End (Tipos, interfaces; Typed routes/middleware; Integração Prisma/Mongoose)
+- Java with Spring Boot (REST controllers; Spring Security JWT; Validação Jakarta; Testes JUnit/MockMvc)
+- C# with .NET (ASP.NET Core controllers; Middleware CORS/HTTPS; Validação; JWT auth; Testes xUnit)
+- Python with Django (DRF views/models/serializers; CORS; JWT simplejwt; Testes Django TestCase)
+
+**Phase 5: Databases** (6-8 semanas)
+
+- MongoDB e Mongoose (Schemas, models, CRUD; Indexes; Integração com API)
+- PostgreSQL e Prisma (SQL queries: SELECT/JOIN/GROUP BY; Schema.prisma migrations; CRUD com Prisma Client; Prisma Studio)
+
+**Phase 6: Data Science and AI** (8-10 semanas)
+
+- Data Science e Analysis (Python: Pandas, NumPy, Matplotlib/Seaborn; SQL queries; Estatística: média, mediana, hypothesis testing; Limpeza de dados; Visualizações e dashboards)
+- Artificial Intelligence (ML basics: regression/classification/clustering com scikit-learn; Neural networks: TensorFlow/PyTorch; NLP: Hugging Face Transformers, LangChain; Ética AI)
+
+**Phase 7: Platform-Specific Development** (8-10 semanas, escolha uma)
+
+- Desktop Development (Electron para apps cross-platform)
+- Mobile Development (Flutter/Dart: widgets, navigation, state management, API integration)
+- Game Development (Unity C#: movimento, física, animações, níveis 2D/3D)
+- Hardware (Arduino: controle LED/sensores, projetos IoT)
+
+**Phase 8: DevOps and Cloud Infrastructure** (6-8 semanas)
+
+- Docker e Kubernetes (Dockerfile, docker-compose; Volumes; Deploy com Minikube/Kubernetes)
+- Cloud (AWS/GCP/Azure: Fundamentos IaaS/PaaS/SaaS; Compute: EC2/Lambda/Cloud Run; Storage: S3/Cloud Storage; Databases: RDS/DynamoDB/Cloud SQL; Networking VPC; CI/CD pipelines; IaC Terraform)
+
+**Phase 9: Security** (6-8 semanas)
+
+- Security Fundamentals (CIA triad; Threat models; Encryption TLS; Vulnerabilidades: XSS/CSRF/SQL injection)
+- Security Implementation (JWT auth; Security headers/helmet; Rate limiting; Testes OWASP ZAP)
+- Security Advanced (Pentesting Metasploit; Secure Docker; Security audit)
+
+**Phase 10: Testing and Software Architecture** (6-8 semanas)
+
+- Automated Testing (Unit/Integration: Jest/Supertest; Mocks; Coverage; TDD; CI GitHub Actions)
+- Clean Architecture and Design Patterns (MVC/Clean Architecture; DTOs; Patterns: Singleton, Factory, Strategy, Repository; Swagger docs)
+
+**Phase 11: Advanced DevOps and Automation** (4-6 semanas)
+
+- CI/CD with GitHub Actions (Pipelines lint/test/build/deploy)
+- Advanced DevOps (Kubernetes Helm; Monitoring Prometheus/Grafana; Terraform IaC)
+
+**Phase 12: Emerging Technologies** (8-10 semanas)
+
+- Blockchain (Smart contracts Solidity; Deploy Ethereum testnet; DApps)
+- Quantum Computing (Gates/circuits; Qiskit programs; Algoritmos quantum)
+
+**Phase 13: Career Preparation and Integration Projects** (6-8 semanas)
+
+- Career Skills (Portfolio GitHub 3-5 projetos; Resume tech; Mock interviews Pramp)
+- Freelancing Skills (Perfis Upwork/Fiverr; Propostas; Pitch projetos)
+- Integration Projects (E-commerce full-stack; AI recommendation system; 3D game Unity; Blockchain to-do app; Deploy e apresentação hackathon)
+- Certifications and Interviews (AWS Developer Associate; CompTIA Security+; Compartilhar jornada)
+
+
+
+0- nota desse super roadmap(eu sei qu devemos focar em 1, mas eu quero apender tudo, nem que dure 20 anos)
+1- Quero que liste as principias perguntas de cada seção e sub-seção
+2- como estudar cada seção, usando como base o livro ultra-aprendizado
+3- Projetos ou estudos de cada seção e sub-seção
+
+Vou ser direto contigo: esse roadmap tá muito acima da média — mas do jeito que está, ele é mais um “mapa de possibilidades” do que um plano executável no curto prazo. Dá pra aprender tudo? Dá. Mas sem foco por fases, você vira generalista raso.
+
+Dito isso, avaliando com visão estratégica:
+
+🧠 0) Nota do roadmap
+
+Nota: 9/10
+
+Por que não é 10?
+
+Muito amplo (Backend + Front + AI + DevOps + Segurança + Blockchain + Quantum)
+Falta priorização clara por objetivo (emprego rápido vs conhecimento longo prazo)
+Risco de “estudar tudo e não dominar nada”
+
+Ponto forte absurdo:
+
+Estrutura perfeita de progressão
+Inclui matemática + base forte (isso já te coloca na frente de 90%)
+
+👉 Ajuste ideal:
+
+Definir trilha principal (Backend)
+E tratar o resto como secundário / longo prazo
+🚀 1) Principais perguntas por seção (versão objetiva e útil)
+
+Vou te dar as perguntas que realmente importam (nível entrevista + prática):
+
+🧮 Phase 0 – Matemática
+O que é vetor e matriz?
+Como funciona multiplicação de matrizes?
+O que é média, variância e desvio padrão?
+O que é probabilidade?
+O que é lógica proposicional?
+O que é grafo?
+💻 Phase 1 – Fundamentos
+Hardware
+O que faz CPU, RAM e SSD?
+O que é arquitetura de Arquitetura de von Neumann?
+SO / Linux
+O que é kernel?
+O que é processo vs thread?
+O que é permissão 777 no Linux?
+Networking
+O que é IP?
+Diferença entre TCP e UDP?
+O que é DNS?
+Programação
+O que é OOP?
+O que é async/await?
+O que é estrutura de dados?
+🧩 Phase 2 – DSA
+O que é Big O?
+Diferença entre array e linked list?
+O que é hash map?
+O que é árvore binária?
+O que é BFS vs DFS?
+🌐 Phase 3 – Frontend
+O que é DOM?
+O que é estado no React?
+O que é CSR vs SSR (Next.js)?
+⚙️ Phase 4 – Backend
+O que é API REST?
+O que é middleware?
+O que é JWT?
+O que é MVC?
+Diferença entre monolito e microserviços?
+🗄️ Phase 5 – Banco de Dados
+SQL vs NoSQL?
+O que é JOIN?
+O que é índice?
+O que é transação?
+🤖 Phase 6 – Data/AI
+O que é regressão?
+O que é overfitting?
+O que é modelo supervisionado vs não supervisionado?
+📱 Phase 7 – Plataforma
+
+(depende da escolha, exemplo mobile)
+
+O que é estado?
+O que é ciclo de vida do app?
+☁️ Phase 8 – DevOps/Cloud
+O que é Docker?
+O que é container?
+O que é CI/CD?
+O que é IaaS vs PaaS?
+🔐 Phase 9 – Segurança
+O que é XSS?
+O que é SQL Injection?
+O que é autenticação vs autorização?
+🧪 Phase 10 – Testes/Arquitetura
+O que é TDD?
+O que é Clean Architecture?
+O que é Repository Pattern?
+⚙️ Phase 11 – DevOps avançado
+O que é pipeline CI/CD?
+O que é observabilidade?
+🔮 Phase 12 – Emergentes
+O que é blockchain?
+O que é smart contract?
+O que é computação quântica?
+💼 Phase 13 – Carreira
+Como montar portfólio?
+Como se vender?
+Como passar em entrevista técnica?
+⚡ 2) Como estudar (baseado no livro Ultralearning)
+
+Aqui está o diferencial:
+
+🔥 Método aplicado ao seu roadmap
+1. Metalearning (antes de cada fase)
+O que exatamente aprender?
+Quais são as habilidades práticas?
+Quais ferramentas usar?
+
+👉 Ex: Backend = Node + API + banco + auth
+
+2. Foco
+Estudar 1 fase por vez
+2–4h/dia sem distração
+3. Aprendizado direto (regra mais importante)
+
+Aprenda FAZENDO
+
+Quer backend? → Crie API
+Quer cloud? → Faça deploy
+Quer DSA? → Resolva problema
+4. Feedback
+Code review (GitHub)
+Testes automatizados
+Simulação de entrevista
+5. Retenção
+Anki (flashcards)
+Revisão semanal
+6. Experimentação
+Testar tecnologias diferentes
+Refatorar projetos
+🛠️ 3) Projetos por fase (isso aqui é OURO)
+Phase 1
+Script Linux automatizando backup
+Simular rede local (VM)
+Phase 2
+Resolver 50–100 problemas (LeetCode)
+Criar sua própria implementação de:
+lista encadeada
+fila
+pilha
+Phase 3
+Landing page responsiva
+App React com API
+Phase 4 (🔥 FOCO PRINCIPAL)
+API completa com:
+login JWT
+CRUD
+upload de arquivos
+testes
+
+👉 Esse projeto pode te dar emprego
+
+Phase 5
+Modelar banco real:
+e-commerce
+sistema de usuários
+Phase 6
+Análise de dados (dataset Kaggle)
+Modelo simples de ML
+Phase 7
+App mobile OU jogo simples OU app desktop
+Phase 8
+Dockerizar API
+Deploy na cloud (AWS/GCP)
+Phase 9
+Implementar:
+rate limit
+proteção XSS
+validação forte
+Phase 10
+Criar testes automatizados completos
+Refatorar projeto com Clean Architecture
+Phase 11
+Pipeline CI/CD (GitHub Actions)
+Phase 12
+Smart contract simples
+Mini app com IA
+Phase 13
+Portfólio com 3 projetos fortes:
+API SaaS
+Fullstack app
+Projeto com deploy real
+🧠 Conclusão estratégica
+
+Se você fizer isso direito:
+
+6 meses → já empregável
+1 ano → acima da média
+3 anos → nível pleno forte
+5+ anos → especialista

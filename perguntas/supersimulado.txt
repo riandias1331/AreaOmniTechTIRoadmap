@@ -1,0 +1,615 @@
+🧠 SUPER SIMULADO TI OMNITECH (GERAL)
+
+Total: 60 questões
+
+40 objetivas
+20 discursivas/práticas
+Tempo sugerido: 2h30
+🔢 PHASE 0 — Mathematical Foundations (5 questões)
+
+1. (Lógica)
+Se A → B é falso, então:
+A) A é falso e B é falso
+B) A é verdadeiro e B é falso
+C) A é falso e B é verdadeiro
+D) A e B são verdadeiros
+
+2. (Estatística)
+A média de: 2, 4, 6, 8 é:
+A) 4
+B) 5
+C) 6
+D) 7
+
+3. (Álgebra Linear)
+O determinante de uma matriz 2x2:
+| a b |
+| c d |
+é:
+A) ab + cd
+B) ad - bc
+C) ac - bd
+D) ad + bc
+
+4. (Probabilidade)
+Chance de sair cara em moeda justa:
+A) 25%
+B) 50%
+C) 75%
+D) 100%
+
+5. (Discreta)
+Um grafo sem ciclos é chamado de:
+A) Árvore
+B) Rede
+C) Loop
+D) Caminho
+
+💻 PHASE 1 — IT Foundations (5 questões)
+
+6. O que é RAM?
+A) Armazenamento permanente
+B) Memória volátil
+C) CPU
+D) GPU
+
+7. Sistema operacional é responsável por:
+A) Apenas rodar jogos
+B) Gerenciar hardware e software
+C) Compilar código
+D) Criar banco de dados
+
+8. Qual é linguagem de baixo nível?
+A) Python
+B) Java
+C) Assembly
+D) JavaScript
+
+9. O que é um processo?
+A) Programa em execução
+B) Código morto
+C) Arquivo
+D) Sistema
+
+10. Kernel é:
+A) Interface gráfica
+B) Núcleo do sistema operacional
+C) Banco de dados
+D) Driver
+
+👨‍💻 PHASE 2 — Core Programming (5 questões)
+
+11. O que é variável?
+A) Valor fixo
+B) Espaço de armazenamento
+C) Função
+D) Loop
+
+12. Complexidade de busca binária:
+A) O(n)
+B) O(log n)
+C) O(n²)
+D) O(1)
+
+13. Estrutura LIFO:
+A) Fila
+B) Pilha
+C) Árvore
+D) Grafo
+
+14. Recursão é:
+A) Loop infinito
+B) Função chamando ela mesma
+C) Erro
+D) Classe
+
+15. Tipagem dinâmica significa:
+A) Tipo fixo
+B) Tipo definido em runtime
+C) Tipo inexistente
+D) Tipo manual
+
+🌐 PHASE 3 — Front-End (5 questões)
+
+16. HTML é:
+A) Linguagem de programação
+B) Linguagem de marcação
+C) Banco de dados
+D) Framework
+
+17. CSS serve para:
+A) Lógica
+B) Estilo
+C) Banco
+D) Backend
+
+18. JavaScript roda:
+A) Só servidor
+B) Só banco
+C) Navegador
+D) BIOS
+
+19. DOM significa:
+A) Data Object Model
+B) Document Object Model
+C) Digital Object Memory
+D) None
+
+20. React é:
+A) Banco
+B) Biblioteca
+C) OS
+D) API
+
+⚙️ PHASE 4 — Back-End (5 questões)
+
+21. API é:
+A) Interface de comunicação
+B) Banco
+C) Sistema operacional
+D) IDE
+
+22. REST usa:
+A) XML obrigatório
+B) HTTP
+C) BIOS
+D) GPU
+
+23. CRUD significa:
+A) Create, Read, Update, Delete
+B) Code, Run, Update, Deploy
+C) Copy, Remove, Undo, Debug
+D) Nenhum
+
+24. Middleware é:
+A) Banco
+B) Camada intermediária
+C) Front
+D) Hardware
+
+25. JSON é:
+A) Banco
+B) Formato de dados
+C) Linguagem
+D) Framework
+
+🗄️ PHASE 5 — Databases (5 questões)
+
+26. SQL serve para:
+A) Estilo
+B) Banco relacional
+C) Front
+D) Hardware
+
+27. Primary key:
+A) Pode repetir
+B) Identifica registro único
+C) É opcional
+D) É string sempre
+
+28. JOIN serve para:
+A) Deletar
+B) Unir tabelas
+C) Criar tabela
+D) Indexar
+
+29. NoSQL é:
+A) Sempre relacional
+B) Não relacional
+C) SQL avançado
+D) Nenhum
+
+30. Índice melhora:
+A) Escrita
+B) Leitura
+C) RAM
+D) CPU
+
+🤖 PHASE 6 — Data Science & AI (5 questões)
+
+31. Machine Learning é:
+A) Programação manual
+B) Aprendizado por dados
+C) Hardware
+D) Banco
+
+32. Overfitting:
+A) Modelo ruim geral
+B) Modelo muito ajustado
+C) Modelo simples
+D) Modelo rápido
+
+33. Dataset é:
+A) Código
+B) Conjunto de dados
+C) API
+D) Classe
+
+34. Regressão serve para:
+A) Classificação
+B) Previsão contínua
+C) Banco
+D) API
+
+35. IA fraca:
+A) Consciência
+B) Tarefas específicas
+C) Emoções
+D) Nenhum
+
+📱 PHASE 7 — Plataformas (5 questões)
+
+36. Android usa:
+A) Java/Kotlin
+B) Python
+C) C puro
+D) Assembly
+
+37. iOS usa:
+A) Swift
+B) Java
+C) PHP
+D) Go
+
+38. Game engine:
+A) Banco
+B) Motor de jogo
+C) API
+D) OS
+
+39. Cross-platform:
+A) Só Android
+B) Multiplataforma
+C) Só iOS
+D) Nenhum
+
+40. Desktop apps:
+A) Navegador
+B) Sistema local
+C) API
+D) GPU
+
+☁️ PHASE 8 — DevOps & Cloud (5 questões)
+
+41. Cloud computing:
+A) Local
+B) Remoto
+C) Offline
+D) BIOS
+
+42. Docker:
+A) VM pesada
+B) Container leve
+C) OS
+D) Banco
+
+43. CI/CD:
+A) Deploy manual
+B) Automação
+C) Banco
+D) Hardware
+
+44. AWS é:
+A) Banco
+B) Cloud provider
+C) OS
+D) IDE
+
+45. Escalabilidade:
+A) Diminuir sistema
+B) Crescer sistema
+C) Deletar
+D) Compilar
+
+🔐 PHASE 9 — Security (5 questões)
+
+46. Criptografia:
+A) Ocultar dados
+B) Apagar dados
+C) Copiar dados
+D) Nenhum
+
+47. Hash:
+A) Reversível
+B) Irreversível
+C) Banco
+D) API
+
+48. SQL Injection:
+A) Ataque
+B) Banco
+C) API
+D) Hardware
+
+49. HTTPS:
+A) Inseguro
+B) Seguro
+C) Lento
+D) Offline
+
+50. Firewall:
+A) Proteção
+B) Banco
+C) OS
+D) IDE
+
+🧪 PHASE 10–12 — Arquitetura / DevOps Avançado / Futuro (10 questões abertas)
+
+51. Explique diferença entre monolito e microservices.
+
+52. O que é arquitetura MVC?
+
+53. Explique SOLID (resumido).
+
+54. O que é Kubernetes?
+
+55. O que é observabilidade?
+
+56. Explique blockchain em termos simples.
+
+57. O que é computação quântica (conceito básico)?
+
+58. O que é idempotência em APIs?
+
+59. Diferença entre autenticação e autorização.
+
+60. Explique testes unitários vs integração.
+
+🎯 Como usar esse simulado (estratégia real)
+Acertou 50+ → nível forte (quase júnior pronto)
+40–50 → precisa reforçar prática
+<40 → base ainda fraca (normal no início)
+🚀 Se quiser nível absurdo (próximo passo)
+
+Posso te mandar:
+
+✅ 
+Gabarito completo comentado
+✅ 
+Versão estilo prova de empresa (Google/Amazon vibes)
+✅ 
+Simulado focado só em backend ou só frontend
+✅ 
+Desafios práticos (código real)
+
+Só me fala:
+👉 “quero correção” ou “quero versão hard”
+
+Responda tudo
+
+Boa — vou responder tudo com explicação rápida (sem enrolação) pra você realmente aprender, não só decorar.
+
+✅ GABARITO + EXPLICAÇÃO
+🔢 PHASE 0 — Matemática
+
+1. B
+A → B só é falso quando A é verdadeiro e B é falso.
+
+2. B (5)
+(2+4+6+8)/4 = 20/4 = 5
+
+3. B (ad - bc)
+Regra padrão de determinante 2x2.
+
+4. B (50%)
+Moeda justa → 1/2.
+
+5. A (Árvore)
+Grafo sem ciclos = árvore.
+
+💻 PHASE 1 — Fundamentos
+
+6. B
+RAM é volátil (perde dados ao desligar).
+
+7. B
+SO gerencia hardware + software.
+
+8. C
+Assembly é baixo nível.
+
+9. A
+Processo = programa em execução.
+
+10. B
+Kernel = núcleo do SO.
+
+👨‍💻 PHASE 2 — Programação
+
+11. B
+Variável guarda dados.
+
+12. B (O log n)
+Busca binária divide o problema.
+
+13. B (Pilha)
+LIFO = Last In First Out.
+
+14. B
+Recursão = função chama ela mesma.
+
+15. B
+Tipagem dinâmica = definida em runtime.
+
+🌐 PHASE 3 — Front-End
+
+16. B
+HTML estrutura conteúdo.
+
+17. B
+CSS estiliza.
+
+18. C
+JavaScript roda no navegador.
+
+19. B
+Document Object Model.
+
+20. B
+React = biblioteca.
+
+⚙️ PHASE 4 — Back-End
+
+21. A
+API = interface entre sistemas.
+
+22. B
+REST usa HTTP.
+
+23. A
+Create, Read, Update, Delete.
+
+24. B
+Middleware = intermediário.
+
+25. B
+JSON = formato de dados.
+
+🗄️ PHASE 5 — Banco
+
+26. B
+SQL → banco relacional.
+
+27. B
+Identifica registro único.
+
+28. B
+JOIN une tabelas.
+
+29. B
+NoSQL = não relacional.
+
+30. B
+Índice melhora leitura.
+
+🤖 PHASE 6 — IA
+
+31. B
+Aprende com dados.
+
+32. B
+Overfitting = decorou demais.
+
+33. B
+Dataset = conjunto de dados.
+
+34. B
+Regressão = valores contínuos.
+
+35. B
+IA fraca = tarefas específicas.
+
+📱 PHASE 7 — Plataformas
+
+36. A
+Android → Java/Kotlin.
+
+37. A
+iOS → Swift.
+
+38. B
+Engine = motor do jogo.
+
+39. B
+Cross-platform = roda em vários.
+
+40. B
+Desktop = local.
+
+☁️ PHASE 8 — DevOps
+
+41. B
+Cloud = remoto.
+
+42. B
+Docker = container leve.
+
+43. B
+CI/CD = automação.
+
+44. B
+AWS = cloud.
+
+45. B
+Escalar = crescer.
+
+🔐 PHASE 9 — Segurança
+
+46. A
+Criptografia protege dados.
+
+47. B
+Hash não volta.
+
+48. A
+SQL Injection = ataque.
+
+49. B
+HTTPS é seguro.
+
+50. A
+Firewall protege rede.
+
+🧠 QUESTÕES ABERTAS (RESPOSTAS CURTAS + CORRETAS)
+
+51. Monolito vs Microservices
+
+Monolito: tudo junto
+Microservices: dividido em serviços independentes
+
+52. MVC
+
+Model: dados
+View: interface
+Controller: lógica
+
+53. SOLID (resumo)
+
+S: responsabilidade única
+O: aberto/fechado
+L: substituição
+I: interfaces pequenas
+D: dependência abstraída
+
+54. Kubernetes
+Gerencia containers (escala, deploy, etc).
+
+55. Observabilidade
+Monitorar sistema (logs, métricas, traces).
+
+56. Blockchain
+Banco distribuído imutável.
+
+57. Computação quântica
+Usa qubits (0 e 1 ao mesmo tempo).
+
+58. Idempotência
+Mesma requisição → mesmo resultado.
+
+59. Autenticação vs Autorização
+
+Autenticação: quem é você
+Autorização: o que pode fazer
+
+60. Testes
+
+Unitário: parte isolada
+Integração: sistema junto
+📊 SEU NÍVEL (avaliação real)
+
+Se você:
+
+Entendeu tudo → 🔥 base MUITO forte
+Errou 5–10 → normal
+Errou 15+ → precisa prática
+🚀 Próximo nível (recomendado pra você)
+
+Você já tá num perfil tipo:
+
+👉 “quero ganhar dinheiro com TI rápido”
+
+Então seu próximo passo ideal é:
+
+Backend + API + banco + deploy
+Esquece teoria pesada por enquanto
+Foca em PROJETOS

@@ -407,3 +407,22 @@ Posso te montar:
 🧱 Template pronto (copiar e colar)
 🚀 Projeto SaaS completo nessa arquitetura
 🤖 IA integrada nessa estrutura
+
+
+
+
+-------
+
+
+
+passos fundamentais:
+
+Domine os fundamentos (2:39): Antes de projetar sistemas complexos, é essencial dominar paradigmas de programação, princípios SOLID, boas práticas (como DRY, KISS e YAGNI), padrões de projeto (design patterns) e diferentes arquiteturas, como a Clean Architecture.
+
+Entenda modelos arquiteturais (3:56): Saia do foco apenas no código e estude o que sustenta grandes sistemas, como microsserviços, arquitetura orientada a eventos, mensageria (ex: RabbitMQ, Kafka), técnicas de cache, load balancers e a diferença entre bancos de dados relacionais e não relacionais.
+
+Domine a nuvem (5:06): Aprenda a gerenciar a infraestrutura em cloud (AWS, Azure ou Google Cloud). É crucial entender conceitos de escalabilidade (vertical e horizontal), alta disponibilidade, resiliência e elasticidade para criar sistemas modernos e distribuídos.
+
+Crie diagramas eficientes (7:31): O arquiteto deve traduzir ideias complexas em representações visuais (System Design). Diagramas de alto e baixo nível são essenciais para comunicar a visão do sistema para times, gerentes e clientes, além de servir como documentação e ajudar a identificar gargalos antes mesmo da implementação.
+
+Desenvolva soft skills (8:51): Este é apontado como o passo mais importante. O arquiteto precisa investir pesado em comunicação, oratória, escuta ativa e persuasão, pois liderará equipes e negociará decisões estratégicas que envolvem investimentos financeiros e técnicos.

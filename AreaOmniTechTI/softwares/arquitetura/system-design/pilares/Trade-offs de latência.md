@@ -1,0 +1,1 @@
+Trade-offs de latência (Exemplo do upload de vídeos / Blob Store)

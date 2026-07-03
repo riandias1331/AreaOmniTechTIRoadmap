@@ -364,8 +364,6 @@ sudo systemctl enable --now docker
 sudo usermod -aG docker $USER
 newgrp docker
 docker run --rm hello-world
-```
-
 docker --version
 
 ---

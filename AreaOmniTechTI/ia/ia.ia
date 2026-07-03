@@ -1,0 +1,139 @@
+├───01-fundamentos-ia
+│   ├── historia
+│   ├── tipos-de-ia
+│   ├── llm-visao-geral
+│   ├── tokens-e-context-window
+│   └── multimodal-ai
+
+├───02-matematica-para-ia
+
+├───03-python-para-ia
+
+├───04-machine-learning
+
+├───05-preprocessamento-dados
+
+├───06-avaliacao-de-modelos
+
+├───07-redes-neurais
+
+├───08-deep-learning
+
+├───09-transformers
+│   ├── atencao
+│   ├── embeddings
+│   ├── encoder-decoder
+│   ├── positional-encoding
+│   └── arquitetura-transformer
+
+├───10-llm
+│   ├── 01-fundamentos-llm
+│   │   ├── large-language-models
+│   │   ├── tokens
+│   │   ├── context-window
+│   │   └── inferencia
+│   │
+│   ├── 02-prompt-engineering
+│   │   ├── prompts
+│   │   ├── few-shot
+│   │   ├── chain-of-thought
+│   │   └── structured-output
+│   │
+│   ├── 03-context-engineering
+│   │   ├── memoria
+│   │   ├── contexto
+│   │   ├── system-prompt
+│   │   └── contexto-dinamico
+│   │
+│   ├── 04-rag
+│   │   ├── fundamentos
+│   │   ├── embeddings
+│   │   ├── vector-database
+│   │   ├── retrieval
+│   │   ├── reranking
+│   │   ├── langchain
+│   │   ├── llamaindex
+│   │   ├── agentes-com-rag
+│   │   ├── projetos
+│   │   └── avaliacao
+│   │
+│   ├── 05-fine-tuning
+│   │   ├── lora
+│   │   ├── qlora
+│   │   ├── dataset
+│   │   └── treinamento
+│   │
+│   ├── 06-ai-agents
+│   │   ├── planejamento
+│   │   ├── tools
+│   │   ├── memoria
+│   │   ├── workflows
+│   │   └── multi-agentes
+│   │
+│   ├── 07-mcp
+│   │   ├── fundamentos
+│   │   ├── servidores
+│   │   ├── clientes
+│   │   └── ferramentas
+│   │
+│   ├── 08-apis-ia
+│   │
+│   └── cli
+
+├───11-nlp-e-langchain
+│   ├── nlp
+│   ├── langchain
+│   ├── chains
+│   ├── memory
+│   └── tools
+
+├───12-vision-computer-vision
+│   ├── visao
+│   └── multimodal
+
+├───13-etica-e-ia-em-producao
+│   ├── deploy
+│   ├── monitoramento
+│   ├── observabilidade
+│   ├── custo
+│   ├── seguranca
+│   └── avaliacao
+
+├───14-ia-engineer
+│   ├── arquitetura
+│   ├── pipelines
+│   ├── docker
+│   ├── cloud
+│   ├── bancos
+│   ├── mensageria
+│   └── projetos
+Onde cada conceito entra
+Conceito	Pasta
+LLM	10-llm/01-fundamentos-llm
+Prompt Engineering	10-llm/02-prompt-engineering
+Context Engineering	10-llm/03-context-engineering
+RAG	10-llm/04-rag
+Embeddings	09-transformers + 10-llm/04-rag
+Vector Search	10-llm/04-rag/03-vector-database
+Tokens	10-llm/01-fundamentos-llm
+Context Window	10-llm/01-fundamentos-llm
+AI Agents	10-llm/06-ai-agents
+Fine-tuning	10-llm/05-fine-tuning
+MCP	10-llm/07-mcp
+Multimodal AI	12-vision-computer-vision
+
+Regra prática:
+
+Transformers
+↓
+LLM
+↓
+Prompt + Context
+↓
+RAG
+↓
+Agents
+↓
+MCP
+↓
+Produção

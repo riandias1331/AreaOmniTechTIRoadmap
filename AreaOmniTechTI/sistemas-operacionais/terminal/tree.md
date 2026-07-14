@@ -1,0 +1,1 @@
+tree -L 2     Limitar a profundidade (por exemplo, ver até o nível 2 de profundidade)

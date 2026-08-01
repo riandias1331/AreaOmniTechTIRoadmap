@@ -1,0 +1,1 @@
+SSL: Secure Sockets Layer (nota: atualmente TLS, mas conceitualmente vive aqui)

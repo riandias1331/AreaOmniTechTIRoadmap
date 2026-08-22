@@ -1,0 +1,29 @@
+Conceitos do React explicados no vídeo:
+
+* Componentes [00:00:07]: Os blocos de construção de todo aplicativo React, que permitem criar todas as partes visíveis das aplicações.
+* JSX [00:00:30]: JavaScript disfarçado, usado para criar interfaces de usuário em React.
+* Props [00:01:54]: Usadas para passar dados entre componentes.
+* Children Prop [00:02:24]: Permite passar outros componentes como props, útil para composição e criação de componentes de layout.
+* Key Prop [00:02:50]: Usada para que o React possa diferenciar um componente do outro, especialmente ao criar listas.
+* Renderização [00:03:29]: O processo pelo qual o React exibe o código no navegador.
+* Virtual DOM (vDOM) [00:03:50]: Uma representação virtual do Document Object Model, usada pelo React para otimizar as atualizações.
+* DOM (Document Object Model) [00:03:59]: O modelo que todo navegador usa para representar elementos HTML em uma página da web.
+* Diffing [00:04:19]: O processo de comparação do Virtual DOM atualizado com uma versão anterior para identificar as mudanças.
+* Reconciliação [00:04:26]: O processo de atualização do DOM real com as mudanças encontradas.
+* Manipulação de Eventos [00:04:37]: Como o React lida com eventos do usuário, como cliques e movimentos do mouse.
+* State [00:05:06]: Como o React gerencia os dados em um aplicativo, usando funções especiais como `useState` e `useReducer`.
+* Componentes Controlados [00:05:54]: Componentes que usam valores de estado para ter um comportamento mais previsível.
+* Hooks [00:06:29]: Funções que permitem "enganchar" recursos do React, como estado, em componentes de função. Os principais tipos incluem:
+    * State Hooks (`useState`, `useReducer`) [00:06:39]
+    * Context Hooks (`useContext`) [00:06:46]
+    * Ref Hooks (`useRef`) [00:06:52]
+    * Effect Hooks (`useEffect`) [00:06:56]
+    * Performance Hooks (`useMemo`, `useCallback`) [00:07:03]
+* Pureza (Pure Components) [00:07:21]: Um conceito que descreve como os componentes React devem funcionar, onde a mesma entrada deve sempre retornar a mesma saída.
+* Strict Mode [00:08:05]: Um componente especial que ajuda a identificar erros durante o desenvolvimento de aplicativos React.
+* Efeitos (Side Effects) [00:08:35]: Código que interage com sistemas externos ao aplicativo React, como APIs do navegador ou servidores.
+* Refs [00:09:07]: Usadas para referenciar diretamente elementos do DOM.
+* Context [00:09:30]: Uma forma poderosa de passar dados através dos componentes do aplicativo sem a necessidade de passar props em cada nível.
+* Portals [00:10:14]: Permitem mover componentes React para qualquer elemento HTML selecionado.
+* Suspense [00:10:36]: Um componente especial que ajuda a lidar com o carregamento de um componente ou seus dados, mostrando um componente de fallback.
+* Error Boundaries [00:11:09]: Componentes que permitem capturar erros que quebram o aplicativo e exibir um componente de fallback.

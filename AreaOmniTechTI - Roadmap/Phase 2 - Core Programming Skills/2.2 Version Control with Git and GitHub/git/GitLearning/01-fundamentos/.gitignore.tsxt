@@ -1,0 +1,124 @@
+Web (MERN Stack: MongoDB, Express, React, Node)
+# node.js
+node_modules/
+.env
+npm-debug.log*
+
+# builds
+dist/
+build/
+
+# IDEs
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+
+
+📱 2. Mobile (iOS & Android com React Native ou nativo)
+# node modules
+node_modules/
+
+# Android
+android/.gradle/
+android/app/build/
+*.apk
+*.keystore
+
+# iOS
+ios/Pods/
+ios/*.xcworkspace
+ios/build/
+*.pbxuser
+*.mode1v3
+
+# Logs e configs
+*.log
+.env
+.vscode/
+
+
+
+🎮 3. Games (Unity & Unreal)
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+Builds/
+*.unityproj
+*.pidb
+*.suo
+*.user
+*.userprefs
+
+# Unreal
+*.pdb
+*.sdf
+*.opensdf
+*.sln
+*.suo
+*.log
+DerivedDataCache/
+Intermediate/
+Saved/
+
+
+
+🤖 4. Inteligência Artificial (modelos, experimentos, etc.)
+# Ambientes e dependências
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.ipynb_checkpoints
+
+# Dados & Modelos
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.joblib
+*.pickle
+*.sav
+datasets/
+logs/
+runs/
+
+# Configs
+.env
+.vscode/
+
+
+
+📊 5. Data Science & Analyst (Python, notebooks, CSVs)
+# Jupyter e Python
+__pycache__/
+*.py[cod]
+*.ipynb_checkpoints
+venv/
+
+# Dados brutos
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.json
+*.db
+
+# Outputs
+*.html
+*.pdf
+*.png
+*.svg
+
+# Variáveis sensíveis
+.env
+.vscode/
+
+
+

@@ -1,2 +1,0 @@
-# .NET MAUI (cross-platform)
-

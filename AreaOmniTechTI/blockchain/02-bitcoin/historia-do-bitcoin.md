@@ -1,2 +1,0 @@
-# História do Bitcoin
-

@@ -1,0 +1,18 @@
+quantum_computer:
+  manufacturer: IBM
+  model: Q System One
+  qubits: 20
+  technology: superconducting
+  operating_temperature: 15 mK
+  applications:
+    - quantum_simulation
+    - cryptography
+    - optimization
+    - machine_learning
+  connectivity: full
+  error_correction: false
+  control_system:
+    type: classical
+    interface: cloud
+  location: New York, USA
+  status: operational

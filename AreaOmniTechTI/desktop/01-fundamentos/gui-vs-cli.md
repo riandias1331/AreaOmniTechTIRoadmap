@@ -1,2 +1,0 @@
-# GUI vs CLI
-

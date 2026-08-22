@@ -1,0 +1,114 @@
+# Git Configuration and Workflow in VSCode
+
+## Step 1: Install Git
+1. Download and install Git from [git-scm.com](https://git-scm.com/).
+2. After installation, open a terminal and configure Git with your details:
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "your.email@example.com"
+   ```
+
+## Step 2: Install VSCode
+1. Download and install VSCode from [code.visualstudio.com](https://code.visualstudio.com/).
+2. Install the **GitLens** extension (optional but highly recommended).
+
+## Step 3: Set Up a Project
+1. Open VSCode and create a new project folder or open an existing one.
+2. Initialize Git in the folder:
+   ```bash
+   git init
+   ```
+3. Create a `.gitignore` file and list files/folders to exclude from Git:
+   ```plaintext
+   node_modules/
+   .env
+   dist/
+   ```
+
+## Step 4: Stage and Commit Changes
+1. Open the **Source Control** panel in VSCode (`Ctrl+Shift+G`).
+2. Changes will appear under "Changes".
+3. Stage specific files or all files:
+   - Click the `+` icon next to files to stage them.
+   - Or run the command:
+     ```bash
+     git add .
+     ```
+4. Commit your changes with a message:
+   - Use the VSCode interface or:
+     ```bash
+     git commit -m "feat: initial commit"
+     ```
+
+## Step 5: Connect to a Remote Repository
+1. Create a repository on GitHub, GitLab, or another Git host.
+2. Add the remote URL to your project:
+   ```bash
+   git remote add origin https://github.com/username/repository.git
+   ```
+3. Push your changes:
+   ```bash
+   git push -u origin main
+   ```
+
+## Step 6: Workflow for Daily Changes
+1. Pull the latest changes:
+   ```bash
+   git pull
+   ```
+2. Make your edits in VSCode.
+3. Stage, commit, and push your changes:
+   ```bash
+   git add .
+   git commit -m "feat: update feature X"
+   git push
+   ```
+
+## Step 7: Resolve Conflicts
+1. If conflicts occur, VSCode will highlight the conflicted files.
+2. Open the file and choose the correct version:
+   - Accept current change.
+   - Accept incoming change.
+   - Accept both changes.
+3. After resolving, stage and commit the resolved files:
+   ```bash
+   git add .
+   git commit -m "fix: resolve merge conflicts"
+   ```
+
+## Step 8: Branching
+1. Create a new branch:
+   ```bash
+   git checkout -b feature-branch
+   ```
+2. Switch between branches:
+   ```bash
+   git checkout main
+   ```
+3. Merge a branch:
+   ```bash
+   git merge feature-branch
+   ```
+4. Delete a branch after merging:
+   ```bash
+   git branch -d feature-branch
+   ```
+
+## Step 9: Use GitLens for Better Insights (Optional)
+1. Install GitLens from the VSCode Extensions Marketplace.
+2. Use it to:
+   - View commit history.
+   - Compare changes.
+   - See blame annotations directly in the editor.
+
+---
+
+## Additional Tips
+- Always write meaningful commit messages using semantic guidelines like `feat`, `fix`, `docs`, etc.
+- Regularly pull changes to avoid conflicts in collaborative projects.
+- Keep your branches focused on specific features or fixes.
+
+### Shortcuts in VSCode
+- **Commit all changes**: `Ctrl+Enter` in the Source Control panel.
+- **Stage changes**: Use the `+` icon next to the file name.
+- **Sync changes**: Click the sync icon in the status bar to push and pull changes.

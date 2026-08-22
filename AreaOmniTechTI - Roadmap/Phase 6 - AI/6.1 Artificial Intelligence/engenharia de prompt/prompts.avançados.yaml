@@ -1,0 +1,39 @@
+prompts:
+  estrutura:
+    descricao: >
+      Um bom prompt deve conter:
+      - Objetivo claro: O que você quer que a IA faça?
+      - Contexto: Qual tecnologia, linguagem ou ferramenta está sendo usada?
+      - Detalhes técnicos: Algum requisito específico?
+      - Formato da resposta: Código, explicação passo a passo, fluxograma, etc.
+      - Exemplo de saída esperada (opcional, mas melhora os resultados).
+  exemplos:
+    SaaS_Web:
+      descricao: >
+        Gere um projeto SaaS usando Node.js no backend com Express e MongoDB.
+        O frontend deve ser React com Tailwind. O sistema deve ter autenticação JWT,
+        planos de assinatura (mensal/anual) e integração com Stripe para pagamentos.
+        Crie um código de exemplo com conexão ao banco e endpoints para CRUD de usuários.
+        Explique a arquitetura MVC aplicada.
+    Game_Unity:
+      descricao: >
+        Crie um protótipo de um jogo FPS em Unity com movimentação fluida, tiro e IA inimiga.
+        Utilize C# para o código, implemente física realista para balas e um sistema de HUD.
+        Explique como otimizar a performance para mobile e PC.
+    IA_Chatbot:
+      descricao: >
+        Desenvolva um chatbot com GPT-4 para atendimento ao cliente.
+        Ele deve ser treinado para responder perguntas sobre SaaS de gestão financeira.
+        Conecte-se a uma API externa para buscar informações sobre o saldo do usuário.
+        Explique como melhorar a precisão das respostas.
+    Mobile_App:
+      descricao: >
+        Crie um app mobile de produtividade com React Native.
+        Deve ter login com Google via Firebase, criação de tarefas com deadlines
+        e sincronização em tempo real. Mostre um exemplo de código e explique como
+        implementar push notifications.
+  dicas:
+    - Seja específico: Defina tecnologia, funcionalidades e requisitos.
+    - Peça explicação + código: Assim você entende a lógica.
+    - Use exemplos: Mostre um formato esperado de saída.
+    - Divida em partes: Se for um projeto grande, peça um roadmap.

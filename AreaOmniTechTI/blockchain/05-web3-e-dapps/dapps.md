@@ -1,2 +1,0 @@
-# Desenvolvimento de dApps
-

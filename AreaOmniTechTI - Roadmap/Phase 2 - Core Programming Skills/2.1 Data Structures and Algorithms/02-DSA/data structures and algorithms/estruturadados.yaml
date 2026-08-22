@@ -1,0 +1,119 @@
+PlanoDeEstudos:
+  FundamentosDaLogicaDeProgramacao:
+    topicos:
+      - O que são algoritmos?
+      - Estruturas sequenciais, condicionais e repetitivas
+      - Operadores lógicos e matemáticos
+      - Fluxogramas e pseudocódigo (ajuda a pensar como programador)
+      - Estruturas de dados básicas (arrays, objetos, pilhas, filas)
+    projetos_praticos:
+      - Criar um fluxo de caixa simples
+      - Simular um sistema de votação
+  DominandoFuncoesERepeticao:
+    topicos:
+      - Declaração de funções (tradicional e arrow function)
+      - Parâmetros e retorno de funções
+      - Recursão (entender chamadas recursivas)
+      - Estruturas de repetição (for, while, map, reduce)
+    projetos_praticos:
+      - Criar uma calculadora que usa funções
+      - Criar um contador regressivo recursivo
+      - Criar um sistema de ranking (usando map e sort)
+  EstruturasDeDadosEAlgoritmos:
+    topicos:
+      - Arrays e manipulação de dados (map, filter, reduce, find)
+      - Pilhas (Stack) e Filas (Queue)
+      - Listas ligadas (Linked Lists)
+      - Árvores binárias e grafos (básico)
+    projetos_praticos:
+      - Criar um sistema de fila de atendimento
+      - Implementar uma pilha para desfazer/refazer ações
+  AlgoritmosEssenciais:
+    topicos:
+      - Ordenação (bubble sort, quick sort, merge sort)
+      - Busca binária e linear
+      - Algoritmos de contagem e manipulação de arrays
+      - Algoritmos de divisão e conquista
+    projetos_praticos:
+      - Criar um jogo de adivinhação com busca binária
+      - Criar um organizador de nomes com ordenação
+  PensamentoComputacional:
+    topicos:
+      - Problemas do LeetCode, HackerRank, CodeWars
+      - Problemas clássicos como FizzBuzz, Número Primo, Fatorial Recursivo
+      - Aplicar técnicas de memoization e programação dinâmica
+    projetos_praticos:
+      - Criar um validador de CPF
+      - Criar um gerador de senhas seguras
+  MetodoDeEstudo:
+    - Praticar todos os dias resolvendo desafios no LeetCode ou CodeWars
+    - Construir projetos para testar a lógica criando miniaplicações
+    - Explicar o que aprendeu ensinando alguém ou escrevendo resumos no Obsidian
+    - Participar de desafios no HackerRank, Beecrowd, etc.
+
+ExemplosDeCodigo:
+  EstruturasCondicionais:
+    verificar_par_ou_impar: |
+      function parOuImpar(numero) {
+          return numero % 2 === 0 ? "Par" : "Ímpar";
+      }
+      console.log(parOuImpar(10)); // Par
+      console.log(parOuImpar(7));  // Ímpar
+  EstruturasDeRepeticao:
+    contar_ate_n: |
+      function contarAteN(n) {
+          for (let i = 1; i <= n; i++) {
+              console.log(i);
+          }
+      }
+      contarAteN(5);
+    contagem_regressiva: |
+      function contagemRegressiva(n) {
+          while (n > 0) {
+              console.log(n);
+              n--;
+          }
+          console.log("Boom! 🎇");
+      }
+      contagemRegressiva(5);
+  ManipulacaoDeArrays:
+    dobrar_valores: |
+      const numeros = [1, 2, 3, 4, 5];
+      const dobrados = numeros.map(num => num * 2);
+      console.log(dobrados); // [2, 4, 6, 8, 10]
+    filtrar_maiores_que_10: |
+      const valores = [5, 10, 15, 20];
+      const maioresQue10 = valores.filter(num => num > 10);
+      console.log(maioresQue10); // [15, 20]
+    somar_numeros: |
+      const soma = valores.reduce((acumulador, num) => acumulador + num, 0);
+      console.log(soma); // 50
+  FuncoesRecursivas:
+    fatorial: |
+      function fatorial(n) {
+          if (n === 1) return 1;
+          return n * fatorial(n - 1);
+      }
+      console.log(fatorial(5)); // 120
+  AlgoritmosClassicos:
+    fibonacci: |
+      function fibonacci(n) {
+          if (n <= 1) return n;
+          return fibonacci(n - 1) + fibonacci(n - 2);
+      }
+      console.log(fibonacci(6)); // 8
+    busca_binaria: |
+      function buscaBinaria(array, alvo) {
+          let inicio = 0;
+          let fim = array.length - 1;
+          while (inicio <= fim) {
+              let meio = Math.floor((inicio + fim) / 2);
+              if (array[meio] === alvo) return meio;
+              else if (array[meio] < alvo) inicio = meio + 1;
+              else fim = meio - 1;
+          }
+          return -1; // Não encontrado
+      }
+      const numerosOrdenados = [1, 3, 5, 7, 9, 11];
+      console.log(buscaBinaria(numerosOrdenados, 7)); // 3
+      console.log(buscaBinaria(numerosOrdenados, 10)); // -1

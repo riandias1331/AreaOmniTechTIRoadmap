@@ -1,0 +1,80 @@
+// {
+//   "compilerOptions": {
+//     "target": "ES6",
+//     "module": "CommonJS",
+//     "outDir": "./dist",
+//     "rootDir": "./src",
+//     "strict": true,
+//     "esModuleInterop": true,
+//     "skipLibCheck": true,
+//     "forceConsistentCasingInFileNames": true,
+//     "moduleResolution": "node",
+//     "types": ["node", "express"],
+//     "typeRoots": ["./node_modules/@types", "./src/types"]
+//   },
+//   "include": ["src/**/*"],
+//   "exclude": ["node_modules"]
+// }
+
+
+
+
+// {
+//   "compilerOptions": {
+//     /* ✅ Linguagem e compatibilidade */
+//     "target": "es2020",                     // Versão do JavaScript de saída
+//     "module": "commonjs",                   // Sistema de módulo (Node usa CommonJS)
+//     "lib": ["es2020"],                      // Define as bibliotecas usadas (ECMAScript 2020)
+
+//     /* ✅ Diretórios */
+//     "rootDir": "./src",                     // Onde estão os arquivos .ts
+//     "outDir": "./dist",                     // Onde gerar os arquivos .js compilados
+
+//     /* ✅ Segurança e validações */
+//     "strict": true,                         // Ativa todas as verificações rigorosas de tipo
+//     "esModuleInterop": true,                // Permite importar CommonJS com sintaxe ES6
+//     "forceConsistentCasingInFileNames": true, // Evita bugs com letras maiúsculas/minúsculas em imports
+//     "skipLibCheck": true,                   // Ignora verificação de tipos de arquivos de definição (mais rápido)
+
+//     /* 🔄 Módulos e resolução */
+//     // "moduleResolution": "node",          // Como o TS resolve módulos (Node padrão)
+//     // "baseUrl": "./",                     // Base para paths relativos
+//     // "paths": {                          // Alias de caminhos (ex: @utils)
+//     //   "@utils/*": ["src/utils/*"]
+//     // },
+
+//     /* 📝 Arquivos JS e compatibilidade */
+//     // "allowJs": true,                    // Permite compilar arquivos .js (misturar com TS)
+//     // "checkJs": true,                    // Faz checagem de tipos em arquivos .js
+
+//     /* 📦 Imports e JSON */
+//     // "resolveJsonModule": true,         // Permite importar arquivos .json
+//     // "allowSyntheticDefaultImports": true, // Permite usar `import x from 'mod'` mesmo sem export default
+
+//     /* 🧪 Outros úteis */
+//     // "noUnusedLocals": true,            // Aviso para variáveis não usadas
+//     // "noUnusedParameters": true,        // Aviso para parâmetros não usados
+//     // "noImplicitReturns": true,         // Aviso se nem todas funções retornam algo
+//     // "noFallthroughCasesInSwitch": true,// Aviso se caso em switch não tiver break
+//     // "resolvePackageJsonExports": true, // Considera "exports" no package.json ao importar libs modernas
+
+//     /* 📤 Emissão (build) */
+//     // "sourceMap": true,                 // Gera arquivos .map para debug
+//     // "declaration": true,              // Gera arquivos .d.ts (útil para libs)
+//     // "removeComments": true,           // Remove comentários no JS final
+//     // "noEmitOnError": true,            // Não gera arquivos se houver erro
+//     // "emitDecoratorMetadata": true,    // Necessário para alguns frameworks como TypeORM (se usar decorators)
+//     // "experimentalDecorators": true,   // Habilita uso de decorators
+
+//     /* 🔒 Isolamento */
+//     // "isolatedModules": true,          // Garante que cada arquivo pode ser compilado isoladamente
+//     // "verbatimModuleSyntax": true,     // Não transforma imports/exports
+
+//     /* 👇 Só para projetos grandes / libs */
+//     // "incremental": true,              // Compilação incremental
+//     // "composite": true,                // Necessário para project references (monorepo)
+//     // "tsBuildInfoFile": "./.tsbuildinfo" // Onde salvar dados do incremental
+//   },
+//   "include": ["src/**/*.ts"],             // Inclui arquivos da pasta src
+//   "exclude": ["node_modules", "dist"]     // Exclui pastas do build e dependências
+// }

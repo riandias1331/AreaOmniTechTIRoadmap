@@ -1,2 +1,0 @@
-# Projeto: App de Notas
-

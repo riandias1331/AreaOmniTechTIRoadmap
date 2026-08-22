@@ -1,8 +1,0 @@
-
-install dependencis
-exe: npm install express prisma @prisma/client dotenv
-
-
-npx prisma init
-npx prisma generate
-npx prisma db push

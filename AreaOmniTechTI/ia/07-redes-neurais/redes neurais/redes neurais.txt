@@ -1,6 +1,0 @@
-tensores
-camadas lineares
-forway pass
-back propagaition
-funçoes de perdas
-otimizadores

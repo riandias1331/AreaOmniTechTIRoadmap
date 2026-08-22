@@ -1,5 +1,0 @@
-Pastas:
-
-
-Sistemas operacionais()
-REdes()

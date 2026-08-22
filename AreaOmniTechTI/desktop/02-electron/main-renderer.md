@@ -1,2 +1,0 @@
-# Processos Main e Renderer
-

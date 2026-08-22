@@ -1,2 +1,0 @@
-# Supremacia Quântica
-

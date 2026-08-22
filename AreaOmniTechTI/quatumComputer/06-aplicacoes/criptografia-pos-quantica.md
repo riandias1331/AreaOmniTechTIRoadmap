@@ -1,2 +1,0 @@
-# Criptografia Pós-Quântica
-

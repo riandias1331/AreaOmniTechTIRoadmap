@@ -1,0 +1,96 @@
+git_workflow:
+  description: |
+    Um plano para gerenciar código com Git, incluindo criação de repositórios, commits, branches e como restaurar e deletar arquivos ou repositórios.
+  steps:
+    - name: "Inicialização do repositório"
+      commands:
+        - "git init" # Cria um novo repositório Git local
+        - "git clone <url_do_repositorio>" # Clona um repositório remoto para a máquina local
+      description: "Inicia um repositório Git ou clona um repositório remoto para o diretório local."
+
+    - name: "Configuração inicial"
+      commands:
+        - "git config --global user.name 'Seu Nome'" # Configura o nome do usuário
+        - "git config --global user.email 'seuemail@example.com'" # Configura o e-mail do usuário
+      description: "Configura as informações do usuário, como nome e e-mail."
+
+    - name: "Adicionar arquivos ao repositório"
+      commands:
+        - "git add <arquivo>" # Adiciona um arquivo específico ao staging area
+        - "git add ." # Adiciona todos os arquivos modificados ao staging area
+      description: "Prepara os arquivos para serem comitados."
+
+    - name: "Commit de mudanças"
+      commands:
+        - "git commit -m 'mensagem de commit'" # Realiza o commit com uma mensagem descritiva
+      description: "Salva as mudanças no histórico do Git com uma mensagem explicativa."
+
+    - name: "Verificar o status do repositório"
+      commands:
+        - "git status" # Exibe o status atual do repositório (arquivos modificados, não rastreados, etc.)
+      description: "Verifica o estado atual dos arquivos no repositório."
+
+    - name: "Histórico de commits"
+      commands:
+        - "git log" # Exibe o histórico de commits
+        - "git log --oneline" # Exibe um histórico resumido de commits
+      description: "Visualiza o histórico de commits feitos no repositório."
+
+    - name: "Restaurar arquivos"
+      commands:
+        - "git checkout -- <arquivo>" # Restaura um arquivo para o último commit
+        - "git reset --hard" # Restaura o repositório inteiro para o último commit
+      description: "Restaura arquivos ou o repositório para o estado do último commit."
+
+    - name: "Criar e trabalhar com branches"
+      commands:
+        - "git branch <nome_da_branch>" # Cria uma nova branch
+        - "git checkout <nome_da_branch>" # Muda para uma branch existente
+        - "git checkout -b <nome_da_branch>" # Cria e já muda para a nova branch
+        - "git merge <nome_da_branch>" # Faz merge de uma branch na branch atual
+        - "git branch -d <nome_da_branch>" # Deleta uma branch local
+      description: "Gerencia branches para trabalhar em funcionalidades de forma isolada."
+
+    - name: "Deletar arquivos ou diretórios"
+      commands:
+        - "git rm <arquivo>" # Remove um arquivo do repositório e do diretório de trabalho
+        - "git rm -r <diretorio>" # Remove um diretório e seu conteúdo do repositório
+      description: "Remove arquivos ou diretórios do repositório Git."
+
+    - name: "Deletar um repositório"
+      commands:
+        - "rm -rf .git" # Deleta o repositório Git local (não afeta o repositório remoto)
+        - "git remote remove origin" # Remove o repositório remoto vinculado
+      description: "Deleta o repositório Git local ou desvincula o repositório remoto."
+
+    - name: "Push e Pull"
+      commands:
+        - "git push origin <nome_da_branch>" # Envia as mudanças para o repositório remoto
+        - "git pull origin <nome_da_branch>" # Puxa as mudanças do repositório remoto
+      description: "Sincroniza o repositório local com o remoto."
+
+    - name: "Trabalhando com tags"
+      commands:
+        - "git tag <nome_da_tag>" # Cria uma nova tag no commit atual
+        - "git push origin <nome_da_tag>" # Envia uma tag para o repositório remoto
+      description: "Cria e gerencia tags para marcos importantes no repositório."
+
+  best_practices:
+    - "Faça commits frequentes e com mensagens claras e descritivas."
+    - "Use branches para isolar funcionalidades ou correções."
+    - "Sempre faça pull antes de push para evitar conflitos."
+    - "Evite fazer commit de arquivos temporários ou de configuração local (use .gitignore)."
+    - "Revise o histórico de commits e faça merges de forma cuidadosa."
+    - "Se for trabalhar com equipe, use pull requests para revisão de código."
+
+  tools:
+    - "GitHub, GitLab ou Bitbucket para hospedagem de repositórios remotos."
+    - "Git Flow ou GitHub Flow como modelos de branching recomendados para equipes."
+
+  version_control_terminology:
+    - "Commit: Ação de registrar mudanças no repositório."
+    - "Branch: Ramo do repositório para desenvolvimento paralelo."
+    - "Merge: Ação de integrar mudanças de diferentes branches."
+    - "Push: Enviar as mudanças para o repositório remoto."
+    - "Pull: Obter as mudanças do repositório remoto para o local."
+    - "Tag: Marca importante no histórico do repositório, geralmente para lançamentos."

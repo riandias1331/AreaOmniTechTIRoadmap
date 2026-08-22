@@ -1,2 +1,0 @@
-# Projeto: Cena Low Poly
-

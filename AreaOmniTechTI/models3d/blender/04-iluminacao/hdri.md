@@ -1,2 +1,0 @@
-# HDRI e Iluminação Ambiental
-

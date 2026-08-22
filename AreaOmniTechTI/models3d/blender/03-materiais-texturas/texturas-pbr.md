@@ -1,2 +1,0 @@
-# Texturas PBR
-

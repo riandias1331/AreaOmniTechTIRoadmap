@@ -1,4 +1,0 @@
-yaml
-etapas
-jobs
-etc

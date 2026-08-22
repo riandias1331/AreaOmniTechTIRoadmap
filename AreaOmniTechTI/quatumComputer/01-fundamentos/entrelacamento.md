@@ -1,2 +1,0 @@
-# Entrelacamento Quântico
-

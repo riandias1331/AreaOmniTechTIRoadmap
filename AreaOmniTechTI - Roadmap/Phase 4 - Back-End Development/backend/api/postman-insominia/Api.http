@@ -1,0 +1,129 @@
+### ========================================
+### API - USERS & AUTH (localhost:3333)
+### ========================================
+
+@baseUrl = http://localhost:3333/api
+@contentType = application/json
+
+### ========================================
+### 🔑 AUTH - VERSÃO BÁSICA
+### ========================================
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "João Silva",
+  "email": "joao@email.com",
+  "password": "123456"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "joao@email.com",
+  "password": "123456"
+}
+
+### ========================================
+### 👤 USERS - CRUD BÁSICO (sem autenticação)
+### ========================================
+
+### Listar todos usuários
+GET {{baseUrl}}/users
+
+### Buscar usuário por ID
+GET {{baseUrl}}/users/1
+
+### Criar usuário
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+
+{
+  "name": "Maria Oliveira",
+  "email": "maria@email.com",
+  "password": "123456"
+}
+
+### Atualizar usuário (PUT)
+PUT {{baseUrl}}/users/1
+Content-Type: {{contentType}}
+
+{
+  "name": "João Silva Santos",
+  "email": "joao.santos@email.com"
+}
+
+### Deletar usuário específico
+DELETE {{baseUrl}}/users/1
+
+### Deletar TODOS usuários (cuidado!)
+DELETE {{baseUrl}}/users
+
+### ========================================
+### 🔐 VERSÃO COM JWT (Autenticada)
+### ========================================
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9... (cole o token aqui após login)
+
+### Login (para pegar o token)
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "joao@email.com",
+  "password": "123456"
+}
+
+### Register com JWT (se precisar)
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "Teste JWT",
+  "email": "teste@email.com",
+  "password": "123456"
+}
+
+### ========================================
+### 👤 USERS - CRUD COM JWT
+### ========================================
+
+### Listar usuários (protegido)
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+### Buscar por ID (protegido)
+GET {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+
+### Criar usuário (protegido)
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+Authorization: Bearer {{token}}
+
+{
+  "name": "Novo Usuário",
+  "email": "novo@email.com",
+  "password": "123456"
+}
+
+### Atualizar usuário (protegido)
+PUT {{baseUrl}}/users/1
+Content-Type: {{contentType}}
+Authorization: Bearer {{token}}
+
+{
+  "name": "Usuário Atualizado"
+}
+
+### Deletar usuário (protegido)
+DELETE {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+
+### Deletar todos (protegido)
+DELETE {{baseUrl}}/users
+Authorization: Bearer {{token}}

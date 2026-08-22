@@ -1,2 +1,0 @@
-# Variáveis e Funções
-

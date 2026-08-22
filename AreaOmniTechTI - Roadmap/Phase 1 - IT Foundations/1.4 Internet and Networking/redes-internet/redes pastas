@@ -1,0 +1,76 @@
+# Criar pasta principal
+mkdir "CyberSecurity"
+cd "CyberSecurity"
+
+# ----------------------------
+# 01 - Fundamentos
+# ----------------------------
+mkdir "01-fundamentos"
+New-Item "01-fundamentos/o-que-e-cybersecurity.md" -ItemType File
+New-Item "01-fundamentos/fundamentos.md" -ItemType File
+New-Item "01-fundamentos/pilares-seguranca.md" -ItemType File
+New-Item "01-fundamentos/exercicios.md" -ItemType File
+
+# ----------------------------
+# 02 - Ameaças
+# ----------------------------
+mkdir "02-ameacas"
+New-Item "02-ameacas/virus.md" -ItemType File
+New-Item "02-ameacas/worm.md" -ItemType File
+New-Item "02-ameacas/trojan.md" -ItemType File
+New-Item "02-ameacas/botnet.md" -ItemType File
+New-Item "02-ameacas/ransomware.md" -ItemType File
+New-Item "02-ameacas/backdoor.md" -ItemType File
+New-Item "02-ameacas/ataques-hackers.md" -ItemType File
+New-Item "02-ameacas/bomba-logica.md" -ItemType File
+
+# ----------------------------
+# 03 - Criptografia
+# ----------------------------
+mkdir "03-criptografia"
+New-Item "03-criptografia/criptografia-simetrica.md" -ItemType File
+New-Item "03-criptografia/criptografia-assimetrica.md" -ItemType File
+New-Item "03-criptografia/hashing.md" -ItemType File
+New-Item "03-criptografia/certificados.md" -ItemType File
+New-Item "03-criptografia/criptografia.md" -ItemType File
+
+# ----------------------------
+# 04 - Autenticação e Acesso
+# ----------------------------
+mkdir "04-autenticacao-e-acesso"
+New-Item "04-autenticacao-e-acesso/autenticacao.md" -ItemType File
+New-Item "04-autenticacao-e-acesso/oauth.md" -ItemType File
+New-Item "04-autenticacao-e-acesso/jwt.md" -ItemType File
+New-Item "04-autenticacao-e-acesso/mfa.md" -ItemType File
+
+# ----------------------------
+# 05 - Protocolos Seguros
+# ----------------------------
+mkdir "05-protocolos-seguros"
+New-Item "05-protocolos-seguros/https.md" -ItemType File
+New-Item "05-protocolos-seguros/tls-ssl.md" -ItemType File
+New-Item "05-protocolos-seguros/ssh.md" -ItemType File
+New-Item "05-protocolos-seguros/protocolos-seguros.md" -ItemType File
+
+# ----------------------------
+# 06 - DevSecOps
+# ----------------------------
+mkdir "06-devsecops"
+New-Item "06-devsecops/devsecops.md" -ItemType File
+New-Item "06-devsecops/testes-seguranca.md" -ItemType File
+New-Item "06-devsecops/pipeline-seguro.md" -ItemType File
+
+# ----------------------------
+# 07 - Ferramentas
+# ----------------------------
+mkdir "07-ferramentas"
+New-Item "07-ferramentas/wireshark.md" -ItemType File
+New-Item "07-ferramentas/nmap.md" -ItemType File
+New-Item "07-ferramentas/metasploit.md" -ItemType File
+New-Item "07-ferramentas/burp-suite.md" -ItemType File
+New-Item "07-ferramentas/ferramentas-gerais.md" -ItemType File
+
+# ----------------------------
+# README geral
+# ----------------------------
+New-Item "README.md" -ItemType File

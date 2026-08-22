@@ -1,0 +1,90 @@
+# CPU (Central Processing Unit) -> Unidade Central de Processamento
+
+# Introdução
+# A Unidade Central de Processamento (CPU) é o componente principal de um computador responsável por executar instruções de programas. 
+# Ela realiza operações aritméticas, lógicas, de controle e de entrada/saída (I/O) especificadas pelas instruções do programa.
+
+# Componentes Principais
+componentes:
+  - Unidade de Controle (CU): Responsável por buscar, decodificar e executar instruções.
+  - Unidade Lógica e Aritmética (ALU): Realiza operações matemáticas e lógicas.
+  - Registradores: Pequenas áreas de armazenamento rápido usadas para operações temporárias.
+  - Cache: Memória de alta velocidade que armazena dados frequentemente usados para acesso rápido.
+Características:
+-**CPU (Processador)**: Executa instruções
+  - Núcleo → várias CPUs dentro de um chip
+  - Clock → velocidade em Hz/GHz
+  - Cache → memória ultrarrápida (L1, L2, L3)
+  - Registradores → memória mais rápida e cara
+  - Thread → unidade mínima de execução
+
+# Funcionamento
+# O funcionamento da CPU pode ser dividido em ciclos de busca, decodificação e execução:
+ciclos:
+  - Busca: A CPU busca a próxima instrução da memória.
+  - Decodificação: A instrução é decodificada para determinar quais ações são necessárias.
+  - Execução: A CPU executa a instrução, realizando operações aritméticas, lógicas ou de controle.
+
+
+# Arquiteturas
+# Existem diferentes arquiteturas de CPU, sendo as mais comuns:
+arquiteturas:
+  - CISC (Complex Instruction Set Computing): 
+      descrição: >
+        Utiliza um conjunto de instruções complexo, extenso, complexo e variado, permitindo que cada instrução execute múltiplas operações. 
+        Isso facilita a programação em linguagens de alto nível e reduz a quantidade de instruções necessárias para realizar tarefas.
+      vantagens:
+        - Facilidade na programação.
+        - Menor necessidade de otimização por parte do compilador.
+      desvantagens:
+        - Maior consumo de energia.
+        - Maior complexidade no design do processador.
+      uso_comum: >
+        Predomina em computadores pessoais, desktops e servidores. 
+        A arquitetura x86/x86-64, utilizada por processadores da Intel e AMD, é o principal exemplo de CISC.
+  
+  - RISC (Reduced Instruction Set Computing): 
+      descrição: >
+        Utiliza um conjunto de instruções  simplificado, otimizado, reduzido e padronizado, com foco em instruções simples que executam uma única operação por ciclo. 
+        Isso permite maior eficiência e velocidade de execução.
+      vantagens:
+        - Maior eficiência energética.
+        - Design mais simples e escalável.
+      desvantagens:
+        - Requer mais instruções para tarefas complexas.
+        - Maior dependência de compiladores para otimização.
+      uso_comum: >
+        Muito utilizada em dispositivos móveis, embarcados e sistemas de baixo consumo energético. 
+        A arquitetura ARM, baseada em RISC, é amplamente empregada em smartphones, tablets, wearables e dispositivos IoT.
+
+# Observação:
+# A arquitetura RISC (especialmente ARM) é a mais utilizada globalmente em número de dispositivos, 
+# enquanto a arquitetura CISC (especialmente x86/x86-64) domina o mercado de PCs e servidores.
+
+# Desempenho
+# O desempenho da CPU é medido por vários fatores, incluindo:
+desempenho:
+  - Frequência de Clock: Medida em GHz, indica a velocidade de operação da CPU.
+  - Número de Núcleos: CPUs modernas possuem múltiplos núcleos para executar várias tarefas simultaneamente.
+  - Tamanho do Cache: Memória cache maior pode melhorar o desempenho ao reduzir o tempo de acesso a dados frequentemente usados.
+
+# Conclusão
+# A CPU é um componente essencial em qualquer sistema de computação, desempenhando um papel crucial na execução de programas e no desempenho geral do sistema.
+
+
+
+# 
+
+component: CPU
+name: Central Processing Unit
+description: >
+  A CPU is the brain of the computer. It performs calculations, runs programs,
+  and processes data. It follows instructions from software and coordinates the rest of the hardware.
+main_parts:
+  - ALU: Performs arithmetic and logic operations.
+  - Control Unit: Directs operations and fetches instructions.
+  - Registers: Small fast memory used to store temporary data.
+characteristics:
+  - clock_speed: "Measured in GHz (e.g., 3.6GHz)"
+  - cores: "Multiple cores allow multitasking (dual-core, quad-core, etc.)"
+  - threads: "Logical processors used in parallel computing"

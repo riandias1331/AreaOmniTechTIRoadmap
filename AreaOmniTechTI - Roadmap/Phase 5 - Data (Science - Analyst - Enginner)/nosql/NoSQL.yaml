@@ -1,0 +1,69 @@
+nosql:
+  introducao:
+    descricao: "NoSQL é um conjunto de tecnologias de banco de dados que não seguem o modelo relacional."
+    tipos:
+      - "Documentos (MongoDB, CouchDB)"
+      - "Chave-Valor (Redis, DynamoDB)"
+      - "Colunar (Cassandra, HBase)"
+      - "Grafos (Neo4j, ArangoDB)"
+
+  tipos_de_dados:
+    documentos:
+      descricao: "Os bancos baseados em documentos armazenam dados em formato JSON ou BSON."
+      exemplo: |
+        {
+          "id": 1,
+          "nome": "Rian",
+          "idade": 20,
+          "email": "rian@example.com"
+        }
+    chave_valor:
+      descricao: "Armazena dados como pares de chave e valor."
+      exemplo: |
+        "usuario:1" -> { "nome": "Rian", "idade": 20 }
+    colunar:
+      descricao: "Armazena dados em colunas em vez de linhas."
+      exemplo: "Armazena valores agrupados por colunas, ideal para Big Data."
+    grafos:
+      descricao: "Armazena dados na forma de nós e arestas, ideal para relacionamentos complexos."
+      exemplo: |
+        (Rian)-[AMIGO_DE]->(Carlos)
+
+  crud:
+    create:
+      descricao: "Inserir um novo documento em um banco de dados NoSQL."
+      exemplo: |
+        db.usuarios.insertOne({ "nome": "Rian", "idade": 20 })
+    read:
+      descricao: "Buscar documentos no banco de dados."
+      exemplo: |
+        db.usuarios.find({ "idade": { "$gt": 18 } })
+    update:
+      descricao: "Modificar documentos existentes."
+      exemplo: |
+        db.usuarios.updateOne({ "nome": "Rian" }, { "$set": { "idade": 21 } })
+    delete:
+      descricao: "Remover documentos do banco de dados."
+      exemplo: |
+        db.usuarios.deleteOne({ "idade": { "$lt": 18 } })
+
+  criar_colecao:
+    descricao: "Criar uma coleção é equivalente a criar uma tabela em bancos relacionais."
+    sintaxe_basica: |
+      db.createCollection("usuarios")
+    exemplo: |
+      db.usuarios.insertMany([
+        { "nome": "Rian", "idade": 20 },
+        { "nome": "Carlos", "idade": 25 }
+      ])
+
+  relacionamentos:
+    descricao: "Os bancos de dados NoSQL podem lidar com relacionamentos de maneira diferente dependendo do tipo."
+    tipos:
+      - "Embutido (Documentos aninhados no MongoDB)"
+      - "Referenciado (Chaves externas em MongoDB e Neo4j)"
+    exemplo: |
+      db.usuarios.insertOne({
+        "nome": "Rian",
+        "contato": { "email": "rian@example.com", "telefone": "123456789" }
+      })

@@ -1,2 +1,0 @@
-# Clássica vs Quântica
-

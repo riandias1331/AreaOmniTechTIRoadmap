@@ -1,0 +1,3 @@
+## Regions aws
+
+## Zones aws

@@ -1,2 +1,0 @@
-# Modos (Object, Edit, Sculpt)
-

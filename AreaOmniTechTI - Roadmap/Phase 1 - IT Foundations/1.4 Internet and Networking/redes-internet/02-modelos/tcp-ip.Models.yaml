@@ -1,0 +1,60 @@
+# 🌐 Entendendo o TCP/IP e as Camadas de Rede
+
+## 📘 O que é TCP/IP?
+
+**TCP/IP** (Transmission Control Protocol / Internet Protocol) é um **conjunto de protocolos** que permite a **comunicação entre dispositivos em uma rede**, como a internet.
+
+> 💡 Ele **não é uma única camada**, mas sim **um modelo de camadas** que define **como os dados são transmitidos** de um computador para outro.
+
+O nome vem de dois dos protocolos mais importantes:
+- **TCP (Transmission Control Protocol)** → garante que os dados cheguem corretamente, na ordem certa.  
+- **IP (Internet Protocol)** → cuida do endereço e do roteamento dos pacotes de dados pela rede.
+
+---
+
+## 🧩 Modelo TCP/IP — Suas 4 Camadas
+
+O modelo **TCP/IP** é composto por **4 camadas**, cada uma com sua função específica:
+
+| Camada | Função Principal | Exemplos de Protocolos |
+|--------|------------------|------------------------|
+| **1. Aplicação** | Interação com o usuário e aplicativos de rede. | HTTP, HTTPS, FTP, DNS, SMTP |
+| **2. Transporte** | Garante a entrega correta e ordenada dos dados. | TCP, UDP |
+| **3. Internet** | Define endereçamento e roteamento dos pacotes. | IP, ICMP, ARP |
+| **4. Acesso à Rede (ou Link)** | Define como os dados são fisicamente enviados. | Ethernet, Wi-Fi, PPP |
+
+---
+
+## 🧠 Relação entre TCP/IP e o Modelo OSI
+
+O **modelo OSI** (Open Systems Interconnection) é mais detalhado, com **7 camadas**.  
+O TCP/IP é uma **simplificação prática** dele.
+
+| OSI | TCP/IP | Descrição |
+|-----|---------|-----------|
+| 7. Aplicação | 1. Aplicação | Comunicação com o usuário e aplicativos |
+| 6. Apresentação | 1. Aplicação | Formatação e codificação dos dados |
+| 5. Sessão | 1. Aplicação | Controle de sessões entre dispositivos |
+| 4. Transporte | 2. Transporte | Controle de fluxo e confiabilidade |
+| 3. Rede | 3. Internet | Roteamento e endereçamento IP |
+| 2. Enlace | 4. Acesso à Rede | Controle de acesso e transmissão local |
+| 1. Física | 4. Acesso à Rede | Transmissão elétrica, óptica ou sem fio |
+
+---
+
+## 🚀 Ordem de Aprendizado Recomendada
+
+Para aprender redes de forma eficiente, siga esta sequência:
+
+1. **Camada Física** → Como bits são transmitidos (cabos, Wi-Fi, sinais).  
+2. **Camada de Enlace** → Como dispositivos locais se comunicam (MAC, switches).  
+3. **Camada de Rede** → Endereçamento e roteamento (IP, ICMP, ARP).  
+4. **Camada de Transporte** → Entrega e controle de dados (TCP, UDP).  
+5. **Camada de Aplicação** → Protocolos usados por apps (HTTP, DNS, SMTP).
+
+> 🎯 Dica: comece entendendo **como um pacote sai do seu PC e chega a outro computador** pela internet. Isso conecta todas as camadas na prática.
+
+---
+
+## 🔁 Resumo Visual
+

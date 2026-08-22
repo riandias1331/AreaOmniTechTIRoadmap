@@ -1,2 +1,0 @@
-// npm install bcrypt cors dotenv express jsonwebtoken mongoose nodemon
-// npm install --save-dev @types/bcrypt @types/cors @types/express @types/jsonwebtoken @types/mongoose @types/node ts-node typescript

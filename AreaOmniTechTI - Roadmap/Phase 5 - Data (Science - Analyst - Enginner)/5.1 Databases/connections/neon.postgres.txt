@@ -1,0 +1,11 @@
+import pkg from 'pg';
+const { Pool } = pkg;
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL, // Neon te dá a URL do DB
+});
+
+await pool.connect();
+console.log('Conectado ao Neon!');
+
+export default pool;

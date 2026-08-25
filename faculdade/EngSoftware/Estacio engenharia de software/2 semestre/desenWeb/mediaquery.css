@@ -1,0 +1,12 @@
+
+h1{
+    color: red;
+}
+
+
+@media (max-width: 450px){  /* iphone xr */
+    h1{
+        color: green;
+    }
+}
+

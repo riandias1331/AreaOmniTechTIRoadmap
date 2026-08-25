@@ -1,0 +1,49 @@
+Redes de Computadores
+1. O que é a Internet?
+Internet: Rede global que interconecta milhões de dispositivos e redes locais. É uma infraestrutura que permite a troca de informações entre computadores e outros dispositivos ao redor do mundo.
+Baseada em uma série de protocolos e tecnologias que facilitam a comunicação de dados.
+
+2. Arquitetura Cliente-Servidor
+Cliente: Dispositivo ou software que solicita serviços ou recursos, como navegação na web, e-mails ou downloads.
+Servidor: Computador ou software que processa e responde às solicitações dos clientes, oferecendo recursos como páginas web, arquivos ou dados.
+
+3. Tipos de Rede
+Rede de Acesso
+Rede de Acesso: Conecta dispositivos individuais à internet, sendo a camada mais próxima do usuário final.
+Exemplos: Redes LAN, DSL, fibra ótica e redes móveis (4G, 5G).
+LAN (Local Area Network)
+LAN (Rede Local): Rede de área limitada, como uma casa ou escritório, que permite a comunicação de dispositivos próximos entre si.
+Oferece altas taxas de transferência de dados em curtas distâncias.
+DSL (Digital Subscriber Line)
+DSL: Tecnologia de comunicação que usa linhas telefônicas para fornecer acesso à internet de alta velocidade.
+Divide a linha telefônica em canais de voz e dados para possibilitar uso simultâneo de telefone e internet.
+Núcleo da Rede
+Núcleo da Rede: "Centro" da internet onde grandes volumes de dados são roteados entre diferentes redes e provedores de serviços.
+Constituído por roteadores de alta capacidade e interconexões rápidas para direcionar dados entre ISPs e redes de longa distância.
+
+4. ISPs e POPs
+ISP (Internet Service Provider)
+ISP (Provedor de Serviços de Internet): Empresa que fornece acesso à internet aos usuários. ISPs interligam redes de acesso ao núcleo da rede, permitindo que dados sejam enviados e recebidos pela internet.
+POP (Point of Presence)
+POP (Ponto de Presença): Local físico onde os ISPs conectam suas redes para acesso à internet. Funciona como ponto de interconexão entre as redes locais e o núcleo da internet.
+
+5. Arquitetura em Camadas
+Arquitetura em Camadas: Estrutura que divide a comunicação de rede em várias camadas, facilitando o desenvolvimento e gerenciamento de redes. Cada camada realiza uma função específica e se comunica com as camadas adjacentes.
+Principais Camadas:
+Camada de Aplicação: Fornece serviços de rede para aplicativos (ex: HTTP, SMTP).
+Camada de Transporte: Garante a transmissão confiável de dados entre sistemas (ex: TCP, UDP).
+Camada de Rede: Define a melhor rota para os dados (ex: IP).
+Camada de Enlace: Trata a transferência de dados entre dispositivos na mesma rede (ex: Ethernet).
+Camada Física: Envolve o hardware e a transmissão real de dados através de cabos, ondas de rádio, etc.
+
+6. Protocolos de Rede
+Protocolo: Conjunto de regras e padrões que define como os dados são transmitidos entre dispositivos na rede.
+Principais Protocolos:
+HTTP (Hypertext Transfer Protocol): Protocolo de comunicação para a web, que permite a transferência de páginas e dados entre cliente e servidor.
+FTP (File Transfer Protocol): Protocolo para transferência de arquivos entre sistemas.
+SMTP (Simple Mail Transfer Protocol): Protocolo para envio de e-mails.
+TCP/IP (Transmission Control Protocol/Internet Protocol): Conjunto de protocolos que estrutura a comunicação na internet, sendo o "coração" das redes IP.
+TCP: Garante a entrega confiável de pacotes.
+IP: Define o endereço e a rota dos pacotes na rede.
+DNS (Domain Name System): Sistema que traduz nomes de domínio (ex: www.exemplo.com) para endereços IP.
+

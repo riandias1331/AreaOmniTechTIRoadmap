@@ -1,0 +1,248 @@
+sistema informaçao
+1960 = sistemas info divididos:
+hojke em dia: amazon googlemicrosoft= tecnologia, pessoas
+
+mainframe
+revoloçao do Pc
+
+servidor cliente
+www
+5 forças de poter
+
+sitema de apoio executivo(ess)
+…(dss)
+…(mis)
+sistema processamento de transiçoes(tps)
+
+gestao de temp, topo,intaermediaria, gestao operacional
+
+nível hierarquico sistema info: tps, mis, dss e ess
+
+
+infraestrutura
+tipos infraestrutura: tradicional, nuvem..
+
+rede latência
+
+erp
+crm
+scm
+kms
+bi
+
+segurança infraestrutura s.i
+principais tipos infraestrutura
+melhor forma de um pc se conectar a outro dispositivo ou rede?
+
+
+Sistema de Informação (Resumo Completo)
+
+1. Evolução dos Sistemas de Informação
+Anos 1960:
+Sistemas de Informação divididos em setores isolados, com foco em automação de processos internos das empresas.
+
+
+Fortemente dependentes de mainframes — computadores de grande porte, centralizados.
+
+
+Revolução do PC:
+Democratização do acesso à tecnologia.
+
+
+Surgimento da computação pessoal (PC).
+
+
+Redução dos custos e aumento da capacidade de processamento.
+
+
+Atualmente:
+Empresas como Amazon, Google, Microsoft dominam com grandes ecossistemas de tecnologia.
+
+
+Foco na integração de tecnologia e pessoas como diferencial competitivo.
+
+
+
+2. Arquiteturas e Paradigmas Tecnológicos
+Arquitetura Cliente-Servidor:
+ Modelo onde o cliente solicita serviços e o servidor processa e responde.
+
+
+WWW (World Wide Web):
+ Rede de alcance global para distribuição de informações, base para o surgimento da internet moderna.
+
+
+
+3. As 5 Forças de Porter
+Modelo estratégico para análise da competitividade:
+Ameaça de novos entrantes
+
+
+Poder de barganha dos fornecedores
+
+
+Poder de barganha dos clientes
+
+
+Ameaça de produtos ou serviços substitutos
+
+
+Rivalidade entre concorrentes existentes
+
+
+
+4. Tipos de Sistemas de Informação Organizacionais
+Sistemas de Processamento de Transações (TPS)
+
+
+Nível operacional
+
+
+Automatiza processos rotineiros e transacionais
+
+
+Exemplo: Sistema de folha de pagamento.
+
+
+Sistemas de Informação Gerencial (MIS)
+
+
+Nível tático/intermediário
+
+
+Fornece relatórios e informações para o suporte à tomada de decisões de gestão.
+
+
+Exemplo: Relatórios de vendas mensais.
+
+
+Sistemas de Apoio à Decisão (DSS)
+
+
+Nível tático
+
+
+Suporte à decisão complexa e não rotineira.
+
+
+Utiliza modelos analíticos e base de dados.
+
+
+Exemplo: Análise de risco para investimentos.
+
+
+Sistema de Apoio Executivo (ESS)
+
+
+Nível estratégico/topo
+
+
+Fornece informações resumidas e relevantes para a alta direção.
+
+
+Exemplo: Painel de indicadores estratégicos (dashboard).
+
+
+
+5. Níveis Hierárquicos e Sistemas de Informação
+Nível Organizacional
+Sistema
+Estratégico
+ESS
+Tático
+DSS, MIS
+Operacional
+TPS
+
+
+6. Infraestrutura de Sistemas de Informação
+Tipos:
+Infraestrutura Tradicional:
+
+
+Servidores locais, data centers próprios, manutenção interna.
+
+
+Infraestrutura em Nuvem:
+
+
+Serviços terceirizados via internet.
+
+
+Exemplos: AWS, Azure, Google Cloud.
+
+
+Benefícios: escalabilidade, redução de custos, flexibilidade.
+
+
+
+7. Conceitos Importantes em Infraestrutura
+Rede: Sistema que conecta diferentes dispositivos para compartilhar informações e recursos.
+
+
+Latência:
+
+
+Tempo de atraso na transmissão de dados entre dois pontos de uma rede.
+
+
+Quanto menor, melhor a performance.
+
+
+
+8. Principais Sistemas Integrados
+ERP (Enterprise Resource Planning):
+ Integra todos os processos e departamentos da empresa em um único sistema.
+
+
+CRM (Customer Relationship Management):
+ Gestão do relacionamento com o cliente, focado em vendas e marketing.
+
+
+SCM (Supply Chain Management):
+ Gestão da cadeia de suprimentos — desde fornecedores até clientes.
+
+
+KMS (Knowledge Management System):
+ Sistemas para gerir o conhecimento organizacional e estimular a inovação.
+
+
+BI (Business Intelligence):
+ Processos e ferramentas para análise de dados e suporte à decisão.
+
+
+
+9. Segurança na Infraestrutura de Sistemas de Informação
+Importância:
+ Garantir confidencialidade, integridade e disponibilidade dos dados.
+
+
+Principais práticas:
+
+
+Controle de acesso
+
+
+Criptografia
+
+
+Monitoramento contínuo
+
+
+Políticas de segurança
+
+
+
+10. Melhores Formas de Conexão entre Dispositivos
+Utilizar protocolos de rede padronizados (TCP/IP).
+
+
+Conexões via Wi-Fi ou Ethernet para redes locais.
+
+
+Para comunicação remota: VPN, conexões seguras (SSL/TLS).
+
+
+Resposta direta:
+ ✅ A melhor forma de um PC se conectar a outro dispositivo ou rede é por meio de uma rede local (LAN) ou internet, utilizando protocolos como TCP/IP, com segurança reforçada (ex.: VPN).
+

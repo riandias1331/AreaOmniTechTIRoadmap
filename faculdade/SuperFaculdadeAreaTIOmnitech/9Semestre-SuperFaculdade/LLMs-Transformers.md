@@ -1,0 +1,1 @@
+Llama 3, GPT, Fine-tuning, RAG → Projeto: Assistente pessoal

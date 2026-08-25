@@ -1,0 +1,26 @@
+database:
+  NOMETABELA: "representa o nome da tabela que será criada"
+  COLUNA1_e_COLUNAN: "representa a(s) coluna(s) da tabela"
+  TIPODEDADOS: "indica tipo de dados ou domínio da coluna"
+  RESTRICAO: "aponta alguma propriedade associada à coluna em questão. Por exemplo, podemos definir se a coluna é obrigatória ou opcional"
+  PRIMARY_KEY: "indica a coluna, ou conjunto de colunas, representativa da chave primária"
+  not_null: "indica que o valor da coluna não pode ser nulo"
+  FOREIGN_KEY: "sinaliza a coluna, ou conjunto de colunas, com restrição de chave estrangeira"
+  CONSTRAINT_RESTRICAO: "indica alguma restrição que poderá ser declarada"
+  tipos_de_dados:
+    bigint: "valores inteiros compreendidos entre -9.223.372.036.854.775.808 e 9.223.372.036.854.775.807"
+    char:
+      comprimento: "útil para sequências de caracteres de tamanho fixo. O parâmetro comprimento determina o valor da sequência. Esse tipo de dado preenche a coluna com espaços em branco até completar o total de caracteres definidos, caso a totalidade do tamanho do campo não esteja preenchida"
+    date: "data de calendário no formato AAAA-MM-DD"
+    decimal: "determina a precisão do valor de casas decimais"
+    double: "precisão do valor de até 15 casas decimais"
+    int: "valores inteiros compreendidos entre -2.147.483.648 e 2.147.483.647"
+    integer: "valores inteiros compreendidos entre -2.147.483.648 e 2.147.483.647"
+    money: "valores monetários compreendidos entre –92.233.720.368.547.758.08 e 92.233.720.368.547.758.07"
+    numeric: "precisão do valor de casas decimais"
+    real: "precisão do valor de até seis casas decimais"
+    serial: "gera valor único inteiro sequencial para um novo registro entre 1 e 2.147.483.647"
+    smallint: "representa valores compreendidos entre 32.768 e 32.767"
+    time: "representa horário no intervalo de tempo entre 00:00:00 e 24:00:00"
+    varchar:
+      comprimento: "útil para sequência de dados de caracteres com comprimento variável. Não armazena espaços em branco não utilizados para compor string (em branco) em seu lado direito"

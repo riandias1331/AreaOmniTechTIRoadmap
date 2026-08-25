@@ -1,0 +1,150 @@
+1. Matérias por semestre — Ciência da Computação e Engenharia de Software | Harvard 2025
+Harvard tem o curso de Computer Science dentro da School of Engineering and Applied Sciences. Não há uma grade "fechada" como nas universidades brasileiras — o aluno tem liberdade, mas há matérias recomendadas por área. Abaixo está uma estrutura baseada nos currículos típicos:
+
+🧠 Ciência da Computação — Harvard (estrutura estimada)
+Ano 1
+CS50 – Introduction to Computer Science
+
+Math 1a – Calculus
+
+Expos 20 – Academic Writing
+
+CS20 – Discrete Mathematics for CS
+
+General Education (ciência, sociedade, artes)
+
+Ano 2
+CS51 – Abstraction and Design in Computation
+
+CS61 – Systems Programming and Machine Organization
+
+Math 21b – Linear Algebra
+
+Stat 110 – Introduction to Probability
+
+CS121 – Algorithms
+
+Ano 3
+CS124 – Data Structures and Algorithms
+
+CS141 – Operating Systems
+
+CS161 – Operating Systems (avançado)
+
+CS181 – Machine Learning
+
+Electives (ex: blockchain, graphics, quantum computing)
+
+Ano 4
+CS179 – Design of Useful and Usable Interactive Systems
+
+CS182 – Artificial Intelligence
+
+CS207 – Systems Development
+
+Senior Thesis ou projeto
+
+Electives (como CS287 Quantum Computing ou CS265 Big Data)
+
+💻 Engenharia de Software — Harvard (sem curso direto)
+Harvard não tem Engenharia de Software como curso separado, mas você pode moldar o CS com foco em:
+
+CS51, CS61, CS124, CS207 (desenvolvimento de sistemas)
+
+CS179 (UX Design) e STAT110 + CS181 (dados e ML)
+
+2. Minha faculdade ideal para devs modernos (com Q.I no talo)
+🎓 Nome do curso: Engenharia Computacional Moderna (Bacharelado)
+Objetivo: formar devs multidisciplinares prontos para resolver problemas reais com base sólida em software, dados, IA, sistemas e inovação emergente.
+
+✅ Estrutura (8 semestres + TCC)
+📚 1º SEMESTRE – Fundamentos
+Pensamento Computacional e Algoritmos
+
+Introdução à Programação (Python e Lógica)
+
+Matemática Discreta
+
+Cálculo I
+
+Comunicação e Escrita Técnica
+
+🧠 2º SEMESTRE – Raízes da Computação
+Estrutura de Dados
+
+Arquitetura de Computadores
+
+Cálculo II
+
+Álgebra Linear
+
+Introdução a Git, Linux e Shell
+
+⚙️ 3º SEMESTRE – Sistemas e Web
+Programação Orientada a Objetos (JavaScript + TypeScript)
+
+Fundamentos da Web (HTML, CSS, JS)
+
+Banco de Dados SQL e NoSQL
+
+Redes de Computadores
+
+Sistemas Operacionais (Unix/Linux)
+
+🌐 4º SEMESTRE – Full Stack & Infra
+Backend com Node.js, Express e APIs REST/GraphQL
+
+Frontend com React ou Next.js
+
+Cloud Computing (GCP, AWS, Docker, CI/CD)
+
+Segurança da Informação (OAuth, JWT, HTTPS)
+
+Projeto Prático Web (MVP)
+
+📊 5º SEMESTRE – Dados e Inteligência
+Estatística e Probabilidade
+
+Python para Data Science
+
+Machine Learning (Scikit-learn, Pandas)
+
+Engenharia de Dados (ETL, Airflow, SQL avançado)
+
+Projeto Prático de Dados
+
+🧠 6º SEMESTRE – Avançados e Reais
+Engenharia de Software (Clean Code, SOLID, TDD, DDD)
+
+DevOps e Arquitetura de Microsserviços
+
+Computação Paralela e Concorrente
+
+Ciência de Dados Avançada
+
+Projeto com Big Data (Spark, Kafka, GCP)
+
+🕹️ 7º SEMESTRE – Futuro & Escolhas
+Trilha de especialização:
+
+IA Avançada (LLMs, NLP, RL, Deep Learning com TensorFlow/PyTorch)
+
+Desenvolvimento de Games (Unity, C#, 3D, física computacional)
+
+Blockchain e Web3 (Solidity, contratos, dApps)
+
+Quantum Computing (Qiskit e Teoria Quântica Computacional)
+
+Mobile (Flutter e React Native)
+
+Inovação, Startups e Empreendedorismo
+
+UX/UI Design para Produto
+
+🎓 8º SEMESTRE – TCC + Portfólio
+Projeto Final Integrado (Startup, App real ou Pesquisa científica)
+
+Mentoria de Carreira (LinkedIn, GitHub, Portfolio, Open Source)
+
+Ética em Tecnologia e Impacto Social
+

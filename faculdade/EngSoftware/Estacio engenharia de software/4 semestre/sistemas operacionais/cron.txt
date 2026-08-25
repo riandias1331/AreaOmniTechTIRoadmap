@@ -1,0 +1,19 @@
+
+Em uma empresa de tecnologia, o administrador de sistemas precisa automatizar a geração de relatórios diários de uso dos servidores. Para isso, ele decide usar o CRON, configurando um script que executa essa tarefa todos os dias às 3 da manhã. Qual comando o administrador deve inserir no CRON para realizar a tarefa descrita acima?
+
+0 3 * * * /caminho/para/o/script.sh
+
+Explicação:
+
+dividindo para exemplificar.
+
+minuto  |  hora  |  dia | mês  | semana  |       localização do arquivo
+
+0                 3          *        *          *                  /caminho/para/script.sh.
+
+
+
+
+comandos crontab
+
+

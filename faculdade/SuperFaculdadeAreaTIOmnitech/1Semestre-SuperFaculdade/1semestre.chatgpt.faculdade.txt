@@ -1,0 +1,118 @@
+1º Semestre — Fundamentos da Computação Moderna
+Objetivo: construir a base sólida para todo o resto: raciocínio lógico, programação, matemática e comunicação técnica.
+
+📅 Disciplinas do 1º Semestre
+Pensamento Computacional e Algoritmos
+
+Introdução à Programação com Python
+
+Matemática Discreta para Computação
+
+Cálculo I com Aplicações Computacionais
+
+Comunicação e Escrita Técnica
+
+🧠 Detalhamento das Aulas Semanais (Primeira Semana de Aula)
+🗓️ Semana 1 – Aula Inaugural
+📘 1. Pensamento Computacional e Algoritmos
+Tema: O que é pensamento computacional?
+
+Conteúdo:
+
+Conceito de decomposição, reconhecimento de padrões, abstração e algoritmos.
+
+Exemplos com tarefas do dia a dia: fazer café, arrumar a mochila, organizar estudos.
+
+Exercício:
+
+Escreva um algoritmo em linguagem natural para preparar um miojo.
+
+Reescreva esse algoritmo com blocos visuais (ex: pseudocódigo ou flowchart).
+
+Ferramentas: draw.io, scratch.mit.edu (atividade leve)
+
+🐍 2. Introdução à Programação com Python
+Tema: Variáveis, entrada e saída
+
+Conteúdo:
+
+input(), print(), int(), float(), str()
+
+Primeiros scripts: calculadora de idade, somador simples
+
+Exercício:
+
+python
+Copiar
+Editar
+nome = input("Digite seu nome: ")
+idade = int(input("Digite sua idade: "))
+print(f"Olá, {nome}! Em 10 anos você terá {idade + 10} anos.")
+Meta: Rodar o primeiro programa no VSCode
+
+🔢 3. Matemática Discreta
+Tema: Conjuntos, proposições e lógica booleana
+
+Conteúdo:
+
+Conjuntos: união, interseção, diferença
+
+Proposições: verdadeiras ou falsas
+
+Tabela verdade: AND, OR, NOT, XOR
+
+Exercício:
+
+Crie tabelas-verdade de proposições simples
+
+Resolva: “Se chover, então levo guarda-chuva” — é verdade se não chover?
+
+∫ 4. Cálculo I com Aplicações
+Tema: Funções e limites intuitivos
+
+Conteúdo:
+
+O que é uma função?
+
+Visualização gráfica com Desmos
+
+Introdução a limites com analogias (ex: carro se aproximando de um radar)
+
+Ferramenta: https://www.desmos.com/calculator
+
+Exercício:
+
+Investigue graficamente o comportamento de f(x) = (x² - 1)/(x - 1) quando x → 1
+
+✍️ 5. Comunicação e Escrita Técnica
+Tema: Escrevendo como um engenheiro
+
+Conteúdo:
+
+Como relatar problemas, hipóteses e soluções com clareza
+
+Estilo técnico: direto, objetivo e estruturado
+
+Exercício:
+
+Escreva um mini-relato técnico: como resolver um bug simples no Python
+
+Exemplo de escrita ruim vs. escrita boa
+
+📌 Missão da Semana
+"Instale seu ambiente de guerra"
+
+Instale: Python, VSCode, Git, terminal Bash
+
+Configure GitHub e crie o primeiro repositório
+
+Escreva o primeiro README.md com sua bio como dev iniciante
+
+🎯 Projeto do Semestre (entregue no final)
+Criar um diário de aprendizado no GitHub com:
+
+Scripts simples em Python (exercícios + desafios)
+
+Resumos de conceitos de lógica e algoritmos
+
+Relatórios técnicos semanais com progresso e reflexões

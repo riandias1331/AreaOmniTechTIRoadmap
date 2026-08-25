@@ -1,0 +1,1861 @@
+Tipos de dados
+
+o que e java jdk?
+
+o que e o eclipse?
+openjdk
+melhores ides java
+
+**Classes e objetos**
+
+dados
+
+exemplo classe em java:
+
+```
+public class Aluno {
+    private String nome; 
+    public void inserirNome(String nn) {
+        nome = nn;
+    }
+    public String recuperarNome() {
+        return nome;
+    }
+    public static void main(String args[]){
+        Aluno a = new Aluno(); 
+        a.inserirNome ("Pessoa");
+        System.out.println("saida: "+a.recuperarNome());
+```
+
+**Mais símbolos de declaração**
+
+{ Annotation, public, procted, private, abstratct, final, stact, strictfp}
+
+recursos de declaração
+
+```java
+
+```
+
+aluno ObjetoAluno = new Aluno()
+
+```java
+      import java.util.Random;
+      public class Aluno{    
+      //Atributos
+      private String nome;
+      private int idade;
+      private double codigo_identificador;
+      private Random aleatorio;
+      //Construtor
+      public Aluno(String nome, int idade){
+           aleatorio = new Random();
+           this.nome = nome;
+           this.idade = idade;
+```
+
+```java
+public class Aluno {
+    private String nome; 
+    public void inserirNome(String nn) {
+        nome = nn;
+    }
+    public String recuperarNome() {
+        return nome;
+    }
+    public static void main(String args[]){
+        Aluno a = new Aluno(); 
+        a.inserirNome ("Pessoa");
+        System.out.println("saida: "+a.recuperarNome());
+    }
+} 
+```
+
+recursos declaração
+
+```java
+@Deprecated @SuppressWarnings ("deprecation") public abstract strictfp class Aluno extends Pai implements Idealizacao, Sonho {
+    private String nome; 
+    public void inserirNome(String nn){
+        nome = nn;
+    }
+    public String recuperarNome(){
+       return nome;
+    }
+    ...//outros métodos ocultados por simplicidade    
+}
+```
+
+public = opcional, serve para…..
+
+objetos:
+
+classes:
+
+instanciação classes
+
+Aluno objetoAluno = new Aluno();
+
+constructor:
+
+```java
+  Aluno objetoAluno; 
+                  objetoAluno = new Aluno();
+```
+
+```java
+import java.util.Random;
+      public class Aluno{    
+      //Atributos
+      private String nome;
+      private int idade;
+      private double codigo_identificador;
+      private Random aleatorio;
+      //Construtor
+      public Aluno(String nome, int idade){
+           aleatorio = new Random();
+           this.nome = nome;
+           this.idade = idade;
+           this.codigo_identificador = aleatorio.nextDouble();
+      }
+      //Métodos
+      public void definirNome(String nome){
+           this.nome = nome;
+      }  
+      public void definirIdade( int idade){
+           this.idade = idade;
+      }
+    }
+```
+
+encapsulamento de código:
+
+private, public e protected:
+
+Exemplo código encapsulamento:
+
+```java
+import java.util.Random;
+    //Classe
+    public class Pessoa {    
+    //Atributos
+    private String nome;
+    private double codigo_identificador;
+    private Random aleatorio;   
+    //Métodos
+    public Pessoa (String nome){
+         aleatorio = new Random();
+         this.setNome(nome);
+         this.codigo_identificador = aleatorio.nextDouble();
+    }
+    private void setNome (String nome) {
+         this.nome = nome;
+    }  
+    public String getNome () {
+         return this.nome;
+    }
+    public double getCodigoIdentificador (){
+         return this.codigo_identificador;
+    }   
+    public static void main(String args[]){
+        Pessoa p1 = new Pessoa("Teste A");
+        System.out.println("Pessoa 1: "+p1.getNome());
+    }
+}
+```
+
+associação agregação e composição:
+
+```java
+class Escola {
+    //Atributos
+    private String nome, CNPJ;   
+    private Endereco endereco;
+    private Departamento departamentos [];
+    private Aluno discentes [];
+    private int nr_discentes , nr_departamentos;
+ 
+    //Métodos
+    public Escola ( String nome , String CNPJ) {
+        this.nome = nome;
+        this.CNPJ = CNPJ;
+        this.departamentos = new Departamento[10];
+        this.discentes = new Aluno[1000];
+        this.nr_departamentos = 0;
+        this.nr_discentes = 0;
+    }
+    public void criarDepartamento(String nomeDepartamento){
+        if(nr_departamentos <= 10)
+        {
+            departamentos[nr_departamentos] = new Departamento ( nomeDepartamento);                
+            nr_departamentos++;
+        } else {
+            System.out.println ( "Nao e possivel criar outro Departamento." );
+       }
+    public void matricularAluno ( Aluno novoAluno ) {
+       discentes [ nr_discentes ] = novoAluno;
+    }
+}
+```
+
+herança :
+
+hierarquia herança java
+
+hieranquia classes e herança
+
+usos de herança java
+
+instanciaçao objetos java
+
+polimorfismo:
+
+classes abstratas:
+
+subclasse
+
+agrupamento objetos
+
+agrupando objetos em classes
+
+coleçoese em java
+
+A hierarquia de classes estabelece uma hierarquia de tipos, na qual as classes derivadas representam subtipos de suas superclasses. Logo, um objeto instanciado de uma classe derivada é, por extensão, pertencente a um subtipo da superclasse.
+
+java c/cmais mais comparativos
+
+herança multipla: o que e e problemas
+
+inner class
+
+linguagens 00
+
+Quando uma classe estende outra que é pública, seus membros são herdados com o modificador que os precede. Assim, se a classe base possui uma classe interna declarada como protegida (protected), essa classe será visível para a classe derivada, mesmo que esta esteja em pacote distinto.
+
+herança, subtipos e substituiçao liskov:
+
+Declaração da Classe 
+
+tipos classepública Principal e classe Execucao:
+
+Declaração da Classe Estendida:
+
+hierarquia coleçao frameworks
+
+collections, map
+
+metodos , compoprtamentos
+
+| Método | Comportamento |
+| --- | --- |
+| add(Object e) | Insere um elemento na coleção. |
+| addAll(Collection c) | Adiciona os elementos de uma coleção em outra. |
+| clear() | Limpa ou remove os elementos de uma coleção. |
+| contains(Object c) | Verifica se um dado elemento está presente na coleção. |
+| containsAll(Collection c) | Verifica se todos os elementos de uma coleção estão presentes em outra. |
+| equals(Object e) | Verifica se dois objetos são iguais. |
+| hashCode() | Retorna o hash de uma coleção. |
+| isEmpty() | Retorna verdadeiro se a coleção estiver vazia. |
+| Iterator() | Retorna um iterador. |
+| remove(Object e) | Remove um determinado elemento da coleção. |
+| removeAll(Collection c) | Remove todos os elementos da coleção. |
+| retainAll(Collection c) | Remove todos os elementos de uma coleção exceto os que correspondem a “c”. |
+| size() | Retorna o número de elementos da coleção. |
+| toArray() | Retorna os elementos de uma coleção em um vetor. |
+| Objetct [ ] toArray (Object e) | Retorna um vetor que contém todos os elementos da coleção que o invoca. |
+|  |  |
+
+ interfaces Set, List, Queue e Deque:
+
+Estruturas de dados java
+
+**Tipos estáticos e dinâmicos // Um exemplo de linguagem que emprega tipagem dinâmica é a JavaScrip**
+
+metodos da classe object
+
+toString
+
+equals hashcode
+
+instanceof
+
+a**cesso protegido**
+
+polimorfismop e herança
+
+Classes e métodos abstratos
+
+metodods e classes
+
+interface java: Uma interface é um elemento que possibilita a conexão entre dois sistemas de natureza distintas que não se conectam diretamente.
+
+interface e herança
+
+1. Classes e métodos abstratos.
+2. Métodos e classes Final.
+3. Atribuições permitidas entre variáveis da superclasse e subclasse.
+4. Polimorfismo.
+5. Interfaces – conceito e uso.
+6. Aninhamento de interfaces e classes.
+7. Herança e interfaces aninhadas.
+8. Programação funcional e interface funcional.
+9. Emprego avançado de Interfaces.
+
+exceçao
+
+O tratamento de exceção é feito pela Máquina Virtual Java.
+
+tipos exceçoes
+
+implicitas  explicitas
+
+```java
+error
+excepition
+tratamentos de erros java
+```
+
+- notebook
+    - Identificar os tipos de exceções em Java.
+    - Identificar a classe Exception de Java.
+    - Analisar o mecanismo de tratamento de exceções da linguagem Java.
+    - tratando exceçoes
+    - mecanismo exceçoes
+
+Programação Paralela em Java: Threads
+
+Threads e paralelismo conceitos
+
+ threads compartilham o mesmo espaço de memória do processo principal, facilitando a comunicação entre elas.
+
+banco de dados e java - integração: postgres e mongodb
+
+java database connectivity (jdbc)
+
+4 tipos de drivers jdbc: odbc bridge, jdbc-native api, -net, pure java
+
+oop e o modelo relacional
+
+```java
+public class Aluno {
+   public String matricula;
+   public String nome;
+   public int ano;
+
+   public Aluno() { }
+
+   public Aluno(String matricula, String nome, int ano) {
+     this.matricula = matricula;
+     this.nome = nome;
+     this.ano = ano;
+   }
+```
+
+# Java Completo — Fundamentos, Sintaxe e POO
+
+## 🚀 Introdução
+
+Java é uma **linguagem de programação orientada a objetos**, **fortemente tipada** e **portátil** (roda em qualquer sistema com a JVM — Java Virtual Machine).
+
+Foi criada pela **Sun Microsystems (hoje Oracle)** e é amplamente usada em backend, Android, e sistemas corporativos.
+
+```bash
+# Para verificar se o Java está instalado
+java -version
+
+# Compilar um arquivo Java
+javac Main.java
+
+# Executar o arquivo compilado
+java Main
+
+```
+
+---
+
+## 🧩 Estrutura Básica de um Programa Java
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Olá, mundo!");
+    }
+}
+
+```
+
+### Explicação:
+
+- `public class Main` → define uma classe pública chamada *Main*
+- `public static void main(String[] args)` → ponto de entrada da aplicação
+- `System.out.println()` → imprime algo no console
+
+---
+
+## 🧱 Tipos de Dados
+
+Java é **estaticamente tipada**, ou seja, você precisa declarar o tipo da variável.
+
+### Tipos Primitivos
+
+| Tipo | Descrição | Exemplo |
+| --- | --- | --- |
+| `int` | Números inteiros | `int idade = 20;` |
+| `double` | Números decimais | `double peso = 72.5;` |
+| `boolean` | Verdadeiro ou falso | `boolean ativo = true;` |
+| `char` | Um único caractere | `char letra = 'A';` |
+| `String` | Texto (não é primitivo) | `String nome = "Rian";` |
+
+---
+
+## 🔁 Estruturas de Controle
+
+### Condicionais
+
+```java
+int idade = 18;
+
+if (idade >= 18) {
+    System.out.println("Maior de idade");
+} else {
+    System.out.println("Menor de idade");
+}
+
+```
+
+### Switch
+
+```java
+int dia = 3;
+switch (dia) {
+    case 1: System.out.println("Domingo"); break;
+    case 2: System.out.println("Segunda"); break;
+    default: System.out.println("Outro dia");
+}
+
+```
+
+---
+
+## 🔄 Estruturas de Repetição
+
+```java
+for (int i = 0; i < 5; i++) {
+    System.out.println("Contagem: " + i);
+}
+
+int j = 0;
+while (j < 3) {
+    System.out.println("Número: " + j);
+    j++;
+}
+
+```
+
+---
+
+## 📦 Arrays
+
+```java
+int[] numeros = {1, 2, 3, 4, 5};
+System.out.println(numeros[0]); // Saída: 1
+
+for (int n : numeros) {
+    System.out.println(n);
+}
+
+```
+
+---
+
+## 🧮 Métodos (Funções)
+
+```java
+public class Calculadora {
+    public static int somar(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int resultado = somar(10, 5);
+        System.out.println("Resultado: " + resultado);
+    }
+}
+
+```
+
+---
+
+## 🧱 Programação Orientada a Objetos (POO)
+
+### 🔹 Classe e Objeto
+
+```java
+public class Pessoa {
+    String nome;
+    int idade;
+
+    void apresentar() {
+        System.out.println("Olá, meu nome é " + nome);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Pessoa p = new Pessoa();
+        p.nome = "Rian";
+        p.idade = 20;
+        p.apresentar();
+    }
+}
+
+```
+
+---
+
+### 🔹 Construtores
+
+```java
+public class Carro {
+    String modelo;
+    int ano;
+
+    Carro(String modelo, int ano) {
+        this.modelo = modelo;
+        this.ano = ano;
+    }
+
+    void mostrarInfo() {
+        System.out.println(modelo + " - " + ano);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Carro c = new Carro("Civic", 2020);
+        c.mostrarInfo();
+    }
+}
+
+```
+
+---
+
+### 🔹 Encapsulamento
+
+```java
+public class Conta {
+    private double saldo;
+
+    public void depositar(double valor) {
+        saldo += valor;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+}
+
+```
+
+---
+
+### 🔹 Herança
+
+```java
+class Animal {
+    void emitirSom() {
+        System.out.println("Som genérico");
+    }
+}
+
+class Cachorro extends Animal {
+    void emitirSom() {
+        System.out.println("Au au!");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Cachorro c = new Cachorro();
+        c.emitirSom();
+    }
+}
+
+```
+
+---
+
+### 🔹 Polimorfismo
+
+```java
+Animal a = new Cachorro();
+a.emitirSom(); // Saída: Au au!
+
+```
+
+---
+
+### 🔹 Abstração
+
+```java
+abstract class Forma {
+    abstract void desenhar();
+}
+
+class Circulo extends Forma {
+    void desenhar() {
+        System.out.println("Desenhando um círculo");
+    }
+}
+
+```
+
+---
+
+## ⚙️ Exceções
+
+```java
+try {
+    int resultado = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Erro: divisão por zero!");
+} finally {
+    System.out.println("Fim da execução");
+}
+
+```
+
+---
+
+## 💾 Manipulação de Arquivos
+
+```java
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class Arquivo {
+    public static void main(String[] args) {
+        try {
+            FileWriter fw = new FileWriter("dados.txt");
+            fw.write("Aprendendo Java!");
+            fw.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+```
+
+---
+
+## 🧰 Pacotes e Imports
+
+```java
+package util;
+
+public class MathUtil {
+    public static int quadrado(int x) {
+        return x * x;
+    }
+}
+
+```
+
+```java
+import util.MathUtil;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(MathUtil.quadrado(5));
+    }
+}
+
+```
+
+---
+
+## 🌐 Introdução ao Java Backend
+
+O Java é amplamente usado no **backend corporativo** com frameworks como:
+
+- **Spring Boot** (API REST e microsserviços)
+- **Jakarta EE**
+- **Quarkus / Micronaut**
+
+💡 Próximo passo: [Spring Boot Backend.md](https://www.notion.so/Java-23f4dc233b6b8094bf2ef53c8a480b00?pvs=21)
+
+---
+
+## ✅ Conclusão
+
+Java é uma linguagem **robusta, multiplataforma e escalável**.
+
+Dominar seus fundamentos e POO é essencial para avançar em:
+
+- Desenvolvimento backend (Spring Boot)
+- Mobile (Android)
+- Cloud (AWS, Azure, GCP)
+- Sistemas empresariais e APIs RESTful
+
+
+
+
+
+
+
+
+
+
+
+
+Java Completo — Fundamentos, Sintaxe e Programação Orientada a Objetos (POO)
+
+🚀 Introdução
+
+Java é uma linguagem de programação orientada a objetos, fortemente tipada e portátil, executada em qualquer sistema com a JVM (Java Virtual Machine). Criada pela Sun Microsystems (atualmente Oracle) em 1995, é amplamente usada em backend, desenvolvimento Android, sistemas corporativos e aplicações distribuídas.
+
+Comandos Básicos
+
+# Verificar se o Java está instalado
+java -version
+
+# Compilar um arquivo Java
+javac Main.java
+
+# Executar o arquivo compilado
+java Main
+
+
+
+🧩 Estrutura Básica de um Programa Java
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Olá, mundo!");
+    }
+}
+
+Explicação:
+
+
+
+
+
+public class Main: Define uma classe pública chamada Main.
+
+
+
+public static void main(String[] args): Ponto de entrada do programa.
+
+
+
+System.out.println(): Imprime texto no console.
+
+
+
+🧱 Tipos de Dados
+
+Java é estaticamente tipada, exigindo declaração explícita do tipo de variável.
+
+Tipos Primitivos
+
+
+
+
+
+
+
+Tipo
+
+
+
+Descrição
+
+
+
+Exemplo
+
+
+
+
+
+int
+
+
+
+Números inteiros
+
+
+
+int idade = 20;
+
+
+
+
+
+double
+
+
+
+Números decimais
+
+
+
+double peso = 72.5;
+
+
+
+
+
+boolean
+
+
+
+Verdadeiro ou falso
+
+
+
+boolean ativo = true;
+
+
+
+
+
+char
+
+
+
+Um único caractere
+
+
+
+char letra = 'A';
+
+
+
+
+
+String
+
+
+
+Texto (não primitivo)
+
+
+
+String nome = "Rian";
+
+
+
+🔁 Estruturas de Controle
+
+Condicional (if-else)
+
+int idade = 18;
+if (idade >= 18) {
+    System.out.println("Maior de idade");
+} else {
+    System.out.println("Menor de idade");
+}
+
+Switch
+
+int dia = 3;
+switch (dia) {
+    case 1: System.out.println("Domingo"); break;
+    case 2: System.out.println("Segunda"); break;
+    default: System.out.println("Outro dia");
+}
+
+
+
+🔄 Estruturas de Repetição
+
+For
+
+for (int i = 0; i < 5; i++) {
+    System.out.println("Contagem: " + i);
+}
+
+While
+
+int j = 0;
+while (j < 3) {
+    System.out.println("Número: " + j);
+    j++;
+}
+
+
+
+📦 Arrays
+
+int[] numeros = {1, 2, 3, 4, 5};
+System.out.println(numeros[0]); // Saída: 1
+
+for (int n : numeros) {
+    System.out.println(n);
+}
+
+
+
+🧮 Métodos (Funções)
+
+public class Calculadora {
+    public static int somar(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int resultado = somar(10, 5);
+        System.out.println("Resultado: " + resultado);
+    }
+}
+
+
+
+🧱 Programação Orientada a Objetos (POO)
+
+Classes e Objetos
+
+Uma classe é um modelo para criar objetos, que são instâncias dessa classe.
+
+public class Pessoa {
+    String nome;
+    int idade;
+
+    void apresentar() {
+        System.out.println("Olá, meu nome é " + nome);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Pessoa p = new Pessoa();
+        p.nome = "Rian";
+        p.idade = 20;
+        p.apresentar();
+    }
+}
+
+Instanciação de Classes
+
+Aluno objetoAluno = new Aluno();
+
+Construtores
+
+public class Carro {
+    String modelo;
+    int ano;
+
+    Carro(String modelo, int ano) {
+        this.modelo = modelo;
+        this.ano = ano;
+    }
+
+    void mostrarInfo() {
+        System.out.println(modelo + " - " + ano);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Carro c = new Carro("Civic", 2020);
+        c.mostrarInfo();
+    }
+}
+
+Encapsulamento
+
+Usa modificadores como private, public e protected para controlar acesso aos atributos e métodos.
+
+public class Conta {
+    private double saldo;
+
+    public void depositar(double valor) {
+        saldo += valor;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+}
+
+Exemplo Completo de Encapsulamento
+
+import java.util.Random;
+
+public class Pessoa {
+    private String nome;
+    private double codigo_identificador;
+    private Random aleatorio;
+
+    public Pessoa(String nome) {
+        aleatorio = new Random();
+        this.setNome(nome);
+        this.codigo_identificador = aleatorio.nextDouble();
+    }
+
+    private void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getNome() {
+        return this.nome;
+    }
+
+    public double getCodigoIdentificador() {
+        return this.codigo_identificador;
+    }
+
+    public static void main(String[] args) {
+        Pessoa p1 = new Pessoa("Teste A");
+        System.out.println("Pessoa 1: " + p1.getNome());
+    }
+}
+
+Herança
+
+Permite que uma classe (subclasse) herde atributos e métodos de outra (superclasse).
+
+class Animal {
+    void emitirSom() {
+        System.out.println("Som genérico");
+    }
+}
+
+class Cachorro extends Animal {
+    void emitirSom() {
+        System.out.println("Au au!");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Cachorro c = new Cachorro();
+        c.emitirSom();
+    }
+}
+
+Hierarquia de Herança
+
+
+
+
+
+Uma superclasse define características gerais.
+
+
+
+Subclasses especializam comportamentos.
+
+
+
+Ex.: Cachorro e Gato herdam de Animal.
+
+Substituição de Liskov
+
+
+
+
+
+Um objeto de uma subclasse pode substituir um objeto da superclasse sem quebrar o programa.
+
+Polimorfismo
+
+Permite que objetos de diferentes classes sejam tratados como instâncias de uma superclasse.
+
+Animal a = new Cachorro();
+a.emitirSom(); // Saída: Au au!
+
+Classes Abstratas
+
+Não podem ser instanciadas, servem como modelos para subclasses.
+
+abstract class Forma {
+    abstract void desenhar();
+}
+
+class Circulo extends Forma {
+    void desenhar() {
+        System.out.println("Desenhando um círculo");
+    }
+}
+
+Interfaces
+
+Definem contratos que as classes devem implementar.
+
+interface Sonho {
+    void sonhar();
+}
+
+class Aluno implements Sonho {
+    public void sonhar() {
+        System.out.println("Sonhando com aprovação!");
+    }
+}
+
+Herança e Interfaces Aninhadas
+
+
+
+
+
+Uma classe que estende outra pública herda seus membros com os modificadores originais.
+
+
+
+Ex.: Uma classe interna protected é visível para subclasses em pacotes distintos.
+
+Associação, Agregação e Composição
+
+
+
+
+
+Associação: Relação genérica entre classes (ex.: Aluno e Curso).
+
+
+
+Agregação: Relação "tem-um" onde objetos podem existir independentemente (ex.: Escola com Departamentos).
+
+
+
+Composição: Relação forte onde objetos dependem da classe pai (ex.: Escola com Endereço).
+
+class Escola {
+    private String nome, CNPJ;
+    private Endereco endereco;
+    private Departamento[] departamentos;
+    private Aluno[] discentes;
+    private int nr_discentes, nr_departamentos;
+
+    public Escola(String nome, String CNPJ) {
+        this.nome = nome;
+        this.CNPJ = CNPJ;
+        this.departamentos = new Departamento[10];
+        this.discentes = new Aluno[1000];
+        this.nr_departamentos = 0;
+        this.nr_discentes = 0;
+    }
+
+    public void criarDepartamento(String nomeDepartamento) {
+        if (nr_departamentos <= 10) {
+            departamentos[nr_departamentos] = new Departamento(nomeDepartamento);
+            nr_departamentos++;
+        } else {
+            System.out.println("Não é possível criar outro Departamento.");
+        }
+    }
+
+    public void matricularAluno(Aluno novoAluno) {
+        discentes[nr_discentes] = novoAluno;
+        nr_discentes++;
+    }
+}
+
+
+
+⚙️ Exceções
+
+Java usa exceções para lidar com erros, gerenciadas pela JVM.
+
+Tipos de Exceções
+
+
+
+
+
+Checked (Explícitas): Devem ser tratadas (ex.: IOException).
+
+
+
+Unchecked (Implícitas): Não exigem tratamento (ex.: ArithmeticException).
+
+try {
+    int resultado = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Erro: divisão por zero!");
+} finally {
+    System.out.println("Fim da execução");
+}
+
+Classes Principais
+
+
+
+
+
+Error: Erros graves (ex.: OutOfMemoryError).
+
+
+
+Exception: Erros recuperáveis (ex.: NullPointerException).
+
+Mecanismo de Tratamento
+
+
+
+
+
+try: Bloco onde o erro pode ocorrer.
+
+
+
+catch: Trata o erro.
+
+
+
+finally: Executa sempre, com ou sem erro.
+
+
+
+throw: Lança uma exceção manualmente.
+
+
+
+throws: Declara exceções no método.
+
+
+
+💾 Manipulação de Arquivos
+
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class Arquivo {
+    public static void main(String[] args) {
+        try {
+            FileWriter fw = new FileWriter("dados.txt");
+            fw.write("Aprendendo Java!");
+            fw.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+
+
+🧰 Pacotes e Imports
+
+package util;
+
+public class MathUtil {
+    public static int quadrado(int x) {
+        return x * x;
+    }
+}
+
+import util.MathUtil;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(MathUtil.quadrado(5));
+    }
+}
+
+
+
+🗃️ Coleções em Java
+
+Java oferece o Collections Framework para manipular grupos de objetos.
+
+Interfaces Principais
+
+
+
+
+
+Set: Coleção sem duplicatas (ex.: HashSet).
+
+
+
+List: Lista ordenada, permite duplicatas (ex.: ArrayList).
+
+
+
+Queue: Fila para processamento ordenado (ex.: LinkedList).
+
+
+
+Deque: Fila de dupla entrada (ex.: ArrayDeque).
+
+
+
+Map: Mapeia chaves para valores (ex.: HashMap).
+
+Métodos Comuns
+
+
+
+
+
+
+
+Método
+
+
+
+Comportamento
+
+
+
+
+
+add(Object e)
+
+
+
+Insere um elemento na coleção.
+
+
+
+
+
+addAll(Collection c)
+
+
+
+Adiciona elementos de outra coleção.
+
+
+
+
+
+clear()
+
+
+
+Remove todos os elementos.
+
+
+
+
+
+contains(Object c)
+
+
+
+Verifica se um elemento está na coleção.
+
+
+
+
+
+isEmpty()
+
+
+
+Verifica se a coleção está vazia.
+
+
+
+
+
+size()
+
+
+
+Retorna o número de elementos.
+
+
+
+
+
+toArray()
+
+
+
+Converte a coleção em um array.
+
+Exemplo com ArrayList
+
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<String> nomes = new ArrayList<>();
+        nomes.add("Ana");
+        nomes.add("João");
+        System.out.println(nomes); // [Ana, João]
+    }
+}
+
+
+
+🛠️ Java JDK e IDEs
+
+O que é Java JDK?
+
+
+
+
+
+JDK (Java Development Kit): Conjunto de ferramentas para desenvolver em Java, incluindo o compilador (javac), a JVM e bibliotecas padrão.
+
+
+
+JRE (Java Runtime Environment): Subconjunto do JDK, apenas para executar programas Java.
+
+OpenJDK
+
+
+
+
+
+Versão open-source do JDK, mantida pela comunidade.
+
+
+
+Alternativa ao JDK da Oracle, amplamente usada em projetos open-source.
+
+O que é Eclipse?
+
+
+
+
+
+Eclipse: IDE popular para Java, com suporte a edição, depuração e integração com ferramentas como Maven e Git.
+
+Melhores IDEs para Java (2025)
+
+
+
+
+
+IntelliJ IDEA: Poderosa, com autocompletar inteligente e integração avançada.
+
+
+
+Eclipse: Gratuito, robusto, ideal para projetos corporativos.
+
+
+
+VS Code: Leve, com extensões para Java (ex.: Java Extension Pack).
+
+
+
+NetBeans: Simples, com suporte nativo a Java EE.
+
+
+
+🔗 Banco de Dados e Java
+
+JDBC (Java Database Connectivity)
+
+Permite conectar Java a bancos de dados relacionais (ex.: PostgreSQL, MySQL).
+
+4 Tipos de Drivers JDBC
+
+
+
+
+
+JDBC-ODBC Bridge: Usa ODBC para conectar (obsoleto).
+
+
+
+JDBC-Native API: Usa bibliotecas nativas do banco.
+
+
+
+Network Protocol: Comunicação via rede (ex.: MySQL Connector).
+
+
+
+Pure Java: Driver 100% Java, mais portátil (ex.: PostgreSQL JDBC).
+
+Exemplo com PostgreSQL
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Connection conn = DriverManager.getConnection("jdbc:postgresql://localhost:5432/escola", "user", "password");
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM alunos");
+            while (rs.next()) {
+                System.out.println(rs.getString("nome"));
+            }
+            conn.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+Integração com MongoDB
+
+Usa drivers como mongo-java-driver para bancos NoSQL.
+
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
+import org.bson.Document;
+
+public class Main {
+    public static void main(String[] args) {
+        var client = MongoClients.create("mongodb://localhost:27017");
+        var db = client.getDatabase("escola");
+        MongoCollection<Document> alunos = db.getCollection("alunos");
+        Document aluno = new Document("nome", "Ana").append("idade", 20);
+        alunos.insertOne(aluno);
+    }
+}
+
+
+
+⚡ Programação Paralela em Java: Threads
+
+Threads permitem execução concorrente dentro de um processo, compartilhando o mesmo espaço de memória.
+
+Exemplo de Thread
+
+public class MinhaThread extends Thread {
+    public void run() {
+        System.out.println("Thread executando: " + Thread.currentThread().getName());
+    }
+
+    public static void main(String[] args) {
+        MinhaThread t1 = new MinhaThread();
+        t1.start();
+    }
+}
+
+Paralelismo
+
+
+
+
+
+Usa múltiplos núcleos para executar tarefas simultaneamente.
+
+
+
+Ex.: ExecutorService para gerenciar pool de threads.
+
+
+
+🔍 Métodos da Classe Object
+
+A classe Object é a superclasse de todas as classes em Java.
+
+
+
+
+
+
+
+Método
+
+
+
+Descrição
+
+
+
+
+
+toString()
+
+
+
+Retorna representação em string do objeto.
+
+
+
+
+
+equals(Object)
+
+
+
+Compara igualdade entre objetos.
+
+
+
+
+
+hashCode()
+
+
+
+Gera um código hash para o objeto.
+
+
+
+
+
+instanceof
+
+
+
+Verifica se um objeto pertence a uma classe.
+
+Exemplo
+
+public class Aluno {
+    private String nome;
+
+    public Aluno(String nome) {
+        this.nome = nome;
+    }
+
+    @Override
+    public String toString() {
+        return "Aluno: " + nome;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Aluno) {
+            return this.nome.equals(((Aluno) obj).nome);
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        Aluno a1 = new Aluno("Ana");
+        Aluno a2 = new Aluno("Ana");
+        System.out.println(a1.equals(a2)); // true
+        System.out.println(a1); // Aluno: Ana
+    }
+}
+
+
+
+🧬 Herança Múltipla e Problemas
+
+Java não suporta herança múltipla de classes para evitar ambiguidades (ex.: conflito de métodos). Usa interfaces para simular herança múltipla.
+
+Exemplo com Interfaces
+
+interface Corredor {
+    void correr();
+}
+
+interface Nadador {
+    void nadar();
+}
+
+class Atleta implements Corredor, Nadador {
+    public void correr() {
+        System.out.println("Correndo!");
+    }
+
+    public void nadar() {
+        System.out.println("Nadando!");
+    }
+}
+
+Problemas da Herança Múltipla
+
+
+
+
+
+Diamante: Conflito quando duas superclasses têm o mesmo método.
+
+
+
+Solução: Interfaces com métodos default (Java 8+).
+
+
+
+🏛️ Inner Classes
+
+Classes definidas dentro de outras classes.
+
+public class Escola {
+    class Departamento {
+        String nome;
+
+        Departamento(String nome) {
+            this.nome = nome;
+        }
+    }
+
+    public static void main(String[] args) {
+        Escola escola = new Escola();
+        Departamento dep = escola.new Departamento("TI");
+        System.out.println(dep.nome);
+    }
+}
+
+
+
+🛠️ Declaração de Classes e Modificadores
+
+Modificadores
+
+
+
+
+
+public: Acesso irrestrito.
+
+
+
+protected: Acesso na mesma classe, subclasses ou mesmo pacote.
+
+
+
+private: Acesso apenas na mesma classe.
+
+
+
+abstract: Classe/método não instanciável, deve ser implementado por subclasses.
+
+
+
+final: Impede herança (classe) ou sobrescrita (método).
+
+
+
+static: Pertence à classe, não a instâncias.
+
+
+
+strictfp: Garante precisão em cálculos de ponto flutuante.
+
+Exemplo com Modificadores
+
+@Deprecated
+@SuppressWarnings("deprecation")
+public abstract strictfp class Aluno extends Pessoa implements Sonho {
+    private String nome;
+
+    public void inserirNome(String nn) {
+        nome = nn;
+    }
+
+    public String recuperarNome() {
+        return nome;
+    }
+}
+
+
+
+🌐 Java Backend
+
+Java é amplamente usado em backend corporativo com frameworks como:
+
+
+
+
+
+Spring Boot: APIs REST e microsserviços.
+
+
+
+Jakarta EE: Aplicações corporativas.
+
+
+
+Quarkus/Micronaut: Soluções modernas para nuvem.
+
+
+
+✅ Conclusão
+
+Java é uma linguagem robusta, multiplataforma e escalável, ideal para:
+
+
+
+
+
+Backend: APIs REST com Spring Boot.
+
+
+
+Mobile: Desenvolvimento Android.
+
+
+
+Cloud: Integração com AWS, Azure, GCP.
+
+
+
+Sistemas Corporativos: Bancos, ERP, e-commerce.
+
+Próximos Passos:
+
+
+
+
+
+Explorar Spring Boot para APIs.
+
+
+
+Praticar com bancos de dados (JDBC, MongoDB).
+
+
+
+Estudar frameworks de coleções e threads para aplicações escaláveis.
+
+
+
+1. Modificadores (private, protected, public)
+
+Controlam acesso a atributos e métodos. private só na classe, protected em subclasses, public em qualquer lugar.
+
+2. Encapsulamento
+
+Protege atributos com getters/setters, escondendo detalhes internos da classe.
+
+3. getResultList()
+
+Método da JPA que retorna uma lista de resultados de uma consulta.
+
+4. sleep()
+
+Faz a thread atual pausar por um tempo definido em milissegundos.
+
+5. setAutoCommit()
+
+Define se as alterações no banco são automáticas (true) ou manuais (false).
+
+6. Comando UPDATE
+
+Isola a lógica de acesso a dados da aplicação principal (boa prática MVC/DAO).
+
+7. Espera sincronizada
+
+Thread aguarda outra terminar antes de continuar (usa wait(), notify()).
+
+8. synchronized
+
+Permite apenas uma thread executar o método/bloco por vez, evitando conflitos.
+
+9. getMessage()
+
+Obtém a mensagem de erro de uma exceção em um bloco catch.
+
+10. finally
+
+Executa sempre, com ou sem erro, usado para liberar recursos.
+
+11. Herança
+
+Classe herda atributos e métodos de outra (extends).
+
+12. Herança simples
+
+Java só permite herdar de uma classe, mas várias interfaces.
+
+13. Downcasting
+
+Converte objeto da superclasse para subclasse (use instanceof).
+
+14. Polimorfismo
+
+Um método tem comportamentos diferentes conforme o objeto que o executa.
+
+Com base nas questões fornecidas, aqui está o resumo separado por matéria:Programação Orientada a Objetos em JavaQuestão 1 (Exceções):Em caso de erro (NullPointerException), onde inserir o código para fechar a conexão de banco de dados e garantir que sempre execute?Resposta: No bloco finally.Questão 2 (Exceções):Para que serve a palavra-chave throws em Java?Resposta: Especificar os tipos de exceções que um método pode lançar.Questão 3 (Exceções):Qual método de um objeto de exceção (Throwable) retorna a mensagem de erro?Resposta: getMessage().Questão 4 (Exceções):Quais são as afirmativas corretas sobre exceções? (I. Tolerância a falhas, III. toString() retorna mensagem)Resposta: Apenas as afirmativas I e III estão corretas.Questão 5 (Concorrência/Threads):Como garantir que um método $M$ seja executado por apenas uma thread por vez, prevenindo erros de concorrência?Resposta: Declarar o método $M$ como synchronized.Questão 6 (Threads):Qual é o estado de uma thread que espera por um tempo definido OU por uma notificação de outra thread?Resposta: Espera sincronizada (Timed Waiting).Questão 7 (DAO/SQL):Qual comando SQL o método alterar em um padrão DAO tipicamente invoca ao receber uma entidade?Resposta: UPDATE.Questão 8 (JDBC/Transações):Ao desligar o autoCommit do JDBC, qual método se torna viável para cancelar um grupo de operações?Resposta: rollback.Questão 9 (JPA/Consultas):Em JPA, qual método é usado para executar uma consulta JPQL e obter uma coleção (lista) de entidades?Resposta: getResultList.Questão 10 (Threads):Qual afirmação sobre threads está correta? (Ex: sleep() lança InterruptedException).Resposta: O método sleep() pausa e pode lançar InterruptedException.Questão Extra (POO):Qual característica da POO protege dados sensíveis (salário, cargo) de um objeto empregado?Resposta: Encapsulamento.

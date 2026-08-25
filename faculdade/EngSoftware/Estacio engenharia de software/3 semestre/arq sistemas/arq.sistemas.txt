@@ -1,0 +1,389 @@
+Arquitetura de Sistemas
+
+Tema 2:
+- Encapsulamento
+- Arquitetura em camadas
+- Arquitetura de componentes
+- Uso de componentes
+- Componentes
+- Identidade
+
+Arquitetura de Sistema:
+- Abertura de projeto
+- Workflow
+- Metodologias
+- Gerenciamento de processo
+- Ciclo de vida do projeto
+- Metodologia de gestão
+- 3 características de projetos de desenvolvimento de software
+- Modelo conceitual
+- Modelo de componentes CORBA
+- UML
+- Técnicas de modelagem UML
+- Modelo conceitual de sistemas
+- Modelo conceitual de negócios
+- Diagrama de casos de uso
+- Diagrama de domínio
+- Especificações de interface
+- Diagrama de classes
+- Diagrama de sequência
+- Diagrama de componentes
+- Relacionamento «include»
+
+Modelo em Cascata:
+- Definição de requisitos
+    - Requisitos funcionais
+    - Requisitos não funcionais
+    - Requisitos explícitos e implícitos
+
+Framework de conhecimentos em TI:
+- Infraestrutura de software
+    - Banco de dados
+    - Comunicação
+    - Confiabilidade
+    - Nível de criticidade das operações
+    - Desempenho do sistema
+    - Adequações legais
+    - Segurança
+
+Reunião de levantamento de requisitos:
+- Validação de requisitos
+- Modelo conceitual forte e fraco
+
+Componentização:
+- Identificação de componentes
+- Engenharia de componentes
+- Artefatos:
+    - Artefato modelo de negócio
+    - Subprocesso
+- Arquitetura de componentes
+- Interação entre componentes
+- Interações dentro do sistema
+- Como as interações são utilizadas
+- COTS (Commercial Off-The-Shelf)
+- Modelo de informação de interfaces
+
+Tecnologias:
+- EJB (Enterprise JavaBeans)
+- COM+ (Component Object Model Plus)
+
+Arquitetura de Sistemas:
+- Componentes da arquitetura de software
+    - Camadas
+        - Camada de componentes de negócio
+        - Camada de componentes utilitários
+        - Camada de componentes de infraestrutura
+        - Camadas como elementos de interação entre componentes
+        - Classes de negócios
+        - Camada de aplicação geral
+        - Camada de interação
+        - Camada de sistema operacional
+- Vantagens e desvantagens do uso de camadas
+
+RUP (Rational Unified Process):
+- Elementos que afetam a arquitetura de sistemas
+- Padrão MVC (Model-View-Controller)
+- AOS (Arquitetura Orientada a Serviços)
+- Modelo de negócio (4 perguntas): Como? O quê? Quanto? Para quê?
+- Procedimento/método: Cliente x Servidor, componente como método/procedimento é um servidor
+
+Tipos de Componentes:
+- Partes interessadas
+- Distribuições de componentes
+- Implementação de componentes
+- Desenvolvimento orientado a recursos
+- Modelo cascata
+- Processos em estágios intermediários
+- Framework CCM (CORBA Component Model)
+- Arquivos CIDL
+- Arquivos CIF
+- Containers (exemplo: Docker)
+
+Artefatos:
+- Gerenciamento do ciclo de vida
+- Method
+- Transaction
+- Component
+- Container
+- Empacotamento e distribuição
+
+Construção de Componentes:
+- Interface de negócios
+- Interface de sistemas
+- Especificações de componentes
+- Modelo de negócio
+- Mapeamento: Especificação vs Construção de componentes
+
+Abordagem Sequencial:
+- Conceitos fundamentais
+- Arquitetura de sistemas: Planejamento e organização estrutural de um sistema de software
+- Etapas da arquitetura de sistemas:
+    1. Elaboração do modelo de negócio
+    2. Entendimento dos requisitos
+    3. Estruturação da arquitetura
+    4. Divulgação da arquitetura
+    5. Implementação
+    6. Análise e avaliação
+
+Encapsulamento:
+- Técnica de ocultar detalhes internos de implementação, expondo apenas o necessário por meio de interfaces bem definidas.
+
+Arquitetura em Camadas:
+- Organização do sistema em camadas hierárquicas:
+    - Apresentação → Aplicação → Domínio → Persistência
+
+Arquitetura de Componentes:
+- Construção do sistema a partir de componentes reutilizáveis e independentes.
+
+Modelagem de Sistemas:
+- Modelo conceitual
+- Modelo de componentes CORBA
+- UML (Unified Modeling Language)
+- Técnicas de modelagem com UML:
+    - Diagrama de casos de uso
+    - Diagrama de domínio
+    - Diagrama de classes
+    - Diagrama de sequência
+    - Diagrama de componentes
+    - Especificações de interface
+    - Relacionamento «include»
+
+Requisitos:
+- Modelo em cascata
+- Definição de requisitos:
+    - Funcionais
+    - Não funcionais
+    - Explícitos
+    - Implícitos
+
+Framework de Conhecimentos em TI:
+- Infraestrutura de software
+- Banco de dados
+- Comunicação
+- Confiabilidade
+- Nível de criticidade
+- Desempenho
+- Adequações legais
+- Segurança
+
+Levantamento e Validação:
+- Reunião de levantamento de requisitos
+- Validação de requisitos
+- Modelo conceitual forte e fraco
+
+Componentização:
+- Identificação e engenharia de componentes
+- Artefatos:
+    - Modelo de negócio
+    - Subprocessos
+- Interação entre componentes
+- COTS (Commercial Off-The-Shelf)
+- Modelo de informação de interfaces
+
+Tecnologias:
+- EJB
+- COM+
+
+Arquitetura em Camadas (Revisada):
+- Componentes da arquitetura de software:
+    - Camada de negócios
+    - Camada de utilitários
+    - Camada de infraestrutura
+    - Camada de aplicação geral
+    - Camada de interação (UI)
+    - Camada de sistema operacional
+
+Vantagens do Uso em Camadas:
+- Modularidade
+- Testabilidade
+- Reutilização
+- Escalabilidade
+
+Desvantagens:
+- Complexidade
+- Overhead
+- Comunicação entre camadas pode gerar lentidão
+
+Abordagens e Modelos:
+- RUP
+- Elementos que afetam a arquitetura
+- Padrão MVC
+- AOS
+- Modelo de negócio (4 perguntas): O quê? Como? Para quê? Quanto?
+- Método Cliente x Servidor
+- Tipos de componentes
+- Stakeholders
+- Distribuição e implementação de componentes
+- Desenvolvimento orientado a recursos
+- Processos intermediários
+- Framework CCM
+- Arquivos CIDL e CIF
+- Containers
+- Artefatos no ciclo de vida:
+    - Method
+    - Transaction
+    - Component
+    - Container
+- Empacotamento e distribuição de componentes
+- Construção de componentes:
+    - Interface de negócios
+    - Interface de sistemas
+    - Especificações de componentes
+    - Modelo de negócio
+    - Mapeamento: Especificação x Construção
+- Abordagem sequencial
+
+Modelos de Processo de Software:
+- Modelo Iterativo
+- Modelo Incremental
+
+Revisão para Prova:
+- Abordagem sequencial
+- Camadas
+- Cascata
+- Encapsulamento
+- Abertura de projeto
+- Modelo iterativo e incremental
+- Workflow
+- CORBA
+- RUP
+- Diagrama de componentes
+- Requisitos funcionais e não funcionais
+- EJB e COM+
+- MVC
+- O quê, como, por quê e quanto
+- Artefatos
+
+
+
+//
+
+
+Arquitetura de Sistemas
+
+**Tema 2:**
+- **Encapsulamento:** Técnica de ocultar os detalhes internos de implementação de um componente ou sistema, expondo apenas o necessário por meio de interfaces bem definidas. Isso promove modularidade e reduz o acoplamento.
+- **Arquitetura em camadas:** Organização do sistema em camadas hierárquicas, onde cada camada tem uma responsabilidade específica. Exemplo: Apresentação → Aplicação → Domínio → Persistência.
+- **Arquitetura de componentes:** Construção de sistemas a partir de componentes reutilizáveis e independentes, que podem ser combinados para formar aplicações maiores.
+- **Uso de componentes:** Prática de integrar componentes prontos (ou desenvolvidos) para acelerar o desenvolvimento e garantir consistência.
+- **Componentes:** Unidades de software reutilizáveis que encapsulam funcionalidades específicas.
+- **Identidade:** Refere-se à identificação única de componentes ou elementos dentro de um sistema.
+
+**Arquitetura de Sistema:**
+- **Abertura de projeto:** Primeira etapa de um projeto, onde são definidos os objetivos, escopo e requisitos iniciais.
+- **Workflow:** Sequência de atividades ou processos necessários para alcançar um objetivo específico no desenvolvimento de software.
+- **Metodologias:** Conjuntos de práticas e processos organizados para guiar o desenvolvimento de software.
+- **Gerenciamento de processo:** Planejamento, monitoramento e controle das atividades de desenvolvimento.
+- **Ciclo de vida do projeto:** Conjunto de fases que um projeto atravessa, desde a concepção até a entrega e manutenção.
+- **Metodologia de gestão:** Estratégias e práticas para gerenciar equipes, recursos e prazos.
+- **3 características de projetos de desenvolvimento de software:** São geralmente complexos, dinâmicos e colaborativos.
+- **Modelo conceitual:** Representação abstrata de um sistema, descrevendo seus elementos principais e suas interações.
+- **Modelo de componentes CORBA:** Padrão para desenvolvimento de componentes distribuídos, promovendo interoperabilidade.
+- **UML (Unified Modeling Language):** Linguagem padrão para modelagem de sistemas, usada para criar diagramas que representam diferentes aspectos do software.
+- **Técnicas de modelagem UML:** Métodos para criar diagramas como casos de uso, classes, sequência, entre outros.
+- **Modelo conceitual de sistemas:** Representação abstrata de como um sistema funciona.
+- **Modelo conceitual de negócios:** Representação de processos e entidades de um negócio.
+- **Diagrama de casos de uso:** Mostra as interações entre usuários e o sistema.
+- **Diagrama de domínio:** Representa as entidades e seus relacionamentos no domínio do problema.
+- **Especificações de interface:** Detalham como os componentes ou sistemas se comunicam.
+- **Diagrama de classes:** Representa as classes do sistema e seus relacionamentos.
+- **Diagrama de sequência:** Mostra a interação entre objetos ao longo do tempo.
+- **Diagrama de componentes:** Representa os componentes do sistema e suas dependências.
+- **Relacionamento «include»:** Indica que um caso de uso inclui o comportamento de outro.
+
+**Modelo em Cascata:**
+- **Definição de requisitos:** Etapa inicial onde são identificados os requisitos do sistema.
+    - **Requisitos funcionais:** Descrevem o que o sistema deve fazer.
+    - **Requisitos não funcionais:** Descrevem restrições ou qualidades do sistema, como desempenho e segurança.
+    - **Requisitos explícitos e implícitos:** Explícitos são claramente definidos; implícitos são assumidos, mas não documentados.
+
+**Framework de conhecimentos em TI:**
+- **Infraestrutura de software:** Base tecnológica necessária para suportar sistemas.
+    - **Banco de dados:** Armazenamento estruturado de informações.
+    - **Comunicação:** Troca de informações entre sistemas ou componentes.
+    - **Confiabilidade:** Capacidade do sistema de operar corretamente por longos períodos.
+    - **Nível de criticidade das operações:** Importância das operações para o negócio.
+    - **Desempenho do sistema:** Velocidade e eficiência do sistema.
+    - **Adequações legais:** Conformidade com leis e regulamentações.
+    - **Segurança:** Proteção contra acessos não autorizados e falhas.
+
+**Reunião de levantamento de requisitos:**
+- **Validação de requisitos:** Processo de garantir que os requisitos atendem às necessidades do cliente.
+- **Modelo conceitual forte e fraco:** Representações abstratas com diferentes níveis de detalhamento.
+
+**Componentização:**
+- **Identificação de componentes:** Processo de determinar quais partes do sistema podem ser componentes reutilizáveis.
+- **Engenharia de componentes:** Desenvolvimento e integração de componentes.
+- **Artefatos:**
+    - **Artefato modelo de negócio:** Representação de processos e entidades do negócio.
+    - **Subprocesso:** Parte de um processo maior.
+- **Arquitetura de componentes:** Organização de componentes dentro de um sistema.
+- **Interação entre componentes:** Comunicação e troca de dados entre componentes.
+- **Interações dentro do sistema:** Como os componentes se relacionam internamente.
+- **Como as interações são utilizadas:** Uso de padrões e protocolos para comunicação.
+- **COTS (Commercial Off-The-Shelf):** Componentes prontos para uso comercial.
+- **Modelo de informação de interfaces:** Especificação de como os componentes interagem.
+
+**Tecnologias:**
+- **EJB (Enterprise JavaBeans):** Tecnologia Java para desenvolvimento de componentes corporativos.
+- **COM+ (Component Object Model Plus):** Tecnologia da Microsoft para componentes distribuídos.
+
+**Arquitetura de Sistemas:**
+- **Componentes da arquitetura de software:**
+    - **Camadas:** Divisão do sistema em níveis hierárquicos.
+        - **Camada de componentes de negócio:** Contém lógica de negócios.
+        - **Camada de componentes utilitários:** Fornece funcionalidades auxiliares.
+        - **Camada de componentes de infraestrutura:** Gerencia recursos básicos do sistema.
+        - **Camadas como elementos de interação entre componentes:** Facilitam a comunicação entre diferentes partes do sistema.
+        - **Classes de negócios:** Representam entidades e regras de negócio.
+        - **Camada de aplicação geral:** Contém funcionalidades comuns a várias aplicações.
+        - **Camada de interação:** Interface com o usuário.
+        - **Camada de sistema operacional:** Gerencia hardware e recursos básicos.
+- **Vantagens e desvantagens do uso de camadas:**
+    - **Vantagens:** Modularidade, testabilidade, reutilização, escalabilidade.
+    - **Desvantagens:** Complexidade, overhead, lentidão na comunicação entre camadas.
+
+**RUP (Rational Unified Process):**
+- **Elementos que afetam a arquitetura de sistemas:** Requisitos, restrições e decisões de design.
+- **Padrão MVC (Model-View-Controller):** Separação entre interface, lógica de negócios e controle.
+- **AOS (Arquitetura Orientada a Serviços):** Organização baseada em serviços independentes.
+- **Modelo de negócio (4 perguntas):** Como? O quê? Quanto? Para quê?
+- **Procedimento/método:** Cliente x Servidor, onde o componente atua como servidor.
+
+**Tipos de Componentes:**
+- **Partes interessadas:** Pessoas ou grupos impactados pelo sistema.
+- **Distribuições de componentes:** Como os componentes são organizados e implantados.
+- **Implementação de componentes:** Desenvolvimento e integração de componentes.
+- **Desenvolvimento orientado a recursos:** Foco em otimizar o uso de recursos.
+- **Modelo cascata:** Processo sequencial de desenvolvimento.
+- **Processos em estágios intermediários:** Etapas entre o início e o fim do desenvolvimento.
+- **Framework CCM (CORBA Component Model):** Padrão para componentes distribuídos.
+- **Arquivos CIDL:** Descrevem interfaces de componentes.
+- **Arquivos CIF:** Contêm informações de configuração de componentes.
+- **Containers (exemplo: Docker):** Ambientes isolados para execução de aplicações.
+
+**Artefatos:**
+- **Gerenciamento do ciclo de vida:** Controle de todas as fases do desenvolvimento.
+- **Method:** Métodos ou funções.
+- **Transaction:** Operações atômicas.
+- **Component:** Unidades de software reutilizáveis.
+- **Container:** Ambiente que gerencia componentes.
+- **Empacotamento e distribuição:** Preparação de componentes para uso.
+
+**Construção de Componentes:**
+- **Interface de negócios:** Define como o componente interage com a lógica de negócios.
+- **Interface de sistemas:** Define como o componente interage com outros sistemas.
+- **Especificações de componentes:** Detalham o comportamento esperado.
+- **Modelo de negócio:** Representação dos processos do negócio.
+- **Mapeamento: Especificação vs Construção de componentes:** Relaciona o design com a implementação.
+
+**Abordagem Sequencial:**
+- **Conceitos fundamentais:** Base para o desenvolvimento de sistemas.
+- **Arquitetura de sistemas:** Planejamento e organização estrutural de um sistema de software.
+- **Etapas da arquitetura de sistemas:**
+    1. Elaboração do modelo de negócio.
+    2. Entendimento dos requisitos.
+    3. Estruturação da arquitetura.
+    4. Divulgação da arquitetura.
+    5. Implementação.
+    6. Análise e avaliação.

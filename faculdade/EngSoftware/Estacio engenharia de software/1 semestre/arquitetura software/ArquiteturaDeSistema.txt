@@ -1,0 +1,147 @@
+Arquitetura de Computadores
+PC Completo (Configuração Base):
+Placa Mãe: Placa principal que conecta todos os componentes do computador.
+CPU: Unidade Central de Processamento, o cérebro do computador. Exemplo: Intel Core i9-9900K com 8 núcleos e 16 threads.
+RAM: Memória Volátil usada para armazenar dados temporários enquanto o computador está ligado.
+GPU: Unidade de Processamento Gráfico responsável pelo processamento de gráficos e imagens.
+Placa Mãe: (Especificar modelo e fabricante aqui)
+CPU: Intel Core i9-9900K
+Número de núcleos: 8
+Total de threads: 16
+Frequência turbo máxima: 5.00 GHz
+Frequência base: 3.60 GHz
+Cache: 16 MB Intel® Smart Cache
+Velocidade do barramento: 8 GT/s
+TDP: 95 W
+Suporte a memória: DDR4-2666
+RAM: Kingston (Especificar modelo e quantidade aqui)
+GPU: (Especificar modelo e fabricante aqui)
+Base Computacional (Gerações, Hardware, Software, Internet e S.O.)
+Gerações do Computador:
+Válvulas Termiônicas
+Transistores: Amplificador de sinais eletrônicos.
+Chip / Circuito Integrado: Integra miniaturas de vários componentes eletrônicos, como resistores, transistores, capacitores e diodos.
+Microprocessador: Executa instruções e gerencia o processamento central.
+Hardware:
+CPU: Cérebro do computador, executa instruções e operações.
+Núcleo: Representa várias CPUs (ex.: quad-core, octa-core).
+Clock: Determina a velocidade da CPU em Hertz (Hz).
+Cache: Memória de acesso rápido para dados temporários.
+Registradores: Memórias rápidas, de alto custo.
+Thread: Menor unidade de processamento executável de forma independente, permitindo tarefas simultâneas.
+Memória Principal / RAM: Armazena temporariamente os softwares em execução (ex.: 3200 MHz).
+MHz:
+Memória Secundária: Armazenamento permanente, como HD e SSD.
+Dispositivos de Entrada: Tela touch, teclado, mouse.
+Dispositivos de Saída: GPU, alto-falante, impressora.
+Software:
+Aplicativos: Programas, jogos e drivers.
+Sistema Operacional (S.O.): Exemplo: Unix (primeiro S.O.).
+Escalonador: Decide qual processo será executado.
+BIOS: Inicia o S.O.
+Internet:
+Funcionamento da Internet: Rede de computadores interconectados.
+Origem: Década de 60.
+ARPANET: Primeira rede.
+www: Conjunto de páginas interligadas.
+DNS: Converte nomes de domínio em IP.
+Hosting: Inclui IP e roteadores.
+HTTP: Protocolo de transferência de dados.
+Ip: internet protocol = frequência de 4 dígitos de 0 a 255 (8bits) 192.168.1.1
+Roteadores = fornece wifi, determina caminho e envia pacotes de dados
+Componentes do Hardware e Sistema Computacional
+Sistema Computacional: Dispositivos capazes de processar informações.
+Barramentos:
+Dados: Transporta informações entre dispositivos.
+Endereço: Designa a origem/destino dos dados.
+Controle: Gerencia o uso dos barramentos.
+Ciclo de Instrução: Sequência de operações da CPU.
+dados = material bruto
+info = o que se extrai dos dados
+data processing = série de atividades ordenadamente realizadas com o objetivos de produzir um arranjo de informaçoes
+Hierarquia de Memórias: Registradores → Cache → Memória Principal → Memória Secundária   //   Hierarquia de Memórias: Registro → Cache L1 → Cache L2 → RAM → Memória Secundária.
+Linguagem de Programação:
+Interpretada: Código fonte executado em tempo real. Python, JavaScript,Php..
+Compilada: Código compilado previamente em arquivo executável. C,C++,...
+Sistema Operacional
+Barramento PCI:
+Exemplo de cálculo de largura de banda: 33 MHz x 32 bits / 8 = 132 MB/s
+Monoprogramável: Executa um único programa por vez.
+Multiprocessadores: Suporte para vários programas simultâneos.
+Núcleo (Kernel): Gerencia tarefas, memórias e periféricos.
+Representação de Dados e Bases Numéricas
+Bit = principal unidade para representar informaçoes no pc
+8 bits = 1byte
+Quantos bits equivalem a 256 bytes? R. 256x8 = 2048
+Quantos bytes equivalem a 2048 bits? R. 2048/8 =
+2¹°  = 1k
+2²⁰ = 1m
+2³² = 1g
+2⁴⁰ = 1t
+Bases:
+Binário (Base 2): Usada por computadores (dígitos 0 e 1).
+Octal (Base 8): Usa dígitos de 0 a 7.
+Decimal (Base 10): Sistema usual para humanos, com dígitos de 0 a 9.
+Hexadecimal (Base 16): Com dígitos de 0 a 9 e letras A-F (A = 10 até F = 15).
+Conversões de Base:
+Base 2 (Binário), Base 8 (Octal), Base 10 (Decimal) e Base 16 (Hexadecimal)
+Exemplos de conversões e operações:
+operação de bases
+Base 2 ->
+Soma em Base 2: 1 + 1 = 10 (0 e vai 1).
+1 + 1 é igual a 0 e sobi 1
+0 – 1 = pega emprestado, e fica 2 – 1 = 1
+Base 8 ->
+Base 10 ->
+Passou de 1 dígito(9), vai 1
+Pega emprestado e fica 10
+Base 16 ->
+Exemplo: a + b = 21 (21 - 16) e vai 1
+Base 10 para Base 2: Dividir por 2 e pegar restos (de trás para frente).
+Base 8 para Base 10: Multiplicar cada dígito pela potência de 8 correspondente.
+Base 10 para Base 16: Converter para binário, agrupar em blocos de 4 bits e substituir cada bloco pelo dígito hexadecimal.
+Base 2 ->
+Base 8 ->
+8 to 2 = divide por 2 e pega os restos; pega os restos de baixo para cima
+8 to 10 = multiplique cada dígito do número octal pela potência de 8 correspondente à sua posição e some os resultados.
+8 to 16 = primeiro converta o número octal para decimal ou binario e, em seguida, converta o número decimal para hexadecimal.
+Base 10 ->
+10 to 2 = divide por 2, pega os restos, de trás para frente
+10 to 8 = divide por 8, pega os restos, de trás para frente
+10 to 16 =converta para binario divide, pega os restos separa 4 em 4 numeros e eleva (2 elevado a 1 até o 4) pega os ligados(1) e soma
+Prefixos de Unidade
+2¹⁰ = 1K, 2²⁰ = 1M, 2³⁰ = 1G, 2⁴⁰ = 1T (representam potências de 2 em bytes).
+ASCII e Unicode:
+ASCII: Padrão de 7 bits, ideal para inglês.
+Unicode: Padrão internacional de 16 bits.
+Lógica Digital
+Portas Lógicas:
+Or(+) = so e false se todos forem false
+And(.) = so e true se os 2 forem true
+Not= entra true sai false // vice e versa
+Nor = or negado//só é falso se todos forem true
+Nand = and negado
+Xor exclusive or // true se um dos valores de entrada for ímpar
+Xnor = true se todos forem iguais
+Exemplo de Circuito Lógico:
+Saída = (A AND B) OR C
+saída = (a.b) + c
+saída = x+ y(negado)z
+Teoria de Morgan: ….
+Processamento Paralelo e Estruturas Avançadas
+Superescalar: Executa múltiplas instruções em paralelo.
+Multicore: Vários núcleos executando tarefas simultâneas.
+Hyper-threading: Melhor uso dos recursos do processador.
+Multitheading: executar mais de um thereading simultaneamente.
+Coerência de Cache: Garantia de sincronização entre caches.
+Taxonomia de Flynn:
+UC, IS, SISD, SIMD, MIMD.
+Niveis cache ->
+L1 = mais proxima da cpu;mais rapida; menor
+l1 compartilhada
+L2
+L3
+L4
+CISC vs. RISC
+RISC: Design simplificado, menor número de instruções.
+CISC: Arquitetura complexa com endereçamento múltiplo.

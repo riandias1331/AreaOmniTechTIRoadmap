@@ -1,0 +1,102 @@
+Processo de Desenvolvimento de Software
+
+**Fundamentos de Software e Hardware**
+- **Software**:
+    - **Instruções**: Conjunto de comandos que o computador executa.
+    - **Estrutura de Dados**: Organização e armazenamento de dados para facilitar o acesso e a modificação.
+    - **Qualidade**: Garante que os requisitos atendam às expectativas dos usuários.
+
+**Camadas do Processo de Desenvolvimento de Software**:
+- **Camada Processo**: Define as etapas do desenvolvimento.
+- **Camada Métodos**: Determina as técnicas utilizadas no desenvolvimento.
+- **Camada Ferramentas**: Estimula a utilização de ferramentas para facilitar o processo.
+
+**Fluxo de Processo**:
+- **Linear**: Processo sequencial, onde cada etapa é concluída antes de iniciar a próxima.
+- **Iterativo**: Processo que permite revisitar etapas para melhorias.
+- **Evolucionário**: Desenvolvimento incremental, com entregas parciais e sucessivas.
+- **Paralelo**: Etapas realizadas simultaneamente.
+
+**Ciclo de Vida Iterativo e Incremental**:
+- **Definição de Requisitos**:
+    - **Requisitos Funcionais**: O que o sistema deve fazer.
+    - **Requisitos Não Funcionais**: Como o sistema deve se comportar (desempenho, segurança, etc.).
+    - **Requisitos de Domínio**: Requisitos específicos do domínio de aplicação.
+    - **Documento de Requisitos**: Documento que descreve as necessidades do cliente.
+
+**Ciclo de Vida de Projeto**:
+1. **Início**: Identificação do problema e definição do escopo.
+2. **Planejamento/Organização**: Planejamento das atividades e recursos.
+3. **Execução**: Implementação do plano.
+4. **Monitoramento**: Acompanhamento e controle do progresso.
+
+**Análise de Riscos**:
+- **Técnicas**:
+    - **Brainstorming**: Geração de ideias para identificar riscos.
+    - **Check List**: Lista de verificação para identificar possíveis problemas.
+
+**Engenharia de Requisitos**:
+- **Concepção**: Identificação inicial das necessidades.
+- **Levantamento de Requisitos**: Coleta de informações com os stakeholders.
+- **Elaboração**: Detalhamento dos requisitos.
+- **Negociação**: Ajuste e priorização dos requisitos.
+- **Especificação**: Documentação formal dos requisitos.
+- **Validação**: Verificação se os requisitos atendem às necessidades.
+- **Gestão**: Controle e acompanhamento dos requisitos ao longo do projeto.
+
+**Resumo**:
+- **Análise de Requisitos -> Projeto -> Implementação -> Testes -> Implantação**
+- **Engenharia de Requisitos**: Concepção -> Levantamento -> Elaboração -> Negociação -> Especificação -> Validação -> Gestão.
+
+**Comunicação no Processo de Desenvolvimento**:
+- **Etapas**:
+    1. **Comunicação**: Interação com stakeholders.
+    2. **Planejamento**: Definição de atividades e cronogramas.
+    3. **Modelagem**: Criação de representações do sistema.
+    4. **Construção**: Desenvolvimento do sistema.
+    5. **Entrega**: Disponibilização do sistema ao cliente.
+
+**Modelos e Processos**:
+- **UML (Unified Modeling Language)**: Linguagem de modelagem para representar sistemas.
+- **RUP (Rational Unified Process)**: Processo formal para resolução de problemas.
+- **XP (Extreme Programming)**: Metodologia ágil focada em entregas rápidas e qualidade.
+- **AUP (Agile Unified Process)**: Versão simplificada do RUP.
+- **Artefatos**: Documentos e entregáveis responsáveis pelo projeto.
+
+**CMMI (Capability Maturity Model Integration)**:
+- **CMMI**: Modelo de referência para melhoria de processos.
+- **CMMI 2.0**:
+    - **Categorias**:
+        - **Doing (Fazendo)**: Entrega e gerência.
+        - **Managing (Gerenciando)**: Planejamento e gerenciamento.
+        - **Enabling (Possibilitando)**: Implementação e segurança.
+        - **Improving (Melhorando)**: Hábitos e persistência.
+
+**Normas ISO**:
+- **ISO/IEC 15504 (SPICE)**: Avaliação de processos de software.
+- **ISO/IEC 33000**: Estrutura para avaliação e melhoria da capacidade de processos (substitui a ISO/IEC 15504).
+- **ISO/IEC 12207**: Processo para o ciclo de vida de software.
+
+**Programas e Certificações**:
+- **MPS.BR**: Programa para melhoria de processos de software.
+- **PMI (Project Management Institute)**: Certificação PMP.
+- **PMBOK**: Guia de conhecimentos em gerenciamento de projetos.
+
+**Scrum**:
+- **Owner**: Dono do produto.
+- **Master**: Líder do time.
+- **Team**: Responsável pelas decisões técnicas.
+
+**Outros Conceitos**:
+- **Solução de Defeitos (Rápida)**: Corrigir na versão 1 e disponibilizar a versão 2 sem o erro.
+- **MVP (Produto Mínimo Viável)**: Versão inicial do produto com funcionalidades mínimas.
+- **MVC (Model-View-Controller)**: Arquitetura de software que separa a lógica de negócios, interface e controle.
+
+**Perguntas e Respostas**:
+- **Viabilidade Técnica**: Avaliação da possibilidade de implementação.
+- **Habilidade Mais Valiosa para Mudanças Constantes**: Flexibilidade.
+- **Chave para Sucesso Inicial do Projeto**: Definir objetivos claros.
+- **Processo Mais Crítico para Novas Tecnologias**: Gerenciamento de riscos.
+
+**Resumo do Software**:
+- Software consiste em: Instruções e estrutura de dados.

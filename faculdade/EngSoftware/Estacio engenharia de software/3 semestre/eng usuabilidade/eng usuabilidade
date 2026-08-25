@@ -1,0 +1,214 @@
+Engenharia de Usabilidade na Engenharia de Software
+Tema 2 — Engenharia de Usabilidade
+
+### Ergonomia na Interação Humano-Computador (IHC)
+**Definição:**  
+Ergonomia aplicada à IHC busca adaptar sistemas computacionais às necessidades, limitações e capacidades humanas, promovendo bem-estar, eficiência e segurança.
+
+#### Tipos de Ergonomia
+- **Ergonomia Física:** Trata de aspectos físicos, como conforto na utilização de dispositivos (teclado, mouse, postura).
+- **Ergonomia Cognitiva:** Trata de processos mentais, como percepção, memória, raciocínio e tomada de decisão.
+- **Ergonomia Organizacional:** Trata da otimização dos sistemas sociotécnicos, incluindo estruturas organizacionais, processos e comunicação.
+
+---
+
+### Projetar Interfaces de Software
+**Princípios:**
+- Interface deve ser intuitiva.
+- Deve reduzir carga cognitiva.
+- Facilitar a navegação e o alcance dos objetivos do usuário.
+
+---
+
+### Usabilidade
+**Conceitos:**  
+Usabilidade é a facilidade com que um usuário pode aprender a utilizar, operar, preparar entradas e interpretar saídas de um sistema ou produto.
+
+**Evidências da Usabilidade:**
+- **Consistência:** Elementos da interface mantêm comportamento uniforme.
+- **Capacidade:** Sistema deve ser capaz de realizar as funções esperadas.
+- **Compatibilidade:** Interface compatível com o ambiente, contexto e dispositivos.
+- **Prevenção de Erros:** Sistema deve minimizar a ocorrência de erros do usuário.
+- **Realimentação (Feedback):** Sistema informa o usuário sobre ações realizadas e seu resultado.
+
+---
+
+### Normas Relacionadas
+- **ISO 9126:** Define características de qualidade de software, incluindo usabilidade.
+- **ISO 9241:** Conjunto de padrões voltados para a ergonomia de interação humano-computador.
+
+---
+
+### IHC (Interação Humano-Computador)
+**Definição:**  
+Campo que estuda o design, avaliação e implementação de sistemas interativos para uso humano.
+
+**Conceitos Relacionados:**
+- **Ergodesign:** Aplicação dos princípios de ergonomia no design de interfaces, com o objetivo de melhorar a experiência do usuário.
+- **Engenharia Semiótica:** Estuda a interface como uma linguagem entre o desenvolvedor e o usuário, focando na comunicação implícita através do design.
+
+**Critérios de Ergonomia (Segundo Pressman):**
+- Interfaces devem ser fáceis de entender e usar.
+- A interação deve ser eficiente e segura.
+
+**Requisitos de Usabilidade:**
+- Funcionalidade fácil de localizar.
+- Facilidade de aprendizado.
+- Estética agradável.
+
+**Critérios de Usabilidade:**
+- Eficácia
+- Eficiência
+- Satisfação
+
+---
+
+### Avaliação Ergonômica
+**Objetivo:**  
+Verificar se a interface atende aos princípios ergonômicos e de usabilidade.
+
+**Métodos:**
+- Inspeções
+- Testes com usuários
+- Métodos automáticos
+
+---
+
+### Normas Complementares
+- **ISO 13407:** Diretrizes para design centrado no usuário.
+- **ISO/PAS 18152:** Define processos de engenharia para sistemas centrados no humano.
+
+---
+
+### Objetos de Interação
+**Tipos de Objetos:**
+- Apresentação: Mostrar informações.
+- Edição: Permitir modificar dados.
+- Manipulação: Arrastar, soltar objetos.
+- Seleção: Escolher entre opções.
+
+**Elementos Típicos:**
+- Janelas
+- Caixas de diálogo
+- Formulários
+- Painéis
+- Menus
+- Barra de menus
+- Barra de ferramentas
+- Listas de seleção
+- Combo boxes
+- Mensagens de alerta
+
+---
+
+### Sistema com Tutorial
+Sistema que oferece guias, tutoriais e ajuda integrada para facilitar o aprendizado de novos usuários.
+
+---
+
+### Tema 3 — Projeto e Design de IHC
+**Affordance:**  
+Capacidade que um objeto tem de sugerir sua função (ex: botão que parece clicável).
+
+**Projeto de Interface de Computador:**  
+Focado em permitir interação intuitiva, funcional e eficiente.
+
+**Fases de um Projeto de IHC:**
+1. Análise de requisitos
+2. Projeto conceitual
+3. Desenvolvimento de protótipos
+4. Implementação
+5. Avaliação contínua
+
+**Representações de Projeto:**
+- Esboços
+- Protótipos de baixa fidelidade
+- Diagramas de fluxo
+- Wireframes
+
+**Elementos no Projeto de IHC:**
+- Identidade: Quem está usando.
+- Status: Estado atual do sistema.
+- Objetivos: Tarefas que o usuário quer completar.
+
+**Levantamento de Requisitos de IHC:**
+- **Técnicas:**  
+    - Entrevistas  
+    - Questionários  
+    - Observação de usuários  
+    - Análise de tarefas  
+    - Workshops de design colaborativo  
+
+---
+
+### Tema 4 — Avaliação de IHC
+**Benefícios da Avaliação de IHC:**
+- Melhora a usabilidade.
+- Identifica problemas cedo.
+- Reduz custos de correção posterior.
+- Aumenta a satisfação do usuário.
+
+**Tipos Técnicos de Avaliação:**
+- Avaliação Heurística: Especialistas avaliam a interface com base em princípios estabelecidos.
+- Avaliação por Inspeção: Análise sem usuários, focando em conformidade com padrões.
+- Avaliação por Ensaio: Testes com usuários reais para observar comportamentos.
+
+**Framework Deid:**  
+Metodologia para avaliação de interfaces baseada em modelos de interação e desempenho.
+
+**Critérios de Qualidade:**
+- Usabilidade
+- Experiência do Usuário
+- Acessibilidade
+
+**Técnicas de Ensaios de Interação:**
+- Testes com amostras de usuários.
+- Observação no local de uso real.
+- Verbalização dos usuários (pensar alto).
+
+---
+
+### Tema 5 — Acessibilidade na Web
+**Acessibilidade:**  
+Capacidade de um sistema ser usado por qualquer pessoa, inclusive pessoas com deficiências.
+
+**Seis Dimensões da Acessibilidade:**
+1. Perceptível
+2. Operável
+3. Compreensível
+4. Robusto
+5. Adaptável
+6. Compatível
+
+**Acessibilidade na Web:**  
+Criar sites e aplicações acessíveis para todos os usuários, independente de limitações físicas ou tecnológicas.
+
+**Diretrizes e Padrões:**
+- **W3C:** Consórcio que define padrões para a web, incluindo acessibilidade.
+- **WCAG (Web Content Accessibility Guidelines):** Diretrizes para tornar conteúdos web mais acessíveis.
+
+**Desenvolvendo um Site Acessível:**
+- Usar HTML semântico.
+- Incluir textos alternativos (alt) em imagens.
+- Garantir navegação por teclado.
+- Fornecer contraste adequado entre texto e fundo.
+
+---
+
+### Processos de Design de IHC
+- Foco no usuário desde o início do projeto.
+- Testes e revisões iterativas.
+
+**Metodologias:**
+- **SCRUM:** Metodologia ágil para gerenciar projetos de IHC.
+- **Ciclo de Vida Estrela (Star Lifecycle):** Modelo onde todas as atividades (requisitos, design, prototipagem, avaliação) são igualmente importantes e interconectadas.
+
+**Testes de Unidade:**  
+Testes que verificam componentes individuais da interface.
+
+---
+
+### 📚 Resumo Final
+- Engenharia de Usabilidade é essencial para criar sistemas eficientes, seguros e agradáveis.
+- Ergonomia, usabilidade e acessibilidade são pilares centrais no design de interfaces.
+- Avaliações constantes e metodologias ágeis ajudam a melhorar continuamente a experiência do usuário.

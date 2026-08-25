@@ -1,0 +1,1 @@
+-- Grupo de dados com GROUP BY e HAVING

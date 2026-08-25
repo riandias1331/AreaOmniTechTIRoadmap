@@ -1,0 +1,1 @@
+Edge Computing, 5G, IoT → Projeto: Sistema de cidades inteligentes

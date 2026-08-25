@@ -1,0 +1,355 @@
+Estrutura de dados em C
+
+
+Tema 2 – Estruturas de Dados Heterogêneas
+Conceitos Iniciais:
+Estrutura de Dados: Formas de organizar e armazenar dados na memória.
+
+
+Dados: Informações manipuladas pelos programas.
+
+
+Algoritmo: Sequência de passos para resolver um problema.
+
+
+Tipos de Dados:
+int, float, char, double, void, bool, text
+
+
+Ponteiros e Memória:
+Ponteiros (aa): Variáveis que armazenam endereços de memória.
+
+
+Memória: Dividida em:
+
+
+Text: Onde ficam os códigos do programa.
+
+
+Data: Onde ficam variáveis globais.
+
+
+Stack: Alocação automática (funções, variáveis locais).
+
+
+Heap: Alocação dinâmica (com malloc, realloc, free).
+
+
+Tipos de Alocação:
+Alocação Estática: Feita em tempo de compilação.
+
+
+Alocação Automática: Usada na stack.
+
+
+Alocação Dinâmica: Usada na heap (malloc, realloc, free).
+
+
+Estruturas de Dados:
+Vetores (Arrays)
+
+
+Pilhas (Stacks)
+
+
+Filas (Queues)
+
+
+Listas (Encadeadas, Duplamente, Circulares)
+
+
+Árvores (binárias, AVL, etc.)
+
+
+Grafos
+
+
+Tabelas de Hashing
+
+
+Dados Heterogêneos:
+Struct: Permite agrupar dados de diferentes tipos.
+
+
+Exemplo tridimensional: struct { float x, y, z; }
+
+
+Funções Relacionadas:
+malloc, realloc, free, clear
+
+
+
+Tema 3 – Modularização
+Conceitos:
+Modularização: Dividir o código em partes menores (módulos/funções).
+
+
+Módulos: Conjuntos de funções e estruturas.
+
+
+Programa Principal: Parte que coordena o uso dos módulos.
+
+
+Funções:
+scanf, printf, sort
+
+
+Parâmetros e Escopos:
+
+
+Variáveis Locais: Só funcionam dentro da função.
+
+
+Variáveis Globais: Podem ser acessadas em todo o programa.
+
+
+Bibliotecas:
+stdio.h, stdlib.h, string.h, math.h, dos.h, tune.h, ctupy.h (possivelmente houve erro de digitação aqui)
+
+
+Manipulação de Arquivos:
+Funções de leitura e escrita em arquivos
+
+
+Funções de tipos de dados personalizados
+
+
+
+Tema 4 – Pilhas, Filas e Listas
+Tipos de Alocação:
+Sequencial
+
+
+Dinâmica (encadeada)
+
+
+Estruturas Lineares:
+Pilha: LIFO (último a entrar, primeiro a sair)
+
+
+Fila: FIFO (primeiro a entrar, primeiro a sair)
+
+
+Lista Linear: Conjunto de elementos encadeados
+
+
+Algoritmos de Ordenação:
+Ordenação por Seleção (Selection Sort)
+
+
+Ordenação por Inserção (Insertion Sort)
+
+
+Método da Bolha (Bubble Sort)
+
+
+Quick Sort
+
+
+Merge Sort
+
+
+Ordenação Interna/Externa
+
+
+Complexidade: O(n log n) (melhor desempenho esperado)
+
+
+
+Tema 6 – Árvores
+Conceitos:
+Árvore: Estrutura hierárquica de dados
+
+
+Nó (Node): Elemento da árvore
+
+
+Altura: Distância do nó mais profundo até a raiz
+
+
+Grau: Número de filhos de um nó
+
+
+Tipos e Representações:
+Árvore Binária: Cada nó tem no máximo 2 filhos
+
+
+Árvore AVL: Árvore binária de busca balanceada
+
+
+Representação Computacional:
+
+
+Usando ponteiros
+
+
+Usando vetores
+
+
+Conceito de Chaves:
+Usadas para ordenação e busca nos nós da árvore
+
+
+
+
+Exercicios Simulado 1
+Pergunta: Para liberar um bloco de memória previamente alocado dinamicamente em C, por meio de um único parâmetro de entrada, faz-se uso de qual função?
+Resposta: D) Free.
+Explicação: A função free() é a responsável por desalocar a memória que foi previamente reservada pelas funções de alocação dinâmica (malloc(), calloc(), realloc()). Ela recebe como argumento um ponteiro para o início do bloco de memória a ser liberado, tornando essa área disponível para futuras alocações.
+
+
+Pergunta: Para melhorar a performance de um jogo, os desenvolvedores precisam armazenar e manipular eficientemente as posições dos personagens em um mundo virtual tridimensional. Qual tipo de dado em C é mais adequado para representar as posições tridimensionais dos personagens?
+Resposta: B) Estrutura contendo três floats.
+Explicação: Uma posição em um espaço tridimensional requer três coordenadas (x, y, z). Uma struct permite agrupar essas três coordenadas como membros de um único tipo de dado composto. O tipo float é geralmente preferível para representar essas coordenadas em jogos devido ao seu desempenho superior em relação a double (menor uso de memória e cálculos mais rápidos), embora a precisão de double possa ser necessária em alguns casos específicos.
+
+
+Pergunta: Em um projeto de software para gerenciamento de bibliotecas, utiliza-se uma estrutura de dados heterogênea para modelar livros. Cada livro é representado por uma estrutura contendo título, autor, ano de publicação e status de empréstimo. Qual estrutura de dados em C é mais apropriada para armazenar os detalhes de cada livro no projeto descrito?
+Resposta: C) Estrutura (struct).
+Explicação: Uma struct em C é ideal para agrupar dados de diferentes tipos (heterogêneos) que pertencem a uma mesma entidade, como um livro com seus atributos de texto (título, autor), inteiro (ano) e possivelmente um tipo enumerado ou booleano (status). Isso permite organizar a informação de forma lógica e acessar os diferentes atributos de cada livro através de um único nome de variável do tipo da estrutura.
+
+
+Pergunta: Em um sistema de gerenciamento de estoque, utiliza-se uma estrutura para armazenar informações dos produtos, como código, descrição, quantidade e preço. É necessário acessar rapidamente essas informações para atualizações frequentes. Como se deve acessar os membros de uma estrutura em C para realizar atualizações?
+Resposta: B) Operador ponto (.).
+Explicação: Quando se tem uma variável declarada diretamente como um tipo de estrutura (e não um ponteiro para a estrutura), o operador ponto (.) é utilizado para acessar os membros individuais dessa estrutura. Por exemplo, se o produto é uma variável do tipo struct Produto, pode-se acessar a quantidade com produto.quantidade.
+
+
+Pergunta: A sigla FIFO refere-se a estruturas de dados do tipo Fila. Como é o funcionamento em uma FIFO?
+Resposta: B) O primeiro objeto inserido na fila é também o primeiro a ser removido.
+Explicação: O FIFO (First-In, First-Out) é um princípio fundamental das filas. Os elementos são adicionados ao final da fila e removidos do início, seguindo a ordem de chegada. Imagine uma fila de espera: a primeira pessoa a entrar na fila é a primeira a ser atendida.
+
+
+Pergunta: Considere o código a seguir escrito na linguagem C... Assinale a alternativa que apresenta a saída correta.
+Resposta: A) Valor total: 9.141517.
+Explicação: O formato %.1lf em printf deveria imprimir um número de ponto flutuante de precisão dupla (double) com uma casa decimal. No entanto, o arredondamento de 9.1415169265 para uma casa decimal seria 9.1. Dada a inconsistência com as opções, e assumindo que a intenção era mostrar um arredondamento com alguma precisão, a opção A (com seis casas decimais, sugerindo um possível erro no formato da questão) é a que mais se aproxima de um arredondamento do valor fornecido.
+
+
+Pergunta: A modularização é importante para organizar melhor o código, facilitar a manutenção, entre outras coisas. Sobre a modularização, assinale a alternativa correta.
+Resposta: E) É um método que consiste em decompor um programa em uma série de subprogramas individuais.
+Explicação: A modularização é a prática de dividir um programa em módulos ou subprogramas menores e independentes. Cada módulo realiza uma tarefa específica e se comunica com outros módulos através de interfaces bem definidas. Isso torna o código mais organizado, facilita a depuração, manutenção e reutilização de código.
+
+
+Pergunta: Essas variáveis que são declaradas fora da sub-rotina, podendo ser acessíveis em todos os escopos, em qualquer lugar de um programa, disponíveis durante toda a execução do programa. Marque a alternativa que apresenta o tipo de variável descrito acima.Resposta: A) Global.Explicação: Variáveis globais possuem escopo em todo o programa, o que significa que podem ser acessadas e modificadas por qualquer função ou parte do código. Elas são declaradas fora de qualquer função e existem durante toda a vida útil do programa.
+Pergunta: Na linguagem C, o cabeçalho da biblioteca stdio.h possui definições de subrotinas relativas às operações de entrada/saída padrão. Uma das funções tratadas na biblioteca, associada a esse cabeçalho, é a função:
+Resposta: E) Printf.
+Explicação: O cabeçalho <stdio.h> (standard input/output) em C fornece as declarações de funções para realizar operações de entrada e saída, como ler dados do teclado e escrever dados na tela. A função printf() é uma das mais utilizadas para formatar e exibir informações na saída padrão.
+
+
+Pergunta: As sub-rotinas são procedimentos e funções da programação modularizada. Um parâmetro passado por valor para uma sub-rotina se comportará como uma variável local... Sobre a passagem de parâmetros, analise as afirmativas... Marque a alternativa que apresenta a(s) afirmativa(s) correta(s).
+Resposta: B) Apenas as afirmativas I e III estão corretas.
+Explicação: * I (Correta): Na passagem por valor, uma cópia do valor do argumento é criada na sub-rotina. As alterações nessa cópia não afetam a variável original. * II (Incorreta): A passagem por valor copia apenas o valor, não o espaço de memória completo da variável original, e não permite alterar a original diretamente. * III (Correta): A passagem por referência permite alterar a variável original, o que pode levar a efeitos colaterais e dificultar a rastreabilidade do código, sendo importante usar com cautela.
+
+
+
+
+Exercicios Simulado2
+Resumo das Perguntas e Respostas sobre Estrutura de Dados
+Aqui estão as 10 perguntas resumidas com suas respectivas respostas e explicações detalhadas, incluindo exemplos e, quando pertinente, pequenos trechos de código (em Python, pela sua clareza):
+1. Pergunta: Qual a estrutura de dados que sempre retira o elemento inserido primeiro? Resposta: Fila (Queue). Explicação: Uma fila segue o princípio FIFO (First-In, First-Out). Imagine uma fila de banco: a primeira pessoa a chegar é a primeira a ser atendida. Em termos de operações, temos enqueue (adicionar ao final) e dequeue (remover do início).
+Python
+from collections import deque
+
+fila = deque()
+fila.append(10) # enqueue
+fila.append(20)
+primeiro = fila.popleft() # dequeue (retorna 10)
+
+2. Pergunta: Sobre listas duplamente encadeadas, qual afirmação está correta? Resposta: Cada nó usa o dobro do número de campos ponteiro de uma lista simplesmente encadeada. Explicação: Uma lista simplesmente encadeada tem nós com um dado e um ponteiro para o próximo nó. Uma lista duplamente encadeada tem nós com um dado e dois ponteiros: um para o próximo nó e outro para o nó anterior. Isso permite percorrer a lista em ambas as direções.
+3. Pergunta: Dado um processo de inserir dados em uma fila e depois em uma pilha, e vice-versa, qual a configuração final da fila? Resposta: A fila mostrada fica com os elementos em ordem invertida dos dados de entrada. Explicação: Os dados entram na fila na ordem original. Ao serem retirados da fila e inseridos na pilha, a ordem se inverte (LIFO). Quando esses elementos são retirados da pilha (agora em ordem inversa) e reinseridos na fila, a fila final conterá os elementos na ordem inversa da original.
+4. Pergunta: Qual estrutura de dados possui uma coleção ordenada com busca baseada no deslocamento relativo ao primeiro elemento? Resposta: Lista. Explicação: Em uma lista (como um array ou uma lista encadeada), os elementos mantêm uma ordem. Para acessar um elemento em uma dada posição, você conceitualmente se desloca a partir do início da lista (índice 0 em um array, percorrendo os nós em uma lista encadeada).
+5. Pergunta: Qual algoritmo de ordenação tem complexidade de tempo de O(nlogn) no pior caso? Resposta: Merge Sort. Explicação: O Merge Sort utiliza a estratégia de dividir para conquistar. Ele divide recursivamente a lista em sublistas menores até que cada sublista contenha apenas um elemento. Em seguida, ele mergeia essas sublistas de forma ordenada. Essa abordagem garante uma complexidade de O(nlogn) em todos os casos (melhor, médio e pior).
+6. Pergunta: Qual das opções é um algoritmo de ordenação? Resposta: Bubble Sort. Explicação: O Bubble Sort é um algoritmo de ordenação simples que repetidamente percorre a lista, compara elementos adjacentes e os troca se estiverem na ordem errada. 1 Esse processo se repete até que a lista esteja ordenada. Embora não seja muito eficiente para grandes conjuntos de dados (complexidade de O(n2) no pior caso), é um algoritmo fundamental.  
+1. medium.com
+7. Pergunta: O trecho de código Java apresentado implementa qual algoritmo de ordenação? Resposta: Bubble Sort. Explicação: O código Java utiliza dois loops aninhados para comparar e trocar elementos adjacentes (v[j] e v[j+1]). O loop interno percorre a parte não ordenada da lista, e a cada iteração do loop externo, o maior elemento "borbulha" para sua posição correta no final. Essa é a lógica clássica do Bubble Sort.
+8. Pergunta: O que significa que uma Árvore AVL é uma árvore de busca auto-balanceada? Resposta: As alturas das duas subárvores a partir de cada nó diferem no máximo em uma unidade. Explicação: Uma Árvore AVL mantém um equilíbrio em sua estrutura para garantir que as operações de busca, inserção e remoção tenham uma complexidade de tempo logarítmica (O(logn)). Esse balanceamento é mantido pela restrição de que, para cada nó, a diferença na altura de suas subárvores esquerda e direita não pode ser maior que 1. Essa diferença é chamada de fator de balanceamento (-1, 0 ou 1).
+9. Pergunta: Qual a sequência correta do percurso em pós-ordem da árvore binária de busca apresentada? Resposta: 23, 24, 26, 29, 28, 27, 25. Explicação: O percurso em pós-ordem visita a subárvore esquerda, depois a subárvore direita e, finalmente, a raiz. Aplicando isso recursivamente à árvore dada, obtemos a sequência especificada.
+10. Pergunta: Qual das alternativas indica uma combinação correta de características de uma árvore de pesquisa? Resposta: Não é necessário indexar os registros. Explicação: Uma das principais vantagens de uma árvore de pesquisa (como uma Árvore Binária de Busca ou uma Árvore AVL) é que a própria estrutura da árvore organiza os dados de forma a facilitar a busca eficiente (geralmente O(logn) para árvores balanceadas) com base nas chaves dos elementos. Essa organização intrínseca elimina a necessidade de criar e manter índices separados para acelerar as buscas.
+
+
+
+Exercicios Av
+
+Pergunta: Dependências transitivas podem ser classificadas como...?
+Resposta: Recursivas.
+Explicação:
+Uma dependência transitiva ocorre quando o projeto A depende de B, que por sua vez depende de C. Isso caracteriza uma estrutura recursiva de dependência entre módulos.
+
+Pergunta: Dada a struct abaixo, qual alternativa imprime corretamente o conteúdo da variável logradouro?
+c
+CopyEdit
+struct endereco {
+    char logradouro[50];
+    int numero;
+    char cidade[30];
+    char estado[2];
+} end1;
+
+Resposta: printf("%s", end1.logradouro);
+ Explicação: Para acessar um campo da struct, utiliza-se o operador ponto (.), e para imprimir uma string, usa-se %s no printf.
+
+Pergunta: Como deve ser feita a cópia de uma struct para outra em C, considerando que ambas são do mesmo tipo?
+ Resposta: end2 = end1;
+ Explicação: Em C, é possível fazer atribuição direta entre structs do mesmo tipo, copiando todos os campos de uma só vez.
+
+Pergunta: Como armazenar corretamente o valor 104 no campo numero da struct end1?
+ Resposta: end1.numero = 104;
+ Explicação: end1 é o nome da variável, e numero é o campo da struct. A sintaxe correta usa o ponto para acessar o campo.
+
+Pergunta: Como criar corretamente um array com 10 structs do tipo endereco?
+ Resposta: struct endereco end1[10];
+ Explicação: A sintaxe correta para declarar um array de structs é especificar o tipo, o nome do array e o tamanho entre colchetes.
+
+Pergunta: Qual das opções abaixo está incorreta para a criação de um array de structs?
+ Resposta: struct endereco[10];
+ Explicação: A declaração está incorreta porque falta o nome da variável (ex: end1). Em C, é obrigatório nomear a variável ao declarar arrays.
+
+Pergunta: Bubble Sort é um algoritmo recursivo por definição?
+ Resposta: Falso
+ Explicação: O Bubble Sort é tradicionalmente implementado de forma iterativa, embora possa ser convertido em uma forma recursiva. Sua natureza original não é recursiva.
+
+Pergunta: Insertion Sort é um método de ordenação instável?
+ Resposta: Falso
+ Explicação: O Insertion Sort é um algoritmo de ordenação estável, pois mantém a ordem relativa de elementos com valores iguais.
+
+Pergunta: Selection Sort tem complexidade O(n log n)?
+ Resposta: Falso
+ Explicação: O Selection Sort possui complexidade O(n²) no melhor, médio e pior caso. Ele faz sempre as mesmas comparações, independentemente da ordenação da entrada.
+
+Pergunta: Bubble Sort é um algoritmo de ordenação estável?
+ Resposta: Verdadeiro
+ Explicação: O Bubble Sort é estável porque não troca a posição relativa de elementos com valores iguais.
+
+🧠 Linguagem C / Estrutura de Dados (Structs)
+
+Pergunta: Como armazenar um valor inteiro na variável numero da struct Endereco?
+ Resposta: end1.numero = 123;
+ Explicação: Como numero é um campo do tipo int, o valor inteiro pode ser atribuído diretamente.
+
+Pergunta: Como imprimir o campo logradouro de uma struct com printf?
+ Resposta: printf("%s", end1.logradouro);
+ Explicação: O campo logradouro é do tipo char[], ou seja, uma string. Para imprimir, usa-se %s no printf.
+
+Pergunta: Como copiar uma string para o campo estado da struct?
+ Resposta: strcpy(end1.estado, "RJ");
+ Explicação: Strings em C são manipuladas com a função strcpy() da biblioteca <string.h>, pois o operador = não funciona com arrays de char.
+
+Pergunta: Como copiar todos os campos de uma struct para outra?
+ Resposta: end2 = end1;
+ Explicação: Em C, é possível fazer atribuição direta entre duas variáveis do mesmo tipo struct, copiando todos os campos.
+
+Pergunta: Como criar um vetor de 10 structs do tipo Endereco?
+ Resposta: struct Endereco enderecos[10];
+ Explicação: Assim como arrays de tipos primitivos, você pode criar arrays de structs.
+
+🗂️ Arquitetura de Sistemas / Programação em C
+
+Pergunta: Uma variável global é declarada no início da função main()?
+ Resposta: Falso
+ Explicação: Variáveis globais são declaradas fora de qualquer função, geralmente no topo do código. Se forem declaradas dentro da função main(), elas são locais àquela função.
+
+Pergunta: Nome do nó no topo de uma árvore em estrutura de dados?
+ Resposta: Raiz.
+ Explicação: O nó mais alto da árvore é chamado de raiz (root) e é o ponto de partida de toda a estrutura; ele não possui pai.
+Pergunta: Qual estrutura é composta por nós sequenciais que armazenam dados e um ponteiro para o próximo elemento?
+ Resposta: Lista Encadeada.
+ Explicação: Na lista encadeada, cada nó possui um valor e um ponteiro que indica o próximo nó, permitindo uma estrutura dinâmica de dados.
+

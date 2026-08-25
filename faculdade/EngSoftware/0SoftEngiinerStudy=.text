@@ -1,0 +1,882 @@
+Estacio - Engenharia de Software 
+
+Grade Curricular
+link = https://keep.google.com/u/0/#NOTE/1voxDiQ_cEYtgcls8XBoiY924iI_nQLyVGlh5HkBILpnNqW__alYObJiPJyW3bzg  //google keep
+
+
+
+
+1 semestre
+
+
+ARQUITETURA DE COMPUTADORES = {
+
+PC COMPLETO(base){
+Placa Mãe = 
+cpu = intel core i9-9900K
+	       Número de núcleos 8 // 
+Total de threads 16 // 
+Frequência turbo max 5.00 GHz
+Frequência da Tecnologia Intel® Turbo Boost 2.0‡ 5.00 GHz
+Frequência base do processador 3.60 GHz
+Cache 16 MB Intel® Smart Cache
+Velocidade do barramento 8 GT/s
+TDP 95 W
+Tipos de memória DDR4-2666
+
+
+
+
+Ram	= kingston			
+GPU = 
+
+
+
+
+//////////////////////////////////////////
+base computacional(geraçoes pc, hard, soft, internet, S.O);
+//Exercícios:
+
+
+	-geraçoes = válvulas termionicas, transistores,chip, microprocessador
+		1 -válvulas termionicas = 
+		2- transistores = amplificador de sinais eletronicos
+		3 - chip / circuito intergrado =  integra miniaturas de vários componentes eletrônicos, como resistores, transitores,  capacitores, diodos e transistores.
+		4 -microprocessador = microprocessadores (tipo de circuito integrado / executa instruiçoes)
+
+
+-hard =  cpu, gpu, perifericos
+	 cpu / processador = cerebro do pc; executa instruçoes, realiza operaçoes,mover dados…
+		nucleo = varias cpus // quad core, octa core….
+		clock = é um termo utilizado para determinar a velocidade da cpu em Hertz (Hz). 
+		cache = é uma memória de acesso rápido. É usada pela Unidade Central de Processamento (CPU, o processador) com o objetivo de reduzir o tempo médio de acesso aos dados armazenados na memória.
+		registradores = topo de memorias, rápida, custosa, 
+thread = é a menor unidade de processamento que pode ser executada de forma independente dentro de um programa, permitindo a execução simultânea de múltiplas tarefas.
+
+
+		
+	memória principal / Ram = memória volatil; armazena softwares executados 
+		‘3200 mhz’ = 
+ 
+		
+	memória secundária = hd, ssd
+dispositivos entrada = tela touch, teclado, mouse
+dispositivos saída = gpu, alto falante, impressora, 
+	
+-soft =    programas, apps, jogos, drivers
+	-s.o = sistema operacional
+unix = primeiro s.o
+		escalonador = é a parte do S.O encarregada de decidir entre os processos prontos, qual será colocado em execução. 
+		bios = inicia o s.o
+		
+	
+-internet
+origem = decada de 60
+	ARPANET = PRIMEIRA
+	www = conjunto de páginas hospedas e ligadas por links
+dns = converte nomes de dominio legiveis por humanos em IP legivel para maquina
+hosting
+	ip / internet protocol =  frequência de 4 dígitos de 0 a 255 (8bits) //192.168.1.1 
+	roteadores = fornece wifi, determina caminho e envia pacotes de dados
+
+
+
+
+
+
+
+
+
+
+componentes hardware (sistema computaçao, entrada e saída,);
+
+
+	sistema computacional = conjunto de dispositivos eletrônicos capazes de processar informações
+//ddr e sd-ram,cpu,barramento,
+
+
+dados = material bruto
+info = o que se extrai dos dados
+data processing = série de atividades ordenadamente realizadas com o objetivos de produzir um arranjo de informaçoes 
+barramentos{
+	dados = transporta info entre dispositivos de hardware 
+	endereço= usadas para designar a origem ou o destino dos dados transferidos.  
+	controle= controla o acesso e o  uso  dos outros barramentos 
+}
+ciclo de instruçao = sequencia basica de operaçoes/execuçao  da cpu
+
+
+hierarquia memórias = registradores -> m.cache -> m principal -> m secundária
+
+
+Linguagem programaçao = 
+Linguagem interpretada = linguagem de programação em que o código fonte é executado por um programa de computador chamado interpretador (ao invés de serem compiladas), onde a interpretação e a execução do programa acontecem em tempo real e independente do sistema operacional utilizado.
+
+
+Linguagem compilada = são aquelas em que o código fonte é compilado antes da execução, gerando um arquivo executável que pode ser executado diretamente pelo sistema operacional.
+
+
+	
+
+
+SISTEMA OPERACIONAL {
+	barramento pci
+
+
+	soma barramento pci
+		exemplo
+		33mhz(frequencia barramento) x 32 bits(largura palavra)[1056] / 8 = 132 mb
+
+
+monoprogramavel = dedicados à execução de um único programa
+multiplo processadores = permitem que vários programas sejam executados ao mesmo tempo
+
+
+nucleo (kernel) = Após ligar seu PC, o kernel entra em ação para detectar o hardware instalado e carregar o sistema operacional. Em seguida, ele fica responsável pelo gerenciamento de tarefas, memórias, arquivos e periféricos, sendo basicamente o “chefão” de tudo o que acontece no computador.
+
+
+}
+
+
+
+
+ddr ram
+sdram
+
+
+localidade temporal
+	…
+
+
+representaçao de dados(operaçoes e conversoes bases, conversao de bits, unicode, ascii, ) ;
+
+
+
+
+	sistemas de numeraçao:
+		sistema posicional: 453(10) ->  4=400,5=50,3=3,  (10)=base
+
+
+
+
+          Conversao sao bit para byte: dividir por 8
+           Byte para bit: multiplicar por 8
+
+
+ 
+         Unidade de informaçao 
+ 
+Bit = principal unidade para representar informaçoes no pc 
+8 bits = 1byte 
+-Quantos bits equivalem a 256 bytes? R. 256x8 = 2048 
+-Quantos bytes equivalem a 2048 bits? R. 2048/8 = 
+ 
+2¹°  = 1k
+2²⁰ = 1m
+2³² = 1g
+2⁴⁰ = 1t
+
+Bases 
+Base 2 -> (binario) usada pelos computadores (0, 1) 
+Base 8 -> (octal) 0 ao 7 
+Base 10 -> (decimal) usada pelos humanos 0 ao 9 
+Base 16 ->(hexadecimal) 0 ao 9, a = 10 ..... f = 15 
+ 
+Conversão de bases 
+Base 2 -> 
+ 
+Base 8 ->  
+8 to 2 = divide por 2 e pega os restos; pega os restos de baixo para cima 
+8 to 10 = multiplique cada dígito do número octal pela potência de  8 correspondente à sua posição e some os resultados. 
+8 to 16 = primeiro converta o número octal para decimal ou binario e, em seguida, converta o número decimal para hexadecimal. 
+ 
+Base 10 ->  
+10 to 2 = divide por 2, pega os restos, de trás para frente 
+10 to 8 = divide por 8, pega os restos, de trás para frente 
+10 to 16 =converta para binario divide, pega os restos separa 4 em 4 numeros e eleva (2 elevado a 1 até o 4) pega os ligados(1) e soma 
+
+
+		operação de bases 
+Base 2 -> 
+	1 + 1 é igual a 0 e sobi 1 
+       0 – 1 = pega emprestado, e fica 2 – 1 = 1 
+
+
+Base 8 ->  
+Base 10 ->  
+	Passou de 1 dígito(9), vai 1 
+      Pega emprestado e fica 10 
+
+
+Base 16 ->  
+	Exemplo: a + b = 21 (21 - 16) e vai 1 
+
+
+
+
+ASCII ->  é um bom conjunto de caracteres para textos de língua inglesa (2elevado7) 
+UniCode ->  padrão internacional no qual cada caractere possui um único valor: 16 bits. Com isso, podemos ter um total de 65.536 símbolos (216)
+
+
+Conversao mega byte 
+ 
+
+
+logica digital (tabela verdade, portas logicas, logica booleana, circuitos logicos, portas) ;
+
+	      Logica Digital: 
+Algebra booleana 
+Tabela verdade ->  
+porta 
+Or(+) =  so e false se todos forem false
+And(.) = so e true se os 2 forem true
+Not= entra true sai false // vice e versa
+Nor = or negado//só é falso se todos forem true
+Nand = and negado
+Xor exclusive or // true se um dos valores de entrada for ímpar
+Xnor = true se todos forem iguais
+
+
+
+
+			ex:
+				saída = (a.b) + c
+				saída = x+ y(negado)z
+				
+			
+ 
+Teoria de morgan 
+
+
+
+processamento paralelo(intruçoes e superescalares cpu, muticore,coerencia cache);
+
+Superescalar = permite executar várias instruçoes em paralelo
+Pipeline = divide a instruçao em várias etapas menores, simultaneamente
+Superpiperline=varias instruçoes simultaneas e executadas independentemente
+Multiplos processadores  = mais de 1 cpu no sistema
+Multicore = execuçao de várias tarefas simultaneas
+
+
+hyper threading =  usa os recursos do processador com mais eficiência, permitindo que múltiplos threads sejam executados em cada núcleo
+
+
+organizaçao multicore = 
+
+
+Taxonomia de flynn = 
+
+
+ 
+Uc = 
+Is 
+Sisd 
+Simd 
+Mimd 
+ 
+Multiplos processadores simetricos = arquitetura independente que possui 2 ou + cpus semelhantes
+ 
+coerencia cache = uma, numa, cc
+Uma = recorrem a um  barramento compartilhado para ter acesso a ram
+Cc =
+Numa =melhor performace// possibilidade de acesso através de um barramento dedicadobarramento 
+Coma = melor forma do numa, mas para caches
+ 
+Niveis cache -> 
+L1 =  mais proxima da cpu;mais rapida; menor
+l1 compartilhada
+L2 
+L3
+L4
+ 
+Multitheading = capacidade de executar mais de um thereading simultaneamente
+ 
+
+
+
+
+
+cisc x risc
+Risc = pequeno;otimizado;maior número registradores;16 registradores, 30 instruçoes,4bytes, unidade controle simples
+
+ 
+Cisc =  endereçamento multiplo; complexo;
+
+
+risc x cisc = 
+ 
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+SEGURANÇA DA INFORMAÇÃO = {
+principios segurança (dado,ciclo vida+informaçao,segurança física e logica PC’s)
+
+exemplos de golpes = boleto falso, sms, perfil falso, investimentos piramide, páginas falsas….	
+
+
+	dados = coleçao de valores / representaçoes primitivas (numeros, simbolos, )
+banco de dados = 
+informaçao = representaçao dos dados
+
+triade CID = confidencialidade, integridade e disponibilidade
+confidencialidade = acessível por quem é autorizado
+integridade = apenas pessoas autorizadas pode alterar a informaçao
+disponibilidade = garantir que a info fique disponivel para  pessoas autorizadas
+
+autenticidade = assegura que a info foi gerada por uma pessoa autorizada
+legalidade = alinha as info com normas iso, leis e outros documentos
+nao repúdio = pessoa não pode negar a autoria da info //negar que assinou…
+
+firewall  = filtram o tráfego de rede // nega por padrão e autoriza explicitamente 
+
+ciclo de vida informaçao = criaçao, transporte, manuseio, e descarte
+
+criptografia = embaralhamento da informaçao
+criptografia simetrica = AES,DES,RC2,IDEA
+criptografia assimetrica =publica e privada /  RSA,DAS,PKC // mais segura
+funçao hash = MD5 e SHa
+
+segurança fisíca = ‘hardware’ 
+segurança logica = ‘soft
+
+Ameaça e Vulnerabilidade (tipos ameaça, ataques ciberneticos, vírus, malware)
+
+ameaças:  exemplo: criar senha forte e esquece-la
+            tipos: 
+		física = fenomenos naturais
+		logica
+
+vulnerabilidade = fragilidade de um sistema
+
+ativos intangiveis =         ex:problemas no sinal, img, marca, produto de uma organizaçao
+
+ativos tangiveis = 
+	tangiveis logicos = info, sistema
+	tangiveis físicos = equipamentos
+	
+
+	
+	ameaças ciberneticas:
+
+		antivírus
+		
+		malware = software maliciosos
+		ransoware = extorquir dinheiro da vítima
+Fisher = email com falsos benefícios 
+		botnet = //rede zombie, 
+pichaçao de sites = alteraçoes nao autorizadas
+		engenharia social = explorar vulnerabilidades do usuário
+vírus:
+	macro
+
+          		 negaçao serviço =  indisponibilzar serviço
+	
+
+dos
+ddos = ataque negaçao de serviço distribuído
+
+
+Normas Iso (27001, 27002)
+
+
+
+	iso = organizaçao internacional de padronizaçao 
+      normas iso:  /
+
+ISO/IEC 27001: Norma internacional que especifica os requisitos para um Sistema de Gestão de Segurança da Informação (SGSI).
+ISO/IEC 27002: Guia de boas práticas para a gestão de segurança da informação, fornecendo diretrizes para a implementação de controles de segurança.
+ISO/IEC 27005: Norma que fornece diretrizes para a gestão de riscos de segurança da informação dentro do contexto de um SGSI.
+
+
+
+	The isso survey of certifications 
+nao conformidade = algo nao esta de acordo com os padroes
+
+
+	
+tema 5 (prevenção vírus, backups, senhas, criptografia, certificados)
+
+boas práticas de segurança:
+		senha forte = A7f75!Wsq@1
+		backup = cópias de segurança
+		backup incremental = copia dos dados modificados do último backup
+		disaster recovery = backup de missão; recuperação após desastres
+
+controle de acesso = restringir informações para pessoas autorizadas
+		
+
+	certificado digital = documento para identificar pessoas e organizações
+
+Mediação completa 
+
+função hash
+
+
+Gestão Risco(pdca, pgcn, gcsti, sistemas gestão)
+
+	sca 
+	sgsi
+	pcn - plano continuidade negócios
+	PDCA - direciona medidas corretivas
+	pgcn = base para entender, implementar e os negocios
+evento
+	gcsti garantir que organizaçao passa a continuar em caso de desastres
+	assinatura digital - 
+
+	bot
+	botnet = rede zombie
+	
+
+	riscos residenciais
+
+‘		
+Continuidade negócio
+
+pcn
+
+pac = plano organizaçao de crises
+
+
+
+
+
+}
+
+
+
+
+PYTHON + PARADIGMAS DE LINGUAGENS DE PROGRAMAÇÃO = {
+tema 1 = (paradigmas e python)
+    Evolução das linguagens: 
+Linguagem de máquina = 1 geração
+Linguagem baixo nível = 2 geração
+Linguagem médio nível = 
+Linguagem alto nível = 3 geraçao
+Sql = 4 geração
+ 	Ia’s = 5 geração
+
+
+alto nível
+baixo nível
+
+
+tipagem dinâmica = python, js, php // 
+tipagem estática = c#, java
+
+
+lp interpretada = py, php
+
+
+processo Interpretaçao = programa fonte -> interpretador -> resultado
+Interpretação = 
+tradução = 
+Paradigmas =
+paradigma imperativo
+paradigma declarado
+ortogonalidade =   
+
+
+Multiparadigma = Python é uma linguagem multiparadigma, de forma nativa, estando compatível com os paradigmas estruturados, orientado a objeto, funcional e concorrente.
+	estruturado
+	poo
+	funcional
+	concorrente
+
+
+Compilador = elemento central no processo de tradução
+Programa fonte 
+
+
+sistemas híbridos = combina execuçoes rapidas dos compiladores
+
+
+
+
+      Avaliação das linguagens = legibilidade, escrita, confiabilidade, tipos de dados e sintaxe 	
+	
+      implementação das linguagens = código fonte -> compilador -> assembly -> montador -> código objeto - > carregador -. código objeto relocável -> ligador -> código executável.	
+
+
+
+
+
+
+
+
+
+básico python = (
+	
+	
+python estruturado = (
+
+exceções
+tkinter
+
+
+import match
+try
+except
+finally
+if else elif
+funçao recursiva
+
+
+poo = (
+
+outros paradigmas python = (
+)
+
+
+ 
+Poo 
+Classe 
+ 
+Abstração 
+Encapsulamento 
+Herança 
+Polimorfismo 
+ 
+
+PENSAMENTO COMPUTACIONAL = {
+
+
+
+Introdução = ()
+	
+
+
+
+
+fundamentos de software e hardware = () 
+
+software
+	sistema operacional
+	linguagem compilada versus interpretada
+	
+
+
+4 bit =  1 byte
+1 kb = 1024 bytes
+1 mb = 1024kb
+1 gb = 1024mb
+1tb(tera) = 1024gb
+1pb(peta) = 1024 tb 
+1eb(exa) = 1024 pb
+1zt(zeta)= 1024 eb
+1 yt(yotta) = 1024zb 
+
+
+1 bit = 2 combinaçoes 0,1
+2 bits = 4 combinações 00,00,11,11 2 elevado a 
+3 bits = 8 combinações  elevado a 3
+..
+7 bits = 128 combinações 2 elevado a 7 
+10 bits = 1024 combinações 2 elevado a 10
+
+representação de imagens = ()
+cpu = processador
+imagem digital = gerada por pixel, que são quadrados
+pixel = menor unidade de uma imagem digital
+megapixel = 1.000.000 milhao de pixels
+rgb = red, green, blue
+rgba = red, green, blue, alfa
+
+script  para pixels
+
+decomposição = dividir o problema
+abstração =  focar no problema importante
+algoritmos automatizados = sequência de passos para resolver problemas	
+
+
+ppi = número de pixels contido dentro de uma polegada de uma imagem exibida no monitor do computador.
+resolução
+
+noções programação = ()
+pensamento computacional = ()
+	Pensamento computacional= habilidade para resolver problemas
+	algoritmos = 
+	código
+	soft skills = criatividade, relacionamento com pessoas, autogestao  e emocional, 
+
+
+
+
+
+
+
+
+PROCESSOS DE DESENVOLVIMENTO DE SOFTWARE = {
+
+	
+
+software consiste em: instruções, estrutura dados
+
+camadas qualidade = garante que os requisitos atendam as expectativas dos usuarios
+camada processo = define etapas do desenvolvimento
+camada métodos = determina as tecnicas
+camada ferramentas = estimula a ultilizaçao de ferramentas
+
+
+fluxo de processo
+	linear = 
+	iterativo
+	evolucionário
+	paralelo
+	ciclo de vida iterativo e incremental
+	
+
+
+definição de requisitos
+requisitos funcionais 
+requisitos não funcionais = 
+requisitos de domínio
+
+
+documento requisitos = documento para necessidades do cliente
+
+
+
+
+
+
+ciclo de vida de projeto = inicio, planejamento/organizaçao, execuçao e  monitoramento
+
+
+
+
+
+
+análise de riscos
+
+
+técnicas
+	brainstorming
+	check list
+	
+
+
+análise de requisitos -> projeto -> implementaçao -> testes -> implantaçao
+
+
+
+
+engenharia requisitos = concepçao - levantamento requisitos - elaboraçao - negociaçao- especificaçao - validaçao  - gestao
+
+
+
+
+comunicaçao -> planejamento -> modelagem -> construçao -> entrega 
+
+
+
+
+umc
+uml = linguagem de modelagem
+rup =processo formal resoluçao de problemas
+xp = extreme programming desenvolvimento agil
+aup = versao simplificada do RUP
+
+
+artefatos = responsáveis pelo projeto
+
+
+cmmi = modelo de referência para melhoria de processo
+cmmi 2.0 
+
+
+doing(fazendo)  = entrega e gerencia
+managing(gerenciando) = planejamento e gerenciamento
+enabling(possibilitando) = implementaçao, segurança
+improving(melhorando)  =habitos e persistencia
+
+
+
+
+ISO/IEC 15504: Norma que define um modelo de avaliação de processos de software, também conhecida como SPICE (Software Process Improvement and Capability Determination).
+ISO/IEC 33000: Conjunto de normas que substitui a ISO/IEC 15504, fornecendo uma estrutura para a avaliação e melhoria da capacidade de processos.
+ISO/IEC 12207: Norma internacional que define um processo para o ciclo de vida de software, incluindo atividades e tarefas necessárias para o desenvolvimento e manutenção de software.
+
+
+
+
+
+
+mps.br programa para melhoria de processos de soft
+
+
+
+
+etapa projeto = 
+
+
+pmi = poject manager institute = certificadora de project manager professional(PMP)
+
+
+soluçao defeitos(rapida) = corrigir na Versao1 e disponibilizar a V2 sem o erro
+
+
+mvp
+mvc
+
+
+pmbok
+
+
+scrum
+	ower = dono
+	master = líder
+	team = decisoes tecnicas
+	
+
+
+
+
+
+
+— perguntas e respostas
+
+
+viabilidade tecnica
+habilidade mais valiosa para mudanças constante = flexibilidade
+chave para sucesso inicial projeto = definir objetivos
+	processo mais crítico para novas tecnologias = gerenc. de riscos
+	
+
+
+	
+
+
+
+
+
+
+
+
+------------------
+
+
+
+
+
+
+
+
+2 semestre
+
+
+DESENV. WEB EM HTML5, CSS, JAVASCRIPT E PHP
+FUNDAMENTOS DE REDES DE COMPUTADORES
+INTRODUÇÃO À PROGRAMAÇÃO ESTRUTURADA EM C
+MATEMÁTICA E LÓGICA
+REQUISITOS DE SISTEMAS
+SISTEMAS DE INFORMAÇÃO E SOCIEDADE
+
+
+------------------
+
+
+3 semestre
+
+
+ARQUITETURA DE SISTEMAS
+BANCO DE DADOS
+ENGENHARIA DE USABILIDADE
+ESTRUTURA DE DADOS
+GERÊNCIA DE CONFIGURAÇÃO
+PROGRAMAÇÃO DE SOFTWARE BÁSICO EM C
+
+
+------------------
+
+
+4 semestre
+
+
+COMPORTAMENTO ORGANIZACIONAL
+INDICADORES DE DESEMPENHO DE TI
+MODELAGEM DE SISTEMAS EM UML
+PROGRAMAÇÃO ORIENTADA A OBJETOS EM JAVA
+SISTEMAS OPERACIONAIS
+
+
+5 semestre
+
+
+DESENVOLVIMENTO DE SOFTWARE SEGURO
+DESENVOLVIMENTO RÁPIDO DE APLICAÇÕES EM PYTHON
+DESENVOLVIMENTO WEB FULL MVC
+ENGENHARIA DE PRODUTO
+MODELAGEM DE PROCESSOS
+PADRÕES DE PROJETOS DE SOFTWARE COM JAVA
+
+
+
+
+------------------
+
+
+6 semestre
+
+
+APLIC. DE CLOUD, IOT E INDÚSTRIA 4.0 EM PYTHON
+COMPUTAÇÃO EM NUVEM
+DIREITO CIBERNÉTICO
+MÉTODOS ÁGEIS COM SCRUM
+MÉTODOS QUANTITATIVOS
+PROGRAMAÇÃO EM PYTHON PARA ANÁLISE DE DADOS
+
+
+------------------
+
+
+7 semestre
+
+
+ALGORITMOS E COMPLEXIDADE
+BANCO DE DADOS NOSQL
+DESENVOLVIMENTO DE BACK-END
+LINHAS DE PRODUTOS DE SOFTWARE
+PROGRAMAÇÃO PARA DISPOSITIVOS MÓVEIS EM ANDROID
+QUALIDADE E TESTES DE SOFTWARE
+
+
+------------------
+
+
+8 semestre
+
+
+DESENVOLVIMENTO DE FRONT-END
+DESENVOLVIMENTO E OPERAÇÕES (DEVOPS)
+GERENCIAMENTO DE PROJETOS
+PROCESSAMENTO PARALELO E DISTRIBUÍDO EM B.D.
+TÓPICOS DE BIG DATA EM PYTHON
+TÓPICOS EM LIBRAS: SURDEZ E INCLUSÃO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+

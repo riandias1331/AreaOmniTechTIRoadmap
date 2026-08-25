@@ -1,0 +1,378 @@
+Requisitos de Sistema
+
+tema 1
+
+qualidade software
+importancia dos requisitos de software de qualidade
+
+analise de dado
+levantamento requisitos
+
+qualidade: controle qualidade; garantia qualidade; gerenciamento qualidade
+
+
+req. usuarios e sistemas
+req funcionais, nao funcionais e regras negócios
+
+eng. req.
+gerencia req.
+sistema
+sgbd
+
+levantamento req.
+caminho de qualidade de produto 
+
+gerenciamento qualidade
+pmbok
+pmi
+planejamento qualidade
+garantia qualidade
+niveis requisitos
+
+classificaçao requisitos
+
+
+exemplos req. funcionais e nao funcionais
+
+stake
+holder
+stakeholders
+entidades
+
+etnografia
+
+workshops
+entrevistas
+questionarios
+brainstorm
+prototipagem
+jad
+
+elicitaçoes
+
+documentaçao req. sistemas
+
+viabilidade
+eng. requisitos
+
+finalidade software
+
+documentaçao req. software
+
+req. ambigios
+
+prototipagem
+
+testes req
+
+revisao eficaz req documentados em projeto
+
+evoluçao requisitos
+
+planejamento gerencia requisitos
+
+casos de uso
+include 
+extends
+
+representaçao do sistema
+
+uml: unified modeli….
+
+
+consequencia d uma indentificaçao incorreta dos stakeholders
+
+vantagem prototipaçao rapida:
+
+
+
+Requisitos de Sistema
+🎯 Tema 1: Qualidade de Software
+Importância:
+
+
+Define o sucesso ou fracasso do sistema.
+
+
+Impacta diretamente na satisfação do cliente e no custo do projeto.
+
+
+Qualidade:
+
+
+Controle da Qualidade: verificar se o produto atende aos requisitos.
+
+
+Garantia da Qualidade: processos para assegurar que os padrões de qualidade sejam seguidos.
+
+
+Gerenciamento da Qualidade: planejamento, controle e melhoria contínua da qualidade.
+
+
+
+🎯 Análise de Dados e Levantamento de Requisitos
+Coleta sistemática de informações.
+
+
+Fundamenta a definição precisa das funcionalidades e restrições do sistema.
+
+
+
+🎯 Requisitos: Tipos e Classificação
+Requisitos de Usuários: descrição em linguagem natural, focada na necessidade do usuário.
+
+
+Requisitos de Sistema: descrição técnica, específica para desenvolvedores.
+
+
+➡️ Classificação:
+Funcionais: descrevem o que o sistema deve fazer.
+ Exemplo: O sistema deve enviar notificações de alerta.
+
+
+Não Funcionais: descrevem como o sistema deve ser.
+ Exemplo: O sistema deve estar disponível 99% do tempo.
+
+
+Regras de Negócio: restrições e políticas que influenciam as funcionalidades.
+ Exemplo: O desconto só pode ser aplicado para compras acima de R$ 100.
+
+
+
+🎯 Engenharia de Requisitos
+Engenharia de Requisitos: processo sistemático para identificar, documentar e gerenciar requisitos.
+
+
+Gerência de Requisitos: manter o controle e rastreabilidade de requisitos durante o ciclo de vida do software.
+
+
+
+🎯 Sistema e Banco de Dados
+O Sistema implementa as funcionalidades.
+
+
+O SGBD (Sistema Gerenciador de Banco de Dados) armazena e manipula os dados necessários.
+
+
+
+🎯 Levantamento de Requisitos
+Objetivo: coletar informações de maneira completa e precisa.
+
+
+Ferramentas e Técnicas:
+
+
+Etnografia
+
+
+Workshops
+
+
+Entrevistas
+
+
+Questionários
+
+
+Brainstorm
+
+
+Prototipagem
+
+
+JAD (Joint Application Development)
+
+
+
+🎯 Caminho de Qualidade de Produto
+Definição → Levantamento → Especificação → Validação → Gerenciamento Contínuo.
+
+
+
+🎯 Gerenciamento da Qualidade
+PMBOK: guia de melhores práticas em gerenciamento de projetos.
+
+
+PMI: instituto que define padrões de gerenciamento de projetos.
+
+
+Fases:
+Planejamento da Qualidade: definição de padrões e métricas.
+
+
+Garantia da Qualidade: implementação de processos.
+
+
+Controle da Qualidade: monitoramento e medição.
+
+
+
+🎯 Documentação de Requisitos de Sistema
+Clareza, completude e ausência de ambiguidade.
+
+
+Deve incluir:
+
+
+Descrição do problema.
+
+
+Objetivos do sistema.
+
+
+Funcionalidades.
+
+
+Restrições.
+
+
+Risco: Requisitos ambíguos podem causar erros no desenvolvimento.
+
+🎯 Prototipagem
+Técnica para criar representações iniciais do sistema.
+
+
+Vantagem: rápida identificação de problemas e ajuste das expectativas.
+
+
+
+🎯 Testes de Requisitos
+Validam se o sistema atende aos requisitos definidos.
+
+
+Inclui revisão e verificação formal dos documentos.
+
+
+
+🎯 Revisão Eficaz dos Requisitos Documentados
+Fundamental para garantir:
+
+
+Correção.
+
+
+Consistência.
+
+
+Rastreabilidade.
+
+
+
+🎯 Evolução dos Requisitos
+Requisitos podem mudar devido a:
+
+
+Novas necessidades dos usuários.
+
+
+Mudanças no ambiente de negócios.
+
+
+
+🎯 Planejamento da Gerência de Requisitos
+Definição de processos e ferramentas para:
+
+
+Controle de mudanças.
+
+
+Versionamento.
+
+
+Rastreabilidade.
+
+
+
+🎯 Casos de Uso
+Include: quando um caso de uso reutiliza outro.
+
+
+Extends: quando um caso de uso opcionalmente estende outro.
+
+
+
+🎯 Representação do Sistema: UML
+UML (Unified Modeling Language): linguagem padrão para modelagem de sistemas.
+
+
+Facilita comunicação entre stakeholders.
+
+
+
+🎯 Stakeholders
+Stakeholder: qualquer pessoa ou grupo que tenha interesse ou influência no sistema.
+
+
+Exemplos:
+
+
+Usuários finais.
+
+
+Clientes.
+
+
+Desenvolvedores.
+
+
+Analistas de negócios.
+
+
+Consequência de uma identificação incorreta:
+ ➡️ Requisitos incompletos, falhas no sistema, insatisfação do cliente.
+
+🎯 Técnicas de Elicitação
+Conjunto de métodos para descobrir os requisitos:
+ ✅ Entrevistas
+ ✅ Workshops
+ ✅ Brainstorming
+ ✅ Questionários
+ ✅ Observação
+ ✅ Prototipagem
+ ✅ JAD
+
+
+
+🎯 Viabilidade
+Avaliação de:
+
+
+Técnica: a tecnologia é viável?
+
+
+Econômica: o custo compensa?
+
+
+Operacional: os usuários aceitam?
+
+
+
+🎯 Finalidade do Software
+Resolver problemas reais, atender necessidades, automatizar processos.
+
+
+
+🎯 Exemplo:
+Requisito Funcional:
+ ➡️ O sistema deve gerar relatórios mensais de vendas.
+Requisito Não Funcional:
+ ➡️ O sistema deve responder às solicitações em até 2 segundos.
+
+🎯 Importante:
+Um requisito mal definido ou mal documentado pode comprometer todo o projeto.
+
+
+
+🎯 Prototipagem Rápida: Vantagem
+Validação precoce das funcionalidades.
+
+
+Redução de riscos.
+
+
+Ajuste rápido às mudanças de requisitos.
+
+
+
+
+

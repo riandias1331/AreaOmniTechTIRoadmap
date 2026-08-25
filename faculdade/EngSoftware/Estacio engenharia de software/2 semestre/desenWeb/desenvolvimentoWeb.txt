@@ -1,0 +1,73 @@
+Desenvolvimento Web - html css js e php
+1. Conceitos Básicos
+Arquitetura Cliente-Servidor
+Cliente: Dispositivo que faz solicitações (requests) ao servidor para acessar conteúdo e serviços.
+Servidor: Máquina que recebe as solicitações do cliente, processa e envia respostas (responses) com dados e páginas.
+Fluxo de Requisição e Resposta (Request-Response)
+Request: Solicitação enviada pelo cliente para o servidor. Inclui informações como URL, método HTTP (GET, POST, etc.) e dados.
+Response: Resposta do servidor ao cliente, contendo dados, arquivos ou uma página HTML.
+
+2. Camadas de Desenvolvimento
+Camadas Multicamadas:
+Apresentação (Front-end): Interface visível para o usuário, onde interage com o site ou aplicativo.
+Lógica de Negócio (Back-end): Processamento dos dados, lógica da aplicação e manipulação de banco de dados.
+Banco de Dados: Armazenamento persistente de dados.
+Protocolo HTTP
+HTTP (HyperText Transfer Protocol): Protocolo de comunicação que define como as informações são trocadas entre o cliente e o servidor.
+Métodos HTTP:
+GET: Solicita dados (ex: carregar uma página).
+POST: Envia dados para o servidor (ex: formulário).
+PUT: Atualiza dados existentes.
+DELETE: Exclui dados.
+
+3. Operações CRUD
+CRUD é um acrônimo para as operações básicas de manipulação de dados em uma aplicação web:
+Create (Criar): Adicionar novos dados.
+Read (Ler): Consultar dados existentes.
+Update (Atualizar): Alterar dados existentes.
+Delete (Excluir): Remover dados.
+
+4. Tecnologias para o Desenvolvimento Web
+HTML (HyperText Markup Language)
+HTML: Linguagem de marcação usada para estruturar o conteúdo de páginas web.
+Tags Principais:
+<html>Estrutura da página.
+<head>: Inclui metadados e links externos.
+<body>Conteúdo visível da página.
+Elementos de Conteúdo:
+<h1> - <h6>: Títulos.
+<p>: Parágrafos.
+<a>: Links.
+<img>: Imagens.
+CSS (Cascading Style Sheets)
+CSS: Define o estilo visual de uma página web, como cores, fontes, espaçamento e layout.
+Seletores:
+Classes (.classe) e IDs (#id) para aplicar estilos específicos.
+Propriedades Comuns:
+color: Cor do texto.
+font-size: Tamanho da fonte.
+margin e padding: Espaçamento externo e interno.
+display: Controle de layout (ex: block, inline, flex).
+JavaScript (JS)
+JavaScript: Linguagem de programação usada para tornar as páginas web interativas e dinâmicas.
+Manipulação do DOM: Interação com o conteúdo HTML e alterações na estrutura e estilo da página.
+Eventos: Interações do usuário que disparam ações, como click, submit, e hover.
+Funções: Blocos de código reutilizáveis para realizar ações específicas.
+AJAX (Asynchronous JavaScript and XML): Permite a atualização de partes da página sem recarregar a página inteira.
+PHP (Hypertext Preprocessor)
+PHP: Linguagem de script no lado do servidor usada para gerar conteúdo dinâmico e interagir com bancos de dados.
+Estruturas Comuns:
+Variáveis: Declaração com $ (ex: $nome).
+Condições: if, else, switch.
+Loops: for, while, foreach.
+Interação com Banco de Dados:
+MySQLi e PDO para conexões e operações de CRUD.
+Templates: Embutir código PHP no HTML usando <?php ... ?> para gerar páginas dinâmicas.
+
+5. Fundamentos de Design Responsivo e Acessibilidade
+Design Responsivo: Uso de CSS e técnicas para adaptar o layout a diferentes tamanhos de tela (desktop, tablet, mobile).
+Media Queries: @media para aplicar estilos específicos com base em largura de tela, altura, etc.
+Acessibilidade (A11Y): Práticas para tornar o site acessível a todos, incluindo pessoas com deficiências.
+Elementos Semânticos: Tags como <header>, <footer>, <main>, <section> para melhorar a navegabilidade.
+Textos Alternativos: alt em imagens para leitores de tela.
+

@@ -1,0 +1,42 @@
+Pensamento Computacional:
+Habilidade para resolver problemas
+Algoritmos
+Código
+Soft Skills: Criatividade, relacionamento com pessoas, autogestão e emocional
+			
+		    Decomposição: Dividir o problema
+Abstração: Focar no problema importante
+Algoritmos Automatizados: Sequência de passos para resolver problemas
+
+
+Fundamentos de Software e Hardware
+Software:
+Sistema Operacional
+Linguagem Compilada vs. Interpretada
+Hardware:
+Unidades de Medida de Armazenamento:
+4 bit = 1 byte
+1 KB = 1024 bytes
+1 MB = 1024 KB
+1 GB = 1024 MB
+1 TB = 1024 GB
+1 PB = 1024 TB
+1 EB = 1024 PB
+1 ZB = 1024 EB
+1 YB = 1024 ZB
+Combinações de Bits:
+1 bit = 2 combinações (0, 1)
+2 bits = 4 combinações (00, 01, 10, 11) 222^2
+3 bits = 8 combinações 232^3
+...
+7 bits = 128 combinações 272^7
+10 bits = 1024 combinações 2102^{10}
+Representação de Imagens
+CPU: Processador
+Imagem Digital: Gerada por pixels, que são quadrados
+Pixel: Menor unidade de uma imagem digital
+Megapixel: 1.000.000 pixels
+RGB: Red, Green, Blue
+RGBA: Red, Green, Blue, Alfa
+PPI: Número de pixels por polegada
+

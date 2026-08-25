@@ -1,0 +1,380 @@
+Gerência de configuração
+Definição
+A Gerência de Configuração é o conjunto de processos responsáveis por identificar, organizar e controlar modificações nos sistemas de software e hardware ao longo do seu ciclo de vida.
+ Seu objetivo é garantir que o sistema mantenha integridade e rastreabilidade durante todas as mudanças.
+
+Benefícios da Gerência de Configuração
+Os 10 principais benefícios são:
+Controle de mudanças — garante que mudanças sejam documentadas, revisadas e autorizadas.
+
+
+Rastreabilidade — possibilita rastrear qualquer modificação feita nos sistemas.
+
+
+Melhoria da qualidade — assegura que somente mudanças aprovadas sejam implementadas.
+
+
+Facilidade de manutenção — facilita o diagnóstico de problemas e a correção de erros.
+
+
+Redução de riscos — diminui a chance de falhas ao aplicar mudanças controladas.
+
+
+Documentação adequada — toda alteração é documentada e versionada.
+
+
+Agilidade nas auditorias — informações sempre atualizadas para auditorias internas e externas.
+
+
+Facilidade de integração — facilita a integração entre diferentes times (dev, ops, QA).
+
+
+Suporte a ambientes complexos — permite controlar múltiplas versões e dependências.
+
+
+Melhor planejamento de versões — facilita lançamentos coordenados de atualizações.
+
+
+
+Estrutura Teórica da Gerência de Configuração
+Software: Aplicações, sistemas operacionais, bibliotecas.
+
+
+Hardware: Equipamentos físicos relacionados ao projeto.
+
+
+Documentação: Manuais, requisitos, planos de testes, especificações.
+
+
+
+Elementos-Chave
+Biblioteca de Configuração: Local onde os itens de configuração são armazenados.
+
+
+Linha de Base (Baseline): Conjunto de itens de configuração formalmente revisados e aprovados que servem de base para desenvolvimento futuro.
+
+
+Item de Configuração: Qualquer produto (software, hardware, documentação) que deva ser controlado.
+
+
+
+Controle de Versão
+
+Conceitos
+Controle de Versão: Sistema para gerenciar mudanças em arquivos e projetos de forma organizada.
+
+
+Tipos:
+Centralizado: Um único servidor armazena todas as versões (ex: SVN).
+
+
+Distribuído: Cada usuário possui uma cópia completa do repositório (ex: Git).
+
+
+
+Git
+Git trata os dados por meio da estrutura de dados: Árvore
+Sandbox: Área de trabalho local onde o desenvolvedor faz suas alterações.
+
+
+Commits: Registro de mudanças em arquivos, armazenando snapshots dos projetos.
+
+
+Estrutura de Dados: Git usa árvores (tree structures) para organizar commits e branches.
+
+
+Controle de Mudança:
+
+
+Mudança Normal: Mudanças planejadas e revisadas.
+
+
+Mudança Emergencial: Correções urgentes de problemas graves.
+
+
+Mudança Padrão: Alterações recorrentes e previamente autorizadas.
+
+
+GitLab: Plataforma que integra repositórios Git com CI/CD, DevOps e gestão de projetos.
+
+
+Metadados: Dados sobre os dados (ex: autor, data, tipo de alteração).
+
+
+Comitê de Mudanças: Grupo que avalia e autoriza mudanças em sistemas controlados.
+
+
+
+Gerenciamento Ativo de Configuração
+
+Apenas pessoas autorizadas podem:
+
+
+Alterar configurações
+
+
+Atualizar itens
+
+
+Gerenciar linhas de base
+
+
+
+Gerenciamento de Construção e Dependências
+
+Construção (Build)
+Processo de compilar, testar e empacotar o software para produção.
+Gerenciamento de Dependências
+Ferramentas para automatizar e gerenciar bibliotecas externas:
+Maven (Java)
+
+
+Gradle (Java, Kotlin)
+
+
+JVM: Plataforma de execução para aplicações Java.
+
+
+
+Tipos de Liberação
+
+Liberação Maior: Grandes mudanças, novas funcionalidades (ex: versão 2.0.0).
+
+
+Liberação Menor: Atualizações incrementais (ex: versão 2.1.0).
+
+
+Liberação Emergencial: Correções rápidas de falhas críticas.
+
+
+Baseadas em Níveis de Agrupamento: Agrupamento de mudanças específicas.
+
+
+Delta: Liberação apenas das alterações feitas.
+
+
+Completa: Nova instalação total.
+
+
+Pacote: Liberação agrupada de diversas alterações e melhorias.
+
+
+
+Boas e Más Práticas em Gerência de Configuração
+
+Boas Práticas
+Documentar todas as mudanças.
+
+
+Automatizar processos de build e deploy.
+
+
+Realizar revisões constantes de código e itens de configuração.
+
+
+Definir políticas de autorização para mudanças.
+
+
+Fazer auditorias periódicas.
+
+
+Más Práticas
+Permitir mudanças sem documentação.
+
+
+Falta de controle de versões.
+
+
+Ausência de backups regulares.
+
+
+Confiar apenas no ambiente de produção para testes.
+
+
+Comitê de Mudanças Descentralizado: Cada time pode aprovar mudanças em seus próprios módulos.
+
+
+
+Integração Contínua
+
+Iteração Contínua
+Vantagens:
+
+
+Redução do tempo de entrega.
+
+
+Melhoria da qualidade do software.
+
+
+Feedback rápido sobre problemas.
+
+
+Desvantagens:
+
+
+Necessidade de automação robusta.
+
+
+Custo de infraestrutura de CI/CD.
+
+
+Boas Práticas:
+
+
+Automatizar testes.
+
+
+Integrar pequenas mudanças frequentemente.
+
+
+Monitorar falhas de builds.
+
+
+Jenkins: Ferramenta popular de automação de integração contínua.
+
+
+Dono dos Itens de Configuração: Responsável por aprovar, modificar e rastrear itens específicos.
+
+
+
+Extreme Programming (XP)
+
+Metodologia ágil focada em:
+
+
+Entregas rápidas
+
+
+Comunicação constante com o cliente
+
+
+Refatoração contínua
+
+
+Testes automáticos
+
+
+
+DevOps
+
+Princípios
+Integração de desenvolvimento (Dev) e operações (Ops) para entregar software mais rapidamente e de forma confiável.
+
+
+Vantagens
+Deploys mais rápidos e frequentes.
+
+
+Melhor colaboração entre equipes.
+
+
+Desvantagens
+Requer mudança cultural.
+
+
+Necessidade de alto investimento inicial em ferramentas.
+
+
+Frameworks Ágeis
+Scrum
+
+
+Kanban
+
+
+XP
+
+
+Ciclo DevOps
+Planejar ➝ Desenvolver ➝ Testar ➝ Liberar ➝ Operar ➝ Monitorar ➝ (Ciclo contínuo)
+
+
+Feedback: Essencial para melhorias constantes.
+
+
+
+Inteligência Artificial e DevOps
+
+IA Estrita vs IA Geral
+IA Estrita: Inteligência focada em tarefas específicas (ex: reconhecimento de voz).
+
+
+IA Geral: Inteligência similar à humana, capaz de resolver diversos problemas.
+
+
+Machine Learning
+Técnica que permite que a IA aprenda sem ser explicitamente programada.
+
+
+Redes Neurais
+Computacionais: Baseadas em funções matemáticas.
+
+
+Concorrentes: Vários processos simultâneos.
+
+
+Modulares: Divididas em pequenos sistemas interligados.
+
+
+AI no DevOps
+Automatizar testes.
+
+
+Detectar padrões de falhas.
+
+
+Prever problemas futuros.
+
+
+IA em Ambientes Ágeis
+Automatizar tarefas repetitivas.
+
+
+Análise preditiva de projetos.
+
+
+Matéria-prima da IA
+Dados de alta qualidade (big data).
+
+
+Aprendizado Profundo (Deep Learning)
+Subárea do machine learning focada em redes neurais profundas (várias camadas).
+
+
+
+
+
+Exercicios
+Pergunta 1: Qual a importância de uma estrutura teórica clara para o aprendizado efetivo?
+Resposta 1: Uma estrutura teórica clara fornece uma base sólida para entender os problemas e propor soluções consistentes em diferentes situações.
+Pergunta 2: Como o feedback contribui para a melhora no aprendizado e aplicação dos conceitos?
+Resposta 2: O feedback auxilia na identificação de áreas de melhoria, permitindo ajustes que fortalecem o aprendizado.
+
+
+Exercicios Simulado1
+
+Pergunta 1: Não faz parte dos propósitos da Gerência de Configuração. Resposta: C) Redução no número de fornecedores.
+Pergunta 2: Uma configuração abrange características: Resposta: E) Físicas.
+Pergunta 3: Normalmente não é exemplo de mudança emergencial: Resposta: C) Troca de senha periódica da rede wi-fi.
+Pergunta 4: Como o feedback contribui para a melhoria no aprendizado e aplicação dos conceitos? Resposta: C) Auxilia na identificação de áreas de melhoria, permitindo ajustes que fortalecem o aprendizado.
+Pergunta 5: Por que uma estrutura teórica bem definida é crucial para o aprendizado efetivo? Resposta: C) Fornece uma base para entender os problemas e propor soluções consistentes em diferentes cenários.
+Pergunta 6: O que é uma linha de base no contexto da Gerência de Configuração? Resposta: C) A linha de base é uma versão de item de configuração que foi formalmente aprovada para uso e pode ser alterada apenas com aprovação formal.
+Pergunta 7: Qual das alternativas abaixo descreve corretamente os itens de configuração no processo de Gerência de Configuração? Resposta: C) Itens de configuração são componentes como software, hardware e documentação que são gerenciados durante o ciclo de vida do produto.
+Pergunta 8: Com base no cenário da empresa de consultoria, qual seria o principal benefício dessa mudança na comunicação interna? Resposta: B) Melhora no alinhamento estratégico entre as equipes de marketing e vendas, resultando em campanhas mais eficazes e melhor desempenho comercial.
+Pergunta 9: Com base no cenário da empresa de tecnologia, qual seria a principal vantagem de adotar essa abordagem de comunicação externa? Resposta: C) Assumir a responsabilidade pelas falhas do produto, mostrando comprometimento com os clientes e promovendo a confiança na marca.
+
+
+
+Exercicios Simulado2
+Pergunta 1: Não faz parte das boas práticas da Gerência de Liberação: Resposta: C) Dispensar a existência do papel de gerente de liberação.
+Pergunta 2: Qual das situações abaixo imediatamente justificaria uma liberação emergencial? Resposta: A) Aplicação de um patch de segurança.
+Pergunta 3: Qual das situações abaixo é um problema da integração contínua e que pode levar desenvolvedores a ignorá-la? Resposta: C) Muitas mensagens de erro.
+Pergunta 4: Normalmente não é uma responsabilidade do Analista de IC: Resposta: D) Garantir a realização dos treinamentos adequados a quem de direito.
+Pergunta 5: De que forma o gerenciamento ativo de dependências beneficia o desenvolvimento de software? Resposta: C) Ele possibilita a visualização e análise das relações entre bibliotecas e componentes, aumentando a previsibilidade.
+Pergunta 6: Como o uso de ferramentas automatizadas no gerenciamento de construção impacta o ciclo de vida de um projeto de software? Resposta: B) Elas permitem que as tarefas de compilação e empacotamento sejam realizadas mais rapidamente e com maior precisão.
+Pergunta 7: De que maneira o DevOps transforma o relacionamento entre desenvolvimento e operação? Resposta: C) Ao integrar as equipes para compartilhar responsabilidades e promover ajustes rápidos durante o ciclo de vida do produto.
+Pergunta 8: Como o princípio do feedback contínuo impacta os ciclos de desenvolvimento e operação? Resposta: C) Ele possibilita ajustes iterativos e mais precisos, com base em informações coletadas de ambos os lados.
+Pergunta 9: De que forma a incorporação de IA em ambientes ágeis pode contribuir para a otimização do desenvolvimento de software? Resposta: C) Sistemas baseados em IA podem automatizar a identificação de padrões e prever falhas, reduzindo o tempo de resposta a incidentes.
+Pergunta 10: O que diferencia o aprendizado profundo de outras abordagens de aprendizado de máquina? Resposta: A) Ele se baseia em múltiplas camadas de redes neurais interconectadas que ajustam automaticamente seus parâmetros sem intervenção humana.
+

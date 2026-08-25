@@ -1,0 +1,83 @@
+Segurança da Informação
+
+1. Princípios da Segurança da Informação
+    - **Dados**: Coleção de valores ou representações primitivas, como números e símbolos. São a base para a geração de informações.
+    - **Banco de Dados**: Estrutura que organiza e armazena dados de forma eficiente, permitindo consultas e manipulações.
+    - **Informação**: Representação significativa dos dados, gerando conhecimento útil para a tomada de decisões.
+
+    - **Tríade CID**:
+      - **Confidencialidade**: Garantir que apenas pessoas autorizadas tenham acesso às informações, protegendo-as contra acessos não autorizados.
+      - **Integridade**: Somente pessoas autorizadas podem alterar a informação, garantindo que ela permaneça precisa e confiável.
+      - **Disponibilidade**: A informação deve estar disponível para os usuários autorizados sempre que necessário.
+
+    - **Outros Conceitos Fundamentais**:
+      - **Autenticidade**: Garante que a informação foi gerada por uma pessoa ou entidade autorizada, assegurando sua origem.
+      - **Legalidade**: Conformidade com normas ISO, leis e outras regulamentações aplicáveis.
+      - **Não Repúdio**: Impossibilita que a autoria de uma informação seja negada pelo autor, garantindo responsabilidade.
+
+2. Ciclo de Vida da Informação
+    - **Fases**: Inclui a criação, transporte, manuseio e descarte seguro da informação, garantindo sua proteção em todas as etapas.
+
+3. Criptografia
+    - **Criptografia Simétrica**: Usa uma única chave para criptografar e descriptografar dados. Exemplos: AES, DES, RC2, IDEA.
+    - **Criptografia Assimétrica**: Usa um par de chaves (pública e privada), sendo mais segura. Exemplos: RSA, DAS, PKC.
+    - **Função Hash**: Gera um resumo criptográfico da informação, garantindo integridade. Exemplos: MD5, SHA.
+
+4. Segurança Física e Lógica
+    - **Segurança Física**: Proteção do hardware e infraestrutura física contra danos, roubos ou desastres.
+    - **Segurança Lógica**: Proteção do software, dados e sistemas contra acessos não autorizados e ataques cibernéticos.
+
+5. Ameaças e Vulnerabilidades
+    - **Ameaça**: Potencial de causar dano a um sistema. Exemplos: esquecer senha forte, fenômenos naturais.
+    - **Vulnerabilidade**: Fragilidade de um sistema que pode ser explorada por ameaças.
+    - **Tipos de Ameaças**:
+      - **Físicas**: Fenômenos naturais (ex: terremotos) ou falhas físicas (ex: queda de energia).
+      - **Lógicas**: Explorações de falhas ou vulnerabilidades no software.
+
+    - **Ativos**:
+      - **Ativos Tangíveis**:
+         - **Lógicos**: Informações, sistemas.
+         - **Físicos**: Equipamentos, como servidores e computadores.
+      - **Ativos Intangíveis**: Exemplo: problemas de imagem, marca, produtos da organização.
+
+6. Ameaças Cibernéticas e Prevenção
+    - **Antivírus**: Software que detecta e elimina ameaças cibernéticas.
+    - **Malware**: Software malicioso em geral, projetado para causar danos.
+    - **Ransomware**: Extorque dinheiro da vítima ao bloquear acesso aos dados.
+    - **Phishing**: E-mails com falsas promessas para obter informações confidenciais.
+    - **Botnet**: Rede de computadores infectados (zumbis) controlados remotamente.
+    - **Pichação de Sites**: Alteração não autorizada em sites, geralmente para vandalismo.
+    - **Engenharia Social**: Manipulação psicológica para obter informações sensíveis.
+    - **Vírus**: Programas que infectam sistemas, replicando-se e causando danos.
+
+    - **Tipos de ataques**:
+      - **DoS (Denial of Service)**: Indisponibiliza um serviço ao sobrecarregá-lo.
+      - **DDoS (Distributed Denial of Service)**: Ataque distribuído para sobrecarregar o serviço, utilizando múltiplas fontes.
+
+7. Normas ISO
+    - **Organização Internacional de Padronização**: Define padrões globais para segurança da informação.
+    - **Normas**:
+      - **ISO/IEC 27001**: Define requisitos para Sistemas de Gestão de Segurança da Informação (SGSI).
+      - **ISO/IEC 27002**: Guia de boas práticas para controles de segurança.
+      - **ISO/IEC 27005**: Diretrizes para gestão de riscos em segurança da informação.
+
+    - **Conformidade**:
+      - **Não Conformidade**: Quando algo não está de acordo com os padrões estabelecidos, podendo comprometer a segurança.
+
+8. Boas Práticas de Segurança
+    - **Senhas Fortes**: Exemplo seguro: A7f75!Wsq@1. Senhas devem ser complexas e difíceis de adivinhar.
+    - **Backups**:
+      - **Backup Incremental**: Cópia apenas dos dados alterados desde o último backup, economizando espaço.
+      - **Disaster Recovery**: Plano de recuperação em casos de desastres, garantindo continuidade.
+    - **Controle de Acesso**: Restringir informações para pessoas autorizadas, evitando acessos indevidos.
+    - **Certificado Digital**: Documento eletrônico que identifica pessoas e organizações na internet, garantindo autenticidade.
+
+9. Gestão de Riscos e Continuidade de Negócios
+    - **PDCA (Plan-Do-Check-Act)**: Ciclo para direcionar ações corretivas e melhorar continuamente processos.
+    - **PGCN (Plano de Gerenciamento de Crises)**: Base para entender e implementar ações de continuidade em situações de crise.
+    - **PCN (Plano de Continuidade de Negócios)**: Garante a operação em caso de interrupções, minimizando impactos.
+    - **GCSTI (Gestão de Continuidade de Serviços de TI)**: Assegura a continuidade dos serviços de TI, mesmo em situações adversas.
+
+    - **Outros Conceitos de Gestão**:
+      - **Assinatura Digital**: Garante a autenticidade e integridade de uma mensagem ou documento eletrônico.
+      - **Riscos Residenciais**: Riscos adicionais enfrentados em ambientes residenciais, como redes domésticas menos seguras.

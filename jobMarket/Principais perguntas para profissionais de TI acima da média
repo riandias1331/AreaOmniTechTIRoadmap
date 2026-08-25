@@ -1,0 +1,361 @@
+Principais perguntas para profissionais de TI acima da média
+
+1. Engenharia de Software
+1.1 Fundamentos
+O que são os princípios SOLID e como você os aplica em um projeto real?
+
+Explique complexidade de tempo e espaço (O-notation) em algoritmos comuns, como busca binária e ordenação por merge.
+
+Cite e compare padrões de projeto (Factory, Strategy, Observer) em cenários típicos.
+
+1.2 Back-end
+Como você desenharia uma API RESTful escalável? Quais estratégias de versionamento e autenticação usaria?
+
+Explique transações ACID versus BASE e em quais contextos cada modelo é mais indicado.
+
+Como otimizar consultas SQL complexas e evitar gargalos de I/O em um banco de dados relacional?
+
+1.3 Front-end
+Como funciona o ciclo de vida de um componente React (mount, update, unmount)?
+
+Explique o conceito de Shadow DOM em frameworks como Vue ou Angular.
+
+Quais técnicas você usa para garantir acessibilidade (ARIA), performance (lazy-loading) e layouts responsivos?
+
+2. Engenheiro de IA
+Como prevenir overfitting em modelos de machine learning? Quais técnicas de regularização você conhece?
+
+Explique a diferença entre aprendizado supervisionado, não supervisionado e por reforço.
+
+Como avaliar e interpretar curvas ROC e AUC em classificadores binários?
+
+Em que situações você escolheria uma arquitetura transformer em vez de RNN/CNN?
+
+3. Data Science e Data Analyst
+Como você realiza limpeza e tratamento de dados faltantes ou inconsistentes?
+
+Explique testes de hipótese e quando usar teste t versus qui-quadrado.
+
+Quais métricas você emprega para avaliar modelos de regressão e classificação?
+
+Como montar um pipeline de ETL eficiente e escalável para grandes volumes de dados?
+
+4. Game Engineer
+Como funciona o game loop e quais são as fases de atualização e renderização?
+
+Explique sistemas de física (rigid bodies, collision detection) em motores como Unity ou Unreal.
+
+Quais estratégias de otimização (culling, batching, LOD) você utiliza para manter alta taxa de quadros (FPS)?
+
+Como implementar multiplayer em tempo real: client-server versus P2P?
+
+5. Cloud Engineer
+O que são VPC, sub-redes e grupos de segurança em uma nuvem pública (AWS, Azure, GCP)?
+
+Como projetar uma arquitetura sem servidor (serverless) usando Functions e eventos?
+
+Explique Infrastructure as Code (Terraform, CloudFormation) e seus principais benefícios.
+
+Quais estratégias de auto-scaling e alta disponibilidade você já aplicou?
+
+6. CyberSecurity
+Quais são as principais vulnerabilidades listadas no OWASP Top 10 e como mitigar cada uma?
+
+Como funcionam criptografia simétrica e assimétrica? Exemplifique usos de TLS/SSL.
+
+Explique passo a passo um processo de threat modeling e pentest em uma aplicação web.
+
+Quais ferramentas de monitoramento e detecção de intrusão você recomenda?
+
+7. Blockchain Engineer
+Como funcionam provas de trabalho (PoW) versus provas de participação (PoS)?
+
+O que diferencia uma smart contract em Solidity de um contrato tradicional?
+
+Explique como ocorre o consenso distribuído em redes permissionadas e permissionless.
+
+Quais ataques (reentrância, 51%) são comuns em contratos inteligentes e como preveni-los?
+
+8. DevOps Engineer
+Como você projeta um pipeline de CI/CD do código até a produção?
+
+Qual a diferença entre containers (Docker) e máquinas virtuais?
+
+Explique blue-green deployment, canary release e rollback automático.
+
+Quais métricas e alertas de monitoramento (Prometheus, Grafana) são críticos para SLOs?
+
+Principais perguntas por tecnologia
+Web
+O que é CORS e como configurá-lo corretamente?
+
+Diferencie REST de GraphQL em termos de performance e flexibilidade.
+
+Data
+Como normalizar um banco de dados e por que a normalização importa?
+
+Explique OLAP versus OLTP e exemplos de uso.
+
+IA
+O que são embeddings e como eles ajudam em NLP?
+
+Como lidar com dados desbalanceados em classificação?
+
+Games
+Quais são os desafios de física em 2D versus 3D?
+
+Como funciona o fixed timestep no game loop?
+
+Mobile
+Como gerenciar estado em apps React Native ou Flutter?
+
+Quais práticas garantem performance e uso eficiente de bateria?
+
+Cloud
+O que são regiões, zonas de disponibilidade e pontos de presença (PoPs)?
+
+Como funciona o modelo de shared responsibility em nuvem?
+
+CyberSecurity
+Como implementar autenticação multifator (MFA) robusta?
+
+Quais são as diferenças entre IDS e IPS?
+
+Ciência da Computação
+O que é memória stack versus heap?
+
+Explique deadlock e estratégias de prevenção.
+
+Engenharia de Software
+Como você faz code review eficaz e quais critérios prioriza?
+
+Qual a importância de testes unitários, de integração e end-to-end?
+
+Git
+Explique git rebase versus merge e cenários de uso.
+
+Como resolver conflitos de merge complexos?
+
+Docker
+Qual a diferença entre imagem e container?
+
+Como otimizar o Dockerfile para builds mais rápidos e menores?
+
+Clouds (AWS/Azure/GCP)
+Quando usar serviços managed (RDS, Cloud SQL) em vez de self-hosted?
+
+Explique políticas de IAM e melhores práticas de segurança.
+
+Use essas perguntas para autoavaliação, entrevistas técnicas ou guiar treinamentos internos. Elas cobrem desde fundamentos até tópicos emergentes, garantindo que você esteja sempre um passo à frente.
+
+10 perguntas de cada, do básico ao avançado , esqueci de dizer
+1. Engenheiro de Software
+1.1 Fundamentos
+O que é a notação Big O e como você analisa a complexidade de tempo de um algoritmo de busca linear?
+
+Explique as diferenças entre memória heap e stack.
+
+Quais são os princípios SOLID e por que cada um é importante para a manutenção do código?
+
+Como você previne condições de corrida em aplicações multithreaded?
+
+Explique a diferença entre concorrência e paralelismo.
+
+O que são testes de unidade, integração e end-to-end e quando cada um deve ser aplicado?
+
+Como funciona o garbage collector em linguagens como Java ou C#?
+
+Em que situações você aplicaria o padrão de projeto Observer em vez do Strategy?
+
+Como você faria um refactoring para reduzir o acoplamento em um módulo com alta coesão?
+
+Descreva um caso real em que trade-offs entre consistência e disponibilidade (CAP theorem) foram fundamentais para a arquitetura escolhida.
+
+1.2 Back-end
+O que é REST e como funciona o método GET em uma API?
+
+Qual a diferença entre autenticação e autorização?
+
+Explique transações ACID em um banco de dados relacional.
+
+Como você trataria erros e exceções em um endpoint HTTP?
+
+O que são filas de mensagens e quando usá-las para desacoplar microserviços?
+
+Como implementar cache em memória (por exemplo, Redis) para reduzir latência de leitura?
+
+Explique CQRS e em quais cenários ele traz benefícios.
+
+Como você monitora e faz tracing de requisições distribuídas em um sistema de microserviços?
+
+Quais padrões de escalabilidade horizontal você empregaria para lidar com picos de tráfego?
+
+Descreva como projetar uma API GraphQL com resolvers eficientes e controle de permissões por campo.
+
+1.3 Front-end
+O que é o DOM e como o JavaScript interage com ele?
+
+Como funciona o modelo de caixa (box model) em CSS?
+
+Explique o conceito de Single Page Application (SPA).
+
+Qual a diferença entre variáveis var, let e const em JavaScript?
+
+Como você otimiza o carregamento de recursos (imagens, scripts) em uma página web?
+
+Descreva o ciclo de vida de um componente React.
+
+O que é Shadow DOM e como ele melhora o encapsulamento em Web Components?
+
+Como implementar lazy loading de imagens e módulos JavaScript?
+
+Quais técnicas você usa para garantir acessibilidade (ARIA) e performance em aplicações complexas?
+
+Explique como montar uma pipeline de build que inclua transpiler (Babel), bundler (Webpack) e minificação.
+
+2. Engenheiro de IA
+O que é validação cruzada (cross-validation) e por que ela é importante?
+
+Como você lida com dados faltantes antes de treinar um modelo?
+
+Explique a diferença entre regressão linear simples e multivariada.
+
+O que é overfitting e quais técnicas de regularização podem evitá-lo?
+
+Como interpretar uma curva ROC e o valor de AUC em classificadores?
+
+Quais vantagens e limitações você vê no uso de redes neurais convolucionais (CNNs)?
+
+Quando escolher algoritmos de ensemble (Random Forest, Gradient Boosting) em vez de um único modelo?
+
+Como funcionam os transformers e por que eles revolucionaram o processamento de linguagem natural?
+
+Descreva um pipeline completo de MLOps, desde versionamento de dados até deployment em produção.
+
+Como você monitora e detecta drift de modelo em um sistema em produção?
+
+3. Data Science e Data Analyst
+Qual a diferença entre dados estruturados, semiestruturados e não estruturados?
+
+Como você identifica e trata outliers em um conjunto de dados?
+
+Explique normalização e padronização de variáveis numéricas.
+
+Quando usar média, mediana ou moda como medida de tendência central?
+
+O que é teste de hipótese e como determinar o nível de significância?
+
+Como construir um modelo de regressão múltipla e avaliar sua qualidade?
+
+Explique a diferença entre análise preditiva, descritiva e prescritiva.
+
+Quais são os trade-offs entre amostragem bootstrap e k-fold cross-validation?
+
+Como você monta um pipeline de ETL escalável para ingestão contínua de dados?
+
+Descreva como aplicar métodos de explainability (SHAP, LIME) para interpretar modelos complexos.
+
+4. Game Engineer
+O que é o loop de jogo (game loop) e quais suas principais fases?
+
+Explique como funciona a detecção de colisões em um jogo 2D.
+
+Qual a diferença entre frame rate e tick rate?
+
+Como aplicar interpolação e extrapolação na sincronização de objetos em multiplayer?
+
+O que são shaders e como eles atuam na pipeline gráfica?
+
+Como implementar LOD (Level of Detail) para otimizar desempenho em cenas 3D?
+
+Quais técnicas você usaria para reduzir draw calls em um cenário complexo?
+
+Como funcionam rigid bodies e simulação de física em engines como Unity e Unreal?
+
+Descreva a arquitetura de um servidor de game state para jogos em tempo real.
+
+Como projetar um sistema de matchmaking escalável que equilibre latência e habilidades dos jogadores?
+
+5. Cloud Engineer
+O que é Infrastructure as a Service (IaaS) e como ele difere de PaaS e SaaS?
+
+Explique o conceito de VPC e sub-redes em uma nuvem pública.
+
+Como configurar regras de firewall e grupos de segurança para proteger instâncias?
+
+O que é autoscaling e como definir políticas baseadas em métricas?
+
+Como funciona o balanceamento de carga (load balancer) em múltiplas zonas de disponibilidade?
+
+Explique o uso de buckets em serviços de storage como S3 ou Blob Storage.
+
+Como escrever templates de Terraform para provisionar toda a infraestrutura de forma idempotente?
+
+Quais ferramentas você emprega para monitoramento de métricas e logs (ex.: Prometheus, CloudWatch)?
+
+Descreva um cenário de disaster recovery e como configurar replicação entre regiões.
+
+Como projetar uma arquitetura serverless que orquestre funções, filas e eventos de forma resiliente?
+
+6. CyberSecurity
+O que são senhas fortes e como implementar um gerenciador de senhas seguro?
+
+Explique o conceito de princípio do menor privilégio em sistemas de acesso.
+
+Como funciona a criptografia simétrica e assimétrica?
+
+Quais são as principais vulnerabilidades do OWASP Top 10 e exemplos de exploração?
+
+Como usar TLS/SSL para proteger comunicações web?
+
+O que é um ataque de injeção de SQL e como preveni-lo no código?
+
+Explique o processo de threat modeling em uma aplicação crítica.
+
+Como configurar um sistema de detecção e prevenção de intrusão (IDS/IPS)?
+
+Quais práticas de DevSecOps você adotaria para incorporar segurança em CI/CD?
+
+Descreva como conduzir um pentest completo, da coleta de informações ao relatório final.
+
+7. Blockchain Engineer
+O que é uma blockchain e como os blocos são encadeados de forma imutável?
+
+Explique a diferença entre proof of work e proof of stake.
+
+Como funciona uma carteira (wallet) e a gestão de chaves públicas e privadas?
+
+O que é um smart contract e qual sua execução na Ethereum Virtual Machine?
+
+Como validar transações em uma rede permissionless versus permissioned?
+
+Quais ataques de segurança (reentrância, 51%) são comuns em smart contracts?
+
+O que são sidechains e como elas ajudam na escalabilidade de blockchains?
+
+Explique como funcionam as rollups e sua vantagem para reduzir custos de transação.
+
+Como implementar e testar um oracle de dados confiável para smart contracts?
+
+Descreva uma arquitetura híbrida on-chain/off-chain para processamento de dados sensíveis.
+
+8. DevOps Engineer
+O que é integração contínua (CI) e por que ela reduz riscos no desenvolvimento?
+
+Qual a diferença entre um container Docker e uma máquina virtual?
+
+Como escrever um Dockerfile eficiente e de build rápido?
+
+Explique o conceito de infraestrutura como código (IaC) com exemplos de uso.
+
+O que é entrega contínua (CD) e quando você faz deploy automático em produção?
+
+Como implementar blue/green deployment e canary releases?
+
+Quais métricas (MTTD, MTTR) são essenciais para medir confiabilidade de serviços?
+
+Como integrar testes automatizados em pipelines de CI/CD para validar segurança e qualidade?
+
+Descreva como usar GitOps para versionar e controlar deploys de infraestrutura.
+
+Como arquitetar um sistema de monitoramento centralizado que unifique logs, métricas e alertas?

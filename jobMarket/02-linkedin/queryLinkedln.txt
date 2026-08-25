@@ -1,0 +1,28 @@
+**Linkedln**
+
+**(programador junior AND nodejs) NOT
+(java OR PHP OR C# OR Pleno Or Sênior Or Low OR Bubble)
+
+**(programador AND desenvolvedor AND "júnior" AND nodejs) NOT 
+(java OR php OR C# OR Pleno OR PL or Sênior OR low OR python OR 
+Bubble OR golang )
+
+
+
+
+
+//versão copilot
+(programador OR desenvolvedor OR developer) AND 
+(junior OR júnior OR jr) AND nodejs NOT 
+(java OR php OR c# OR pleno OR sênior OR senior OR low OR bubble)
+
+
+
+
+
+
+(“Back-End” OR Backend) AND Node.js AND Express AND (HTML OR CSS OR JavaScript) AND SQL AND Docker AND GCP AND TypeScript AND Remoto
+
+
+
+Back-End | Node.js | Express | HTML | CSS | JavaScript | SQL | Docker | GCP | TypeScript | Remoto

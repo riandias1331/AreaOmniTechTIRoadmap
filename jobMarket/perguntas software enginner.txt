@@ -1,0 +1,109 @@
+1. Lógica e Linguagens de Programação (JavaScript, TypeScript, Python, etc.)
+
+Qual a diferença entre tipagem estática e tipagem dinâmica?
+
+O que é imutabilidade e por que ela é importante?
+
+Qual a diferença entre valor por cópia e valor por referência?
+
+O que é closure no JavaScript e como funciona?
+
+O que são funções puras e side effects?
+
+Diferença entre interface e type no TypeScript?
+
+O que é duck typing?
+
+O que significa transpilação no TypeScript?
+
+O que são promises e como usar async/await?
+
+Diferença entre compilação e interpretação de código?
+
+2. Node.js e Backend
+
+O que é event loop no Node.js?
+
+Diferença entre CommonJS e ES Modules?
+
+O que é middleware no Express.js e como ele funciona?
+
+Como funciona o stream no Node.js?
+
+O que é cluster mode e quando usar?
+
+Como gerenciar variáveis de ambiente no Node.js?
+
+Diferença entre process.nextTick() e setImmediate()?
+
+O que é o package.json e quais as principais chaves que ele contém?
+
+Como tratar erros assíncronos no Node.js?
+
+Como funciona o JWT para autenticação?
+
+3. Banco de Dados e SQL
+
+Diferença entre INNER JOIN, LEFT JOIN e RIGHT JOIN?
+
+O que é normalização e desnormalização de banco de dados?
+
+Como criar um índice no SQL e quando usar?
+
+Diferença entre chave primária e chave estrangeira?
+
+O que é ACID em transações?
+
+Diferença entre DELETE, TRUNCATE e DROP?
+
+O que é view no SQL?
+
+Como funciona o GROUP BY e o HAVING?
+
+Como evitar SQL Injection?
+
+Diferença entre banco relacional e NoSQL?
+
+4. Docker e DevOps
+
+O que é um container e como difere de uma máquina virtual?
+
+Diferença entre docker run, docker start e docker exec?
+
+O que é o Dockerfile e como ele funciona?
+
+Diferença entre ENTRYPOINT e CMD no Dockerfile?
+
+O que é o docker-compose e quando usar?
+
+Como funciona o bind mount e o volume no Docker?
+
+O que é imagem no Docker e como criar uma?
+
+Como otimizar o tamanho de uma imagem Docker?
+
+Como expor portas no Docker?
+
+Diferença entre docker build e docker pull?
+
+5. Conceitos Gerais de Engenharia de Software
+
+O que é REST e quais são seus principais verbos HTTP?
+
+Diferença entre REST e GraphQL?
+
+O que é CI/CD e como funciona?
+
+O que é design pattern e cite 3 exemplos?
+
+Diferença entre monólito e microserviços?
+
+O que é cache e quais os tipos mais comuns?
+
+O que significa escalabilidade horizontal e vertical?
+
+O que é test unitário, test de integração e test e2e?
+
+O que são websockets e quando usar?
+
+O que é API Gateway e qual sua função?

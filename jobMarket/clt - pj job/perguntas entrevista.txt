@@ -1,0 +1,24 @@
+
+1️⃣ Qual a diferença entre testes unitários e testes de integração?
+Testes Unitários: Testam partes isoladas do código, geralmente funções ou métodos individuais, garantindo que cada unidade funcione corretamente.
+
+Testes de Integração: Verificam a interação entre diferentes módulos ou componentes do sistema, garantindo que eles funcionem juntos como esperado.
+
+2️⃣ Explique os princípios da programação orientada a objetos
+Encapsulamento: Agrupamento de dados e métodos que operam sobre esses dados dentro de uma única unidade ou classe. Protege os dados de acesso externo indevido.
+
+Herança: Permite que uma classe (subclasse) herde atributos e métodos de outra classe (superclasse), promovendo a reutilização de código.
+
+Polimorfismo: Permite que diferentes classes sejam tratadas como instâncias de uma mesma classe através de uma interface comum. Facilita a extensão e manutenção do código.
+
+Abstração: Simplifica a complexidade escondendo os detalhes de implementação e mostrando apenas a funcionalidade necessária.
+
+3️⃣ O que é CORS e como resolver problemas relacionados a ele?
+CORS (Cross-Origin Resource Sharing): Mecanismo de segurança que permite que recursos restritos em uma página da web sejam solicitados a partir de um domínio diferente daquele que serviu o recurso inicial. Ajuda a prevenir ataques como o Cross-Site Request Forgery (CSRF).
+
+Resolução de Problemas: Configure o servidor para permitir CORS, especificando quais domínios podem acessar os recursos. Isso pode ser feito adicionando cabeçalhos como Access-Control-Allow-Origin no servidor de respostas HTTP.
+
+4️⃣ Qual a diferença entre uma biblioteca e um framework?
+Biblioteca: Conjunto de funcionalidades que pode ser usada pelo seu código de forma independente. Você controla o fluxo do aplicativo e chama as funções da biblioteca quando necessário.
+
+Framework: Estrutura que fornece um esqueleto para o desenvolvimento de aplicativos. O framework controla o fluxo do aplicativo e chama seu código em momentos específicos, promovendo uma arquitetura padronizada.

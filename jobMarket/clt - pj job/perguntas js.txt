@@ -1,0 +1,35 @@
+window object
+data types
+undefined x null
+[[[]]]
+es6
+cookie, local storage e session storagesetInterval e setTimeOut
+arrow functions x funçoes normais
+palavras resrvadas
+promises
+observables e promises
+callbacks
+closures
+funçoes puras
+== x ===
+dom
+order functions
+desestruturaçao
+rest operations
+event propagation, event capturing e event bubbling
+funçao curruying
+let e var const
+call, apply e bind
+event loop
+weakmap, weakset
+parametro funçao e argumento
+escopo javascript
+como criar um array? me de exemplos
+contexto execuçao javascript e fases
+hoisting
+this
+modulo
+async e sync
+
+
+

@@ -1,0 +1,61 @@
+Aqui estão as principais coisas que um engenheiro de software deve saber sobre os tópicos mencionados:
+
+##1 semestre
+
+1. Arquitetura de Computadores
+Componentes Principais: Entendimento de como a CPU, memória (RAM), armazenamento (HDD/SSD), e a placa-mãe interagem.
+Ciclo de Instrução: Conhecimento do ciclo de busca, decodificação e execução de instruções pela CPU.
+Sistemas de Memória: Hierarquia de memória (cache, RAM, armazenamento), gerenciamento de memória e endereçamento.
+Paralelismo: Conceitos de processamento paralelo, multithreading, e arquitetura multicore.
+Arquitetura RISC vs. CISC: Diferenças e aplicações práticas dessas arquiteturas.
+
+2. Segurança da Informação
+Criptografia: Conhecimento de algoritmos de criptografia (simétricos e assimétricos), hashing, e criptografia de chave pública.
+Autenticação e Autorização: Práticas de autenticação segura (senhas, MFA) e gerenciamento de permissões (RBAC, ACL).
+Segurança de Redes: Firewalls, VPNs, protocolos de segurança (SSL/TLS), e práticas de proteção contra ataques como DDoS.
+Gestão de Vulnerabilidades: Como identificar, classificar e mitigar vulnerabilidades (OWASP Top 10, pentesting).
+Compliance e Normas: Familiaridade com normas de segurança como GDPR, HIPAA, e ISO 27001.
+
+3. Pensamento Computacional
+Decomposição de Problemas: Dividir problemas complexos em partes menores e mais manejáveis.
+Reconhecimento de Padrões: Identificar padrões recorrentes em problemas e dados.
+Abstração: Focar em informações relevantes e ignorar detalhes irrelevantes.
+Algoritmos: Desenvolver soluções passo a passo para resolver problemas.
+Automação: Uso de scripts e ferramentas para automatizar tarefas repetitivas.
+
+4. Processos de Desenvolvimento de Software
+Ciclo de Vida de Software: Conhecimento das fases de desenvolvimento, desde a concepção até a manutenção.
+Modelos de Desenvolvimento: Familiaridade com modelos como Cascata, Ágil, e DevOps.
+Metodologias Ágeis: Princípios de Scrum, Kanban, e a importância de iterações curtas e feedback constante.
+Gestão de Projetos: Como planejar, monitorar, e entregar projetos de software com sucesso.
+Qualidade de Software: Importância de testes (unitários, integração, aceitação) e práticas de code review.
+
+## 2 semestre
+
+5. Fundamentos de Redes de Computadores
+Modelos OSI e TCP/IP: Entendimento das camadas de rede e como os dados se movem entre elas.
+Endereçamento e Sub-redes: IP, subnets, máscaras de sub-rede, e roteamento básico.
+Protocolos de Comunicação: HTTP/HTTPS, FTP, SMTP, TCP, UDP, e suas aplicações práticas.
+Segurança de Redes: Criptografia em trânsito, VPNs, firewalls, e técnicas de prevenção contra intrusões.
+
+Configuração e Gerenciamento: Configuração de roteadores, switches, NAT, e diagnósticos de problemas de rede.
+6. Matemática e Lógica
+Lógica Booleana: Operações lógicas (AND, OR, NOT), álgebra booleana e sua aplicação em circuitos digitais.
+Álgebra Linear: Matrizes, vetores, e suas aplicações em gráficos computacionais e machine learning.
+Probabilidade e Estatística: Conceitos básicos para análise de dados, modelagem probabilística e inferência estatística.
+Cálculo: Derivadas, integrais e suas aplicações em física, otimização e outras áreas de engenharia.
+Teoria dos Grafos: Conceitos de nós, arestas, e aplicações em redes, rotas e algoritmos.
+
+7. Requisitos de Sistemas
+Levantamento de Requisitos: Técnicas para elicitação de requisitos funcionais e não funcionais.
+Análise de Requisitos: Como documentar, priorizar e validar requisitos com stakeholders.
+Gerenciamento de Requisitos: Manutenção e controle de requisitos durante o ciclo de vida do projeto.
+Ferramentas de Requisitos: Uso de ferramentas como JIRA, Confluence, ou outros sistemas de rastreamento de requisitos.
+Modelagem de Requisitos: Criação de casos de uso, diagramas de fluxo de dados e diagramas de entidades e relacionamentos.
+
+8. Sistemas de Informação e Sociedade
+Impacto Social e Ético: Compreensão do impacto dos sistemas de informação na privacidade, segurança e ética.
+Transformação Digital: Como a TI está mudando indústrias e sociedades (ex. comércio eletrônico, redes sociais, automação).
+Economia Digital: Conhecimento das novas formas de economia baseada em plataformas digitais (ex. economia gig, e-commerce).
+Regulamentação e Compliance: Legislação sobre proteção de dados, propriedade intelectual e responsabilidade social.
+Acessibilidade e Inclusão: Importância de criar sistemas acessíveis para todos, independentemente de habilidades físicas ou cognitivas.

@@ -1,0 +1,383 @@
+what is html
+what is dom
+what is css
+box model cssflexbox
+what are css preprocessors
+what is javascript
+event dlegation
+ajax
+what is react
+what is..
+primary key
+foreign key
+orm
+microservices
+kubernetes
+docker
+container
+load balancing
+revrse proxy
+middlewrares
+vuejs sinle file components
+typescript
+lifecycle vuejs hooks
+beneflis using typescript
+webpool
+lazy loading
+service workers
+web app (pwa)
+design responsive
+media query
+sql injection
+xss
+csrf
+hashing
+encryption
+graphql
+restfull e rest api
+json
+rpc
+grpc
+cloud
+
+🌐 Fundamentos
+
+o que é variáel
+
+🌐 Web Development
+What is HTML?
+O que é HTML?
+
+What is the DOM?
+O que é o DOM?
+
+What is CSS?
+O que é CSS?
+
+What is the Box Model?
+O que é o Modelo de Caixa (Box Model)?
+
+What is Flexbox in CSS?
+O que é o Flexbox no CSS?
+
+What are CSS Preprocessors?
+O que são Pré-processadores CSS?
+
+What is JavaScript?
+O que é JavaScript?
+
+What is Event Delegation?
+O que é Delegação de Eventos?
+
+What is AJAX?
+O que é AJAX?
+
+What is JSON?
+O que é JSON?
+
+⚛️ Frameworks e Bibliotecas
+What is React?
+O que é React?
+
+What is Vue.js and what are Single File Components (SFCs)?
+O que é Vue.js e o que são Componentes de Arquivo Único?
+
+What are Vue.js Lifecycle Hooks?
+Quais são os Ciclos de Vida (Hooks) do Vue.js?
+
+What are the benefits of using TypeScript?
+Quais são os benefícios de usar TypeScript?
+
+⚙️ Backend / APIs / Arquitetura
+What is a Primary Key?
+O que é uma Chave Primária?
+
+What is a Foreign Key?
+O que é uma Chave Estrangeira?
+
+What is ORM (Object-Relational Mapping)?
+O que é ORM (Mapeamento Objeto-Relacional)?
+
+What is RESTful API / REST?
+O que é uma API RESTful / REST?
+
+What is RPC and gRPC?
+O que é RPC e gRPC?
+
+What is GraphQL?
+O que é GraphQL?
+
+What are Microservices?
+O que são Microsserviços?
+
+What are Middlewares?
+O que são Middlewares?
+
+☁️ DevOps / Cloud
+What is Docker?
+O que é Docker?
+
+What is a Container?
+O que é um Contêiner?
+
+What is Kubernetes?
+O que é Kubernetes?
+
+What is Load Balancing?
+O que é Balanceamento de Carga?
+
+What is a Reverse Proxy?
+O que é um Proxy Reverso?
+
+What is the Cloud?
+O que é a Nuvem (Cloud Computing)?
+
+📱 Performance e PWA
+What is Lazy Loading?
+O que é Carregamento Preguiçoso (Lazy Loading)?
+
+What are Service Workers?
+O que são Service Workers?
+
+What is a Web App (PWA)?
+O que é um Aplicativo Web Progressivo (PWA)?
+
+What is a Web Pool?
+O que é um Pool de Conexões Web?
+
+📱 Design Responsivo / Segurança
+What is Responsive Design?
+O que é Design Responsivo?
+
+What is a Media Query?
+O que é uma Media Query?
+
+What is SQL Injection?
+O que é Injeção de SQL?
+
+What is XSS (Cross-Site Scripting)?
+O que é XSS (Cross-Site Scripting)?
+
+What is CSRF (Cross-Site Request Forgery)?
+O que é CSRF (Falsificação de Requisição entre Sites)?
+
+What is Hashing?
+O que é Hashing?
+
+What is Encryption?
+O que é Criptografia?
+
+
+🎮 Games (Desenvolvimento de Jogos)
+What is a Game Engine?
+O que é uma Engine de Jogos?
+
+What is Unity?
+O que é a Unity?
+
+What is Unreal Engine?
+O que é a Unreal Engine?
+
+What is a Game Loop?
+O que é um Loop de Jogo?
+
+What are Game Assets?
+O que são Assets de Jogo?
+
+What is a Physics Engine?
+O que é uma Engine de Física?
+
+What is a Hitbox?
+O que é uma Hitbox?
+
+What is FPS in games?
+O que é FPS em jogos?
+
+What is a Game Build?
+O que é uma Build de Jogo?
+
+📊 Data (Dados e Análise)
+What is Data Science?
+O que é Ciência de Dados?
+
+What is Big Data?
+O que é Big Data?
+
+What is ETL (Extract, Transform, Load)?
+O que é ETL (Extração, Transformação e Carga)?
+
+What is a Data Warehouse?
+O que é um Armazém de Dados?
+
+What is Data Lake?
+O que é um Data Lake?
+
+What is Business Intelligence (BI)?
+O que é Inteligência de Negócios (BI)?
+
+What is a Dashboard?
+O que é um Painel de Controle (Dashboard)?
+
+What is Data Visualization?
+O que é Visualização de Dados?
+
+📱 Mobile
+What is Mobile Development?
+O que é Desenvolvimento Mobile?
+
+What is Android?
+O que é Android?
+
+What is iOS?
+O que é iOS?
+
+What is React Native?
+O que é React Native?
+
+What is Flutter?
+O que é Flutter?
+
+What is an APK?
+O que é um APK?
+
+What is a Native App?
+O que é um Aplicativo Nativo?
+
+What is a Hybrid App?
+O que é um Aplicativo Híbrido?
+
+☁️ Cloud Computing (Computação em Nuvem)
+What is Cloud Computing?
+O que é Computação em Nuvem?
+
+What is IaaS / PaaS / SaaS?
+O que é IaaS / PaaS / SaaS?
+
+What is AWS / GCP / Azure?
+O que é AWS / GCP / Azure?
+
+What is Cloud Storage?
+O que é Armazenamento em Nuvem?
+
+What is CI/CD in the cloud?
+O que é CI/CD na nuvem?
+
+What is a Virtual Machine (VM)?
+O que é uma Máquina Virtual?
+
+🔐 Cybersecurity (Segurança da Informação)
+What is Cybersecurity?
+O que é Segurança Cibernética?
+
+What is a Firewall?
+O que é um Firewall?
+
+What is a VPN?
+O que é uma VPN?
+
+What is Phishing?
+O que é Phishing?
+
+What is a Zero-Day Vulnerability?
+O que é uma Vulnerabilidade Zero-Day?
+
+What is Penetration Testing?
+O que é Teste de Penetração?
+
+What is Social Engineering?
+O que é Engenharia Social?
+
+🖥️ Desktop
+What is Desktop Software?
+O que é um Software de Desktop?
+
+What is Electron.js?
+O que é Electron.js?
+
+What is an Installer?
+O que é um Instalador?
+
+What is .exe and .msi file?
+O que são arquivos .exe e .msi?
+
+What is Cross-Platform Desktop Development?
+O que é Desenvolvimento Desktop Multiplataforma?
+
+💻 Operating Systems (Sistemas Operacionais)
+What is an Operating System (OS)?
+O que é um Sistema Operacional?
+
+What is Linux?
+O que é Linux?
+
+What is Windows?
+O que é o Windows?
+
+What is macOS?
+O que é o macOS?
+
+What is Kernel?
+O que é um Kernel?
+
+What is a Process and Thread?
+O que é um Processo e uma Thread?
+
+What is File System?
+O que é um Sistema de Arquivos?
+
+🧠 Artificial Intelligence (IA)
+What is Artificial Intelligence (AI)?
+O que é Inteligência Artificial?
+
+What is Machine Learning?
+O que é Aprendizado de Máquina?
+
+What is Deep Learning?
+O que é Aprendizado Profundo?
+
+What is a Neural Network?
+O que é uma Rede Neural?
+
+What is NLP (Natural Language Processing)?
+O que é Processamento de Linguagem Natural?
+
+What is a Model in AI?
+O que é um Modelo em IA?
+
+What is Training and Inference?
+O que é Treinamento e Inferência?
+
+🧰 IDEs e Ferramentas de Desenvolvimento
+What is an IDE?
+O que é um Ambiente de Desenvolvimento Integrado (IDE)?
+
+What is VSCode?
+O que é o VSCode?
+
+What is IntelliJ / PyCharm / Android Studio?
+O que é IntelliJ / PyCharm / Android Studio?
+
+What is a Debugger?
+O que é um Depurador (Debugger)?
+
+What is a Code Linter?
+O que é um Linter de Código?
+
+🔧 Hardware
+What is a CPU (Central Processing Unit)?
+O que é uma CPU?
+
+What is RAM (Random Access Memory)?
+O que é a Memória RAM?
+
+What is SSD vs HDD?
+O que é SSD e HDD?
+
+What is a GPU (Graphics Processing Unit)?
+O que é uma GPU?
+
+What is a Motherboard?
+O que é uma Placa-Mãe?
+
+What is a Power Supply (PSU)?
+O que é uma Fonte de Alimentação?

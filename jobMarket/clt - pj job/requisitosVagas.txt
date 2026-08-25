@@ -1,0 +1,10 @@
+conhecimentos de um dev estágiario:
+
+
+conhecimentos de um dev junior:
+    uma linguagem: py, js, c#
+    frameworks: express, django, .net
+    database relacional e nao relacional
+    autenticaçao
+    apis
+    testes

@@ -1,0 +1,71 @@
+1- como funciona a internet
+	dns
+	http
+	hosting
+
+2- logica programaçao + package manager
+	base programaçao: operadores(), estruturas(repetiçao, condicional), function, tipos dados
+
+3- estudar a linguagem : py, c#, js
+
+4- git e github
+	iniciar repositorio
+	checar status
+	git add
+	git log
+	git diff
+	rm, mv
+	restore, amend
+	git checkout
+	git clean
+	git revert
+	git ignore
+	git git branch
+	
+5- sql
+	criaçao e exclusao
+	tipos dados
+	criaçao tabela
+	colunas
+	inserçao de dados
+	banco dados
+	where
+	op. logicos, comparaçao, matematicos
+	atualizaçao de dados
+	deleçao de dados
+	contrains
+	relacionamento de tabelas
+	decker + pg admin	
+
+6- criaçao de api
+	js - node, expressjs, (rotas, cors, body, header, query, orms, interface teste api node, 
+insommi, aportman, swagger)
+
+7- autenticaçao
+	jwt, passport, social providers(google, apple, microsoft)
+	api externa(amazon congnite, authO)
+
+8- cloud basica // ate aqui pode procurar vaga
+	heroku
+	aws e62
+	em2
+	egimax
+	aws3
+
+9- outras
+	cron, redis, sentry, git actions
+
+10- avançado
+	estrutura de dados
+	oop - programaçao orientada a objeto
+	
+	ci/cd
+	testes = jest, mocha
+	graphql
+	socket.io
+	rabbit mq
+	terraform
+	elastic search
+
+
+

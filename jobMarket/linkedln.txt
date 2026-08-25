@@ -1,0 +1,25 @@
+software engiiner | backend | Javascript | Python | C#  | SQL | Google Cloud
+
+
+
+exemplos de sobre:
+
+-"Léticia Baldin: Graduanda do 8° semestre de Ciência da Computação, imersa na tecnologia desde 2021. Atuo como desenvolvedora de software e criadora de conteúdo Tech.
+Lidero uma comunidade de incentivo às mulheres na tecnologia, buscando compartilhar conhecimento aos iniciantes na programação.
+Atuo nas demandas de React Native e sua integração com a API, em Java. Utilizo diariamente a metodologia Scrum e aplico as boas práticas no desenvolvimento e na implementação de novas features.
+Estou sempre buscando aprimorar meus conhecimentos e compartilhar meu aprendizado. Fui mentora Flutter voluntária para os alunos do IFB, e coordenei o projeto do UniCeub de introdução tecnológica à terceira idade. Eu amo o mundo da tecnologia, estou sempre presentes em eventos e workshops, 
+me conectando com pessoas da área e aprendendo novos conceitos."
+
+-Rafaella Ballerini
+
+
+-"Estou sempre em busca de novas oportunidades que me permitam crescer profissionalmente e expandir meus conhecimentos, contribuindo para resultados positivos e aprimorando minhas habilidades."
+
+-"Sou movido pela vontade de aprender e crescer a cada nova oportunidade. Estou sempre aberto a novos desafios que me ajudem a evoluir, tanto profissionalmente quanto pessoalmente."
+
+-"Olá, meu nome é Julian Valdez e estou em processo de transição de carreira. 
+Sou um profissional com mais de uma década de experiência na área comercial. A minha trajetória começou no setor financeiro e evoluiu para a indústria de viagens, onde desenvolvi habilidades sólidas em vendas, trabalho em equipe, resolução de problemas e relacionamento com o cliente. 
+E desde 2022, venho explorando a área da programação, foi assim que eu me apaixonei por linguagens como HTML5, CSS3, JavaScript e React, onde venho dedicando tempo a estudar e praticar, adquirindo as competências e habilidades técnicas essenciais para criar experiências web, dinâmicas e funcionais, construindo projetos no qual apresento soluções para profissionais e empresas, assegurando que cada projeto ofereça uma experiência única ao usuário. 
+Dito isso, minha visão é unir a minha experiência em atender as necessidades de clientes e parceiros com a proficiência em programação, buscando inovação e soluções tecnológicas. Estou entusiasmado para aprender e crescer no campo da tecnologia, 
+aberto a novas oportunidades e desafios. "
+

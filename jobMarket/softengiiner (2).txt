@@ -1,0 +1,59 @@
+1. Fundamentos de Programação
+Estruturas de Dados: Listas, pilhas, filas, árvores, grafos, hash tables, e arrays.
+Algoritmos: Ordenação (como quicksort, mergesort), busca (busca binária), recursão, backtracking, algoritmos de grafos (BFS, DFS).
+Complexidade Computacional: Entenda Big O, Big Θ, e Big Ω, análise de pior caso, caso médio e melhor caso.
+2. Paradigmas de Programação
+Programação Orientada a Objetos (OOP): Classes, objetos, herança, polimorfismo, encapsulamento.
+Programação Funcional: Funções de ordem superior, imutabilidade, closures, lambdas.
+Programação Procedural: Uso de funções para a modularização do código.
+3. Sistemas Operacionais e Redes
+Conceitos de Sistemas Operacionais: Threads, processos, gerenciamento de memória, sistema de arquivos.
+Redes: Modelos OSI e TCP/IP, protocolos (HTTP, FTP, DNS), sockets, REST APIs, conceitos de segurança como TLS/SSL.
+4. Banco de Dados
+Banco de Dados Relacional: SQL, normalização, transações, índices, joins.
+Banco de Dados Não-Relacional: MongoDB, Redis, conceitos de armazenamento orientado a documentos, chave-valor, grafos.
+Desempenho e Otimização: Indexação, sharding, caching, replicação.
+5. Desenvolvimento Web
+Frontend: HTML, CSS, JavaScript (e frameworks como React, Angular, Vue).
+Backend: Node.js, Python (Django, Flask), Ruby on Rails, Java (Spring), APIs RESTful, GraphQL.
+Autenticação e Autorização: JWT, OAuth, controle de acesso baseado em função (RBAC).
+DevOps: CI/CD, Docker, Kubernetes, ferramentas de automação como Jenkins.
+6. Controle de Versionamento
+Git: Uso de comandos básicos e avançados, branching, pull requests, resolvendo conflitos, boas práticas.
+Ferramentas de Versionamento: GitHub, GitLab, Bitbucket.
+7. Arquitetura de Software
+Padrões de Projeto: Singleton, Factory, Observer, Strategy, Adapter.
+Arquitetura de Microservices: Comunicação entre serviços, orquestração versus coreografia, mensageria.
+Arquitetura Monolítica versus Distribuída: Quando usar cada uma, vantagens e desvantagens.
+8. Testes e Qualidade de Software
+Testes Unitários: Escrevendo testes com frameworks como Jest, Mocha, JUnit.
+Testes de Integração e de Sistema: Verificando a interação entre componentes.
+Testes de Carga e Desempenho: Usando ferramentas como JMeter, Gatling.
+Test-Driven Development (TDD): Desenvolvimento guiado por testes.
+9. Segurança de Software
+Segurança em Aplicações Web: Proteção contra SQL Injection, Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF).
+Criptografia: Hashing, criptografia simétrica e assimétrica, gerenciamento de chaves.
+Políticas de Segurança: Gerenciamento de vulnerabilidades, práticas de segurança em DevOps.
+10. Práticas de Desenvolvimento e Soft Skills
+Metodologias Ágeis: Scrum, Kanban, como gerenciar sprints e entregas.
+Documentação: Documentação de código, APIs, uso de ferramentas como Swagger.
+Comunicação e Colaboração: Trabalhar em equipes, habilidades de comunicação clara, lidar com feedback, colaboração entre diferentes áreas.
+Pensamento Crítico e Resolução de Problemas: Identificação e solução de problemas complexos de software.
+11. Cloud Computing
+Serviços em Nuvem: AWS, Google Cloud, Azure, uso de serviços como EC2, S3, Lambda, Cloud Functions.
+Infraestrutura como Código (IaC): Terraform, AWS CloudFormation, gerenciamento de infraestruturas versionadas.
+12. Manutenção e Sustentação
+Refatoração de Código: Melhorando código existente sem alterar seu comportamento.
+Gestão de Bugs: Uso de ferramentas de rastreamento de bugs, correção, e deploy de patches.
+Monitoramento e Logging: Uso de ferramentas para monitorar a saúde do sistema, entender logs e alertas.
+13. Machine Learning e Data Science (Opcional)
+Modelos de Aprendizado de Máquina: Conceitos básicos de regressão, classificação, clustering.
+Bibliotecas e Ferramentas: Scikit-learn, TensorFlow, Pandas, Jupyter notebooks.
+Análise de Dados: Limpeza de dados, visualização, estatísticas básicas.
+14. Outras Ferramentas
+Editor de Código: Dominar um IDE como VSCode, IntelliJ, PyCharm.
+Automação de Tarefas: Uso de scripts para automatizar tarefas repetitivas, Makefile, Bash scripting.
+Gerenciamento de Dependências: Uso de ferramentas como npm, pip, Maven, Gradle.
+15. Manter-se Atualizado
+Aprendizado Contínuo: Acompanhar tendências, participar de comunidades, ler blogs, fazer cursos.
+Participação em Comunidades: Contribuir para projetos open-source, participar de hackathons, meetups.

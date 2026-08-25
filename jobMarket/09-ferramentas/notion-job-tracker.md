@@ -1,0 +1,1 @@
+Link duplicável do meu tracker de vagas

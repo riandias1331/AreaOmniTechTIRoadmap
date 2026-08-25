@@ -1,0 +1,53 @@
+[Nome Completo]
+Contato:
+
+Email: [seuemail@exemplo.com]
+Telefone: [(XX) XXXX-XXXX]
+LinkedIn: [linkedin.com/in/seuperfil]
+GitHub: [github.com/seuperfil]
+Resumo Profissional:
+Desenvolvedor Back-End com [X] anos de experiência em desenvolvimento de APIs, integração com bancos de dados SQL Server e otimização de sistemas de alto desempenho. Proficiente em Node.js, Express.js, e design de arquitetura escalável. Experiência sólida na implementação de melhores práticas de segurança e manutenção de código legível e bem documentado.
+
+Experiência Profissional:
+[Cargo Atual ou Mais Recente]
+Nome da Empresa - [Cidade, Estado]
+[MM/AAAA] – Presente
+
+Desenvolvi e mantive APIs RESTful utilizando Node.js e Express.js, resultando em uma melhoria de X% na eficiência do sistema.
+Integrei banco de dados SQL Server com aplicações Node.js, otimizando consultas e melhorando a performance do sistema em X%.
+Colaborei com equipes de front-end para integrar APIs, assegurando a consistência e qualidade do produto final.
+Implementei autenticação e autorização em aplicações utilizando JWT, garantindo a segurança dos dados do usuário.
+Automatizei testes de integração e unitários utilizando [ferramentas de teste], reduzindo bugs em produção em X%.
+[Cargo Anterior]
+Nome da Empresa - [Cidade, Estado]
+[MM/AAAA] – MM/AAAA]
+
+[Descreva outras responsabilidades e realizações relevantes.]
+Formação Acadêmica:
+[Grau Obtido] em [Nome do Curso]
+Nome da Instituição - [Cidade, Estado]
+[MM/AAAA] – [MM/AAAA]
+
+Habilidades Técnicas:
+Linguagens de Programação: JavaScript (Node.js), Python
+Bancos de Dados: SQL Server, MongoDB
+Frameworks: Express.js
+Ferramentas e Tecnologias: Docker, Git, Jenkins, RESTful APIs, JWT
+Metodologias: Agile (Scrum), DevOps
+Certificações:
+[Nome da Certificação] - [Instituição], [MM/AAAA]
+Projetos:
+[Nome do Projeto]
+
+Desenvolvi [descrição do projeto], utilizando [tecnologias usadas].
+[Resultados alcançados].
+Idiomas:
+Português: Nativo
+Inglês: Avançado
+Palavras-Chave Relevantes:
+Node.js, Express.js, SQL Server, API, RESTful, Docker, Git, Jenkins, JWT, Back-End, Programador, Desenvolvimento de Software, Segurança, Autenticação, Testes Automatizados, Agile, DevOps.
+
+Dicas Adicionais:
+Formato Simples: Use um layout simples e evite gráficos, tabelas e elementos visuais que possam confundir o ATS.
+Palavras-Chave: Inclua palavras-chave relevantes da descrição da vaga para aumentar a chance de passar pelos filtros automatizados.
+Fontes Comuns: Use fontes como Arial, Times New Roman ou Calibri em tamanho 10-12pt.

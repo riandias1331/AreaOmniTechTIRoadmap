@@ -1,0 +1,101 @@
+Aqui estão os requisitos comuns para vagas de desenvolvedor backend em diferentes níveis (estagiário, júnior, pleno e sênior):
+
+Estagiário
+Requisitos:
+    Conhecimento Básico em Linguagens de Programação: Conhecimento em pelo menos uma linguagem de programação backend, como JavaScript (Node.js), Python, Java, C#, PHP, etc.
+    Noções de Bancos de Dados: Entendimento básico de bancos de dados relacionais (MySQL, PostgreSQL) e/ou não relacionais (MongoDB).
+    Fundamentos de Redes: Noções básicas de como funcionam os protocolos HTTP/HTTPS e APIs REST.
+    Estudos em Ciência da Computação ou Áreas Relacionadas: Estar cursando graduação ou cursos técnicos na área de tecnologia.
+    Noções de Controle de Versão: Conhecimento básico em Git e plataformas como GitHub ou GitLab.
+    Habilidades de Problemas e Lógica: Capacidade de resolver problemas simples e lógica de programação.
+    Desejável:
+    Projetos Pessoais ou Acadêmicos: Participação em projetos acadêmicos ou pessoais, demonstrando aplicação prática dos conhecimentos.
+    Curiosidade e Vontade de Aprender: Interesse em aprender novas tecnologias e metodologias.
+Júnior
+Requisitos:
+    Experiência Prática: Pelo menos 1 ano de experiência com desenvolvimento backend.
+    Bons Conhecimentos em Linguagens de Programação: Experiência com uma ou mais linguagens de programação backend.
+    Experiência com Bancos de Dados: Capacidade de criar e gerenciar bancos de dados, escrever consultas SQL, e trabalhar com ORMs.
+    Entendimento de APIs REST: Experiência na criação e consumo de APIs RESTful.
+    Controle de Versão: Experiência com Git, incluindo branches e pull requests.
+    Fundamentos de Segurança: Noções básicas de segurança em aplicações web.
+    Ambientes de Desenvolvimento: Familiaridade com IDEs, ferramentas de build e debugging.
+    Desejável:
+    Conhecimento de Frameworks e Bibliotecas: Experiência com frameworks específicos, como Express.js (Node.js), Django (Python), Spring Boot (Java), etc.
+    Noções de DevOps: Conhecimento básico de CI/CD, Docker, e ambientes de desenvolvimento em nuvem.
+Pleno
+Requisitos:
+    Experiência Sólida: 3+ anos de experiência no desenvolvimento backend.
+    Proficiente em Várias Tecnologias: Habilidade em diversas linguagens de programação e frameworks.
+    Design de Sistemas: Capacidade de projetar sistemas escaláveis e manter arquitetura de software.
+    Experiência com Bancos de Dados Complexos: Design de esquemas de banco de dados, otimização de consultas, e conhecimento em bancos de dados NoSQL.
+    Boas Práticas de Desenvolvimento: Conhecimento e aplicação de testes unitários, TDD/BDD, e princípios SOLID.
+    Performance e Escalabilidade: Experiência com otimização de desempenho e escalabilidade de aplicações.
+    Documentação e Code Review: Capacidade de documentar código e realizar revisões de código de outros desenvolvedores.
+    Desejável:
+    Experiência com Cloud: Experiência com AWS, Azure ou Google Cloud.
+    Liderança Técnica: Capacidade de liderar tecnicamente projetos e mentorizar desenvolvedores juniores.
+    Noções de Arquitetura de Microserviços: Experiência ou conhecimento em arquitetura de microserviços e ferramentas associadas.
+Sênior
+Requisitos:
+    Experiência Extensa: 5+ anos de experiência no desenvolvimento backend.
+    Especialista em Tecnologias: Profundo conhecimento em múltiplas tecnologias e linguagens de programação.
+    Design de Arquitetura: Experiência comprovada em design e implementação de arquiteturas complexas.
+    Liderança e Mentoria: Capacidade de liderar equipes de desenvolvimento, realizar code reviews aprofundados e mentorar outros desenvolvedores.
+    Domínio de Práticas Avançadas: Experiência em práticas avançadas de desenvolvimento, como CI/CD, automação de testes, e práticas de DevOps.
+    Gerenciamento de Projetos: Habilidade para gerenciar projetos, prazos e coordenar com outras equipes.
+    Desejável:
+    Contribuição para a Comunidade: Participação ativa em comunidades de desenvolvimento, open-source, conferências e meetups.
+    Inovação e Melhoria Contínua: Proatividade em sugerir e implementar melhorias de processos e tecnologia na organização.
+    Experiência Internacional: Experiência em trabalhar em equipes distribuídas globalmente.
+
+
+################################
+
+Exemplos de Vagas
+Estagiário Backend
+Descrição da Vaga:
+Estamos em busca de um estagiário para nossa equipe de backend. Se você está cursando Ciência da Computação ou áreas relacionadas, tem paixão por programação e deseja aprender em um ambiente dinâmico, queremos te conhecer!
+
+Requisitos:
+
+Estar cursando graduação em Ciência da Computação ou áreas relacionadas.
+Conhecimento básico em uma linguagem de programação backend.
+Noções de bancos de dados e APIs REST.
+Vontade de aprender e crescer na área de desenvolvimento.
+
+
+Desenvolvedor Backend Júnior
+Descrição da Vaga:
+    Procuramos um desenvolvedor backend júnior para se juntar à nossa equipe. Você será responsável por implementar novas funcionalidades e dar suporte à manutenção de nossos sistemas.
+
+    Requisitos:
+
+    Pelo menos 1 ano de experiência com desenvolvimento backend.
+    Conhecimento em linguagens de programação backend (Node.js, Python, etc.).
+    Experiência com bancos de dados relacionais e/ou não relacionais.
+    Familiaridade com Git e controle de versão.
+
+
+Desenvolvedor Backend Pleno
+Descrição da Vaga:
+    Estamos à procura de um desenvolvedor backend pleno para trabalhar em projetos complexos e de grande escala. Se você tem experiência sólida e busca desafios, queremos falar com você!
+
+    Requisitos:
+
+    3+ anos de experiência em desenvolvimento backend.
+    Proficiente em várias linguagens de programação e frameworks.
+    Experiência com design e otimização de bancos de dados.
+    Capacidade de liderar tecnicamente projetos e mentorizar desenvolvedores juniores.
+
+
+Desenvolvedor Backend Sênior
+Descrição da Vaga:
+    Buscamos um desenvolvedor backend sênior para liderar nossa equipe e arquitetar soluções de alta complexidade. Se você tem vasta experiência e habilidades de liderança, venha fazer parte do nosso time!
+
+    Requisitos:
+
+    5+ anos de experiência em desenvolvimento backend.
+    Profundo conhecimento em tecnologias e design de arquitetura.
+    Experiência em liderar equipes de desenvolvimento.
+    Habilidades avançadas em práticas de desenvolvimento e DevOps.

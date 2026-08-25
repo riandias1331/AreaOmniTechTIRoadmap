@@ -1,0 +1,5 @@
+📌 Estruturas de Dados – Stack (LIFO) e Queue (FIFO) definem a ordem de entrada/saída de dados. Lista é flexível, Array tem tamanho fixo.
+📌 POO – Polimorfismo permite que métodos se comportem de formas diferentes. Classe implementa lógica, Interface define contratos.
+📌 API REST – Forma de criar APIs usando HTTP. Cada recurso tem um endpoint único e métodos como GET, POST, PUT/PATCH e DELETE.
+📌 Bancos de Dados – SQL é relacional e estruturado. NoSQL é não-relacional, ideal para dados variados e escalabilidade.
+📌 Git – Sistema de versionamento. Merge preserva histórico ao unir mudanças, Rebase reorganiza commits para manter histórico linear.

@@ -1,0 +1,1 @@
+Oi [Nome], vi que você recruta para [Empresa]. Estou migrando para senior DevOps e tenho experiência com AWS + K8s. Podemos trocar uma ideia?

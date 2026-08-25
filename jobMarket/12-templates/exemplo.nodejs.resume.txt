@@ -1,0 +1,191 @@
+RIAN DIAS
+
+Desenvolvedor Backend Node.js
+
+📍 Belo Horizonte – MG
+📧 rian.dias@email.com
+
+📱 (31) 9xxxx-xxxx
+💼 LinkedIn: linkedin.com/in/riandias
+💻 GitHub: github.com/riandias
+
+RESUMO PROFISSIONAL
+
+Desenvolvedor Backend com foco em Node.js, experiência no desenvolvimento de APIs RESTful, integração com bancos de dados relacionais e não relacionais, autenticação, segurança e boas práticas de código. Perfil analítico, organizado e orientado a resultados, com facilidade para aprender novas tecnologias e trabalhar em equipe.
+
+COMPETÊNCIAS TÉCNICAS
+
+Backend
+
+Node.js
+
+JavaScript (ES6+)
+
+TypeScript
+
+Express.js
+
+NestJS
+
+APIs & Arquitetura
+
+APIs REST
+
+MVC / Clean Architecture
+
+Middlewares
+
+Versionamento de API
+
+Swagger / OpenAPI
+
+Banco de Dados
+
+PostgreSQL
+
+MySQL
+
+MongoDB
+
+Prisma
+
+TypeORM
+
+Mongoose
+
+Autenticação & Segurança
+
+JWT
+
+OAuth (conceitos)
+
+Bcrypt
+
+Controle de acesso (RBAC)
+
+Validação de dados
+
+Testes
+
+Jest
+
+Testes unitários
+
+Testes de integração
+
+DevOps & Ferramentas
+
+Git / GitHub
+
+Docker (containers básicos)
+
+CI/CD (conceitos)
+
+Linux
+
+Postman / Insomnia
+
+EXPERIÊNCIA PROFISSIONAL
+Desenvolvedor Backend Node.js
+
+Projetos Freelance / Pessoais
+📅 Jan 2024 – Atual
+
+Desenvolvimento de APIs REST utilizando Node.js, Express e NestJS
+
+Criação de sistemas com autenticação JWT, controle de permissões e validação de dados
+
+Modelagem e integração com PostgreSQL e MongoDB
+
+Implementação de CRUDs completos, paginação, filtros e ordenação
+
+Escrita de testes unitários e de integração com Jest
+
+Versionamento de código com Git e organização de branches
+
+Documentação de APIs utilizando Swagger
+
+PROJETOS DESTACADOS
+Sistema de Gestão de Usuários
+
+API REST para cadastro, autenticação e gerenciamento de usuários
+
+Node.js, Express, PostgreSQL, Prisma, JWT
+
+Implementação de níveis de acesso (admin / user)
+
+Testes unitários e documentação
+
+API de Controle Financeiro
+
+Backend para controle de receitas e despesas
+
+Node.js, NestJS, MongoDB
+
+Relatórios mensais e filtros avançados
+
+Autenticação segura e validação de dados
+
+API para Plataforma de Serviços
+
+Cadastro de clientes, serviços e agendamentos
+
+Arquitetura organizada (camadas)
+
+Integração com banco relacional
+
+Preparada para escalar e integração com frontend
+
+FORMAÇÃO ACADÊMICA
+
+Análise e Desenvolvimento de Sistemas
+Faculdade Estácio de Sá — EAD
+📅 Em andamento
+
+CONHECIMENTOS COMPLEMENTARES
+
+Fundamentos de Engenharia de Software
+
+Estruturas de dados e lógica de programação
+
+Boas práticas de segurança em APIs
+
+Clean Code
+
+Princípios SOLID (conceitos aplicados)
+
+IDIOMAS
+
+Português: Nativo
+
+Inglês: Intermediário (leitura técnica e documentação)
+
+INFORMAÇÕES ADICIONAIS
+
+Disponibilidade para trabalho presencial, híbrido ou remoto
+
+Interesse em crescimento técnico e boas práticas
+
+Facilidade para aprender novas tecnologias
+
+🔥 Por que esse currículo funciona em qualquer empresa?
+
+Linguagem neutra e profissional
+
+Sem exageros
+
+Tecnologias reais e cobradas no mercado
+
+Estrutura compatível com ATS
+
+Mostra capacidade prática, não só estudo
+
+Se quiser, no próximo passo eu posso:
+
+🔧 Adaptar esse currículo para estágio, júnior ou pleno
+
+🎯 Personalizar para vaga específica
+
+📄 Transformar em PDF pronto
+
+🧠 Avaliar se seu nível hoje está compatível com júnior

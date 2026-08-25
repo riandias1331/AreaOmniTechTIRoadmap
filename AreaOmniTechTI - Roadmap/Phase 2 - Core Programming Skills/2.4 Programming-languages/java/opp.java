@@ -1,154 +1,175 @@
-// public class opp {
-//     public static void main(String[] args) {
-//         // // Instanciando objetos
+/**
+ * Arquivo: opp.java
+ *
+ * Demonstração prática dos pilares da Orientação a Objetos em Java:
+ * - Abstração
+ * - Encapsulamento
+ * - Herança
+ * - Polimorfismo
+ * - Interfaces
+ */
+public class opp {
 
-//         // Animal animal = new Animal("Genérico", 5);
-//         // Cachorro cachorro = new Cachorro("Rex", 3, "Labrador");
-//         // CachorroTreinado cachorroTreinado = new CachorroTreinado("Buddy", 2, "Golden
-//         // Retriever");
+    public static void main(String[] args) {
 
-//         // // Chamando métodos
-//         // animal.comer();
-//         // animal.dormir();
+        System.out.println("=========================================");
+        System.out.println("   DEMONSTRAÇÃO DE ORIENTAÇÃO A OBJETOS  ");
+        System.out.println("=========================================");
 
-//         // cachorro.comer();
-//         // cachorro.latir();
+        // ---------------------------------------------------------
+        // 1. INSTANCIANDO OBJETOS E CHAMANDO MÉTODOS
+        // ---------------------------------------------------------
+        System.out.println("--- 1. ANIMAIS E HERANÇA ---");
+        Animal animal = new Animal("Genérico", 5);
+        Cachorro cachorro = new Cachorro("Rex", 3, "Labrador");
+        CachorroTreinado cachorroTreinado = new CachorroTreinado("Buddy", 2, "Golden Retriever");
 
-//         // cachorroTreinado.comer();
-//         // cachorroTreinado.sentar();
-//         // cachorroTreinado.darAPata();
+        animal.comer();
+        animal.dormir();
+        System.out.println();
 
-//         // // Polimorfismo
-//         // Animal meuAnimal = new Cachorro("Toby", 4, "Beagle");
-//         // meuAnimal.comer(); // Chama o método sobrescrito na classe Cachorro
-//     }
+        cachorro.comer();
+        cachorro.latir();
+        System.out.println();
 
-//     //
-//     // Classe base
-//     class Animal {
-//         // Atributos
-//         private String nome;
-//         private int idade;
+        cachorroTreinado.comer();
+        cachorroTreinado.sentar();
+        cachorroTreinado.darAPata();
+        System.out.println();
 
-//         // Construtor
-//         public Animal(String nome, int idade) {
-//             this.nome = nome;
-//             this.idade = idade;
-//         }
+        // ---------------------------------------------------------
+        // 2. POLIMORFISMO
+        // ---------------------------------------------------------
+        System.out.println("--- 2. POLIMORFISMO ---");
+        Animal meuAnimal = new Cachorro("Toby", 4, "Beagle");
+        meuAnimal.comer(); // Chama o método sobrescrito na classe Cachorro
+        System.out.println();
 
-//         // Métodos
-//         public void comer() {
-//             System.out.println(nome + " está comendo.");
-//         }
+        // ---------------------------------------------------------
+        // 3. PESSOAS E ESTUDANTES (HERANÇA E POLIMORFISMO)
+        // ---------------------------------------------------------
+        System.out.println("--- 3. PESSOA E ESTUDANTE ---");
+        Pessoa p1 = new Pessoa("Ana", 30);
+        Pessoa p2 = new Estudante("Bruno", 22, "Engenharia");
 
-//         public void dormir() {
-//             System.out.println(nome + " está dormindo.");
-//         }
+        p1.apresentar(); // Chama Pessoa.apresentar()
+        p2.apresentar(); // Chama Estudante.apresentar() por polimorfismo
 
-//         // Getters e Setters
-//         public String getNome() {
-//             return nome;
-//         }
+        System.out.println("=========================================");
+        System.out.println("           FIM DA EXECUÇÃO              ");
+        System.out.println("=========================================");
+    }
 
-//         public int getIdade() {
-//             return idade;
-//         }
+    // =============================================================
+    // CLASSES DE ANIMAIS (INNER CLASSES ESTÁTICAS PARA O MESMO ARQUIVO)
+    // =============================================================
 
-//         public void setIdade(int idade) {
-//             this.idade = idade;
-//         }
-//     }
+    // Classe base
+    static class Animal {
+        private String nome;
+        private int idade;
 
-//     // Classe derivada (herança)
-//     class Cachorro extends Animal {
-//         private String raca;
+        public Animal(String nome, int idade) {
+            this.nome = nome;
+            this.idade = idade;
+        }
 
-//         public Cachorro(String nome, int idade, String raca) {
-//             super(nome, idade);
-//             this.raca = raca;
-//         }
+        public void comer() {
+            System.out.println(nome + " está comendo.");
+        }
 
-//         // Polimorfismo - sobrescrita de método
-//         @Override
-//         public void comer() {
-//             System.out.println(getNome() + " (um cachorro) está comendo ração.");
-//         }
+        public void dormir() {
+            System.out.println(nome + " está dormindo.");
+        }
 
-//         // Método específico
-//         public void latir() {
-//             System.out.println("Au au!");
-//         }
+        public String getNome() {
+            return nome;
+        }
 
-//         public String getRaca() {
-//             return raca;
-//         }
-//     }
+        public int getIdade() {
+            return idade;
+        }
 
-//     // Interface
-//     interface Treinavel {
-//         void sentar();
+        public void setIdade(int idade) {
+            this.idade = idade;
+        }
+    }
 
-//         void darAPata();
-//     }
+    // Classe derivada (herança)
+    static class Cachorro extends Animal {
+        private String raca;
 
-//     // Classe que implementa interface
-//     class CachorroTreinado extends Cachorro implements Treinavel {
-//         public CachorroTreinado(String nome, int idade, String raca) {
-//             super(nome, idade, raca);
-//         }
+        public Cachorro(String nome, int idade, String raca) {
+            super(nome, idade);
+            this.raca = raca;
+        }
 
-//         @Override
-//         public void sentar() {
-//             System.out.println(getNome() + " sentou como um bom cachorro treinado!");
-//         }
+        @Override
+        public void comer() {
+            System.out.println(getNome() + " (um cachorro) está comendo ração.");
+        }
 
-//         @Override
-//         public void darAPata() {
-//             System.out.println(getNome() + " deu a pata!");
-//         }
-//     }
+        public void latir() {
+            System.out.println(getNome() + " diz: Au au!");
+        }
 
-//     // Classe base Pessoa
-//     public class Pessoa {
-//         protected String nome;
-//         protected int idade;
+        public String getRaca() {
+            return raca;
+        }
+    }
 
-//         public Pessoa(String nome, int idade) {
-//             this.nome = nome;
-//             this.idade = idade;
-//         }
+    // Interface
+    interface Treinavel {
+        void sentar();
+        void darAPata();
+    }
 
-//         public void apresentar() {
-//             System.out.println("Olá, meu nome é " + nome + " e tenho " + idade + " anos.");
-//         }
-//     }
+    // Classe que implementa interface
+    static class CachorroTreinado extends Cachorro implements Treinavel {
+        public CachorroTreinado(String nome, int idade, String raca) {
+            super(nome, idade, raca);
+        }
 
-//     // Subclasse Estudante herda de Pessoa
-//     public class Estudante extends Pessoa {
-//         private String curso;
+        @Override
+        public void sentar() {
+            System.out.println(getNome() + " sentou como um bom cachorro treinado!");
+        }
 
-//         public Estudante(String nome, int idade, String curso) {
-//             super(nome, idade);
-//             this.curso = curso;
-//         }
+        @Override
+        public void darAPata() {
+            System.out.println(getNome() + " deu a pata!");
+        }
+    }
 
-//         // Polimorfismo: sobrescrita do método apresentar()
-//         @Override
-//         public void apresentar() {
-//             System.out.println("Olá, sou " + nome + ", tenho " + idade +
-//                     " anos e estudo " + curso + ".");
-//         }
-//     }
+    // =============================================================
+    // CLASSES DE PESSOAS (INNER CLASSES ESTÁTICAS PARA O MESMO ARQUIVO)
+    // =============================================================
 
-//     // Testando no main
-//     public class Main {
-//         public static void main(String[] args) {
-//             Pessoa p1 = new Pessoa("Ana", 30);
-//             Pessoa p2 = new Estudante("Bruno", 22, "Engenharia");
+    static class Pessoa {
+        protected String nome;
+        protected int idade;
 
-//             p1.apresentar(); // chamada de Pessoa.apresentar()
-//             p2.apresentar(); // chamada de Estudante.apresentar() (polimorfismo)
-//         }
-//     }
+        public Pessoa(String nome, int idade) {
+            this.nome = nome;
+            this.idade = idade;
+        }
 
-// }
+        public void apresentar() {
+            System.out.println("Olá, meu nome é " + nome + " e tenho " + idade + " anos.");
+        }
+    }
+
+    static class Estudante extends Pessoa {
+        private String curso;
+
+        public Estudante(String nome, int idade, String curso) {
+            super(nome, idade);
+            this.curso = curso;
+        }
+
+        @Override
+        public void apresentar() {
+            System.out.println("Olá, sou " + nome + ", tenho " + idade + " anos e estudo " + curso + ".");
+        }
+    }
+}

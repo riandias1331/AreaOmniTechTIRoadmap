@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Painel de Estoque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================================
+     TOKENS — paleta e tipografia centralizadas em variáveis CSS.
+     Trocar a identidade visual inteira é só mexer aqui.
+     ===================================================================== */
+  :root {
+    --tinta: #14161B;          /* fundo principal — grafite quase preto */
+    --tinta-alta: #1D2027;     /* superfícies um pouco mais claras que o fundo */
+    --papel: #EDE7D9;          /* cor de "ficha de papel" para os cartões */
+    --papel-linha: #C9C2AE;    /* linhas/hairlines sobre o papel */
+    --texto: #EDEAE2;          /* texto principal sobre fundo escuro */
+    --texto-suave: #9A9A94;
+    --texto-papel: #1C1B18;    /* texto sobre o papel */
+    --mostarda: #D9A441;       /* acento principal — ações/foco */
+    --mostarda-escura: #B3822C;
+    --teal: #3E7C6B;           /* acento secundário — sucesso/confirmação */
+    --tijolo: #B5473F;         /* estados de erro/exclusão */
+
+    --fonte-display: "Fraunces", Georgia, serif;
+    --fonte-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --fonte-corpo: "Inter", system-ui, sans-serif;
+
+    --raio: 4px;
+    --transicao: 160ms ease;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { color-scheme: dark; }
+
+  body {
+    margin: 0;
+    background: var(--tinta);
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    line-height: 1.5;
+  }
+
+  /* Respeita quem prefere menos movimento na tela */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  a { color: var(--mostarda); }
+
+  /* ===================== CABEÇALHO ===================== */
+  .cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem clamp(1rem, 4vw, 3rem);
+    border-bottom: 1px solid #2A2D35;
+  }
+
+  .marca {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .marca__ficha {
+    font-family: var(--fonte-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--mostarda);
+    border: 1px solid var(--mostarda);
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+  }
+
+  .marca h1 {
+    font-family: var(--fonte-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  /* Indicador do status da sessão — muda de cor conforme logado/deslogado */
+  .status-sessao {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+
+  .status-sessao__ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tijolo);
+    transition: background var(--transicao);
+  }
+
+  .status-sessao.logado .status-sessao__ponto { background: var(--teal); }
+  .status-sessao.logado .status-sessao__texto::after { content: "sessão ativa"; }
+  .status-sessao:not(.logado) .status-sessao__texto::after { content: "sem sessão"; }
+
+  /* ===================== LAYOUT PRINCIPAL ===================== */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 3rem);
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .config-api {
+    font-family: var(--fonte-mono);
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .config-api input {
+    background: var(--tinta-alta);
+    border: 1px solid #2A2D35;
+    color: var(--texto);
+    font-family: var(--fonte-mono);
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--raio);
+    min-width: 260px;
+  }
+
+  /* ===================== ABAS (nav) ===================== */
+  .abas {
+    display: flex;
+    gap: 0.4rem;
+    border-bottom: 1px solid #2A2D35;
+  }
+
+  .abas button {
+    font-family: var(--fonte-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    background: none;
+    border: none;
+    color: var(--texto-suave);
+    padding: 0.7rem 0.2rem;
+    margin-right: 1.4rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transicao), border-color var(--transicao);
+  }
+
+  .abas button:hover { color: var(--texto); }
+
+  .abas button[aria-selected="true"] {
+    color: var(--mostarda);
+    border-bottom-color: var(--mostarda);
+  }
+
+  /* ===================== CARTÕES ESTILO "FICHA DE PAPEL" ===================== */
+  .ficha {
+    background: var(--papel);
+    color: var(--texto-papel);
+    border-radius: var(--raio);
+    padding: 1.6rem clamp(1.2rem, 3vw, 2.2rem);
+    position: relative;
+    /* Borda tracejada no topo, como a linha de destacar de um talão */
+    border-top: 2px dashed var(--papel-linha);
+  }
+
+  .ficha__numero {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    font-family: var(--fonte-mono);
+    font-size: 0.7rem;
+    color: #8A8370;
+  }
+
+  .ficha h2 {
+    font-family: var(--fonte-display);
+    font-size: 1.3rem;
+    margin: 0 0 1.2rem;
+  }
+
+  /* ===================== FORMULÁRIOS ===================== */
+  .campo {
+    display: grid;
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .campo label {
+    font-family: var(--fonte-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5C5648;
+  }
+
+  .campo input, .campo textarea {
+    font-family: var(--fonte-corpo);
+    font-size: 0.95rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--papel-linha);
+    border-radius: 3px;
+    background: #FBF9F3;
+    color: var(--texto-papel);
+  }
+
+  .campo input:focus-visible, .campo textarea:focus-visible,
+  button:focus-visible, .abas button:focus-visible {
+    outline: 2px solid var(--mostarda);
+    outline-offset: 2px;
+  }
+
+  .linha-dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 560px) {
+    .linha-dupla { grid-template-columns: 1fr; }
+  }
+
+  .botao {
+    font-family: var(--fonte-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    padding: 0.65rem 1.1rem;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    transition: transform var(--transicao), background var(--transicao);
+  }
+
+  .botao:active { transform: translateY(1px); }
+
+  .botao--principal { background: var(--mostarda); color: #201804; }
+  .botao--principal:hover { background: var(--mostarda-escura); }
+
+  .botao--fantasma {
+    background: transparent;
+    border: 1px solid var(--papel-linha);
+    color: var(--texto-papel);
+  }
+
+  .botao--perigo { background: var(--tijolo); color: #FBF0EE; }
+  .botao--perigo:hover { background: #963a34; }
+
+  .form-acoes {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: flex-end;
+    margin-top: 0.4rem;
+  }
+
+  /* ===================== MENSAGENS DE FEEDBACK ===================== */
+  [role="alert"], [role="status"] {
+    font-family: var(--fonte-mono);
+    font-size: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 3px;
+    margin-top: 0.8rem;
+  }
+
+  [role="alert"] { background: rgba(181, 71, 63, 0.15); color: #E9938C; border: 1px solid rgba(181,71,63,0.4); }
+  [role="status"] { background: rgba(62, 124, 107, 0.15); color: #8FCBB9; border: 1px solid rgba(62,124,107,0.4); }
+  [role="alert"]:empty, [role="status"]:empty { display: none; }
+
+  /* ===================== TABELA / LEDGER DE PRODUTOS ===================== */
+  .ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .ledger caption {
+    text-align: left;
+    font-family: var(--fonte-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5C5648;
+    margin-bottom: 0.8rem;
+  }
+
+  .ledger th {
+    text-align: left;
+    font-family: var(--fonte-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b6454;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--papel-linha);
+  }
+
+  .ledger td {
+    padding: 0.65rem 0.6rem;
+    border-bottom: 1px dashed var(--papel-linha);
+    vertical-align: top;
+  }
+
+  .ledger tbody tr:hover { background: rgba(0,0,0,0.03); }
+
+  .ledger .col-preco, .ledger .col-estoque {
+    font-family: var(--fonte-mono);
+    white-space: nowrap;
+  }
+
+  .ledger .col-acoes {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: flex-end;
+  }
+
+  .ledger .col-acoes button {
+    font-family: var(--fonte-mono);
+    font-size: 0.7rem;
+    background: none;
+    border: 1px solid var(--papel-linha);
+    padding: 0.3rem 0.5rem;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  .estado-vazio {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #6b6454;
+    font-family: var(--fonte-mono);
+    font-size: 0.85rem;
+  }
+
+  .oculto { display: none !important; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    color: var(--texto-suave);
+    font-family: var(--fonte-mono);
+    font-size: 0.72rem;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="cabecalho">
+    <div class="marca">
+      <span class="marca__ficha">FICHA 01</span>
+      <h1>Painel de Estoque</h1>
+    </div>
+    <p class="status-sessao" id="statusSessao">
+      <span class="status-sessao__ponto" aria-hidden="true"></span>
+      <span class="status-sessao__texto"></span>
+    </p>
+  </header>
+
+  <main>
+    <!-- Configuração do endereço da API — permite apontar para localhost, Docker ou produção -->
+    <div class="config-api">
+      <label for="apiBaseUrl">URL da API:</label>
+      <input type="url" id="apiBaseUrl" value="http://localhost:8080" spellcheck="false" />
+    </div>
+
+    <!-- ===================== NAVEGAÇÃO POR ABAS ===================== -->
+    <nav class="abas" role="tablist" aria-label="Seções do painel">
+      <button role="tab" id="tab-acesso" aria-controls="painel-acesso" aria-selected="true">01 · Acesso</button>
+      <button role="tab" id="tab-produtos" aria-controls="painel-produtos" aria-selected="false">02 · Produtos</button>
+    </nav>
+
+    <!-- ===================== SEÇÃO: LOGIN / REGISTRO ===================== -->
+    <section id="painel-acesso" role="tabpanel" aria-labelledby="tab-acesso">
+      <article class="ficha">
+        <span class="ficha__numero">AUTH · JWT</span>
+        <h2>Entrar ou criar conta</h2>
+
+        <form id="formAcesso" novalidate>
+          <div class="campo" id="campoNome">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" />
+          </div>
+
+          <div class="linha-dupla">
+            <div class="campo">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
+            </div>
+            <div class="campo">
+              <label for="senha">Senha</label>
+              <input type="password" id="senha" name="senha" autocomplete="current-password" required minlength="6" />
+            </div>
+          </div>
+
+          <div class="form-acoes">
+            <button type="submit" class="botao botao--fantasma" data-acao="registrar">Criar conta</button>
+            <button type="submit" class="botao botao--principal" data-acao="login">Entrar</button>
+          </div>
+        </form>
+
+        <p role="alert" id="erroAcesso" aria-live="polite"></p>
+        <p role="status" id="sucessoAcesso" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <!-- ===================== SEÇÃO: CRUD DE PRODUTOS ===================== -->
+    <section id="painel-produtos" role="tabpanel" aria-labelledby="tab-produtos" hidden>
+
+      <article class="ficha" style="margin-bottom: 1.5rem;">
+        <span class="ficha__numero" id="numeroFormProduto">NOVO ITEM</span>
+        <h2 id="tituloFormProduto">Registrar produto</h2>
+
+        <form id="formProduto" novalidate>
+          <input type="hidden" id="produtoId" value="" />
+
+          <div class="campo">
+            <label for="produtoNome">Nome</label>
+            <input type="text" id="produtoNome" required />
+          </div>
+
+          <div class="campo">
+            <label for="produtoDescricao">Descrição</label>
+            <textarea id="produtoDescricao" rows="2"></textarea>
+          </div>
+
+          <div class="linha-dupla">
+            <div class="campo">
+              <label for="produtoPreco">Preço (R$)</label>
+              <input type="number" id="produtoPreco" step="0.01" min="0" required />
+            </div>
+            <div class="campo">
+              <label for="produtoEstoque">Qtd. em estoque</label>
+              <input type="number" id="produtoEstoque" step="1" min="0" required />
+            </div>
+          </div>
+
+          <div class="form-acoes">
+            <button type="button" class="botao botao--fantasma oculto" id="btnCancelarEdicao">Cancelar edição</button>
+            <button type="submit" class="botao botao--principal" id="btnSalvarProduto">Salvar produto</button>
+          </div>
+        </form>
+
+        <p role="alert" id="erroProduto" aria-live="polite"></p>
+        <p role="status" id="sucessoProduto" aria-live="polite"></p>
+      </article>
+
+      <article class="ficha">
+        <span class="ficha__numero" id="contadorProdutos">0 itens</span>
+        <h2>Itens em estoque</h2>
+
+        <table class="ledger">
+          <caption>Lista de produtos cadastrados via API</caption>
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">Preço</th>
+              <th scope="col">Estoque</th>
+              <th scope="col"><span class="oculto">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabelaProdutos">
+            <!-- Linhas inseridas dinamicamente via JS -->
+          </tbody>
+        </table>
+
+        <p class="estado-vazio oculto" id="estadoVazio">Nenhum produto cadastrado ainda.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Painel de estoque · consome a API REST (Spring Boot + JWT) · uso educacional
+  </footer>
+
+<script>
+/* =========================================================================
+   ESTADO DA APLICAÇÃO
+   Guardamos o token e os dados em memória (variáveis JS comuns), e não em
+   localStorage/sessionStorage — isso evita perder a sessão ao recarregar a
+   página, mas mantém o exemplo simples e portátil. Em uma aplicação real,
+   normalmente se usaria um cookie HttpOnly gerenciado pelo próprio backend.
+   ========================================================================= */
+const estado = {
+  token: null,
+  usuario: null,
+  produtos: [],
+};
+
+// ---------------------- Referências a elementos do DOM ----------------------
+const $ = (seletor) => document.querySelector(seletor);
+
+const elApiBaseUrl = $('#apiBaseUrl');
+const elStatusSessao = $('#statusSessao');
+
+const abas = {
+  acesso: $('#tab-acesso'),
+  produtos: $('#tab-produtos'),
+};
+const paineis = {
+  acesso: $('#painel-acesso'),
+  produtos: $('#painel-produtos'),
+};
+
+const formAcesso = $('#formAcesso');
+const campoNomeWrapper = $('#campoNome');
+const elErroAcesso = $('#erroAcesso');
+const elSucessoAcesso = $('#sucessoAcesso');
+
+const formProduto = $('#formProduto');
+const elProdutoId = $('#produtoId');
+const elProdutoNome = $('#produtoNome');
+const elProdutoDescricao = $('#produtoDescricao');
+const elProdutoPreco = $('#produtoPreco');
+const elProdutoEstoque = $('#produtoEstoque');
+const elTituloFormProduto = $('#tituloFormProduto');
+const elNumeroFormProduto = $('#numeroFormProduto');
+const btnCancelarEdicao = $('#btnCancelarEdicao');
+const btnSalvarProduto = $('#btnSalvarProduto');
+const elErroProduto = $('#erroProduto');
+const elSucessoProduto = $('#sucessoProduto');
+
+const corpoTabela = $('#corpoTabelaProdutos');
+const estadoVazio = $('#estadoVazio');
+const contadorProdutos = $('#contadorProdutos');
+
+/* =========================================================================
+   NAVEGAÇÃO ENTRE ABAS (Acesso x Produtos)
+   Implementado manualmente seguindo o padrão ARIA de "tabs" para manter
+   a página acessível a leitores de tela e navegação por teclado.
+   ========================================================================= */
+function irParaAba(nome) {
+  const indoParaProdutos = nome === 'produtos';
+
+  abas.acesso.setAttribute('aria-selected', String(!indoParaProdutos));
+  abas.produtos.setAttribute('aria-selected', String(indoParaProdutos));
+
+  paineis.acesso.hidden = indoParaProdutos;
+  paineis.produtos.hidden = !indoParaProdutos;
+
+  if (indoParaProdutos) carregarProdutos();
+}
+
+abas.acesso.addEventListener('click', () => irParaAba('acesso'));
+abas.produtos.addEventListener('click', () => {
+  if (!estado.token) {
+    mostrarErro(elErroAcesso, 'Faça login antes de acessar os produtos.');
+    irParaAba('acesso');
+    return;
+  }
+  irParaAba('produtos');
+});
+
+/* =========================================================================
+   HELPERS de UI (mensagens de erro/sucesso)
+   ========================================================================= */
+function mostrarErro(elemento, mensagem) {
+  elemento.textContent = mensagem;
+  limparDepoisDe(elemento, 5000);
+}
+
+function mostrarSucesso(elemento, mensagem) {
+  elemento.textContent = mensagem;
+  limparDepoisDe(elemento, 4000);
+}
+
+function limparDepoisDe(elemento, ms) {
+  clearTimeout(elemento._timeout);
+  elemento._timeout = setTimeout(() => { elemento.textContent = ''; }, ms);
+}
+
+function atualizarStatusSessao() {
+  elStatusSessao.classList.toggle('logado', Boolean(estado.token));
+}
+
+/* =========================================================================
+   CHAMADA GENÉRICA À API
+   Centraliza fetch, cabeçalhos e tratamento de erro em um único lugar.
+   ========================================================================= */
+async function chamarApi(caminho, opcoes = {}) {
+  const baseUrl = elApiBaseUrl.value.replace(/\/$/, '');
+  const cabecalhos = { 'Content-Type': 'application/json', ...(opcoes.headers || {}) };
+
+  if (estado.token) {
+    cabecalhos['Authorization'] = `Bearer ${estado.token}`;
+  }
+
+  const resposta = await fetch(`${baseUrl}${caminho}`, { ...opcoes, headers: cabecalhos });
+
+  // Respostas sem corpo (ex: 204 No Content do DELETE)
+  const texto = await resposta.text();
+  const corpo = texto ? JSON.parse(texto) : null;
+
+  if (!resposta.ok) {
+    const mensagem = corpo?.mensagem || `Erro ${resposta.status} ao chamar a API`;
+    throw new Error(mensagem);
+  }
+
+  return corpo;
+}
+
+/* =========================================================================
+   AUTENTICAÇÃO — login e registro usam o mesmo formulário,
+   diferenciados pelo botão clicado (data-acao="login" | "registrar")
+   ========================================================================= */
+let acaoSelecionada = 'login';
+
+formAcesso.querySelectorAll('button[type="submit"]').forEach((botao) => {
+  botao.addEventListener('click', () => { acaoSelecionada = botao.dataset.acao; });
+});
+
+// Só exige "nome" quando a ação é registrar uma conta nova
+function alternarCampoNome() {
+  const precisaDeNome = acaoSelecionada === 'registrar';
+  campoNomeWrapper.style.display = precisaDeNome ? 'grid' : 'none';
+}
+
+formAcesso.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  alternarCampoNome();
+
+  const email = $('#email').value.trim();
+  const senha = $('#senha').value;
+  const nome = $('#nome').value.trim();
+
+  try {
+    let dados;
+    if (acaoSelecionada === 'registrar') {
+      dados = await chamarApi('/api/auth/registrar', {
+        method: 'POST',
+        body: JSON.stringify({ nome, email, senha }),
+      });
+    } else {
+      dados = await chamarApi('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, senha }),
+      });
+    }
+
+    estado.token = dados.token;
+    estado.usuario = { nome: dados.nome, email: dados.email };
+    atualizarStatusSessao();
+
+    mostrarSucesso(elSucessoAcesso, `Bem-vindo(a), ${dados.nome}!`);
+    formAcesso.reset();
+    irParaAba('produtos');
+  } catch (erro) {
+    mostrarErro(elErroAcesso, erro.message);
+  }
+});
+
+/* =========================================================================
+   CRUD DE PRODUTOS
+   ========================================================================= */
+
+// ---- CREATE / UPDATE (o mesmo formulário serve para os dois casos) ----
+formProduto.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+
+  const payload = {
+    nome: elProdutoNome.value.trim(),
+    descricao: elProdutoDescricao.value.trim(),
+    preco: Number(elProdutoPreco.value),
+    quantidadeEmEstoque: Number(elProdutoEstoque.value),
+  };
+
+  const idEmEdicao = elProdutoId.value;
+
+  try {
+    if (idEmEdicao) {
+      await chamarApi(`/api/produtos/${idEmEdicao}`, { method: 'PUT', body: JSON.stringify(payload) });
+      mostrarSucesso(elSucessoProduto, 'Produto atualizado.');
+    } else {
+      await chamarApi('/api/produtos', { method: 'POST', body: JSON.stringify(payload) });
+      mostrarSucesso(elSucessoProduto, 'Produto cadastrado.');
+    }
+
+    sairDoModoEdicao();
+    await carregarProdutos();
+  } catch (erro) {
+    mostrarErro(elErroProduto, erro.message);
+  }
+});
+
+btnCancelarEdicao.addEventListener('click', sairDoModoEdicao);
+
+function entrarNoModoEdicao(produto) {
+  elProdutoId.value = produto.id;
+  elProdutoNome.value = produto.nome;
+  elProdutoDescricao.value = produto.descricao || '';
+  elProdutoPreco.value = produto.preco;
+  elProdutoEstoque.value = produto.quantidadeEmEstoque;
+
+  elTituloFormProduto.textContent = 'Editar produto';
+  elNumeroFormProduto.textContent = `EDITANDO · ${produto.id.slice(-6)}`;
+  btnSalvarProduto.textContent = 'Salvar alterações';
+  btnCancelarEdicao.classList.remove('oculto');
+
+  formProduto.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function sairDoModoEdicao() {
+  formProduto.reset();
+  elProdutoId.value = '';
+  elTituloFormProduto.textContent = 'Registrar produto';
+  elNumeroFormProduto.textContent = 'NOVO ITEM';
+  btnSalvarProduto.textContent = 'Salvar produto';
+  btnCancelarEdicao.classList.add('oculto');
+}
+
+// ---- READ ----
+async function carregarProdutos() {
+  try {
+    const pagina = await chamarApi('/api/produtos?page=0&size=50&sort=nome,asc');
+    estado.produtos = pagina.content || [];
+    renderizarTabela();
+  } catch (erro) {
+    mostrarErro(elErroProduto, erro.message);
+  }
+}
+
+function renderizarTabela() {
+  corpoTabela.innerHTML = '';
+  contadorProdutos.textContent = `${estado.produtos.length} ${estado.produtos.length === 1 ? 'item' : 'itens'}`;
+  estadoVazio.classList.toggle('oculto', estado.produtos.length > 0);
+
+  const formatadorMoeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  for (const produto of estado.produtos) {
+    const linha = document.createElement('tr');
+
+    linha.innerHTML = `
+      <td>
+        <strong>${escaparHtml(produto.nome)}</strong>
+        ${produto.descricao ? `<br><span style="color:#6b6454; font-size:0.82rem;">${escaparHtml(produto.descricao)}</span>` : ''}
+      </td>
+      <td class="col-preco">${formatadorMoeda.format(produto.preco)}</td>
+      <td class="col-estoque">${produto.quantidadeEmEstoque}</td>
+      <td class="col-acoes"></td>
+    `;
+
+    const celulaAcoes = linha.querySelector('.col-acoes');
+
+    const btnEditar = document.createElement('button');
+    btnEditar.type = 'button';
+    btnEditar.textContent = 'Editar';
+    btnEditar.addEventListener('click', () => entrarNoModoEdicao(produto));
+
+    const btnExcluir = document.createElement('button');
+    btnExcluir.type = 'button';
+    btnExcluir.textContent = 'Excluir';
+    btnExcluir.addEventListener('click', () => excluirProduto(produto.id));
+
+    celulaAcoes.append(btnEditar, btnExcluir);
+    corpoTabela.appendChild(linha);
+  }
+}
+
+// ---- DELETE ----
+async function excluirProduto(id) {
+  const confirmou = window.confirm('Tem certeza que deseja excluir este produto?');
+  if (!confirmou) return;
+
+  try {
+    await chamarApi(`/api/produtos/${id}`, { method: 'DELETE' });
+    mostrarSucesso(elSucessoProduto, 'Produto excluído.');
+    await carregarProdutos();
+  } catch (erro) {
+    mostrarErro(elErroProduto, erro.message);
+  }
+}
+
+// Evita que texto vindo do usuário quebre o HTML da tabela (proteção básica contra XSS)
+function escaparHtml(texto) {
+  const div = document.createElement('div');
+  div.textContent = texto;
+  return div.innerHTML;
+}
+
+// Estado inicial da interface
+atualizarStatusSessao();
+alternarCampoNome();
+</script>
+</body>
+</html>

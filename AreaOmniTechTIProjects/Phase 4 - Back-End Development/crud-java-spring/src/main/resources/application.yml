@@ -1,0 +1,70 @@
+# =========================================================================
+# Configuração da aplicação.
+# Todos os valores sensíveis (senhas, URLs, secrets) vêm de VARIÁVEIS DE
+# AMBIENTE (a sintaxe ${VARIAVEL:valor_padrao} lê do ambiente, e usa o
+# "valor_padrao" caso a variável não exista). Isso evita commitar credenciais
+# no código-fonte — as variáveis reais ficam no arquivo ".env" (não versionado).
+# =========================================================================
+
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: crud-java-spring
+
+  # ---------------- PostgreSQL (Neon) — usado para autenticação/usuários ----------------
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/crud_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      # A Neon derruba conexões ociosas; esses ajustes evitam erros de conexão "morta"
+      maximum-pool-size: 5
+      connection-timeout: 20000
+      idle-timeout: 300000
+
+  jpa:
+    hibernate:
+      # "update": cria/atualiza tabelas automaticamente a partir das entidades.
+      # Em produção, o ideal é usar uma ferramenta de migração (Flyway/Liquibase).
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        # Necessário para o Hibernate funcionar bem com o Postgres da Neon (SSL)
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # ---------------- MongoDB (Atlas) — usado para o CRUD de produtos ----------------
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/crud_db}
+
+# ---------------- JWT ----------------
+jwt:
+  # Segredo usado para assinar os tokens. DEVE ter pelo menos 32 caracteres.
+  secret: ${JWT_SECRET:troque-esta-chave-por-uma-bem-grande-e-secreta-em-producao}
+  # Tempo de expiração do token, em milissegundos (86400000 ms = 24 horas)
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# ---------------- Swagger / OpenAPI ----------------
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+# ---------------- Logs ----------------
+logging:
+  level:
+    org.springframework.security: ${LOG_LEVEL_SECURITY:INFO}
+    com.example.crud: ${LOG_LEVEL_APP:INFO}
+
+# ---------------- Actuator (health check, útil para o Docker) ----------------
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

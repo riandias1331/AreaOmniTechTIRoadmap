@@ -4,109 +4,123 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfólio - Rian</title>
-  <!-- <link rel="stylesheet" href="styles.css"> -->
-   <style>
-    /* styles.css */
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    color: #333;
-  }
-  
-  header {
-    background: #222;
-    color: #fff;
-    padding: 1rem 0;
-  }
-  
-  nav ul {
-    display: flex;
-    justify-content: center;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  
-  nav ul li {
-    margin: 0 1rem;
-  }
-  
-  nav ul li a {
-    color: #fff;
-    text-decoration: none;
-  }
-  
-  section {
-    padding: 2rem;
-    text-align: center;
-  }
-  
-  #projetos .projeto {
-    border: 1px solid #ccc;
-    padding: 1rem;
-    margin: 1rem auto;
-    max-width: 600px;
-  }
-  
-  footer {
-    background: #222;
-    color: #fff;
-    text-align: center;
-    padding: 1rem 0;
-  }
-  
-   </style>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
   <header>
     <nav>
+      <div class="logo">Rian</div>
       <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
   </header>
 
-  <section id="home">
-    <h1>Bem-vindo ao meu Portfólio</h1>
-    <p>Olá, sou Rian, engenheiro de software especializado em backend e apaixonado por tecnologia!</p>
-  </section>
-
-  <section id="sobre">
-    <h2>Sobre Mim</h2>
-    <p>Sou estudante de Engenharia de Software, com experiência em Node.js, MongoDB, SQL Server e mais.</p>
-    <p>Minha paixão é criar soluções escaláveis e impactantes no mundo digital.</p>
-  </section>
-
-  <section id="projetos">
-    <h2>Projetos</h2>
-    <div class="projeto">
-      <h3>API REST com Node.js e Prisma</h3>
-      <p>Descrição: API para gerenciamento de dados com autenticação JWT.</p>
-      <a href="https://github.com/seu-usuario/apirest_nodejs-express-prisma-mongodb" target="_blank">Ver no GitHub</a>
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Olá, eu sou <span class="highlight">Rian</span></h1>
+      <p class="subtitle">Engenheiro de Software | Especialista Backend</p>
+      <p class="description">Construindo soluções escaláveis e inovadoras para o mundo digital</p>
+      <div class="cta-buttons">
+        <a href="#contato" class="btn btn-primary">Vamos Conversar</a>
+        <a href="#projetos" class="btn btn-secondary">Ver Projetos</a>
+      </div>
     </div>
-    <div class="projeto">
-      <h3>E-commerce Full Stack</h3>
-      <p>Descrição: Loja online desenvolvida com MERN stack.</p>
-      <a href="https://github.com/seu-usuario/ecommerce-mern" target="_blank">Ver no GitHub</a>
+    <div class="hero-image">
+      <i class="fas fa-code fa-6x"></i>
     </div>
   </section>
 
-  <section id="contato">
-    <h2>Contato</h2>
-    <p>Entre em contato comigo por:</p>
-    <ul>
-      <li>Email: <a href="mailto:seuemail@gmail.com">seuemail@gmail.com</a></li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/seu-usuario" target="_blank">Meu Perfil</a></li>
-      <li>GitHub: <a href="https://github.com/seu-usuario" target="_blank">Meu GitHub</a></li>
-    </ul>
+  <section id="projetos" class="projetos">
+    <h2 class="section-title">Meus <span class="highlight">Projetos</span></h2>
+    <p class="section-subtitle">Alguns dos meus trabalhos mais recentes</p>
+    
+    <div class="projetos-grid">
+      <div class="projeto">
+        <div class="projeto-icon">
+          <i class="fas fa-server"></i>
+        </div>
+        <h3>API REST com Node.js</h3>
+        <p>API completa com autenticação JWT, Prisma ORM e MongoDB para gerenciamento de dados</p>
+        <div class="tech-tags">
+          <span>Node.js</span>
+          <span>Prisma</span>
+          <span>MongoDB</span>
+        </div>
+        <a href="#" class="btn-link"><i class="fab fa-github"></i> Ver no GitHub</a>
+      </div>
+
+      <div class="projeto">
+        <div class="projeto-icon">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h3>E-commerce Full Stack</h3>
+        <p>Loja virtual completa com React, Node.js, MongoDB e integração de pagamentos</p>
+        <div class="tech-tags">
+          <span>React</span>
+          <span>Node.js</span>
+          <span>MongoDB</span>
+        </div>
+        <a href="#" class="btn-link"><i class="fab fa-github"></i> Ver no GitHub</a>
+      </div>
+
+      <div class="projeto">
+        <div class="projeto-icon">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <h3>App de Finanças Pessoais</h3>
+        <p>Aplicativo mobile com React Native para gerenciar gastos e investimentos pessoais</p>
+        <div class="tech-tags">
+          <span>React Native</span>
+          <span>Firebase</span>
+          <span>Expo</span>
+        </div>
+        <a href="#" class="btn-link"><i class="fab fa-github"></i> Ver no GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contato">
+    <div class="contato-content">
+      <h2 class="section-title">Entre em <span class="highlight">Contato</span></h2>
+      <p class="section-subtitle">Vamos criar algo incrível juntos</p>
+      
+      <div class="contato-links">
+        <a href="mailto:seuemail@gmail.com" class="contato-item">
+          <i class="fas fa-envelope"></i>
+          <span>seuemail@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/seu-usuario" target="_blank" class="contato-item">
+          <i class="fab fa-linkedin"></i>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/seu-usuario" target="_blank" class="contato-item">
+          <i class="fab fa-github"></i>
+          <span>GitHub</span>
+        </a>
+        <a href="https://wa.me/5511999999999" target="_blank" class="contato-item">
+          <i class="fab fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <footer>
-    <p>© 2024 Rian - Todos os direitos reservados.</p>
+    <div class="footer-content">
+      <p>&copy; 2024 Rian. Todos os direitos reservados.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

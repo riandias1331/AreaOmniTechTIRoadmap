@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre - Rian</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Rian</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="sobre.html" class="active">Sobre</a></li>
+        <li><a href="index.html#projetos">Projetos</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="sobre">
+    <div class="container">
+      <h2 class="section-title">Sobre <span class="highlight">Mim</span></h2>
+      
+      <div class="sobre-grid">
+        <div class="sobre-texto">
+          <h3>Transformando ideias em código</h3>
+          <p>Sou Rian, estudante de Engenharia de Software apaixonado por tecnologia e inovação. Minha jornada começou com a curiosidade de entender como as coisas funcionam e hoje me dedico a criar soluções que impactam positivamente a vida das pessoas.</p>
+          
+          <p>Especializado em desenvolvimento backend, trabalho com tecnologias como Node.js, MongoDB, SQL Server e Prisma ORM. Acredito que a arquitetura de software bem planejada é fundamental para construir sistemas escaláveis e de alta performance.</p>
+          
+          <div class="skills">
+            <h4>Minhas Habilidades</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">MongoDB</span>
+              <span class="skill-tag">Prisma</span>
+              <span class="skill-tag">SQL Server</span>
+              <span class="skill-tag">TypeScript</span>
+              <span class="skill-tag">AWS</span>
+              <span class="skill-tag">Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sobre-stats">
+          <div class="stat-card">
+            <i class="fas fa-code"></i>
+            <div class="stat-number" data-count="50">0</div>
+            <p>Projetos Concluídos</p>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <div class="stat-number" data-count="30">0</div>
+            <p>Clientes Atendidos</p>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-certificate"></i>
+            <div class="stat-number" data-count="15">0</div>
+            <p>Certificações</p>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-award"></i>
+            <div class="stat-number" data-count="5">0</div>
+            <p>Prêmios Recebidos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="experiencia">
+        <h3 class="section-subtitle">Experiência Profissional</h3>
+        <div class="experiencia-item">
+          <div class="experiencia-periodo">2022 - 2024</div>
+          <div class="experiencia-conteudo">
+            <h4>Desenvolvedor Backend Sênior</h4>
+            <p>Tech Solutions Inc.</p>
+            <p class="experiencia-desc">Desenvolvimento de microsserviços com Node.js e MongoDB, implementação de arquitetura de eventos e otimização de performance.</p>
+          </div>
+        </div>
+        <div class="experiencia-item">
+          <div class="experiencia-periodo">2020 - 2022</div>
+          <div class="experiencia-conteudo">
+            <h4>Desenvolvedor Full Stack</h4>
+            <p>Digital Innovators</p>
+            <p class="experiencia-desc">Criação de aplicações web com React e Node.js, integração com bancos de dados SQL e NoSQL.</p>
+          </div>
+        </div>
+        <div class="experiencia-item">
+          <div class="experiencia-periodo">2018 - 2020</div>
+          <div class="experiencia-conteudo">
+            <h4>Estagiário de Desenvolvimento</h4>
+            <p>StartUp Tech</p>
+            <p class="experiencia-desc">Suporte no desenvolvimento de sistemas internos, manutenção de código e testes automatizados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Rian. Todos os direitos reservados.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Animação de contagem dos números
+    const stats = document.querySelectorAll('.stat-number');
+    stats.forEach(stat => {
+      const target = parseInt(stat.dataset.count);
+      let count = 0;
+      const increment = target / 100;
+      
+      const updateCount = () => {
+        if (count < target) {
+          count += increment;
+          stat.textContent = Math.round(count);
+          setTimeout(updateCount, 20);
+        } else {
+          stat.textContent = target;
+        }
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          updateCount();
+          observer.disconnect();
+        }
+      });
+      
+      observer.observe(stat);
+    });
+  </script>
+</body>
+</html>

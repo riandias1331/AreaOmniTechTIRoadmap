@@ -1,5 +1,66 @@
 # IT Learning Roadmap 2026 Simplificado
 
+Phase 0: Mathematical Foundations (4 weeks)
+Pistas / Níveis: Beginner, Intermediate, Advanced
+Phase 1: IT Foundations (4-6 weeks)
+1.1 Hardware and Computer Science
+1.2 Operating Systems & Virtualization
+1.3 Terminal and Linux Basics
+1.4 Internet and Networking
+1.5 Programming and Logic
+1.6 Hardware and Embedded Systems (Optional)
+Phase 2: Core Programming Skills (8-10 weeks)
+2.1 Data Structures and Algorithms - Big Tech Ready
+2.1.1 LeetCode Execution Layer (Interview Performance Focus)
+2.2 Version Control with Git & GitHub
+Phase 3: Front-End Web Development (6-8 weeks)
+3.1 HTML, CSS, and JavaScript
+3.2 React and Next.js
+Phase 4: Back-End Development (6-8 weeks)
+4.1 Node.js and Express
+4.2 TypeScript for Back-End
+4.3 Java with Spring Boot
+4.4 C# with .NET (ASP.NET Core)
+4.5 Python with Django
+Phase 5: Data (Science - Analyst - Engineer)
+5.1 Databases: MongoDB and Mongoose
+5.2 Databases: PostgreSQL and Prisma (Tratado como ponto 5.2/Visão Relacional no texto)
+Phase 6: Data Science and AI (8-10 weeks)
+6.1 Data Science and Analysis
+6.2 Artificial Intelligence
+Phase 7: Platform-Specific Development (8-10 weeks, choose one)
+7.0 Desktop Development (Electron)
+7.1 Mobile Development (Flutter)
+7.2 Game Development (Unity)
+7.3 Hardware (Arduino)
+Phase 8: DevOps and Cloud Infrastructure (6-8 weeks)
+8.1 Docker and Kubernetes
+8.2 Cloud (AWS - GCP - Azure)
+Pistas / Módulos: 1. Cloud Computing Fundamentals, 2. Amazon Web Services (AWS), 3. Google Cloud Platform (GCP), 4. Microsoft Azure, 5. Advanced Cross-Platform Topics
+Phase 9: Security (6-8 weeks)
+9.1 Security Fundamentals
+9.2 Security Implementation
+9.3 Security III: Advanced
+Phase 10: Testing and Software Architecture (6-8 weeks)
+10.1 Automated Testing
+10.2 Clean Architecture and Design Patterns
+Phase 11: Advanced DevOps and Automation (4-6 weeks)
+11.1 CI/CD with GitHub Actions
+11.2 Advanced DevOps
+Phase 12: Emerging Technologies (8-10 weeks)
+12.1 Blockchain
+12.2 Quantum Computing
+12.3 Virtual Reality
+Phase 13: Freelancing and International Career / Integration Projects (4-6 weeks / 6 weeks)
+13.1 Career Skills
+13.2 Integration Projects (Portfolio)
+13.3 Freelancing Skills
+13.4 Certifications and Interviews
+13.5 Integration Projects (Global Clients)
+14.1 IT Careers (Superficial Overview) (Mapeamento Geral de Carreiras)****]
+
+# IT Learning Roadmap 2026 Simplificado 2
+
 **Phase 0: Mathematical Foundations** (4 semanas)
 Fundamentos Matemáticos (Álgebra Linear Básica: vetores, matrizes, autovalores; Estatística: média, variância, distribuições de probabilidade; Matemática Discreta: conjuntos, lógica, grafos básicos)
 

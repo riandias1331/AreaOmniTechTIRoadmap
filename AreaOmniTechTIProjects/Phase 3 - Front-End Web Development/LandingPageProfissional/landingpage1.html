@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waypoint — Decisions your team can find again</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1B18;
+    --ink-soft:#4A4A44;
+    --bg:#FFFFFF;
+    --surface:#F3F2EE;
+    --line:#E4E2DB;
+    --accent:#26463D;
+    --accent-soft:#E8EDE9;
+    --gold:#B8863B;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  img,svg{display:block;max-width:100%;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+  }
+  .logo{
+    font-family:'Fraunces',serif; font-size:1.25rem; font-weight:600;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo-mark{
+    width:22px;height:22px;border-radius:50%;
+    background:var(--accent);
+    position:relative;
+  }
+  .logo-mark::after{
+    content:"";
+    position:absolute; inset:6px;
+    background:var(--bg); border-radius:50%;
+  }
+  .nav-links{display:flex; gap:36px; font-size:0.95rem; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    background:var(--ink); color:#fff;
+    padding:10px 20px; border-radius:6px;
+    font-size:0.92rem; font-weight:500;
+  }
+  .nav-cta:hover{background:var(--accent);}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* hero */
+  .hero{
+    padding:96px 0 80px;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4vw, 3.4rem);
+    line-height:1.1;
+    max-width:11.5ch;
+  }
+  .hero p.lead{
+    margin-top:22px; font-size:1.15rem; color:var(--ink-soft);
+    max-width:44ch;
+  }
+  .hero-actions{margin-top:34px; display:flex; gap:16px; align-items:center;}
+  .btn-primary{
+    background:var(--accent); color:#fff;
+    padding:13px 24px; border-radius:6px; font-weight:500; font-size:0.98rem;
+    border:1px solid var(--accent);
+  }
+  .btn-primary:hover{background:#1c352e;}
+  .btn-secondary{
+    padding:13px 22px; border-radius:6px; font-weight:500; font-size:0.98rem;
+    border:1px solid var(--line); color:var(--ink);
+  }
+  .btn-secondary:hover{border-color:var(--ink);}
+  .hero-note{margin-top:18px; font-size:0.85rem; color:#8A897F;}
+
+  /* hero visual: decision log mockup */
+  .log-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px;
+  }
+  .log-card-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:16px; font-size:0.82rem; color:var(--ink-soft);
+  }
+  .log-entry{
+    display:grid; grid-template-columns:20px 1fr; gap:14px;
+    padding:14px 0; border-top:1px solid var(--line);
+  }
+  .log-entry:first-of-type{border-top:none;}
+  .log-dot{
+    width:8px;height:8px;border-radius:50%;background:var(--accent);
+    margin-top:6px;
+  }
+  .log-dot.pending{background:var(--gold);}
+  .log-title{font-size:0.95rem; font-weight:500; margin-bottom:3px;}
+  .log-meta{font-size:0.8rem; color:#8A897F;}
+
+  /* logos strip */
+  .logos{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:28px 0;
+  }
+  .logos .wrap{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;
+  }
+  .logos span{
+    font-family:'Fraunces',serif; font-size:1.05rem; color:#B4B2A7; font-weight:500;
+  }
+
+  /* features — alternating rows, not identical cards */
+  .features{padding:100px 0;}
+  .features-head{max-width:52ch; margin-bottom:64px;}
+  .features-head p{color:var(--ink-soft); margin-top:14px; font-size:1.05rem;}
+  .feature-row{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px;
+    padding:52px 0; border-top:1px solid var(--line);
+    align-items:center;
+  }
+  .feature-row:nth-child(even){grid-template-columns:1.1fr 0.9fr;}
+  .feature-row:nth-child(even) .feature-text{order:2;}
+  .feature-num{font-family:'Fraunces',serif; color:#C9C7BB; font-size:0.95rem; margin-bottom:10px;}
+  .feature-text h3{font-size:1.5rem; margin-bottom:12px;}
+  .feature-text p{color:var(--ink-soft); max-width:40ch;}
+  .feature-visual{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:26px; min-height:180px;
+  }
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .tag{
+    font-size:0.78rem; padding:6px 12px; border-radius:100px;
+    background:var(--bg); border:1px solid var(--line); color:var(--ink-soft);
+  }
+  .diff-line{display:flex; gap:10px; align-items:center; font-size:0.88rem; margin:10px 0;}
+  .diff-old{color:#B4B2A7; text-decoration:line-through;}
+  .diff-new{color:var(--accent); font-weight:500;}
+  .search-box{
+    background:var(--bg); border:1px solid var(--line); border-radius:8px;
+    padding:12px 14px; font-size:0.9rem; color:#8A897F; margin-bottom:14px;
+  }
+  .search-result{font-size:0.88rem; padding:8px 0; border-top:1px solid var(--line);}
+  .search-result:first-of-type{border-top:none;}
+
+  /* testimonial */
+  .testimonial{
+    background:var(--accent); color:#fff;
+    padding:88px 0; text-align:left;
+  }
+  .testimonial blockquote{
+    font-family:'Fraunces',serif; font-size:clamp(1.5rem, 2.6vw, 2rem);
+    line-height:1.35; max-width:26ch; font-weight:400;
+  }
+  .testimonial .attrib{margin-top:28px; font-size:0.92rem; color:#C9DCD3;}
+
+  /* pricing */
+  .pricing{padding:100px 0;}
+  .pricing-head{max-width:52ch; margin-bottom:56px;}
+  .pricing-head p{color:var(--ink-soft); margin-top:14px; font-size:1.05rem;}
+  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  .plan{padding:36px 30px; border-left:1px solid var(--line);}
+  .plan:first-child{border-left:none;}
+  .plan.highlight{background:var(--surface);}
+  .plan-name{font-size:0.9rem; color:var(--ink-soft); margin-bottom:10px;}
+  .plan-price{font-family:'Fraunces',serif; font-size:2.1rem; margin-bottom:4px;}
+  .plan-price span{font-size:0.95rem; font-family:'Inter',sans-serif; color:var(--ink-soft); font-weight:400;}
+  .plan-desc{font-size:0.88rem; color:var(--ink-soft); margin-bottom:24px;}
+  .plan-list{list-style:none; padding:0; margin:0 0 28px; font-size:0.9rem;}
+  .plan-list li{padding:8px 0; border-top:1px solid var(--line); color:var(--ink-soft);}
+  .plan-list li:first-child{border-top:none;}
+  .plan-btn{
+    display:block; text-align:center; padding:11px; border-radius:6px;
+    border:1px solid var(--line); font-size:0.9rem; font-weight:500;
+  }
+  .plan.highlight .plan-btn{background:var(--ink); color:#fff; border-color:var(--ink);}
+  @media (max-width:760px){
+    .pricing-grid{grid-template-columns:1fr;}
+    .plan{border-left:none; border-top:1px solid var(--line);}
+    .plan:first-child{border-top:none;}
+  }
+
+  /* CTA band */
+  .cta-band{padding:90px 0; text-align:left; border-top:1px solid var(--line);}
+  .cta-band h2{font-size:clamp(1.8rem,3vw,2.4rem); max-width:16ch;}
+  .cta-band-inner{display:flex; justify-content:space-between; align-items:flex-end; gap:32px; flex-wrap:wrap;}
+
+  footer{
+    border-top:1px solid var(--line); padding:48px 0; font-size:0.85rem; color:#8A897F;
+  }
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr; padding-top:64px;}
+    .feature-row, .feature-row:nth-child(even){grid-template-columns:1fr;}
+    .feature-row:nth-child(even) .feature-text{order:0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="logo"><span class="logo-mark"></span>Waypoint</div>
+    <nav class="nav-links">
+      <a href="#features">Product</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonial">Customers</a>
+    </nav>
+    <a href="#" class="nav-cta">Start logging</a>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <h1>Every decision your team makes, written down where people will actually find it.</h1>
+    <p class="lead">Waypoint turns the outcome of a meeting, a thread, or a call into a searchable record — who decided what, and why — so nobody re-litigates a choice three months later.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Start logging free</a>
+      <a href="#" class="btn-secondary">Watch a 2-minute walkthrough</a>
+    </div>
+    <p class="hero-note">No credit card. Set up your first log in under five minutes.</p>
+  </div>
+  <div class="log-card">
+    <div class="log-card-head">
+      <span>Platform team — decision log</span>
+      <span>This week</span>
+    </div>
+    <div class="log-entry">
+      <div class="log-dot"></div>
+      <div>
+        <div class="log-title">Move billing retries to exponential backoff</div>
+        <div class="log-meta">Decided by Priya · linked to 3 threads</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-dot"></div>
+      <div>
+        <div class="log-title">Keep the staging DB on weekly, not nightly, snapshots</div>
+        <div class="log-meta">Decided by Marcus · reversed a March decision</div>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-dot pending"></div>
+      <div>
+        <div class="log-title">Sunset the v1 webhook format</div>
+        <div class="log-meta">Awaiting sign-off from 2 people</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="logos">
+  <div class="wrap">
+    <span>Northwind</span>
+    <span>Harbor &amp; Co.</span>
+    <span>Fielding Labs</span>
+    <span>Greymatter</span>
+    <span>Ostro</span>
+  </div>
+</div>
+
+<section class="features wrap" id="features">
+  <div class="features-head">
+    <h2>Meetings end. The reasoning shouldn't disappear with them.</h2>
+    <p>Waypoint isn't another notes app. It's built around one object — the decision — and everything else supports it.</p>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-text">
+      <div class="feature-num">Capture</div>
+      <h3>Log a decision in the flow of conversation</h3>
+      <p>Pull a decision out of Slack, a call transcript, or a doc comment in one step. Waypoint keeps the original context attached, not just a summary.</p>
+    </div>
+    <div class="feature-visual">
+      <div class="tag-row">
+        <span class="tag">From Slack thread</span>
+        <span class="tag">From call transcript</span>
+        <span class="tag">Manual entry</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-text">
+      <div class="feature-num">Track changes</div>
+      <h3>See exactly when a decision got reversed</h3>
+      <p>Every entry keeps its history. When a new choice supersedes an old one, Waypoint links them so the "why" is never lost.</p>
+    </div>
+    <div class="feature-visual">
+      <div class="diff-line"><span class="diff-old">Ship on Fridays</span></div>
+      <div class="diff-line">↳ <span class="diff-new">No deploys after Thursday 3pm</span></div>
+      <div class="diff-line" style="margin-top:16px;"><span class="diff-old">Support all browsers back to IE11</span></div>
+      <div class="diff-line">↳ <span class="diff-new">Drop IE11, keep last 2 versions</span></div>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-text">
+      <div class="feature-num">Recall</div>
+      <h3>Answer "wait, why did we do it this way?" in seconds</h3>
+      <p>Search across every team's log by topic, person, or date. New hires ramp faster when the reasoning is already written down.</p>
+    </div>
+    <div class="feature-visual">
+      <div class="search-box">Search decisions… "database backups"</div>
+      <div class="search-result">Move staging DB to weekly snapshots — Mar 4</div>
+      <div class="search-result">Add off-site backup for prod — Jan 19</div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial" id="testimonial">
+  <div class="wrap">
+    <blockquote>We stopped having the same argument every quarter. Now someone just links the entry, and the conversation moves on.</blockquote>
+    <div class="attrib">Dana Okafor, Head of Engineering, Fielding Labs</div>
+  </div>
+</section>
+
+<section class="pricing wrap" id="pricing">
+  <div class="pricing-head">
+    <h2>Straightforward pricing, per editor</h2>
+    <p>Anyone can read a log for free. You only pay for people who write decisions into it.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">$0</div>
+      <div class="plan-desc">For a single team getting started</div>
+      <ul class="plan-list">
+        <li>1 decision log</li>
+        <li>Unlimited readers</li>
+        <li>Up to 5 editors</li>
+      </ul>
+      <a href="#" class="plan-btn">Start free</a>
+    </div>
+    <div class="plan highlight">
+      <div class="plan-name">Team</div>
+      <div class="plan-price">$12<span>/editor · mo</span></div>
+      <div class="plan-desc">For teams who share decisions across projects</div>
+      <ul class="plan-list">
+        <li>Unlimited logs</li>
+        <li>Slack &amp; call transcript capture</li>
+        <li>Decision history &amp; reversals</li>
+      </ul>
+      <a href="#" class="plan-btn">Start free trial</a>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Company</div>
+      <div class="plan-price">Custom</div>
+      <div class="plan-desc">For organizations with multiple teams</div>
+      <ul class="plan-list">
+        <li>Everything in Team</li>
+        <li>SSO &amp; audit export</li>
+        <li>Dedicated onboarding</li>
+      </ul>
+      <a href="#" class="plan-btn">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band wrap">
+  <div class="cta-band-inner">
+    <h2>Start your first decision log today.</h2>
+    <a href="#" class="btn-primary">Start logging free</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© 2026 Waypoint. All rights reserved.</span>
+    <span>Privacy · Terms · Contact</span>
+  </div>
+</footer>
+
+</body>
+</html>

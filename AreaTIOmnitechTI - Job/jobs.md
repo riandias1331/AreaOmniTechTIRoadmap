@@ -147,6 +147,33 @@ Construa uma marca pessoal: O autor aconselha que, a longo prazo, produzir conte
 
 
 
-## 
+## Bailian
+
+
+
+## Hey investidor
+Neste vídeo, Yan Pedro explica como é possível gerar um caixa rápido (entre R$ 300 e R$ 1.000) prestando serviços simples para negócios locais utilizando o Claude, uma ferramenta de inteligência artificial.
+
+Estratégia Principal: Resolver problemas amadores
+O autor defende que muitos pequenos estabelecimentos (como academias e barbearias) gerenciam seus negócios de forma ineficiente, muitas vezes usando apenas o WhatsApp ou arquivos PDF. A proposta é identificar esses processos "feitos nas coxas" e oferecer uma solução profissional automatizada.
+
+Exemplos práticos citados:
+
+Personal Trainers: Criar aplicativos próprios para os alunos acompanharem treinos e evolução, substituindo o envio manual de PDFs (05:20-06:30).
+Barbearias: Desenvolver sistemas de CRM ou sites para que os donos possam acompanhar gráficos de faturamento, vendas e fluxo de caixa de forma organizada (07:30-08:20).
+Modelo de Monetização
+O autor sugere um modelo de negócio focado em receita recorrente:
+
+Taxa de implementação: Cobrar um valor inicial (ex: R$ 300 a R$ 500) para entregar o sistema, site ou aplicativo.
+Taxa de manutenção: Cobrar uma mensalidade (ex: R$ 100) para manter o serviço funcionando, criando uma fonte de renda passiva (08:45-09:30).
+Dicas Adicionais
+Ferramentas: O uso da versão avançada, o Claude Code, é recomendado para quem busca resultados de nível profissional (02:57).
+Escalabilidade: Com o tempo, é possível contratar outras pessoas para gerenciar a manutenção dos clientes, mantendo a margem de lucro (09:35).
+Mentoria: O autor convida os espectadores para uma consultoria gratuita, cujo link está disponível na descrição do vídeo, para ajudar no desenvolvimento de um plano prático personalizado (11:15-12:15).
+
+
+
+## Bailian
+## Bailian
 
 

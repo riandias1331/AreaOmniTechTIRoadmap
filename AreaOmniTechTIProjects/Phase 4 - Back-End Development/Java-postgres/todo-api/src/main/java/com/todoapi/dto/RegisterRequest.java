@@ -1,0 +1,27 @@
+package com.todoapi.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+/**
+ * Record-like DTO. As anotações @NotBlank, @Email, @Size são validação
+ * automática: se o JSON recebido não bater com essas regras, o Spring
+ * já devolve erro 400 antes mesmo do seu código rodar.
+ */
+@Data
+public class RegisterRequest {
+
+    @NotBlank(message = "Username é obrigatório")
+    @Size(min = 3, max = 50, message = "Username deve ter entre 3 e 50 caracteres")
+    private String username;
+
+    @NotBlank(message = "Email é obrigatório")
+    @Email(message = "Email inválido")
+    private String email;
+
+    @NotBlank(message = "Senha é obrigatória")
+    @Size(min = 6, message = "Senha deve ter no mínimo 6 caracteres")
+    private String password;
+}

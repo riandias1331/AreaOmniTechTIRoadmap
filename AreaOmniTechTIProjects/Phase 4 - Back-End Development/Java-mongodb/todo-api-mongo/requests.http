@@ -1,0 +1,58 @@
+### Instale a extensão "REST Client" no VS Code para clicar em "Send Request" acima de cada bloco.
+### Note a porta 8081 (diferente da versão Postgres, que usa 8080).
+
+@baseUrl = http://localhost:8081
+@token = COLE_O_TOKEN_AQUI_DEPOIS_DO_LOGIN
+
+### 1. Registrar um novo usuário
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "maria",
+  "email": "maria@email.com",
+  "password": "senha123"
+}
+
+### 2. Login (copie o "token" da resposta e cole na variável @token acima)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "maria",
+  "password": "senha123"
+}
+
+### 3. Criar uma tarefa (precisa do token)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Aprender MongoDB",
+  "description": "Comparar com a versão Postgres",
+  "completed": false
+}
+
+### 4. Listar todas as tarefas do usuário logado
+GET {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+
+### 5. Buscar uma tarefa específica (troque pelo ID real retornado na criação -- é uma string tipo "665f1c2e8a1b2c3d4e5f6789")
+GET {{baseUrl}}/api/tasks/COLE_O_ID_AQUI
+Authorization: Bearer {{token}}
+
+### 6. Atualizar uma tarefa
+PUT {{baseUrl}}/api/tasks/COLE_O_ID_AQUI
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Aprender MongoDB",
+  "description": "Comparar com a versão Postgres",
+  "completed": true
+}
+
+### 7. Deletar uma tarefa
+DELETE {{baseUrl}}/api/tasks/COLE_O_ID_AQUI
+Authorization: Bearer {{token}}

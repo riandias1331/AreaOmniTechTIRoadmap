@@ -1,0 +1,18 @@
+server:
+  port: 8081   # porta diferente da versão Postgres (8080), para rodar os dois ao mesmo tempo se quiser
+
+spring:
+  application:
+    name: todo-api-mongo
+
+  data:
+    mongodb:
+      uri: mongodb://${MONGO_USER:todo_user}:${MONGO_PASSWORD:todo_pass}@${MONGO_HOST:localhost}:${MONGO_PORT:27017}/${MONGO_DB_NAME:todo_db_mongo}?authSource=admin
+
+jwt:
+  secret: ${JWT_SECRET:minhaChaveSecretaSuperSeguraParaDesenvolvimentoTrocarEmProducao123456}
+  expiration: 86400000
+
+logging:
+  level:
+    org.springframework.data.mongodb.core.MongoTemplate: debug   # mostra as queries Mongo no console, equivalente ao show-sql do Postgres

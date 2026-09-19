@@ -1,0 +1,59 @@
+### Instale a extensão "REST Client" no VS Code para clicar em "Send Request" acima de cada bloco.
+
+@baseUrl = http://localhost:8080
+@token = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqb2FvIiwiaWF0IjoxNzgyMTc1MjYzLCJleHAiOjE3ODIyNjE2NjN9.Z17Ick2SvkHCrkvAtJ9xATKuES_Asa5cJcpPhcVmXCo
+
+
+
+### 1. Registrar um novo usuário
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "joao",
+  "email": "joao@email.com",
+  "password": "senha123"
+}
+
+### 2. Login (copie o "token" da resposta e cole na variável @token acima)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "joao",
+  "password": "senha123"
+}
+
+### 3. Criar uma tarefa (precisa do token)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Aprender Spring Boot",
+  "description": "Terminar o projeto de exemplo",
+  "completed": false
+}
+
+### 4. Listar todas as tarefas do usuário logado
+GET {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+
+### 5. Buscar uma tarefa específica (troque o "1" pelo ID real)
+GET {{baseUrl}}/api/tasks/1
+Authorization: Bearer {{token}}
+
+### 6. Atualizar uma tarefa
+PUT {{baseUrl}}/api/tasks/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Aprender Spring Boot",
+  "description": "Terminar o projeto de exemplo",
+  "completed": true
+}
+
+### 7. Deletar uma tarefa
+DELETE {{baseUrl}}/api/tasks/1
+Authorization: Bearer {{token}}

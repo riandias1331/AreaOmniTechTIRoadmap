@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres
+    container_name: node-postgres-db
+    environment:
+      POSTGRES_PASSWORD: galoucura
+      POSTGRES_USER: postgres
+      POSTGRES_DB: meu_banco
+    ports:
+      - "5300:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    container_name: meu-backend
+    ports:
+      - "3333:3333"
+    environment:
+      DATABASE_URL: postgres://postgres:galoucura@db:5432/meu_banco
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  pgdata:

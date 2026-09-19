@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Node.js API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .endpoint {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #28a745;
+            color: white;
+            margin-right: 10px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .method.post { background-color: #007bff; }
+        .method.get { background-color: #28a745; }
+        .method.put { background-color: #ffc107; }
+        .method.delete { background-color: #dc3545; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Backend Node.js API</h1>
+    <p>Bem-vindo ao backend com Express, MongoDB, JWT e CORS!</p>
+    
+    <h2>Endpoints Disponíveis</h2>
+    
+    <div class="endpoint">
+        <span class="method post">POST</span> <code>/api/users/register</code>
+        <p>Registrar novo usuário</p>
+    </div>
+    
+    <div class="endpoint">
+        <span class="method post">POST</span> <code>/api/users/login</code>
+        <p>Fazer login</p>
+    </div>
+    
+    <div class="endpoint">
+        <span class="method get">GET</span> <code>/api/users/me</code>
+        <p>Obter perfil do usuário logado (requer autenticação)</p>
+    </div>
+    
+    <div class="endpoint">
+        <span class="method get">GET</span> <code>/api/users</code>
+        <p>Obter todos os usuários (acesso apenas para admin)</p>
+    </div>
+    
+    <div class="endpoint">
+        <span class="method get">GET</span> <code>/api/users/:id</code>
+        <p>Obter usuário por ID (requer autenticação)</p>
+    </div>
+    
+    <div class="endpoint">
+        <span class="method put">PUT</span> <code>/api/users/:id</code>
+        <p>Atualizar usuário (requer autenticação)</p>
+    </div>
+    
+    <div class="endpoint">
+        <span class="method delete">DELETE</span> <code>/api/users/:id</code>
+        <p>Deletar usuário (requer autenticação)</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: todo-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: todo_user
+      MONGO_INITDB_ROOT_PASSWORD: todo_pass
+      MONGO_INITDB_DATABASE: todo_db_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Interface web para visualizar os dados do Mongo no navegador
+  # (alternativa ao MongoDB Compass, sem precisar instalar nada).
+  # Acesse em http://localhost:8082 depois de subir o compose.
+  mongo-express:
+    image: mongo-express:1.0.2
+    container_name: todo-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8082:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: todo_user
+      ME_CONFIG_MONGODB_ADMINPASSWORD: todo_pass
+      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_BASICAUTH: false
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:

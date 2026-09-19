@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Minha VM Google Cloud</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: 600;
+        }
+        
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .progress {
+            height: 12px;
+            border-radius: 10px;
+        }
+        
+        .progress-bar {
+            border-radius: 10px;
+        }
+        
+        .status-online {
+            color: #28a745;
+        }
+        
+        .status-warning {
+            color: #ffc107;
+        }
+        
+        .status-critical {
+            color: #dc3545;
+        }
+        
+        .info-badge {
+            background: #e9ecef;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-cloud me-2"></i>Google Cloud VM
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i> Dashboard</a>
+                <a class="nav-link" href="#"><i class="fas fa-chart-bar me-1"></i> Métricas</a>
+                <a class="nav-link" href="#"><i class="fas fa-cog me-1"></i> Configurações</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="dashboard-card text-center">
+                    <h1 class="display-5 fw-bold text-dark">
+                        <i class="fas fa-server me-3"></i>Dashboard da VM
+                    </h1>
+                    <p class="lead text-muted">Monitoramento em tempo real da sua instância Google Cloud</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <span class="info-badge">
+                            <i class="fas fa-circle status-online me-1"></i> Status: Online
+                        </span>
+                        <span class="info-badge">
+                            <i class="fas fa-microchip me-1"></i> vCPU: 2 cores
+                        </span>
+                        <span class="info-badge">
+                            <i class="fas fa-memory me-1"></i> RAM: 8GB
+                        </span>
+                        <span class="info-badge">
+                            <i class="fas fa-hdd me-1"></i> SSD: 100GB
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="metric-card border-start border-5 border-success">
+                    <div class="text-muted"><i class="fas fa-microchip fa-2x"></i></div>
+                    <div class="metric-value text-success">24%</div>
+                    <div class="text-muted">Uso de CPU</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="metric-card border-start border-5 border-info">
+                    <div class="text-muted"><i class="fas fa-memory fa-2x"></i></div>
+                    <div class="metric-value text-info">68%</div>
+                    <div class="text-muted">Uso de Memória</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="metric-card border-start border-5 border-warning">
+                    <div class="text-muted"><i class="fas fa-hdd fa-2x"></i></div>
+                    <div class="metric-value text-warning">42%</div>
+                    <div class="text-muted">Uso de Disco</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="metric-card border-start border-5 border-primary">
+                    <div class="text-muted"><i class="fas fa-network-wired fa-2x"></i></div>
+                    <div class="metric-value text-primary">156</div>
+                    <div class="text-muted">Conexões</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Information -->
+        <div class="row">
+            <!-- System Info -->
+            <div class="col-md-6 mb-4">
+                <div class="dashboard-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>Informações do Sistema
+                    </h3>
+                    
+                    <div class="mb-3">
+                        <strong>Hostname:</strong>
+                        <span class="float-end text-muted">my-gcp-vm-instance</span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong>Sistema Operacional:</strong>
+                        <span class="float-end text-muted">Ubuntu 20.04 LTS</span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong>Uptime:</strong>
+                        <span class="float-end text-muted">15 dias, 6 horas, 23 min</span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong>Zona:</strong>
+                        <span class="float-end text-muted">us-central1-a</span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong>Tipo de Máquina:</strong>
+                        <span class="float-end text-muted">e2-medium</span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong>IP Externo:</strong>
+                        <span class="float-end text-muted">34.125.200.45</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource Usage -->
+            <div class="col-md-6 mb-4">
+                <div class="dashboard-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-chart-line me-2 text-success"></i>Uso de Recursos
+                    </h3>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>CPU</strong>
+                            <span class="text-muted">24%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar bg-success" style="width: 24%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Memória</strong>
+                            <span class="text-muted">68% (5.4GB/8GB)</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar bg-info" style="width: 68%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Disco</strong>
+                            <span class="text-muted">42% (42GB/100GB)</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar bg-warning" style="width: 42%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Rede</strong>
+                            <span class="text-muted">156 conexões</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar bg-primary" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Status -->
+        <div class="row">
+            <div class="col-12">
+                <div class="dashboard-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-cogs me-2 text-warning"></i>Status dos Serviços
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-circle status-online me-2"></i>
+                                <span>Apache</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-circle status-online me-2"></i>
+                                <span>MySQL</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-circle status-online me-2"></i>
+                                <span>SSH</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-circle status-warning me-2"></i>
+                                <span>Docker</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        <i class="fas fa-cloud me-2"></i>Google Cloud VM Instance
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        Atualizado em: <span id="currentDateTime"></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Atualiza data e hora atual
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('currentDateTime').textContent = 
+                now.toLocaleDateString('pt-BR', options);
+        }
+        
+        // Atualiza a cada segundo
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+        
+        // Simula atualização dinâmica das métricas
+        setInterval(() => {
+            const metrics = document.querySelectorAll('.metric-value');
+            metrics.forEach(metric => {
+                if (metric.textContent.includes('%')) {
+                    const currentValue = parseInt(metric.textContent);
+                    const newValue = Math.max(5, Math.min(95, currentValue + (Math.random() * 10 - 5)));
+                    metric.textContent = Math.round(newValue) + '%';
+                    
+                    // Atualiza a cor baseada no valor
+                    if (newValue > 80) {
+                        metric.className = 'metric-value text-danger';
+                    } else if (newValue > 60) {
+                        metric.className = 'metric-value text-warning';
+                    } else {
+                        metric.className = 'metric-value text-success';
+                    }
+                }
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

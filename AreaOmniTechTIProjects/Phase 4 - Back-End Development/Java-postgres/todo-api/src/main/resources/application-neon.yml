@@ -1,0 +1,16 @@
+# Ativado quando SPRING_PROFILES_ACTIVE=neon
+# Usa um banco Postgres remoto na Neon (https://neon.tech).
+#
+# A Neon exige SSL e te dá uma connection string pronta no painel deles,
+# algo como:
+# postgresql://usuario:senha@ep-xxxxx.us-east-2.aws.neon.tech/neondb?sslmode=require
+#
+# Aqui quebramos essa URL em host/porta/nome via variáveis de ambiente
+# (definidas no seu .env), reaproveitando o mesmo formato JDBC.
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${NEON_HOST}/${NEON_DB_NAME}?sslmode=require
+    username: ${NEON_USER}
+    password: ${NEON_PASSWORD}
+    driver-class-name: org.postgresql.Driver

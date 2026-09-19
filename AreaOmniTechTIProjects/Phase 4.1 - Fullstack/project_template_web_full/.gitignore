@@ -1,0 +1,14 @@
+node_modules
+.env
+
+
+# folders
+nginx
+infra
+.github
+
+
+# files
+projeto.md
+readme.md.full.IA
+readme.md.full.IA

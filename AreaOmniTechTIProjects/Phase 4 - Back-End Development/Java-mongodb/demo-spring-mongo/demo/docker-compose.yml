@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    container_name: demo-app
+    ports:
+      - "8080:8080"
+    environment:
+      MONGODB_URI: ${MONGODB_URI}
+    restart: unless-stopped
+
+  # MongoDB local, opcional. Só sobe se você rodar com o profile "local"
+  # (docker compose --profile local up) e apontar o MONGODB_URI para ele.
+  mongo:
+    image: mongo:7
+    container_name: demo-mongo
+    profiles: ["local"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo_data:

@@ -11,3 +11,41 @@ public class TodoController {
     
     public ResponseEntity<> method() { ... }
 }
+
+
+REST API
+
+Essa é uma das partes mais importantes.
+
+HTTP
+ GET
+ POST
+ PUT
+ PATCH
+ DELETE
+ Headers
+ Body
+ Query Parameters
+ Path Variables
+ Status Codes
+Spring MVC
+ @RestController
+ @RequestMapping
+ @GetMapping
+ @PostMapping
+ @PutMapping
+ @PatchMapping
+ @DeleteMapping
+ @RequestBody
+ @PathVariable
+ @RequestParam
+ @RequestHeader
+Projeto
+
+CRUD de usuários
+
+POST   /users
+GET    /users
+GET    /users/{id}
+PUT    /users/{id}
+DELETE /users/{id}

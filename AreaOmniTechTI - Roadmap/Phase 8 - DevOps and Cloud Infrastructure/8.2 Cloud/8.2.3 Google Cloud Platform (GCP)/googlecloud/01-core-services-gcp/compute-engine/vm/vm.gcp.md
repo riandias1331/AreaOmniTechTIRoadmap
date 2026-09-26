@@ -1,3 +1,78 @@
+# 🚀 Passo a passo Deploy em VM do Google Cloud (Compute Engine)
+
+0  — 💳 Projeto GCP / custos / créditos
+1  — 🖥️ Criar VM
+2  — 🔐 Configurar SSH
+3  — 🛡️ Segurança inicial
+4  — 🔄 Atualizar sistema
+5  — 🟢 Instalar Node.js
+6  — 📦 Clonar GitHub
+7  — 🔑 Configurar .env
+8  — 🌐 Configurar 0.0.0.0
+9  — 📥 npm install + teste
+10 — 🔥 Configurar Firewall GCP
+11 — 🧱 Configurar UFW
+12 — ♻️ Escolher PM2 ou Docker
+13 — ⚙️ PM2 (alternativa)
+14 — 🐳 Instalar Docker
+15 — 📄 Criar Dockerfile
+16 — 🧩 Criar docker-compose.yml
+17 — 🚀 Subir containers
+18 — 🔄 restart: unless-stopped
+19 — 🔌 Docker no boot
+20 — 🌍 Frontend → Backend
+21 — 🌐 Domínio + NGINX
+22 — 🔒 HTTPS + Certbot
+23 — 💾 Banco + Backup
+24 — 📊 Logs + Monitoramento
+25 — 🛡️ Segurança de produção
+26 — 🤖 GitHub Actions / CI-CD
+27 — 🔁 Deploy automático
+28 — ☁️ Evolução para GKE/Kubernetes
+
+0  → 💳 Projeto / custos
+1  → 🖥️ VM
+2  → 🔐 SSH
+3  → 🛡️ Segurança
+4  → 🔄 Update
+5  → 🧰 Ferramentas
+6  → 🟢 Node.js
+7  → 📦 GitHub
+8  → 🔐 Repositório privado
+9  → 🔑 .env
+10 → 🌐 0.0.0.0
+11 → 📥 npm install
+12 → 🧪 Teste
+13 → 🔥 Firewall
+14 → 🧱 UFW
+15 → 🌍 IP público
+16 → ♻️ PM2 ou Docker
+17 → ⚙️ PM2
+18 → 🐳 Docker
+19 → 📄 Dockerfile
+20 → 🧩 Docker Compose
+21 → 🚀 Containers
+22 → 🔄 Restart automático
+23 → 🔌 Docker no boot
+24 → 🌍 Frontend → Backend
+25 → 🌐 Domínio
+26 → 🔀 NGINX
+27 → 🔒 HTTPS
+28 → 💾 Banco
+29 → 💾 Backup
+30 → 📊 Logs
+31 → 📈 Monitoramento
+32 → 🛡️ Segurança final
+33 → 🤖 GitHub Actions
+34 → 🚀 CI/CD
+35 → 🔁 Deploy automático
+36 → ☁️ Kubernetes/GKE
+37 → ⚖️ Load Balancer
+38 → 🛡️ WAF/VPC/CDN
+39 → 📊 Observabilidade
+40 → 🏆 Arquitetura profissional
+
+
 # 🚀 Deploy em VM do Google Cloud (Compute Engine)
 
 Guia prático e consolidado para publicar uma API Node.js (ou um projeto MERN) em uma VM do Google Compute Engine. Cobre criação da VM, acesso SSH, configuração de node, PM2, Docker, firewall e boas práticas de produção.

@@ -177,3 +177,27 @@ Mentoria: O autor convida os espectadores para uma consultoria gratuita, cujo li
 ## Bailian
 
 
+## Zaurbek
+### linkedln
+Este vídeo apresenta uma estratégia eficaz para agências que desejam utilizar o LinkedIn em conjunto com o GPT-6 Astra para encontrar e converter clientes de forma otimizada (0:00-0:30).
+
+Pontos principais abordados:
+
+Por que o LinkedIn: Considerado superior a outras formas de prospecção (como ligações a frio ou Instagram DMs) por permitir uma abordagem mais personalizada, direta ao tomador de decisão e gratuita (1:03-2:56).
+Uso do Astra na pesquisa: O modelo de IA é usado como um "especialista" para refinar o ICP (Perfil de Cliente Ideal), gerar termos de busca precisos, qualificar leads (avaliando sites e lacunas de serviço) e realizar pesquisas de mercado autônomas (3:05-11:42).
+Criação de mensagens e follow-ups: O Astra ajuda a redigir mensagens personalizadas de conexão e uma sequência de follow-up (de 5 a 8 mensagens), essencial para fechar vendas (12:03-16:49).
+Eficiência de tempo: Segundo o apresentador, a automação desses processos de pesquisa e escrita permite que uma pessoa com um emprego fixo (9 às 17h) consiga gerenciar uma prospecção de escala em apenas alguns minutos por dia (13:13-17:30).
+O objetivo final é criar um sistema previsível de entrada de clientes, economizando horas de trabalho manual e aumentando a taxa de sucesso na conversão.
+
+
+
+
+
+
+
+
+## Outros - Youtube
+### O Jeito Mais Fácil de Fazer R$1.000 Como PROGRAMADOR
+
+- Modelos de negócios: landing pages, site institucionais, sistemas, automação, bot, e-commerce
+* evitar saas, sistema própro e produto

@@ -990,3 +990,65 @@ Resposta: A solução ótima consome apenas Leite (x
 4
 ​
  ).
+
+
+
+ # Gabarito de Pesquisa Operacional e Programação Linear
+
+## Questão 1
+**Pergunta:** Determinação do tipo de problema para otimização do custo de frete entre origens (fábricas em São Francisco e Chicago) e destinos (revendedores em Los Angeles e Flórida) sem pontos intermediários[cite: 11].
+* **Resposta:** **A — Problema de transporte.**[cite: 11]
+
+---
+
+## Questão 2
+**Pergunta:** Cálculo do lucro máximo diário para uma marcenaria com limitações de capacidade no setor de carpintaria[cite: 12].
+* **Resposta:** **C — 500.000,00**[cite: 12]
+
+---
+
+## Questão 3
+**Pergunta:** Classificação formal de modelos de otimização em que as variáveis de decisão não estão restritas a números inteiros e podem assumir valores fracionários[cite: 13].
+* **Resposta:** **D — Não inteiro**[cite: 13]
+
+---
+
+## Questão 4
+**Pergunta:** Identificação da classe de problemas focada no agrupamento proporcional de insumos/matérias-primas com especificações nutricionais pré-definidas para uma ração[cite: 14].
+* **Resposta:** **C — Problema da mistura.**[cite: 14]
+
+---
+
+## Questão 5
+**Pergunta:** Formulação matemática da função objetivo para a maximização do retorno financeiro total na fabricação de móveis (mesas, cadeiras e escrivaninhas).
+* **Resposta:** **A — Max Z = 500X1 + 100X2 + 400X3**
+
+---
+
+## Questão 6
+**Pergunta:** Resolução de problema de programação linear com duas variáveis para minimização da função $f = 4x + 5y$ na região de viabilidade definida pelas restrições.
+* **Resposta:** **E — 11,2**
+
+---
+
+## Questão 7
+**Pergunta:** Definição dos pilares e técnicas metodológicas fundamentais da Pesquisa Operacional para a otimização de processos e tomada de decisão.
+* **Resposta:** **C — Modelagem matemática, programação linear e análise de sensibilidade**
+
+---
+
+## Questão 8
+**Pergunta:** Estruturação da função objetivo de lucro agrícola ajustada por unidade de área de plantio em metros quadrados para culturas de trigo, arroz e milho.
+* **Resposta:** **C — Max f(x) = 0,033xt + 0,02xa + 0,01xm**
+
+---
+
+## Questão 9
+**Pergunta:** Conversão da função objetivo do modelo primal de produção de uma confeitaria para a sua formulação dual equivalente em termos de minimização do valor dos recursos[cite: 13].
+* **Resposta:** **Min w = 8y1 + 10y2 + 70y3**[cite: 13]
+
+---
+
+## Questão 10
+**Pergunta:** Análise da solução ótima para o problema da dieta nutricional infantil de custo mínimo ($6,46)[cite: 14].
+* **Resposta:** A solução ótima consome apenas **Leite ($x_1$) e Salada ($x_4$)**, sem necessidade de adquirir Carne ($x_2$) ou Peixe ($x_3$)[cite: 14].

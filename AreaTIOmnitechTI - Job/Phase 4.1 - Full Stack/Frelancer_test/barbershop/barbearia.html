@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barber Studio — Cortes de Precisão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0A0A0A;
+  --surface:#141414;
+  --surface2:#1C1C1C;
+  --border:#2A2A2A;
+  --gold:#C9A84C;
+  --gold-dark:#8B6914;
+  --gold-light:#E2C97A;
+  --cream:#F5F0E8;
+  --muted:#888;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --radius:4px;
+  --transition:220ms ease;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--black);color:var(--cream);font-family:var(--font-body);font-weight:400;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+/* ===== TYPOGRAPHY ===== */
+.display{font-family:var(--font-display);line-height:1.1;letter-spacing:-0.02em}
+h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:700}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:600}
+h3{font-size:1.25rem;font-weight:600}
+.label{font-size:.75rem;font-weight:500;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+
+/* ===== BUTTONS ===== */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--gold);color:var(--black);
+  padding:.875rem 2rem;font-size:.95rem;font-weight:600;
+  border-radius:var(--radius);transition:background var(--transition),transform var(--transition);
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.5rem;
+  border:1px solid var(--gold);color:var(--gold);
+  padding:.75rem 1.75rem;font-size:.9rem;font-weight:500;
+  border-radius:var(--radius);transition:background var(--transition),color var(--transition);
+}
+.btn-outline:hover{background:var(--gold);color:var(--black)}
+
+/* ===== LAYOUT ===== */
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.section{padding:6rem 0}
+.section-alt{background:var(--surface)}
+.section-header{margin-bottom:3.5rem}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,10,10,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;transition:border-color var(--transition);
+}
+nav.scrolled{border-color:var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-family:var(--font-display);font-size:1.35rem;font-weight:700;letter-spacing:.02em}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--muted);transition:color var(--transition)}
+.nav-links a:hover{color:var(--cream)}
+.nav-cta{display:flex;align-items:center;gap:1rem}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:.25rem}
+.hamburger span{width:24px;height:1.5px;background:var(--cream);transition:all var(--transition);display:block}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100svh;display:flex;align-items:flex-end;
+  padding-bottom:5rem;padding-top:8rem;
+  background:var(--black);position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 75% 50%, rgba(201,168,76,.06) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(10,10,10,.9) 100%);
+}
+/* SVG texture overlay */
+.hero-texture{
+  position:absolute;inset:0;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content{position:relative;max-width:680px}
+.hero-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.hero-eyebrow::after{content:'';flex:1;max-width:60px;height:1px;background:var(--gold)}
+.hero h1{margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:480px;margin-bottom:2.5rem;line-height:1.7}
+.hero-actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.stat-num{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--gold)}
+.stat-label{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+
+/* ===== SOBRE ===== */
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.sobre-img-wrap{position:relative}
+.sobre-img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;
+  background:var(--surface2);display:flex;align-items:center;justify-content:center;
+  min-height:400px;
+}
+.sobre-img-placeholder{
+  width:100%;min-height:420px;background:var(--surface2);
+  border-radius:2px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.sobre-img-placeholder::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);
+}
+.sobre-img-icon{position:relative;z-index:1;text-align:center;color:var(--border)}
+.sobre-badge{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  background:var(--gold);color:var(--black);
+  padding:1.25rem 1.5rem;border-radius:var(--radius);text-align:center;
+}
+.sobre-badge-num{font-family:var(--font-display);font-size:2rem;font-weight:700;line-height:1}
+.sobre-badge-text{font-size:.75rem;font-weight:600;margin-top:.25rem}
+.sobre-text .label{display:block;margin-bottom:1rem}
+.sobre-text h2{margin-bottom:1.5rem}
+.sobre-text p{color:var(--muted);margin-bottom:1.25rem;line-height:1.75}
+.pilares{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.pilar{padding:1rem;border:1px solid var(--border);border-radius:var(--radius)}
+.pilar-icon{font-size:1.25rem;margin-bottom:.5rem}
+.pilar-title{font-size:.875rem;font-weight:600;margin-bottom:.25rem}
+.pilar-desc{font-size:.8rem;color:var(--muted)}
+
+/* ===== SERVIÇOS ===== */
+.servicos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.servico-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;
+  transition:border-color var(--transition),transform var(--transition);
+  position:relative;overflow:hidden;
+}
+.servico-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform var(--transition);
+}
+.servico-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.servico-card:hover::before{transform:scaleX(1)}
+.servico-icon{font-size:1.75rem;margin-bottom:1.25rem}
+.servico-card h3{margin-bottom:.5rem}
+.servico-desc{font-size:.875rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6}
+.servico-footer{display:flex;justify-content:space-between;align-items:center;padding-top:1.25rem;border-top:1px solid var(--border)}
+.servico-preco{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--gold)}
+.servico-tempo{font-size:.78rem;color:var(--muted)}
+
+/* ===== GALERIA ===== */
+.galeria-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,220px);gap:1rem}
+.galeria-item{
+  background:var(--surface2);border-radius:var(--radius);overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.galeria-item:first-child{grid-row:span 2}
+.galeria-item::after{
+  content:'Ver';position:absolute;inset:0;background:rgba(201,168,76,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:600;color:var(--gold);letter-spacing:.1em;
+  opacity:0;transition:opacity var(--transition);
+}
+.galeria-item:hover::after{opacity:1}
+.galeria-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,var(--surface) 25%,var(--surface2) 100%);
+  display:flex;align-items:center;justify-content:center;color:var(--border);font-size:2rem;
+}
+
+/* ===== DEPOIMENTOS ===== */
+.depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.depo-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem}
+.estrelas{color:var(--gold);font-size:1rem;letter-spacing:.1em;margin-bottom:1rem}
+.depo-texto{font-size:.9rem;line-height:1.7;color:var(--muted);margin-bottom:1.5rem;font-style:italic}
+.depo-autor{display:flex;align-items:center;gap:.75rem}
+.depo-avatar{
+  width:40px;height:40px;border-radius:50%;background:var(--surface);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:600;color:var(--gold);flex-shrink:0;
+}
+.depo-nome{font-size:.875rem;font-weight:600}
+.depo-sub{font-size:.75rem;color:var(--muted)}
+
+/* ===== CONTATO ===== */
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contato-info{display:flex;flex-direction:column;gap:2rem}
+.info-item h3{font-size:1rem;margin-bottom:.5rem}
+.info-item p,.info-item a{font-size:.9rem;color:var(--muted);line-height:1.7}
+.info-item a:hover{color:var(--gold)}
+.horarios{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.horario-row{font-size:.875rem;color:var(--muted)}
+.horario-row span:first-child{color:var(--cream);font-weight:500}
+.contato-actions{display:flex;flex-direction:column;gap:1rem;margin-top:1rem}
+.btn-whatsapp{
+  display:flex;align-items:center;justify-content:center;gap:.75rem;
+  background:#25D366;color:#fff;padding:1rem;border-radius:var(--radius);
+  font-weight:600;font-size:.95rem;transition:background var(--transition);
+}
+.btn-whatsapp:hover{background:#1ebe5a}
+.btn-instagram{
+  display:flex;align-items:center;justify-content:center;gap:.75rem;
+  background:linear-gradient(135deg,#405DE6,#5B51D8,#833AB4,#C13584,#E1306C,#FD1D1D,#F56040,#F77737,#FCAF45,#FFDC80);
+  color:#fff;padding:1rem;border-radius:var(--radius);
+  font-weight:600;font-size:.95rem;transition:opacity var(--transition);
+}
+.btn-instagram:hover{opacity:.9}
+.mapa-placeholder{
+  width:100%;height:320px;background:var(--surface2);border-radius:var(--radius);
+  border:1px solid var(--border);overflow:hidden;position:relative;
+}
+.mapa-placeholder iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(1)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:3rem 0 2rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand h3{font-family:var(--font-display);font-size:1.25rem;margin-bottom:.75rem}
+.footer-brand h3 span{color:var(--gold)}
+.footer-brand p{font-size:.875rem;color:var(--muted);max-width:280px;line-height:1.6}
+.footer-col h4{font-size:.875rem;font-weight:600;margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col ul a{font-size:.85rem;color:var(--muted);transition:color var(--transition)}
+.footer-col ul a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.8rem;color:var(--muted)}
+.social-links{display:flex;gap:1rem}
+.social-link{width:36px;height:36px;border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:.875rem;color:var(--muted);transition:border-color var(--transition),color var(--transition)}
+.social-link:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;
+  display:none;align-items:center;justify-content:center;padding:1.5rem;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);width:100%;max-width:540px;
+  padding:2.5rem;position:relative;max-height:90svh;overflow-y:auto;
+}
+.modal-close{
+  position:absolute;top:1.25rem;right:1.25rem;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:1.1rem;transition:all var(--transition);
+}
+.modal-close:hover{border-color:var(--gold);color:var(--gold)}
+.modal h3{font-family:var(--font-display);font-size:1.75rem;margin-bottom:.5rem}
+.modal-sub{font-size:.875rem;color:var(--muted);margin-bottom:2rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:.8rem;font-weight:500;color:var(--cream);margin-bottom:.5rem;letter-spacing:.03em}
+.form-group input,.form-group select{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  color:var(--cream);padding:.8rem 1rem;border-radius:var(--radius);
+  font-family:inherit;font-size:.9rem;transition:border-color var(--transition);
+  appearance:none;-webkit-appearance:none;
+}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--gold)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-note{font-size:.78rem;color:var(--muted);margin-top:1.5rem;line-height:1.5}
+.modal .btn-primary{width:100%;justify-content:center;margin-top:1rem;padding:1rem}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ===== FIXED CTA (mobile) ===== */
+.fixed-cta{
+  display:none;position:fixed;bottom:1.5rem;right:1.5rem;z-index:90;
+  box-shadow:0 4px 20px rgba(201,168,76,.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .nav-links,.nav-cta .btn-outline{display:none}
+  .hamburger{display:flex}
+  .sobre-grid,.contato-grid,.footer-top{grid-template-columns:1fr;gap:2.5rem}
+  .sobre-badge{bottom:-1rem;right:0}
+  .galeria-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,160px)}
+  .galeria-item:first-child{grid-row:span 1}
+  .pilares{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:2rem}
+  .section{padding:4rem 0}
+  .fixed-cta{display:block}
+  .hero{padding-bottom:3rem}
+  .footer-top{grid-template-columns:1fr;gap:2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* Mobile menu */
+.mobile-menu{
+  display:none;position:fixed;inset:0;background:var(--black);z-index:99;
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1.5rem;font-family:var(--font-display);font-weight:600;color:var(--cream)}
+.mobile-menu a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">Barber<span>Studio</span></a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#depoimentos">Clientes</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#servicos" class="btn-outline">Ver serviços</a>
+      <button class="btn-primary" onclick="abrirModal()">Agendar Horário</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre" onclick="fecharMenu()">Sobre</a>
+  <a href="#servicos" onclick="fecharMenu()">Serviços</a>
+  <a href="#galeria" onclick="fecharMenu()">Galeria</a>
+  <a href="#depoimentos" onclick="fecharMenu()">Clientes</a>
+  <a href="#contato" onclick="fecharMenu()">Contato</a>
+  <button class="btn-primary" onclick="fecharMenu();abrirModal()">Agendar Horário</button>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="label">Belo Horizonte, desde 2014</span>
+      </div>
+      <h1 class="display">Precisão que<br><em>define</em> o seu estilo.</h1>
+      <p class="hero-sub">Não é só um corte. É o detalhe que faz a diferença na reunião, na foto, no encontro. Feito por quem entende do ofício.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="abrirModal()">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Agendar Horário
+        </button>
+        <a href="#servicos" class="btn-outline">Ver serviços e preços</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">anos de ofício</div>
+        </div>
+        <div>
+          <div class="stat-num">4,9★</div>
+          <div class="stat-label">avaliação no Google</div>
+        </div>
+        <div>
+          <div class="stat-num">3 mil+</div>
+          <div class="stat-label">clientes atendidos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="section section-alt" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-img-wrap">
+        <div class="sobre-img-placeholder">
+          <div class="sobre-img-icon">
+            <svg width="64" height="64" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width=".8"><path d="M14.121 14.121L19 19m-7-7l-4.95-4.95m0 0L3 10M7.05 7.05L10 4m4.121 10.121L17 17m-2.879-2.879L17 11m-2.879 2.879l-4.95 4.95M7 3h10l4 4v10l-4 4H7l-4-4V7z"/></svg>
+            <p style="font-size:.75rem;margin-top:.5rem;color:var(--border)">Foto do espaço</p>
+          </div>
+        </div>
+        <div class="sobre-badge">
+          <div class="sobre-badge-num">10</div>
+          <div class="sobre-badge-text">anos de<br>tradição</div>
+        </div>
+      </div>
+      <div class="sobre-text reveal">
+        <span class="label">Nossa história</span>
+        <h2 class="display">Mais que uma barbearia. Um ritual.</h2>
+        <p>O BarberStudio nasceu da convicção de que homem nenhum deveria sair de uma cadeira sem se sentir bem consigo mesmo. Em 2014, abrimos as portas com duas cadeiras e um propósito claro: elevar o padrão do que uma barbearia pode ser.</p>
+        <p>Cada detalhe foi pensado — da iluminação ao couro das cadeiras, do aroma da toalha quente ao tempo que você passa aqui. Porque quando o ambiente é certo, o corte é consequência.</p>
+        <div class="pilares">
+          <div class="pilar">
+            <div class="pilar-icon">✦</div>
+            <div class="pilar-title">Precisão</div>
+            <div class="pilar-desc">Técnica apurada, sem improviso</div>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon">✦</div>
+            <div class="pilar-title">Conforto</div>
+            <div class="pilar-desc">Ambiente pensado para você relaxar</div>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon">✦</div>
+            <div class="pilar-title">Pontualidade</div>
+            <div class="pilar-desc">Sem fila de espera, com hora marcada</div>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon">✦</div>
+            <div class="pilar-title">Discrição</div>
+            <div class="pilar-desc">O que fica na cadeira, fica na cadeira</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVIÇOS ===== -->
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">O que oferecemos</span>
+      <h2 class="display" style="margin-top:.75rem">Serviços & Preços</h2>
+    </div>
+    <div class="servicos-grid">
+      <div class="servico-card reveal">
+        <div class="servico-icon">✂️</div>
+        <h3>Corte Clássico</h3>
+        <p class="servico-desc">Corte personalizado com lavagem, modelagem e finalização com produtos premium. Do degradê ao social.</p>
+        <div class="servico-footer">
+          <span class="servico-preco">R$ 55</span>
+          <span class="servico-tempo">⏱ 40 min</span>
+        </div>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon">🪒</div>
+        <h3>Barba Completa</h3>
+        <p class="servico-desc">Modelagem, hidratação e toalha quente. A barba alinhada que define o rosto e complementa qualquer visual.</p>
+        <div class="servico-footer">
+          <span class="servico-preco">R$ 45</span>
+          <span class="servico-tempo">⏱ 30 min</span>
+        </div>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon">🔥</div>
+        <h3>Combo Corte + Barba</h3>
+        <p class="servico-desc">A combinação perfeita. Corte e barba feitos em sequência, com resultado harmonioso e acabamento impecável.</p>
+        <div class="servico-footer">
+          <span class="servico-preco">R$ 85</span>
+          <span class="servico-tempo">⏱ 60 min</span>
+        </div>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon">🧣</div>
+        <h3>Toalha Quente</h3>
+        <p class="servico-desc">Ritual de abertura de poros com toalha aquecida e óleos essenciais. Relaxamento que prepara a pele para o melhor acabamento.</p>
+        <div class="servico-footer">
+          <span class="servico-preco">R$ 25</span>
+          <span class="servico-tempo">⏱ 15 min</span>
+        </div>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon">🎨</div>
+        <h3>Pigmentação</h3>
+        <p class="servico-desc">Cobertura natural de falhas e fios brancos. Resultado discreto, com pigmentação de alta durabilidade.</p>
+        <div class="servico-footer">
+          <span class="servico-preco">R$ 70</span>
+          <span class="servico-tempo">⏱ 45 min</span>
+        </div>
+      </div>
+      <div class="servico-card reveal" style="border-color:var(--gold-dark)">
+        <div class="servico-icon">👑</div>
+        <h3>Experience Premium</h3>
+        <p class="servico-desc">Corte + barba + toalha quente + pigmentação + hidratação facial. O pacote completo para quem não abre mão do melhor.</p>
+        <div class="servico-footer">
+          <span class="servico-preco">R$ 150</span>
+          <span class="servico-tempo">⏱ 90 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<section class="section section-alt" id="galeria">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Portfólio</span>
+      <h2 class="display" style="margin-top:.75rem">Nosso trabalho</h2>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-item"><div class="galeria-placeholder">✂</div></div>
+      <div class="galeria-item"><div class="galeria-placeholder">✂</div></div>
+      <div class="galeria-item"><div class="galeria-placeholder">✂</div></div>
+      <div class="galeria-item"><div class="galeria-placeholder">✂</div></div>
+      <div class="galeria-item"><div class="galeria-placeholder">✂</div></div>
+    </div>
+    <p style="text-align:center;font-size:.8rem;color:var(--muted);margin-top:1.5rem">Substitua os placeholders pelas fotos reais do seu trabalho</p>
+  </div>
+</section>
+
+<!-- ===== DEPOIMENTOS ===== -->
+<section class="section" id="depoimentos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">O que dizem</span>
+      <h2 class="display" style="margin-top:.75rem">Clientes que voltam</h2>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card reveal">
+        <div class="estrelas">★★★★★</div>
+        <p class="depo-texto">"Vim indicado por um amigo e nunca mais fui em outro lugar. O ambiente é outro nível — parece que você entra num lugar de respeito. E o corte, nem precisa falar."</p>
+        <div class="depo-autor">
+          <div class="depo-avatar">RM</div>
+          <div>
+            <div class="depo-nome">Rafael M.</div>
+            <div class="depo-sub">Cliente há 3 anos</div>
+          </div>
+        </div>
+      </div>
+      <div class="depo-card reveal">
+        <div class="estrelas">★★★★★</div>
+        <p class="depo-texto">"Sou muito chato com barba — meia dúzia de barbeiros no histórico. Aqui é diferente. Eles perguntam, escutam e entregam exatamente o que você queria, às vezes melhor."</p>
+        <div class="depo-autor">
+          <div class="depo-avatar">GT</div>
+          <div>
+            <div class="depo-nome">Gustavo T.</div>
+            <div class="depo-sub">Cliente há 2 anos</div>
+          </div>
+        </div>
+      </div>
+      <div class="depo-card reveal">
+        <div class="estrelas">★★★★★</div>
+        <p class="depo-texto">"O Experience Premium mudou o que eu acho que uma barbearia pode ser. Não é só vanidade — você sai de lá com disposição diferente. Vira ritual mesmo."</p>
+        <div class="depo-autor">
+          <div class="depo-avatar">LC</div>
+          <div>
+            <div class="depo-nome">Leonardo C.</div>
+            <div class="depo-sub">Cliente há 4 anos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section class="section section-alt" id="contato">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Onde estamos</span>
+      <h2 class="display" style="margin-top:.75rem">Localização & Contato</h2>
+    </div>
+    <div class="contato-grid">
+      <div class="contato-info reveal">
+        <div class="info-item">
+          <h3>Endereço</h3>
+          <p>Rua dos Exemplos, 123 — Savassi<br>Belo Horizonte, MG — 30140-000</p>
+        </div>
+        <div class="info-item">
+          <h3>Horário de funcionamento</h3>
+          <div class="horarios">
+            <div class="horario-row"><span>Segunda</span></div>
+            <div class="horario-row">Fechado</div>
+            <div class="horario-row"><span>Ter – Sex</span></div>
+            <div class="horario-row">09h às 19h</div>
+            <div class="horario-row"><span>Sábado</span></div>
+            <div class="horario-row">09h às 17h</div>
+            <div class="horario-row"><span>Domingo</span></div>
+            <div class="horario-row">Fechado</div>
+          </div>
+        </div>
+        <div class="contato-actions">
+          <a href="https://wa.me/5531999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20horário." target="_blank" class="btn-whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chamar no WhatsApp
+          </a>
+          <a href="https://instagram.com/barberstudio" target="_blank" class="btn-instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Seguir no Instagram
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="mapa-placeholder">
+          <!-- Substitua src pelo embed real do Google Maps do seu endereço -->
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3750.8!2d-43.9355!3d-19.9374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDU2JzE0LjYiUyA0M8KwNTYnMDcuOCJX!5e0!3m2!1spt-BR!2sbr!4v1234567890" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização do BarberStudio"></iframe>
+        </div>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:.75rem">
+          ← Substitua o src do iframe pelo embed real do seu endereço no Google Maps
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Barber<span>Studio</span></h3>
+        <p>Precisão, conforto e respeito pelo ofício. Desde 2014 em Belo Horizonte.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Corte Clássico</a></li>
+          <li><a href="#servicos">Barba Completa</a></li>
+          <li><a href="#servicos">Combo</a></li>
+          <li><a href="#servicos">Pigmentação</a></li>
+          <li><a href="#servicos">Experience Premium</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Links</h4>
+        <ul>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#" onclick="abrirModal();return false">Agendar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 BarberStudio. Todos os direitos reservados.</p>
+      <div class="social-links">
+        <a href="https://instagram.com/barberstudio" target="_blank" class="social-link" aria-label="Instagram">IG</a>
+        <a href="https://wa.me/5531999999999" target="_blank" class="social-link" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CTA FIXO MOBILE ===== -->
+<button class="fixed-cta btn-primary" onclick="abrirModal()">Agendar</button>
+
+<!-- ===== MODAL AGENDAMENTO ===== -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" onclick="fecharModal()" aria-label="Fechar">✕</button>
+    <h3 class="display" id="modalTitle">Agendar horário</h3>
+    <p class="modal-sub">Preencha os dados e você será redirecionado para o WhatsApp com sua reserva já formatada.</p>
+    <div>
+      <div class="form-group">
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" placeholder="Ex: Rafael Mendes">
+      </div>
+      <div class="form-group">
+        <label for="telefone">WhatsApp</label>
+        <input type="tel" id="telefone" placeholder="(31) 99999-9999">
+      </div>
+      <div class="form-group">
+        <label for="servico">Serviço desejado</label>
+        <select id="servico">
+          <option value="">Selecione...</option>
+          <option value="Corte Clássico - R$ 55">Corte Clássico — R$ 55</option>
+          <option value="Barba Completa - R$ 45">Barba Completa — R$ 45</option>
+          <option value="Combo Corte + Barba - R$ 85">Combo Corte + Barba — R$ 85</option>
+          <option value="Toalha Quente - R$ 25">Toalha Quente — R$ 25</option>
+          <option value="Pigmentação - R$ 70">Pigmentação — R$ 70</option>
+          <option value="Experience Premium - R$ 150">Experience Premium — R$ 150</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="data">Data preferida</label>
+          <input type="date" id="data">
+        </div>
+        <div class="form-group">
+          <label for="hora">Horário preferido</label>
+          <select id="hora">
+            <option value="">Selecione...</option>
+            <option>09:00</option><option>09:30</option>
+            <option>10:00</option><option>10:30</option>
+            <option>11:00</option><option>11:30</option>
+            <option>13:00</option><option>13:30</option>
+            <option>14:00</option><option>14:30</option>
+            <option>15:00</option><option>15:30</option>
+            <option>16:00</option><option>16:30</option>
+            <option>17:00</option><option>17:30</option>
+            <option>18:00</option><option>18:30</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="enviarWhatsApp()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Confirmar via WhatsApp
+      </button>
+      <p class="form-note">Ao clicar, você será redirecionado para o WhatsApp com os dados já preenchidos. O agendamento é confirmado diretamente com a barbearia.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== CONFIG — altere esses valores =====
+const WHATSAPP_NUMERO = '5531999999999'; // Número com DDI e DDD, sem espaços
+
+// ===== NAV scroll =====
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ===== Menu mobile =====
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+function fecharMenu() {
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== Modal =====
+function abrirModal() {
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // Define data mínima como hoje
+  const hoje = new Date().toISOString().split('T')[0];
+  document.getElementById('data').min = hoje;
+}
+function fecharModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) fecharModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') fecharModal();
+});
+
+// ===== Envio WhatsApp =====
+function enviarWhatsApp() {
+  const nome    = document.getElementById('nome').value.trim();
+  const tel     = document.getElementById('telefone').value.trim();
+  const servico = document.getElementById('servico').value;
+  const data    = document.getElementById('data').value;
+  const hora    = document.getElementById('hora').value;
+  if (!nome || !tel || !servico || !data || !hora) {
+    alert('Por favor, preencha todos os campos antes de continuar.');
+    return;
+  }
+  const dataFormatada = new Date(data + 'T12:00:00').toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' });
+  const msg = `Olá! Gostaria de agendar um horário no BarberStudio. 📋\n\n*Nome:* ${nome}\n*WhatsApp:* ${tel}\n*Serviço:* ${servico}\n*Data:* ${dataFormatada}\n*Horário:* ${hora}\n\nAguardo confirmação. Obrigado!`;
+  const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+  fecharModal();
+}
+
+// ===== Scroll reveal =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

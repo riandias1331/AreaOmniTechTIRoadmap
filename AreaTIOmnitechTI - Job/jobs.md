@@ -144,6 +144,24 @@ Construa uma marca pessoal: O autor aconselha que, a longo prazo, produzir conte
 
 
 
+Este vídeo apresenta um guia prático para iniciantes que desejam empreender no mercado de desenvolvimento e venda de sites. O foco principal é mostrar que, mesmo com o avanço da inteligência artificial, a demanda por profissionais que criam projetos visuais de alto impacto e com animações diferenciadas continua muito alta.
+
+Estratégias de Captação de Clientes
+O autor detalha dois métodos principais para encontrar clientes:
+
+Prospecção Ativa (Outbound): Consiste em pesquisar empresas locais pelo Google Maps ou outras plataformas. O objetivo é identificar estabelecimentos que possuem uma presença online fraca, sites desatualizados ou inexistentes. A estratégia é abordar esses proprietários diretamente via WhatsApp, oferecendo a criação ou melhoria de seus sites como solução para alavancar os negócios.
+Marketing de Conteúdo (Inbound): É o método preferido do autor, onde o foco é produzir vídeos para redes sociais demonstrando a qualidade do trabalho realizado. Ao exibir sites profissionais e animações complexas, ele atrai leads qualificados que já chegam interessados no serviço, eliminando a necessidade de abordar pessoas que não pediram contato.
+Ferramentas e Tecnologia
+Para agilizar a produção e garantir resultados profissionais, o autor utiliza uma combinação de ferramentas de inteligência artificial integradas ao seu fluxo de trabalho:
+
+Criação de Imagens e Vídeos: Ele utiliza o Nano Banana para gerar imagens iniciais, que depois são refinadas e animadas através do Hixfield.
+Integração de Desenvolvimento: O autor centraliza o uso dessas IAs conectando-as diretamente ao seu terminal via Cloud, permitindo criar aplicações complexas sem precisar alternar entre diversas abas de navegadores.
+Hospedagem: Para projetos iniciantes, o autor recomenda a Vercel, que oferece um ambiente gratuito e eficiente para colocar os sites no ar rapidamente.
+Modelo de Negócio e Recorrência
+Um ponto crucial do método ensinado é a implementação de uma mensalidade de manutenção. Além do valor cobrado pelo desenvolvimento do site, o autor enfatiza a importância de manter um contrato recorrente com o cliente para cobrir custos de hospedagem, banco de dados e suporte técnico. Essa estratégia garante uma fonte de renda estável e previsível, permitindo escalar o faturamento da empresa ao longo do tempo.
+
+
+
 
 
 

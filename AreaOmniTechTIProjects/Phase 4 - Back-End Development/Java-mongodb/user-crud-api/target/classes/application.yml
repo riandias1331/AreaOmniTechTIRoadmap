@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: user-crud-api
+  
+  data:
+    mongodb:
+      uri: ${MONGO_URL:mongodb://localhost:27017/user_crud}
+  
+  jpa:
+    open-in-view: false
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: /
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:your_super_secret_key_change_in_production}
+  expiration: 86400000  # 24 horas em milissegundos
+
+logging:
+  level:
+    root: INFO
+    com.usercrud: DEBUG
+    org.springframework.security: DEBUG

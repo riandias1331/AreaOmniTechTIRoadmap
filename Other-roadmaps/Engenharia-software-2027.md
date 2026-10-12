@@ -40,8 +40,8 @@
 - [x] git add
 - [x] commit
 - [x] git log
-- [ ] git diff
-- [ ] rm, mv
+- [x] git diff
+- [x] rm, mv
 - [ ] restore, amend
 - [ ] checkout
 - [ ] git clean

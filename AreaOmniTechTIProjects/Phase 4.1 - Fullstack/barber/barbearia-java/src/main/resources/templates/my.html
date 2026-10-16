@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Barbearia</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+<div th:replace="~{fragments :: flash}"></div>
+<div class="card">
+  <h2>Meus horários</h2>
+  <p th:if="${#lists.isEmpty(list)}">Você ainda não tem agendamentos.</p>
+  <div class="row" th:each="a : ${list}">
+    <div><strong th:text="${a.service.name}"></strong><br><span th:text="${a.dateBr} + ' às ' + ${a.time}"></span></div>
+    <span class="tag" th:classappend="${#strings.toLowerCase(a.status)}" th:text="${#strings.toLowerCase(a.status)}"></span>
+    <form th:if="${a.status.name() == 'AGENDADO'}" method="post" th:action="@{/meus/{id}/cancelar(id=${a.id})}"
+          onsubmit="return confirm('Cancelar este horário?')">
+      <button class="danger">Cancelar</button>
+    </form>
+  </div>
+</div>
+</main>
+</body>
+</html>

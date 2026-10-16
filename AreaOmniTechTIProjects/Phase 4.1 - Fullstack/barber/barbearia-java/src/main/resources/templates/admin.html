@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Barbearia</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+<div th:replace="~{fragments :: flash}"></div>
+<div class="card">
+  <h2>Agenda</h2>
+  <p th:if="${#lists.isEmpty(appointments)}">Nenhum agendamento.</p>
+  <div class="row" th:each="a : ${appointments}">
+    <div>
+      <strong th:text="${a.dateBr} + ' ' + ${a.time}"></strong> — <span th:text="${a.service.name}"></span><br>
+      <span th:text="${a.client.name}"></span> <small th:text="'(' + ${a.client.email} + ')'"></small>
+    </div>
+    <span class="tag" th:classappend="${#strings.toLowerCase(a.status)}" th:text="${#strings.toLowerCase(a.status)}"></span>
+    <div class="actions" th:if="${a.status.name() == 'AGENDADO'}">
+      <form method="post" th:action="@{/admin/agendamentos/{id}/status(id=${a.id})}">
+        <input type="hidden" name="status" value="CONCLUIDO"><button>Concluir</button>
+      </form>
+      <form method="post" th:action="@{/admin/agendamentos/{id}/status(id=${a.id})}">
+        <input type="hidden" name="status" value="CANCELADO"><button class="danger">Cancelar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Serviços</h2>
+  <form class="inline" method="post" th:action="@{/admin/servicos}">
+    <input type="hidden" name="id" th:value="${edit?.id}">
+    <input name="name" placeholder="Nome" th:value="${edit?.name}" required>
+    <input type="number" name="price" step="0.01" min="0" placeholder="Preço" th:value="${edit?.price}" required>
+    <input type="number" name="duration" min="5" placeholder="Min" th:value="${edit != null ? edit.duration : 30}">
+    <button th:text="${edit != null ? 'Salvar' : 'Adicionar'}"></button>
+    <a th:if="${edit != null}" th:href="@{/admin}">Cancelar edição</a>
+  </form>
+  <div class="row" th:each="s : ${services}">
+    <div><strong th:text="${s.name}"></strong> — <span th:text="'R$ ' + ${#numbers.formatDecimal(s.price, 1, 2)} + ' · ' + ${s.duration} + ' min'"></span></div>
+    <div class="actions">
+      <a class="btn" th:href="@{/admin(edit=${s.id})}">Editar</a>
+      <form method="post" th:action="@{/admin/servicos/{id}/excluir(id=${s.id})}" onsubmit="return confirm('Excluir serviço?')">
+        <button class="danger">Excluir</button>
+      </form>
+    </div>
+  </div>
+</div>
+</main>
+</body>
+</html>

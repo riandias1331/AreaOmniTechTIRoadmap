@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Barbearia</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+<div th:replace="~{fragments :: flash}"></div>
+<div class="card">
+  <h2>Agendar horário</h2>
+  <form method="get" th:action="@{/}">
+    <h3>1. Data</h3>
+    <input type="date" name="date" th:value="${date}" th:min="${today}" onchange="this.form.submit()">
+  </form>
+  <form method="post" th:action="@{/agendar}">
+    <input type="hidden" name="date" th:value="${date}">
+    <h3>2. Serviço</h3>
+    <p th:if="${#lists.isEmpty(services)}">Nenhum serviço cadastrado.</p>
+    <div class="grid">
+      <th:block th:each="s : ${services}">
+        <input class="sr" type="radio" name="serviceId" th:id="'s' + ${s.id}" th:value="${s.id}" required>
+        <label class="opt" th:for="'s' + ${s.id}">
+          <strong th:text="${s.name}"></strong>
+          <span th:text="'R$ ' + ${#numbers.formatDecimal(s.price, 1, 2)} + ' · ' + ${s.duration} + ' min'"></span>
+        </label>
+      </th:block>
+    </div>
+    <h3>3. Horário</h3>
+    <p th:if="${#lists.isEmpty(slots)}">Sem horários disponíveis neste dia.</p>
+    <div class="grid small">
+      <th:block th:each="t, i : ${slots}">
+        <input class="sr" type="radio" name="time" th:id="'t' + ${i.index}" th:value="${t}" required>
+        <label class="opt" th:for="'t' + ${i.index}" th:text="${t}"></label>
+      </th:block>
+    </div>
+    <button type="submit" th:disabled="${#lists.isEmpty(slots) or #lists.isEmpty(services)}">Confirmar agendamento</button>
+  </form>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,268 @@
+/*/* *{
+    padding: 0;
+    margin: 0;
+    box-sizing: 0;
+}
+
+
+nav{
+    margin-right: 20px;
+    margin-left: 20px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+ul li{
+    display: inline-block;
+    margin-right: 20px;
+}
+a{
+    text-decoration: none;
+    cursor: pointer;
+    color: black;
+}
+
+@media(max-width: 414px){
+
+}
+
+
+ * ====================================
+ *               INTRODUÇÃO AO CSS
+ * ====================================
+ * CSS (Cascading Style Sheets) é usado para estilizar elementos HTML.
+ * Permite controlar cores, fontes, layouts, animações e muito mais.
+ */
+
+/*
+ * ====================================
+ *          INCLUINDO CSS NO HTML
+ * ====================================
+ */
+/* // 1. Inline - diretamente no elemento
+// <p style="color: red;">Texto vermelho</p>
+
+// 2. Interno - dentro da tag <style> no <head>
+// <style> p { color: blue; } </style>
+
+// 3. Externo - linkando um arquivo .css
+// <link rel="stylesheet" href="style.css"> */
+
+/*
+ * ====================================
+ *          SELETORES BÁSICOS
+ * ====================================
+ */
+// Elemento
+p {
+    color: blue;
+}
+
+// ID
+#meuId {
+    font-size: 20px;
+}
+
+// Classe
+.minhaClasse {
+    background-color: yellow;
+}
+
+/* // Todos os elementos */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/*
+ * ====================================
+ *          TIPOS DE UNIDADES
+ * ====================================
+ */
+// px - pixels
+// em - relativo ao tamanho da fonte do elemento pai
+// rem - relativo ao tamanho da fonte do root (html)
+// % - percentual em relação ao elemento pai
+// vh, vw - percentual da altura/largura da viewport
+
+/*
+ * ====================================
+ *          CORES
+ * ====================================
+ */
+// Nome da cor
+color: red;
+// HEX
+color: #ff0000;
+// RGB
+color: rgb(255, 0, 0);
+// RGBA (com transparência)
+color: rgba(255, 0, 0, 0.5);
+
+/*
+ * ====================================
+ *          FONTES
+ * ====================================
+ */
+font-family: Arial, sans-serif;
+font-size: 16px;
+font-weight: bold;
+font-style: italic;
+text-transform: uppercase;
+text-align: center;
+
+/*
+ * ====================================
+ *          MARGENS E PADDING
+ * ====================================
+ */
+margin: 10px; /* superior, direito, inferior, esquerdo */
+padding: 5px;
+
+/*
+ * ====================================
+ *          BORDAS
+ * ====================================
+ */
+border: 2px solid black;
+border-radius: 10px; /* borda arredondada */
+
+/*
+ * ====================================
+ *          DISPLAY E LAYOUT
+ * ====================================
+ */
+display: block;
+display: inline;
+display: inline-block;
+display: flex; /* layout flexível */
+display: grid; /* layout em grid */
+
+/* Flexbox */
+.container {
+    display: flex;
+    justify-content: center; /* horizontal */
+    align-items: center;     /* vertical */
+    gap: 10px;               /* espaçamento entre itens */
+}
+
+/* Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 10px;
+}
+
+/*
+ * ====================================
+ *          POSICIONAMENTO
+ * ====================================
+ */
+position: static;  /* padrão */
+position: relative;
+position: absolute;
+position: fixed;
+position: sticky;
+
+top: 10px;
+left: 20px;
+z-index: 10;
+
+/*
+ * ====================================
+ *          LISTAS
+ * ====================================
+ */
+ul {
+    list-style-type: disc; /* circle, square, none */
+}
+
+/*
+ * ====================================
+ *          LINKS
+ * ====================================
+ */
+a {
+    text-decoration: none; /* none, underline, overline */
+    color: blue;
+}
+
+a:hover {
+    color: red;
+}
+
+/*
+ * ====================================
+ *          BACKGROUNDS
+ * ====================================
+ */
+background-color: #f0f0f0;
+background-image: url('imagem.jpg');
+background-size: cover;
+background-position: center;
+
+/*
+ * ====================================
+ *          OPACIDADE E VISIBILIDADE
+ * ====================================
+ */
+opacity: 0.5;   /* 0 invisível, 1 totalmente visível */
+visibility: hidden; /* hidden ou visible */
+
+/*
+ * ====================================
+ *          TRANSIÇÕES E ANIMAÇÕES
+ * ====================================
+ */
+transition: all 0.3s ease;
+
+@keyframes exemploAnimacao {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(50px); }
+    100% { transform: translateX(0); }
+}
+
+.animado {
+    animation: exemploAnimacao 2s infinite;
+}
+
+/*
+ * ====================================
+ *          MEDIA QUERIES (RESPONSIVO)
+ * ====================================
+ */
+@media (max-width: 768px) {
+    body {
+        background-color: lightblue;
+    }
+}
+
+/*
+ * ====================================
+ *          PSEUDO-CLASSES E PSEUDO-ELEMENTOS
+ * ====================================
+ */
+button:hover {
+    background-color: red;
+}
+
+p::before {
+    content: 'Antes: ';
+}
+
+p::after {
+    content: ' :Depois';
+}
+
+/*
+ * ====================================
+ *          DICAS FINAIS
+ * ====================================
+ */
+ /* Sempre use nomes de classes e ids descritivos */
+ /* Separe estilo do conteúdo usando CSS externo */
+ /* Use comentários para organizar o código */
+ /* Teste responsividade em diferentes telas */
+/*  

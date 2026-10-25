@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omni Tech Roadmap 2026</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mut:#667085;--bd:#e3e6ee;--ac:#4f46e5;--ok:#16a34a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--card:#181c2e;--tx:#e8eaf3;--mut:#9aa3b8;--bd:#2a3050;--ac:#818cf8;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--card:#181c2e;--tx:#e8eaf3;--mut:#9aa3b8;--bd:#2a3050;--ac:#818cf8;--ok:#4ade80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:1.5rem;margin:0}h1 small{display:block;font-size:.85rem;color:var(--mut);font-weight:400}
+h2{font-size:1.1rem;margin:28px 0 10px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+button{cursor:pointer}button:hover{border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.card b{display:block;font-size:1.6rem;line-height:1.2}.card span{color:var(--mut);font-size:.85rem}
+.bar{display:block;height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.bar b{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.full .bar b{background:var(--ok)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ctl input{flex:1;min-width:160px}
+details.ph{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-top:10px}
+details.ph.full{border-color:var(--ok)}
+summary{cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary strong{font-size:1rem}summary em{color:var(--mut);font-size:.8rem;font-style:normal}
+summary .bar{grid-column:1/-1}.cnt{font-variant-numeric:tabular-nums;color:var(--mut);font-size:.85rem}
+.body{padding:0 14px 12px}.body h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:14px 0 4px}
+ul{list-style:none;margin:0;padding:0}li label{display:flex;gap:10px;padding:5px 0;cursor:pointer;align-items:flex-start}
+li input{margin-top:5px;accent-color:var(--ac);width:16px;height:16px;flex:none;padding:0}
+li.d span{text-decoration:line-through;color:var(--mut)}
+form{display:flex;flex-wrap:wrap;gap:8px}form input[type=text]{flex:1;min-width:160px}form input[type=number]{width:90px}
+.log li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.log button{padding:2px 8px}textarea{width:100%;min-height:90px;margin-top:8px;font:12px monospace}
+.row{display:flex;gap:8px;margin:10px 0 0}.row .st{flex:1;min-width:0}.wk{width:120px}
+li.e{display:flex;gap:8px;align-items:center;padding:3px 0}li.e input[type=checkbox]{margin:0}
+li input.it,input.st,input.ad{width:100%;height:auto;padding:6px 10px}li.e input.it{flex:1;min-width:0}
+h3.e{display:flex;gap:8px;align-items:center}h3.e .st{text-transform:none;letter-spacing:0}
+.ad{margin-top:8px;border-style:dashed}
+li.e button,h3.e button,.row button{padding:2px 8px;flex:none}
+.hint{color:var(--mut);font-size:.9rem;margin:0 0 8px}#md{min-height:140px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Omni Tech Roadmap 2026<small>Acompanhe fases, projetos e horas de estudo</small></h1>
+  <button id="th" aria-label="Alternar tema">🌓</button>
+</header>
+
+<section class="grid" id="stats">
+  <div class="card"><b id="s1">0%</b><span>Progresso geral</span><span class="bar" style="margin-top:8px"><b id="gb"></b></span></div>
+  <div class="card"><b id="s2">0</b><span>Tarefas concluídas</span></div>
+  <div class="card"><b id="s3">0</b><span>Fases completas</span></div>
+  <div class="card"><b id="s4">0h</b><span>Horas estudadas</span></div>
+  <div class="card"><b id="s5">0</b><span>Dias de estudo</span></div>
+</section>
+
+<div class="ctl">
+  <input id="q" type="search" placeholder="Buscar tópico (ex: docker, jwt, react)">
+  <select id="f"><option value="all">Todas</option><option value="todo">Pendentes</option><option value="done">Concluídas</option></select>
+  <button id="ex">Expandir</button><button id="co">Recolher</button><button id="ed">✏️ Editar roadmap</button><button id="un" hidden>↩ Desfazer</button>
+</div>
+
+<p id="msg" role="status" class="hint" style="min-height:1.4em;margin:8px 0 0"></p>
+<div id="phases"></div>
+
+<h2>Registro de estudo</h2>
+<form id="lf">
+  <input type="date" id="ld" required>
+  <input type="number" id="lh" min="0.25" max="24" step="0.25" placeholder="Horas" required>
+  <input type="text" id="ln" placeholder="O que estudou? (ex: Spring Security)" maxlength="120">
+  <button>Adicionar</button>
+</form>
+<ul class="log" id="log"></ul>
+
+<h2>Importar roadmap completo</h2>
+<p class="hint">Cole seu roadmap em Markdown (formato do Notion): <code>## Fase (4 semanas)</code>, <code>### Seção</code> e <code>- [ ] item</code> ou <code>- [x] item</code>. Itens repetidos na mesma fase são unidos e os [x] entram como concluídos.</p>
+<textarea id="md" placeholder="Cole aqui o texto do seu roadmap..."></textarea>
+<div class="ctl"><button id="ir">Substituir roadmap atual</button><button id="ia">Adicionar ao roadmap atual</button></div>
+
+<h2>Backup e reset</h2>
+<p class="hint">Tudo fica salvo neste navegador. Gere um backup para levar a outro dispositivo.</p>
+<div class="ctl"><button id="bg">Gerar backup</button><button id="br">Restaurar backup</button><button id="rs">Desmarcar tudo</button><button id="rd">Restaurar roadmap padrão</button></div>
+<textarea id="bt" placeholder="O backup em JSON aparece aqui"></textarea>
+</main>
+
+<script>
+// "+" no início = já concluído na primeira abertura (baseado no seu checklist)
+const P=[
+["Fase 0 · Fundamentos Matemáticos","4 semanas",[["Matemática",["+Álgebra linear: vetores, matrizes, autovalores","+Estatística: média, variância, distribuições","+Matemática discreta: conjuntos, lógica, grafos","Resolver 5 exercícios de álgebra linear (Khan Academy)","Projeto: notebook Jupyter com NumPy e Matplotlib","Publicar o notebook no GitHub"]]]],
+["Fase 1 · Fundamentos de TI","4-6 semanas",[
+["1.1 Hardware e arquitetura",["+CPU, RAM, GPU, armazenamento","+Binário e hexadecimal","+Arquitetura von Neumann","Projeto: VM Ubuntu no VirtualBox"]],
+["1.2 Sistemas operacionais",["+Kernel, processos, memória, arquivos","+Linux CLI (pipes, grep, sed, awk)","+Windows x Linux x macOS","Outros hypervisors (VMware, Proxmox)","Dual-boot Linux","Administração: apt, systemd, journalctl","Troubleshooting real (boot, rede, disco)"]],
+["1.3 Terminal e Bash",["+Navegação, permissões, processos","+Primeiro script Bash","Script de backup para .tar","OverTheWire Bandit"]],
+["1.4 Redes",["+OSI e TCP/IP","+IP e subnetting","+HTTP, DNS, VPN, proxies","Analisar tráfego HTTP no Wireshark","Projeto: configurar rede doméstica"]],
+["1.5 Programação e lógica",["+Variáveis, controle de fluxo, OOP","+Async/await e tratamento de erros","+Estruturas básicas","+CLI de to-do list","CS50"]],
+["1.6 Embarcados (opcional)",["+Componentes em profundidade","+Binário e operações bitwise","Eletrônica básica (Lei de Ohm)","Piscar LED no Arduino/ESP32","Ler sensores","Projeto IoT (estação meteorológica)"]],
+["Projeto da fase",["Servidor Linux personalizado em VM (SSH, firewall, nginx, backup)"]]]],
+["Fase 2 · Programação Core","8-10 semanas",[
+["2.1 Estruturas de dados e algoritmos",["Big-O","Arrays, strings, two pointers","Linked lists, stacks, queues, heaps","Hash maps","Árvores binárias e BST","Grafos: DFS e BFS","Binary search e variações","Merge sort e quick sort","Topological sort e Union-Find","LRU Cache do zero","Blind 75","NeetCode 150","50+ problemas Medium no LeetCode"]],
+["2.2 Git e GitHub",["+init, commit, push, pull","+Branches e merge","+.gitignore e README","Contribuir com open source (PR)","Fazer code review de um colega"]],
+["Projeto da fase",["LeetCode Solver Dashboard"]]]],
+["Fase 3 · Front-End","6-8 semanas",[
+["3.1 HTML, CSS e JavaScript",["+HTML semântico e acessível","+Flexbox, Grid e media queries","+DOM, eventos e fetch","Projeto: portfólio responsivo"]],
+["3.2 React e Next.js",["+Componentes, props, useState, useEffect","+React Router","+react-hook-form + Zod","+Next.js estático","TailwindCSS","Context API ou Zustand","Deploy no Vercel"]]]],
+["Fase 4 · Back-End","6-8 semanas",[
+["4.1 Node.js e Express",["+Rotas, controllers, services (MVC)","+Middlewares: cors, helmet, morgan","+Validação com Zod/Joi","+JWT e bcrypt","+Upload com multer","+Testes com Jest e Supertest"]],
+["4.2 TypeScript no back-end",["+Tipos, interfaces, rotas tipadas","+Integração com Prisma/Mongoose","Projeto: converter API para TypeScript"]],
+["4.3 Java com Spring Boot",["REST controllers e services","Spring Security + JWT","Validação com Jakarta","Testes com JUnit e Mockito","Docker e deploy na VM do GCP"]],
+["4.4 C# com .NET",["ASP.NET Core: controllers e middleware","JWT","Testes com xUnit"]],
+["4.5 Python com Django",["Django REST Framework","JWT com simplejwt","Testes com APIClient"]],
+["Projeto da fase",["Mesma API de tarefas em 3 stacks e comparar no README"]]]],
+["Fase 5 · Bancos de Dados","6-8 semanas",[
+["5.1 MongoDB",["+Atlas, schemas, CRUD","Índices para performance","Projeto: to-do API com MongoDB"]],
+["5.2 PostgreSQL e Prisma",["+SELECT, JOIN, GROUP BY","+Schema relacional","+CRUD com Prisma Client","Migrations com prisma migrate","Projeto: blog com duas bases de dados"]]]],
+["Fase 6 · Dados e IA","8-10 semanas",[
+["6.1 Data Science",["Excel e Power BI","Pandas, NumPy, Matplotlib, Seaborn","SQL para extração","Dashboard com dataset do Kaggle"]],
+["6.2 Inteligência Artificial",["Modelos com scikit-learn","Redes neurais (PyTorch/TensorFlow)","Hugging Face Transformers","LangChain","Ética e viés","Projeto: previsor de preços de casas"]]]],
+["Fase 7 · Plataforma (escolha uma)","8-10 semanas",[
+["Desktop (Electron)",["App Electron com acesso a arquivos","+Versão desktop do to-do"]],
+["Mobile (Flutter)",["Projeto Flutter com navegação","Integrar com sua API","Estado com Provider/Riverpod"]],
+["Games (Unity)",["+Script C# de movimento","+Animações e terreno","+Controller e mecânica FPS","Exportar um jogo 2D"]],
+["Hardware (Arduino)",["LED e sensores","Estação meteorológica"]]]],
+["Fase 8 · DevOps e Cloud","6-8 semanas",[
+["8.1 Docker e Kubernetes",["+Dockerfile e docker-compose","+Deploy de app Docker no Google Cloud","Volumes e multi-stage builds","Kubernetes com Minikube"]],
+["8.2 Cloud",["+IaaS, PaaS, SaaS","+AWS EC2 + Docker","+GCP Cloud Run e Compute Engine","S3 e Cloud Storage","Cloud SQL / RDS","Terraform","Cloud Practitioner / Associate Cloud Engineer"]]]],
+["Fase 9 · Segurança","6-8 semanas",[
+["Segurança",["+Tríade CIA","Threat models","TLS e criptografia","XSS, CSRF, SQL injection","Rate limiting e headers de segurança","Testes com OWASP ZAP","Docker seguro e auditoria da API"]]]],
+["Fase 10 · Testes e Arquitetura","6-8 semanas",[
+["10.1 Testes",["+Testes unitários com Jest","+Cobertura de testes","TDD em uma feature nova","Testes de integração e E2E"]],
+["10.2 Arquitetura",["Clean Architecture","DTOs","Singleton, Factory, Strategy, Repository","Swagger / OpenAPI"]]]],
+["Fase 11 · DevOps Avançado","4-6 semanas",[
+["11.1 CI/CD com GitHub Actions",["Pipeline lint + test + build","Deploy em staging e produção","Badge de status no README"]],
+["11.2 DevOps avançado",["Helm","Prometheus e Grafana","Logs com Loki/ELK"]]]],
+["Fase 12 · Tecnologias Emergentes","8-10 semanas",[
+["Emergentes",["Solidity e smart contracts","dApp de votação na testnet","Qiskit e circuitos quânticos","Noções de realidade virtual"]]]],
+["Fase 13 · Carreira","6-8 semanas",[
+["Carreira",["Portfólio GitHub com 3-5 projetos","Currículo técnico","Mock interviews no Pramp","Perfis no Upwork e Fiverr","AWS Developer Associate","CompTIA Security+","Projeto final: plataforma Omni Tech"]]]],
+["Fase 14 · Carreiras (visão geral)","referência",[["Áreas para explorar",["Explorar: Software Engineer (Web/Full-Stack)","Explorar: AI Engineer","Explorar: Mobile Engineer","Explorar: Game Engineer (Unity e Unreal)","Explorar: Data Engineer / Scientist / Analyst","Explorar: DevOps Engineer","Explorar: Blockchain/Web3 Engineer","Explorar: Cloud Engineer","Explorar: Cybersecurity Engineer","Explorar: Systems Engineer","Explorar: Network Engineer","Explorar: Embedded/IoT Engineer","Explorar: Research Engineer","Explorar: Desktop Engineer","Explorar: Quantum Computing Engineer","Explorar: Virtual Reality Engineer"]]]]
+];
+const K="omni-roadmap-v2",$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const conv=done=>P.map((p,i)=>({t:p[0],w:p[1],o:0,s:p[2].map((s,j)=>({t:s[0],i:s[1].map((t,k)=>({t:t.replace(/^\+/,""),d:done?(done[i+"."+j+"."+k]?1:0):(t[0]=="+"?1:0)}))}))}));
+const X=(a,p,s,i)=>`data-a="${a}"`+(p==null?"":` data-p="${p}"`)+(s==null?"":` data-s="${s}"`)+(i==null?"":` data-i="${i}"`);
+let S={rm:null,log:[],theme:""},edit=0,prev=null,fk="";
+function load(){try{const r=localStorage.getItem(K);if(r)Object.assign(S,JSON.parse(r));else{const o=localStorage.getItem("omni-roadmap-v1");if(o){const v=JSON.parse(o);S.rm=conv(v.done||{});S.log=v.log||[];S.theme=v.theme||""}}}catch(e){}
+ if(!Array.isArray(S.rm))S.rm=conv()}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function snap(){prev=JSON.stringify(S.rm);$("#un").hidden=false}
+function say(m){$("#msg").textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>$("#msg").textContent="",6000)}
+function ask(b,fn){if(b.dataset.c){clearTimeout(b._t);b.textContent=b.dataset.t;delete b.dataset.c;fn();return}
+ b.dataset.t=b.textContent;b.dataset.c=1;b.textContent="Clique de novo para confirmar";b._t=setTimeout(()=>{b.textContent=b.dataset.t;delete b.dataset.c},4000)}
+
+function render(){
+ const q=$("#q").value.trim().toLowerCase(),f=$("#f").value,fl=!edit&&(q||f!="all");
+ let T=0,D=0,C=0,h="";
+ S.rm.forEach((p,i)=>{let t=0,d=0,sec="";
+  p.s.forEach((s,j)=>{let li="";
+   s.i.forEach((it,k)=>{t++;if(it.d)d++;
+    if(fl&&!(it.t.toLowerCase().includes(q)&&(f=="all"||(f=="done")==!!it.d)))return;
+    const c=`<input type="checkbox" ${X("ck",i,j,k)} ${it.d?"checked":""}>`;
+    li+=edit?`<li class="e">${c}<input class="it" ${X("it",i,j,k)} value="${esc(it.t)}"><button ${X("di",i,j,k)} aria-label="Remover item">✕</button></li>`
+     :`<li class="${it.d?"d":""}"><label>${c}<span>${esc(it.t)}</span></label></li>`});
+   if(li||edit)sec+=`<div class="sec"><h3${edit?' class="e"':""}>${edit?`<input class="st" ${X("st",i,j)} value="${esc(s.t)}"><button ${X("ds",i,j)} aria-label="Remover seção">✕</button>`:esc(s.t)}</h3><ul>${li}</ul>${edit?`<input class="ad" ${X("ai",i,j)} placeholder="+ novo item (Enter)">`:""}</div>`});
+  T+=t;D+=d;const fu=t&&d==t;if(fu)C++;
+  if(fl&&!sec)return;
+  h+=`<details class="ph${fu?" full":""}" data-p="${i}" ${p.o||fl?"open":""}><summary><strong>${esc(p.t)}</strong><span class="cnt">${d}/${t}</span><em>${esc(p.w||"")}</em><span></span><span class="bar"><b style="width:${t?100*d/t:0}%"></b></span></summary><div class="body">`
+   +(edit?`<div class="row"><input class="st" ${X("pt",i)} value="${esc(p.t)}"><input class="wk" ${X("pw",i)} value="${esc(p.w||"")}" placeholder="duração"><button ${X("dp",i)}>Excluir fase</button></div>`:"")
+   +sec+(edit?`<input class="ad" ${X("as",i)} placeholder="+ nova seção (Enter)">`:"")+`</div></details>`});
+ if(edit)h+=`<input class="ad" ${X("ap")} placeholder="+ nova fase (Enter)">`;
+ if(!h)h='<p class="hint">Nada para mostrar. Use Editar roadmap ou importe um Markdown.</p>';
+ $("#phases").innerHTML=h;
+ const pct=T?Math.round(100*D/T):0,hr=S.log.reduce((a,l)=>a+l.h,0);
+ $("#s1").textContent=pct+"%";$("#gb").style.width=pct+"%";$("#s2").textContent=D+" / "+T;$("#s3").textContent=C+" / "+S.rm.length;
+ $("#s4").textContent=(Math.round(hr*100)/100)+"h";$("#s5").textContent=new Set(S.log.map(l=>l.d)).size;
+ $("#log").innerHTML=S.log.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,10).map(l=>`<li><span><b>${l.d.split("-").reverse().join("/")}</b> · ${l.h}h ${esc(l.n||"")}</span><button data-del="${l.id}" aria-label="Remover">✕</button></li>`).join("")||"<li style='color:var(--mut)'>Nenhum registro ainda.</li>";
+ $("#ed").textContent=edit?"✅ Concluir edição":"✏️ Editar roadmap";
+ if(fk){const el=document.querySelector(fk);if(el)el.focus();fk=""}
+}
+
+document.addEventListener("change",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+ const{p,s,i}=e.target.dataset,v=e.target.value.trim(),ph=S.rm[p],sc=ph&&ph.s[s],it=sc&&sc.i[i];
+ if(a=="ck"&&it)it.d=e.target.checked?1:0;
+ else if(a=="it"&&it){if(v)it.t=v}
+ else if(a=="st"&&sc){if(v)sc.t=v}
+ else if(a=="pt"&&ph){if(v)ph.t=v}
+ else if(a=="pw"&&ph)ph.w=v;
+ else if(a=="ai"&&sc){if(!v)return;sc.i.push({t:v,d:0});fk=`[data-a="ai"][data-p="${p}"][data-s="${s}"]`}
+ else if(a=="as"&&ph){if(!v)return;ph.s.push({t:v,i:[]});ph.o=1;fk=`[data-a="as"][data-p="${p}"]`}
+ else if(a=="ap"){if(!v)return;S.rm.push({t:v,w:"",o:1,s:[]});fk='[data-a="ap"]'}
+ else return;
+ save();render()});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-a],button[data-del]");if(!b)return;
+ if(b.dataset.del){S.log=S.log.filter(l=>l.id!=b.dataset.del);save();render();return}
+ const{a,p,s,i}=b.dataset;snap();
+ if(a=="di")S.rm[p].s[s].i.splice(i,1);else if(a=="ds")S.rm[p].s.splice(s,1);else if(a=="dp")S.rm.splice(p,1);
+ save();render();say("Removido. Clique em Desfazer para voltar atrás.")});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.ph")&&!($("#q").value||$("#f").value!="all")){const ph=S.rm[d.dataset.p];if(ph&&ph.o!=(d.open?1:0)){ph.o=d.open?1:0;save()}}},true);
+
+$("#q").oninput=$("#f").onchange=render;
+$("#ex").onclick=()=>{S.rm.forEach(p=>p.o=1);save();render()};
+$("#co").onclick=()=>{S.rm.forEach(p=>p.o=0);save();render()};
+$("#ed").onclick=()=>{edit=edit?0:1;render()};
+$("#un").onclick=()=>{if(prev){S.rm=JSON.parse(prev);prev=null;$("#un").hidden=true;save();render();say("Desfeito.")}};
+$("#lf").onsubmit=e=>{e.preventDefault();S.log.push({id:Date.now(),d:$("#ld").value,h:parseFloat($("#lh").value),n:$("#ln").value.trim()});save();$("#lh").value=$("#ln").value="";render()};
+$("#bg").onclick=()=>$("#bt").value=JSON.stringify({rm:S.rm,log:S.log});
+$("#br").onclick=()=>{try{const o=JSON.parse($("#bt").value);if(!o||!Array.isArray(o.rm)||!Array.isArray(o.log))throw 0;snap();S.rm=o.rm;S.log=o.log;save();render();say("Backup restaurado.")}catch(e){say("Backup inválido.")}};
+$("#rs").onclick=function(){ask(this,()=>{snap();S.rm.forEach(p=>p.s.forEach(s=>s.i.forEach(i=>i.d=0)));save();render();say("Progresso zerado.")})};
+$("#rd").onclick=function(){ask(this,()=>{snap();S.rm=conv();save();render();say("Roadmap padrão restaurado.")})};
+$("#th").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;S.theme=dark?"light":"dark";r.dataset.theme=S.theme;save()};
+
+function parse(md){const out=[];let ph=null,sc=null;
+ const clean=t=>t.replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/[*`]/g,"").replace(/\s+/g," ").trim();
+ const addPh=t=>{ph={t,w:"",o:0,s:[]};out.push(ph);sc=null};
+ const add=(txt,d)=>{const t=clean(txt);if(!t)return;if(!ph)addPh("Importado");
+  const k=t.toLowerCase();let ex=null;ph.s.forEach(s=>s.i.forEach(i=>{if(i.t.toLowerCase()==k)ex=i}));
+  if(ex){if(d)ex.d=1;return}
+  if(!sc){sc={t:"Geral",i:[]};ph.s.push(sc)}sc.i.push({t,d:d?1:0})};
+ md.split("\n").forEach(L=>{let m;
+  if(m=L.match(/^##\s+(?!#)(.+)/)){const t=clean(m[1]),w=t.match(/\(([^)]*)\)\s*$/);addPh(w?t.replace(w[0],"").trim():t);if(w)ph.w=w[1]}
+  else if(m=L.match(/^###+\s+(.+)/)){if(!ph)addPh("Importado");sc={t:clean(m[1]),i:[]};ph.s.push(sc)}
+  else if(m=L.match(/^\s*[-*]\s+\[([ xX])\]\s*(.+)/))add(m[2],/x/i.test(m[1]));
+  else if((m=L.match(/^\s*[-*]\s+(.+)/))&&sc&&/projeto|project|career/i.test(sc.t))add(m[1],0)});
+ return out.map(p=>({...p,s:p.s.filter(s=>s.i.length)})).filter(p=>p.s.length)}
+function imp(replace){const r=parse($("#md").value);if(!r.length){say("Não encontrei fases (## título) com itens (- [ ] item) no texto colado.");return}
+ snap();S.rm=replace?r:S.rm.concat(r);save();render();
+ say("Importado: "+r.length+" fases, "+r.reduce((a,p)=>a+p.s.reduce((b,s)=>b+s.i.length,0),0)+" itens.")}
+$("#ir").onclick=()=>imp(true);$("#ia").onclick=()=>imp(false);
+
+load();if(S.theme)document.documentElement.dataset.theme=S.theme;
+$("#ld").value=new Date().toLocaleDateString("sv");
+render();
+</script>
+</body>
+</html>

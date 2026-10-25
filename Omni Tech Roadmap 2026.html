@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omni Tech Roadmap 2026</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mut:#667085;--bd:#e3e6ee;--ac:#4f46e5;--ok:#16a34a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--card:#181c2e;--tx:#e8eaf3;--mut:#9aa3b8;--bd:#2a3050;--ac:#818cf8;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--card:#181c2e;--tx:#e8eaf3;--mut:#9aa3b8;--bd:#2a3050;--ac:#818cf8;--ok:#4ade80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:1.5rem;margin:0}h1 small{display:block;font-size:.85rem;color:var(--mut);font-weight:400}
+h2{font-size:1.1rem;margin:28px 0 10px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+button{cursor:pointer}button:hover{border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.card b{display:block;font-size:1.6rem;line-height:1.2}.card span{color:var(--mut);font-size:.85rem}
+.bar{display:block;height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.bar b{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.full .bar b{background:var(--ok)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ctl input{flex:1;min-width:160px}
+details.ph{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-top:10px}
+details.ph.full{border-color:var(--ok)}
+summary{cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary strong{font-size:1rem}summary em{color:var(--mut);font-size:.8rem;font-style:normal}
+summary .bar{grid-column:1/-1}.cnt{font-variant-numeric:tabular-nums;color:var(--mut);font-size:.85rem}
+.body{padding:0 14px 12px}.body h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:14px 0 4px}
+ul{list-style:none;margin:0;padding:0}li label{display:flex;gap:10px;padding:5px 0;cursor:pointer;align-items:flex-start}
+li input{margin-top:5px;accent-color:var(--ac);width:16px;height:16px;flex:none;padding:0}
+li.d span{text-decoration:line-through;color:var(--mut)}
+form{display:flex;flex-wrap:wrap;gap:8px}form input[type=text]{flex:1;min-width:160px}form input[type=number]{width:90px}
+.log li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.log button{padding:2px 8px}textarea{width:100%;min-height:90px;margin-top:8px;font:12px monospace}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Omni Tech Roadmap 2026<small>Acompanhe fases, projetos e horas de estudo</small></h1>
+  <button id="th" aria-label="Alternar tema">🌓</button>
+</header>
+
+<section class="grid" id="stats">
+  <div class="card"><b id="s1">0%</b><span>Progresso geral</span><span class="bar" style="margin-top:8px"><b id="gb"></b></span></div>
+  <div class="card"><b id="s2">0</b><span>Tarefas concluídas</span></div>
+  <div class="card"><b id="s3">0</b><span>Fases completas</span></div>
+  <div class="card"><b id="s4">0h</b><span>Horas estudadas</span></div>
+  <div class="card"><b id="s5">0</b><span>Dias de estudo</span></div>
+</section>
+
+<div class="ctl">
+  <input id="q" type="search" placeholder="Buscar tópico (ex: docker, jwt, react)">
+  <select id="f"><option value="all">Todas</option><option value="todo">Pendentes</option><option value="done">Concluídas</option></select>
+  <button id="ex">Expandir</button><button id="co">Recolher</button>
+</div>
+
+<div id="phases"></div>
+
+<h2>Registro de estudo</h2>
+<form id="lf">
+  <input type="date" id="ld" required>
+  <input type="number" id="lh" min="0.25" max="24" step="0.25" placeholder="Horas" required>
+  <input type="text" id="ln" placeholder="O que estudou? (ex: Spring Security)" maxlength="120">
+  <button>Adicionar</button>
+</form>
+<ul class="log" id="log"></ul>
+
+<h2>Backup</h2>
+<p style="color:var(--mut);font-size:.9rem;margin:0 0 8px">O progresso fica salvo neste navegador. Gere um backup para levar a outro dispositivo e cole para restaurar.</p>
+<button id="bg">Gerar backup</button> <button id="br">Restaurar</button> <button id="rs">Zerar tudo</button>
+<textarea id="bt" placeholder="Backup em JSON aparece aqui"></textarea>
+</main>
+
+<script>
+// "+" no início = já concluído na primeira abertura (baseado no seu checklist)
+const P=[
+["Fase 0 · Fundamentos Matemáticos","4 semanas",[["Matemática",["+Álgebra linear: vetores, matrizes, autovalores","+Estatística: média, variância, distribuições","+Matemática discreta: conjuntos, lógica, grafos","Resolver 5 exercícios de álgebra linear (Khan Academy)","Projeto: notebook Jupyter com NumPy e Matplotlib","Publicar o notebook no GitHub"]]]],
+["Fase 1 · Fundamentos de TI","4-6 semanas",[
+["1.1 Hardware e arquitetura",["+CPU, RAM, GPU, armazenamento","+Binário e hexadecimal","+Arquitetura von Neumann","Projeto: VM Ubuntu no VirtualBox"]],
+["1.2 Sistemas operacionais",["+Kernel, processos, memória, arquivos","+Linux CLI (pipes, grep, sed, awk)","+Windows x Linux x macOS","Outros hypervisors (VMware, Proxmox)","Dual-boot Linux","Administração: apt, systemd, journalctl","Troubleshooting real (boot, rede, disco)"]],
+["1.3 Terminal e Bash",["+Navegação, permissões, processos","+Primeiro script Bash","Script de backup para .tar","OverTheWire Bandit"]],
+["1.4 Redes",["+OSI e TCP/IP","+IP e subnetting","+HTTP, DNS, VPN, proxies","Analisar tráfego HTTP no Wireshark","Projeto: configurar rede doméstica"]],
+["1.5 Programação e lógica",["+Variáveis, controle de fluxo, OOP","+Async/await e tratamento de erros","+Estruturas básicas","+CLI de to-do list","CS50"]],
+["1.6 Embarcados (opcional)",["+Componentes em profundidade","+Binário e operações bitwise","Eletrônica básica (Lei de Ohm)","Piscar LED no Arduino/ESP32","Ler sensores","Projeto IoT (estação meteorológica)"]],
+["Projeto da fase",["Servidor Linux personalizado em VM (SSH, firewall, nginx, backup)"]]]],
+["Fase 2 · Programação Core","8-10 semanas",[
+["2.1 Estruturas de dados e algoritmos",["Big-O","Arrays, strings, two pointers","Linked lists, stacks, queues, heaps","Hash maps","Árvores binárias e BST","Grafos: DFS e BFS","Binary search e variações","Merge sort e quick sort","Topological sort e Union-Find","LRU Cache do zero","Blind 75","NeetCode 150","50+ problemas Medium no LeetCode"]],
+["2.2 Git e GitHub",["+init, commit, push, pull","+Branches e merge","+.gitignore e README","Contribuir com open source (PR)","Fazer code review de um colega"]],
+["Projeto da fase",["LeetCode Solver Dashboard"]]]],
+["Fase 3 · Front-End","6-8 semanas",[
+["3.1 HTML, CSS e JavaScript",["+HTML semântico e acessível","+Flexbox, Grid e media queries","+DOM, eventos e fetch","Projeto: portfólio responsivo"]],
+["3.2 React e Next.js",["+Componentes, props, useState, useEffect","+React Router","+react-hook-form + Zod","+Next.js estático","TailwindCSS","Context API ou Zustand","Deploy no Vercel"]]]],
+["Fase 4 · Back-End","6-8 semanas",[
+["4.1 Node.js e Express",["+Rotas, controllers, services (MVC)","+Middlewares: cors, helmet, morgan","+Validação com Zod/Joi","+JWT e bcrypt","+Upload com multer","+Testes com Jest e Supertest"]],
+["4.2 TypeScript no back-end",["+Tipos, interfaces, rotas tipadas","+Integração com Prisma/Mongoose","Projeto: converter API para TypeScript"]],
+["4.3 Java com Spring Boot",["REST controllers e services","Spring Security + JWT","Validação com Jakarta","Testes com JUnit e Mockito","Docker e deploy na VM do GCP"]],
+["4.4 C# com .NET",["ASP.NET Core: controllers e middleware","JWT","Testes com xUnit"]],
+["4.5 Python com Django",["Django REST Framework","JWT com simplejwt","Testes com APIClient"]],
+["Projeto da fase",["Mesma API de tarefas em 3 stacks e comparar no README"]]]],
+["Fase 5 · Bancos de Dados","6-8 semanas",[
+["5.1 MongoDB",["+Atlas, schemas, CRUD","Índices para performance","Projeto: to-do API com MongoDB"]],
+["5.2 PostgreSQL e Prisma",["+SELECT, JOIN, GROUP BY","+Schema relacional","+CRUD com Prisma Client","Migrations com prisma migrate","Projeto: blog com duas bases de dados"]]]],
+["Fase 6 · Dados e IA","8-10 semanas",[
+["6.1 Data Science",["Excel e Power BI","Pandas, NumPy, Matplotlib, Seaborn","SQL para extração","Dashboard com dataset do Kaggle"]],
+["6.2 Inteligência Artificial",["Modelos com scikit-learn","Redes neurais (PyTorch/TensorFlow)","Hugging Face Transformers","LangChain","Ética e viés","Projeto: previsor de preços de casas"]]]],
+["Fase 7 · Plataforma (escolha uma)","8-10 semanas",[
+["Desktop (Electron)",["App Electron com acesso a arquivos","+Versão desktop do to-do"]],
+["Mobile (Flutter)",["Projeto Flutter com navegação","Integrar com sua API","Estado com Provider/Riverpod"]],
+["Games (Unity)",["+Script C# de movimento","+Animações e terreno","+Controller e mecânica FPS","Exportar um jogo 2D"]],
+["Hardware (Arduino)",["LED e sensores","Estação meteorológica"]]]],
+["Fase 8 · DevOps e Cloud","6-8 semanas",[
+["8.1 Docker e Kubernetes",["+Dockerfile e docker-compose","+Deploy de app Docker no Google Cloud","Volumes e multi-stage builds","Kubernetes com Minikube"]],
+["8.2 Cloud",["+IaaS, PaaS, SaaS","+AWS EC2 + Docker","+GCP Cloud Run e Compute Engine","S3 e Cloud Storage","Cloud SQL / RDS","Terraform","Cloud Practitioner / Associate Cloud Engineer"]]]],
+["Fase 9 · Segurança","6-8 semanas",[
+["Segurança",["+Tríade CIA","Threat models","TLS e criptografia","XSS, CSRF, SQL injection","Rate limiting e headers de segurança","Testes com OWASP ZAP","Docker seguro e auditoria da API"]]]],
+["Fase 10 · Testes e Arquitetura","6-8 semanas",[
+["10.1 Testes",["+Testes unitários com Jest","+Cobertura de testes","TDD em uma feature nova","Testes de integração e E2E"]],
+["10.2 Arquitetura",["Clean Architecture","DTOs","Singleton, Factory, Strategy, Repository","Swagger / OpenAPI"]]]],
+["Fase 11 · DevOps Avançado","4-6 semanas",[
+["11.1 CI/CD com GitHub Actions",["Pipeline lint + test + build","Deploy em staging e produção","Badge de status no README"]],
+["11.2 DevOps avançado",["Helm","Prometheus e Grafana","Logs com Loki/ELK"]]]],
+["Fase 12 · Tecnologias Emergentes","8-10 semanas",[
+["Emergentes",["Solidity e smart contracts","dApp de votação na testnet","Qiskit e circuitos quânticos","Noções de realidade virtual"]]]],
+["Fase 13 · Carreira","6-8 semanas",[
+["Carreira",["Portfólio GitHub com 3-5 projetos","Currículo técnico","Mock interviews no Pramp","Perfis no Upwork e Fiverr","AWS Developer Associate","CompTIA Security+","Projeto final: plataforma Omni Tech"]]]]
+];
+const K="omni-roadmap-v1",$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+let S={done:{},log:[],theme:""};
+function load(){let ok=0;try{const r=localStorage.getItem(K);if(r){S=Object.assign(S,JSON.parse(r));ok=1}}catch(e){}
+ if(!ok)P.forEach((p,i)=>p[2].forEach((s,j)=>s[1].forEach((t,k)=>{if(t[0]=="+")S.done[i+"."+j+"."+k]=1})))}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function build(){$("#phases").innerHTML=P.map((p,i)=>`<details class="ph" id="ph${i}"><summary><strong>${p[0]}</strong><span class="cnt"></span><em>${p[1]}</em><span></span><span class="bar"><b></b></span></summary><div class="body">${p[2].map((s,j)=>`<div class="sec"><h3>${s[0]}</h3><ul>${s[1].map((t,k)=>{const id=i+"."+j+"."+k;return `<li data-id="${id}"><label><input type="checkbox" data-id="${id}"><span>${t.replace(/^\+/,"")}</span></label></li>`}).join("")}</ul></div>`).join("")}</div></details>`).join("")}
+
+function refresh(){let T=0,D=0,C=0;
+ P.forEach((p,i)=>{let t=0,d=0;p[2].forEach((s,j)=>s[1].forEach((_,k)=>{t++;if(S.done[i+"."+j+"."+k])d++}));
+  T+=t;D+=d;if(d==t)C++;const el=$("#ph"+i);
+  el.querySelector(".cnt").textContent=d+"/"+t;el.querySelector(".bar b").style.width=(100*d/t)+"%";el.classList.toggle("full",d==t)});
+ $$("li[data-id]").forEach(li=>{const d=!!S.done[li.dataset.id];li.classList.toggle("d",d);li.querySelector("input").checked=d});
+ const pct=Math.round(100*D/T),h=S.log.reduce((a,l)=>a+l.h,0);
+ $("#s1").textContent=pct+"%";$("#gb").style.width=pct+"%";$("#s2").textContent=D+" / "+T;$("#s3").textContent=C+" / "+P.length;
+ $("#s4").textContent=(Math.round(h*100)/100)+"h";$("#s5").textContent=new Set(S.log.map(l=>l.d)).size;
+ $("#log").innerHTML=S.log.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,10).map(l=>`<li><span><b>${l.d.split("-").reverse().join("/")}</b> · ${l.h}h ${esc(l.n||"")}</span><button data-del="${l.id}" aria-label="Remover">✕</button></li>`).join("")||"<li style='color:var(--mut)'>Nenhum registro ainda.</li>";
+}
+
+function filt(){const q=$("#q").value.trim().toLowerCase(),f=$("#f").value,on=q||f!="all";
+ $$("li[data-id]").forEach(li=>{const d=!!S.done[li.dataset.id];li.hidden=!(li.textContent.toLowerCase().includes(q)&&(f=="all"||(f=="done")==d))});
+ $$(".sec").forEach(s=>s.hidden=!s.querySelector("li:not([hidden])"));
+ $$("details.ph").forEach(d=>{const any=!!d.querySelector("li:not([hidden])");d.hidden=!any;if(on&&any)d.open=true})}
+
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;
+ if(e.target.checked)S.done[id]=1;else delete S.done[id];save();refresh();filt()});
+document.addEventListener("click",e=>{const d=e.target.dataset&&e.target.dataset.del;if(d){S.log=S.log.filter(l=>l.id!=d);save();refresh()}});
+$("#q").oninput=$("#f").onchange=filt;
+$("#ex").onclick=()=>$$("details.ph").forEach(d=>d.open=true);
+$("#co").onclick=()=>$$("details.ph").forEach(d=>d.open=false);
+$("#lf").onsubmit=e=>{e.preventDefault();S.log.push({id:Date.now(),d:$("#ld").value,h:parseFloat($("#lh").value),n:$("#ln").value.trim()});
+ save();$("#lh").value=$("#ln").value="";refresh()};
+$("#bg").onclick=()=>$("#bt").value=JSON.stringify({done:S.done,log:S.log});
+$("#br").onclick=()=>{try{const o=JSON.parse($("#bt").value);if(!o||typeof o.done!="object"||!Array.isArray(o.log))throw 0;S.done=o.done;S.log=o.log;save();refresh();filt();alert("Backup restaurado.")}catch(e){alert("Backup inválido.")}};
+$("#rs").onclick=()=>{if(confirm("Apagar todo o progresso e registros?")){S.done={};S.log=[];save();refresh();filt()}};
+$("#th").onclick=()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+ S.theme=dark?"light":"dark";document.documentElement.dataset.theme=S.theme;save()};
+
+load();if(S.theme)document.documentElement.dataset.theme=S.theme;
+$("#ld").value=new Date().toLocaleDateString("sv");
+build();refresh();
+</script>
+</body>
+</html>

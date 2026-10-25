@@ -1,0 +1,22 @@
+spring:
+  config:
+    # Lê o arquivo .env (se existir) como propriedades -> funciona local sem exportar variáveis
+    import: optional:file:.env[.properties]
+  data:
+    mongodb:
+      uri: ${MONGO_URL:mongodb://localhost:27017/todo}
+      auto-index-creation: true
+
+server:
+  port: ${PORT:4000}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}          # mínimo 32 caracteres (HS256)
+    expiration-ms: 86400000        # 24h
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

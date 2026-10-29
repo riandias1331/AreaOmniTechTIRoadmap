@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ Painel de Alta Performance · Rian</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0d10;
+            font-family: 'Inter', sans-serif;
+            color: #e8edf2;
+            line-height: 1.5;
+            padding: 24px 16px;
+        }
+
+        .app {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 16px;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 0%, #9bb8da 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header h1 i {
+            -webkit-text-fill-color: #5b8ec9;
+            margin-right: 8px;
+        }
+
+        .date-badge {
+            background: #1a1f26;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1px solid #2d3640;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-badge i {
+            color: #7fa9d0;
+        }
+
+        /* Grade principal */
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr 0.9fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1100px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #12171d;
+            border-radius: 24px;
+            padding: 22px 20px;
+            border: 1px solid #232b34;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.7);
+            transition: transform 0.2s ease, border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: #3e5268;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #262f3a;
+        }
+
+        .card-header i {
+            font-size: 1.3rem;
+            color: #7fa9d0;
+            width: 28px;
+        }
+
+        .card-header h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #d3e0ed;
+        }
+
+        .card-header .badge {
+            margin-left: auto;
+            background: #1f2a35;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #9bb8da;
+            border: 1px solid #314154;
+        }
+
+        /* Lista de hábitos / tarefas */
+        .check-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.92rem;
+            padding: 4px 0;
+            transition: opacity 0.2s;
+        }
+
+        .check-item:hover {
+            opacity: 0.85;
+        }
+
+        .check-item input[type="checkbox"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #3e5268;
+            border-radius: 6px;
+            background: #0f141a;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 1px;
+            transition: all 0.1s;
+            position: relative;
+        }
+
+        .check-item input[type="checkbox"]:checked {
+            background: #2e7d5e;
+            border-color: #2e7d5e;
+        }
+
+        .check-item input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .check-item label {
+            cursor: pointer;
+            color: #cbd7e3;
+            font-weight: 400;
+        }
+
+        .check-item small {
+            color: #7c8b9c;
+            font-size: 0.75rem;
+            margin-left: 6px;
+            font-weight: 400;
+        }
+
+        .check-item.done label {
+            text-decoration: line-through;
+            color: #6f7e8f;
+        }
+
+        /* Tabela rotina */
+        .routine-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .routine-table th {
+            text-align: left;
+            padding: 8px 6px 8px 0;
+            color: #7c8b9c;
+            font-weight: 500;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 1px solid #232b34;
+        }
+
+        .routine-table td {
+            padding: 8px 6px 8px 0;
+            border-bottom: 1px solid #1a2129;
+            color: #cbd7e3;
+        }
+
+        .routine-table td:last-child {
+            text-align: right;
+            font-weight: 500;
+            color: #9bb8da;
+        }
+
+        .routine-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .time-highlight {
+            color: #e8b86b;
+            font-weight: 600;
+        }
+
+        /* Dias da semana */
+        .week-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .day-pill {
+            background: #1a2129;
+            border-radius: 40px;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #2d3640;
+            flex: 1 0 auto;
+            justify-content: center;
+        }
+
+        .day-pill i {
+            color: #7fa9d0;
+            font-size: 0.8rem;
+        }
+
+        .day-pill.active {
+            background: #1f3245;
+            border-color: #4f7aa3;
+            box-shadow: 0 0 0 1px #4f7aa3;
+        }
+
+        /* Treino */
+        .treino-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .treino-item {
+            background: #1a2129;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .treino-item i {
+            color: #e8b86b;
+            width: 20px;
+        }
+
+        /* Badge de prioridade */
+        .prio-badge {
+            display: inline-block;
+            background: #2d3e50;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #aac8e6;
+            margin-left: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        /* Footer resumo */
+        .resumo-footer {
+            margin-top: 22px;
+            padding: 18px 22px;
+            background: #10151b;
+            border-radius: 20px;
+            border: 1px solid #232b34;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .resumo-footer .tag {
+            background: #1c2a37;
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-weight: 500;
+            color: #b7d0ea;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resumo-footer .tag i {
+            color: #e8b86b;
+        }
+
+        /* Botão flutuante (reset) */
+        .reset-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #1f2f3f;
+            border: 1px solid #405a72;
+            color: #b7d0ea;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+            transition: all 0.2s;
+            z-index: 50;
+        }
+
+        .reset-btn:hover {
+            background: #2b4054;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Scroll personalizado */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0b0d10;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2d3e50;
+            border-radius: 10px;
+        }
+
+        .stat-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .stat-bar .progress {
+            flex: 1;
+            height: 6px;
+            background: #1f2a35;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .stat-bar .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4f9e7a, #6ec49b);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .stat-bar .progress-text {
+            font-size: 0.75rem;
+            color: #9bb8da;
+            font-weight: 500;
+            min-width: 40px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <h1><i class="fas fa-bolt"></i> Painel de Alta Performance</h1>
+            <div class="date-badge">
+                <i class="fas fa-calendar-alt"></i>
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <!-- Grade principal -->
+        <div class="grid">
+            <!-- Card 1: Hábitos Inegociáveis -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>Hábitos Inegociáveis</h2>
+                    <span class="badge">10 core</span>
+                </div>
+                <div class="check-list" id="habitos-list">
+                    <!-- Preenchido via JS -->
+                </div>
+                <div class="stat-bar">
+                    <div class="progress">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text">0%</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Rotina Diária (Seg-Sex) -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-clock"></i>
+                    <h2>Rotina Diária</h2>
+                    <span class="badge">Seg–Sex</span>
+                </div>
+                <table class="routine-table">
+                    <tr><th>Horário</th><th>Bloco</th><th></th></tr>
+                    <tr><td>05:40</td><td>Acordar + oração + água</td><td><i class="fas fa-sun" style="color:#e8b86b;"></i></td></tr>
+                    <tr><td>06:00</td><td>Deslocamento: sol + inglês</td><td><i class="fas fa-language" style="color:#7fa9d0;"></i></td></tr>
+                    <tr><td>07:30–18:00</td><td>Trabalho CLT</td><td><i class="fas fa-briefcase" style="color:#7fa9d0;"></i></td></tr>
+                    <tr><td>12:00</td><td>Almoço: leitura + português</td><td><i class="fas fa-book" style="color:#7fa9d0;"></i></td></tr>
+                    <tr><td>19:30–20:30</td><td>Treino</td><td><i class="fas fa-dumbbell" style="color:#e8b86b;"></i></td></tr>
+                    <tr><td>21:10–22:00</td><td><strong>TI (tema do dia)</strong></td><td><i class="fas fa-code" style="color:#4f9e7a;"></i></td></tr>
+                    <tr><td>22:00–22:25</td><td>Concursos (20+5)</td><td><i class="fas fa-gavel" style="color:#7fa9d0;"></i></td></tr>
+                    <tr><td>22:25–22:40</td><td>Faculdade EAD</td><td><i class="fas fa-graduation-cap" style="color:#7fa9d0;"></i></td></tr>
+                    <tr><td>22:40–22:50</td><td>Finanças + Matemática</td><td><i class="fas fa-coins" style="color:#7fa9d0;"></i></td></tr>
+                    <tr><td>22:50–23:00</td><td>Fechamento + journaling</td><td><i class="fas fa-pen" style="color:#7fa9d0;"></i></td></tr>
+                    <tr><td>23:00</td><td>Dormir (sem tela)</td><td><i class="fas fa-moon" style="color:#9bb8da;"></i></td></tr>
+                </table>
+                <div style="margin-top: 12px; font-size: 0.75rem; color: #7c8b9c; display: flex; gap: 12px; flex-wrap: wrap;">
+                    <span><i class="fas fa-circle" style="color:#4f9e7a; font-size: 0.5rem;"></i> TI é prioridade</span>
+                    <span><i class="fas fa-circle" style="color:#e8b86b; font-size: 0.5rem;"></i> Sono sagrado</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Tarefas & Extras -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-tasks"></i>
+                    <h2>Tarefas do Dia</h2>
+                    <span class="badge" id="day-badge">Seg</span>
+                </div>
+                <div class="check-list" id="tarefas-list">
+                    <!-- Preenchido via JS -->
+                </div>
+                <div class="week-strip" id="week-strip"></div>
+            </div>
+        </div>
+
+        <!-- Segunda linha: Treino + Fechamento -->
+        <div class="grid" style="grid-template-columns: 1fr 1fr 1fr;">
+            <!-- Card 4: Treino Semanal -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-dumbbell"></i>
+                    <h2>Treino da Semana</h2>
+                </div>
+                <div class="treino-grid">
+                    <div class="treino-item"><i class="fas fa-arrow-up"></i> Seg · Upper</div>
+                    <div class="treino-item"><i class="fas fa-arrow-down"></i> Ter · Lower</div>
+                    <div class="treino-item"><i class="fas fa-bed"></i> Qua · Descanso</div>
+                    <div class="treino-item"><i class="fas fa-arrow-down"></i> Qui · Lower</div>
+                    <div class="treino-item"><i class="fas fa-arrow-up"></i> Sex · Upper</div>
+                    <div class="treino-item"><i class="fas fa-bicycle"></i> Sáb · Pampulha</div>
+                    <div class="treino-item"><i class="fas fa-futbol"></i> Dom · Futsal</div>
+                </div>
+                <div style="margin-top: 14px; background: #1a2129; border-radius: 14px; padding: 10px 14px; font-size: 0.8rem; color: #9bb8da;">
+                    <i class="fas fa-fire" style="color:#e8b86b;"></i> Fadiga? Primeiro corte: Full Body de sexta.
+                </div>
+            </div>
+
+            <!-- Card 5: Metas Mínimas / Rotação TI -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-code"></i>
+                    <h2>Rotação TI</h2>
+                </div>
+                <table class="routine-table">
+                    <tr><td>Seg</td><td>Java / Spring Backend</td><td><i class="fas fa-check-circle" style="color:#4f9e7a;"></i></td></tr>
+                    <tr><td>Ter</td><td>Python + IA</td><td><i class="fas fa-check-circle" style="color:#4f9e7a;"></i></td></tr>
+                    <tr><td>Qua</td><td>Projeto / Portfólio</td><td><i class="fas fa-check-circle" style="color:#4f9e7a;"></i></td></tr>
+                    <tr><td>Qui</td><td>Cloud / Docker / DevOps</td><td><i class="fas fa-check-circle" style="color:#4f9e7a;"></i></td></tr>
+                    <tr><td>Sex</td><td>Java + Algoritmos</td><td><i class="fas fa-check-circle" style="color:#4f9e7a;"></i></td></tr>
+                </table>
+                <div style="margin-top: 12px; font-size: 0.8rem; color: #9bb8da; background: #1a2129; padding: 10px 14px; border-radius: 14px;">
+                    <i class="fas fa-bullseye" style="color:#7fa9d0;"></i> 1 ação concreta por dia: commit, feature, LeetCode ou oferta.
+                </div>
+            </div>
+
+            <!-- Card 6: Resumo Alpha -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-crown"></i>
+                    <h2>Resumo Alpha</h2>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; gap: 12px; align-items: center; background: #1a2129; border-radius: 14px; padding: 12px 16px;">
+                        <i class="fas fa-sun" style="color: #e8b86b; font-size: 1.4rem;"></i>
+                        <div><strong>Sol diário</strong><br><span style="font-size: 0.75rem; color: #9bb8da;">40 min, inclusive genital</span></div>
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: center; background: #1a2129; border-radius: 14px; padding: 12px 16px;">
+                        <i class="fas fa-tint" style="color: #7fa9d0; font-size: 1.4rem;"></i>
+                        <div><strong>Banho gelado</strong><br><span style="font-size: 0.75rem; color: #9bb8da;">Reset do sistema nervoso</span></div>
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: center; background: #1a2129; border-radius: 14px; padding: 12px 16px;">
+                        <i class="fas fa-drumstick-bite" style="color: #b8734b; font-size: 1.4rem;"></i>
+                        <div><strong>Dieta carnívora</strong><br><span style="font-size: 0.75rem; color: #9bb8da;">Zero açúcar, trigo e sementes</span></div>
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: center; background: #1a2129; border-radius: 14px; padding: 12px 16px;">
+                        <i class="fas fa-fist-raised" style="color: #9b7fa0; font-size: 1.4rem;"></i>
+                        <div><strong>NoFap</strong><br><span style="font-size: 0.75rem; color: #9bb8da;">Energia transmutada</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé resumo -->
+        <div class="resumo-footer">
+            <div class="tag"><i class="fas fa-check-circle"></i> <span id="footer-progress">0/10 hábitos</span></div>
+            <div class="tag"><i class="fas fa-brain"></i> Disciplina & constância</div>
+            <div class="tag"><i class="fas fa-hourglass-half"></i> 1% todo dia</div>
+            <div class="tag"><i class="fas fa-shield-alt"></i> Filtro de decisão: isso alinha?</div>
+        </div>
+    </div>
+
+    <!-- Botão reset (apenas para teste) -->
+    <div class="reset-btn" id="reset-btn" title="Resetar checkboxes">
+        <i class="fas fa-undo-alt"></i>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- DADOS ----------
+            const habitosFixos = [
+                { id: 'h1', label: 'Acordar 05:40', extra: '⏰' },
+                { id: 'h2', label: 'Água + Oração', extra: '🙏' },
+                { id: 'h3', label: 'NoFap', extra: '🔒' },
+                { id: 'h4', label: 'Banho frio + sol matinal', extra: '☀️' },
+                { id: 'h5', label: 'Dieta da roça', extra: '🍖' },
+                { id: 'h6', label: 'Treino do dia', extra: '🏋️' },
+                { id: 'h7', label: 'Bloco principal de TI', extra: '💻' },
+                { id: 'h8', label: 'Leitura (10 páginas)', extra: '📖' },
+                { id: 'h9', label: 'Organização + journaling', extra: '✍️' },
+                { id: 'h10', label: 'Dormir sem tela', extra: '😴' },
+            ];
+
+            // Tarefas específicas por dia (além dos hábitos)
+            const tarefasPorDia = {
+                0: [ // Domingo
+                    { label: 'Revisão semanal (19h–20h)', extra: '📊' },
+                    { label: 'Futsal / Sol', extra: '⚽' },
+                    { label: 'Missa (18h)', extra: '⛪' },
+                ],
+                1: [ // Segunda
+                    { label: 'Candidatar 1 vaga TI', extra: '📩' },
+                    { label: 'SERPRO (concurso)', extra: '🛡️' },
+                ],
+                2: [ // Terça
+                    { label: 'Empreendedorismo + dev pessoal', extra: '🚀' },
+                    { label: 'PF (concurso)', extra: '🛡️' },
+                    { label: 'Champions League (lazer)', extra: '⚽' },
+                ],
+                3: [ // Quarta
+                    { label: 'Projeto / Portfólio', extra: '💻' },
+                    { label: 'PRF (concurso)', extra: '🛡️' },
+                    { label: 'Empreendedorismo', extra: '🚀' },
+                ],
+                4: [ // Quinta
+                    { label: 'Candidatar 1 vaga TI', extra: '📩' },
+                    { label: 'Bancos (concurso)', extra: '🛡️' },
+                ],
+                5: [ // Sexta
+                    { label: 'Fechar pendências + GitHub', extra: '💻' },
+                    { label: 'Revisão livre concurso', extra: '🛡️' },
+                    { label: 'Finanças: revisão completa', extra: '💰' },
+                    { label: 'Xadrez ou dev pessoal', extra: '♟️' },
+                ],
+                6: [ // Sábado
+                    { label: 'Pampulha (bike/corrida)', extra: '🚴' },
+                    { label: 'Empreender + Omnitech (10h–12h)', extra: '🚀' },
+                    { label: 'Cursos de dev pessoal', extra: '🧑‍🎓' },
+                    { label: 'Lazer noturno', extra: '🎮' },
+                ]
+            };
+
+            // Dias da semana
+            const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+            // ---------- ESTADO ----------
+            let checkState = {};
+
+            // Carrega do localStorage
+            function loadState() {
+                const saved = localStorage.getItem('rian-painel-check');
+                if (saved) {
+                    try {
+                        checkState = JSON.parse(saved);
+                    } catch(e) {
+                        checkState = {};
+                    }
+                }
+                // Garante que todos os hábitos existam
+                habitosFixos.forEach(h => {
+                    if (checkState[h.id] === undefined) checkState[h.id] = false;
+                });
+                // Tarefas por dia: ids únicos
+                Object.keys(tarefasPorDia).forEach(day => {
+                    tarefasPorDia[day].forEach((t, idx) => {
+                        const tid = `t${day}-${idx}`;
+                        if (checkState[tid] === undefined) checkState[tid] = false;
+                    });
+                });
+            }
+
+            function saveState() {
+                localStorage.setItem('rian-painel-check', JSON.stringify(checkState));
+            }
+
+            // ---------- RENDERIZAÇÃO ----------
+            function getTodayIndex() {
+                return new Date().getDay(); // 0 = domingo
+            }
+
+            // Atualiza data no header
+            function renderDate() {
+                const now = new Date();
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                let dateStr = now.toLocaleDateString('pt-BR', options);
+                // Capitaliza primeira letra
+                dateStr = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+                document.getElementById('current-date').textContent = dateStr;
+            }
+
+            // Renderiza hábitos fixos
+            function renderHabitos() {
+                const container = document.getElementById('habitos-list');
+                container.innerHTML = '';
+                habitosFixos.forEach(h => {
+                    const div = document.createElement('div');
+                    div.className = 'check-item' + (checkState[h.id] ? ' done' : '');
+                    div.innerHTML = `
+                        <input type="checkbox" id="${h.id}" ${checkState[h.id] ? 'checked' : ''}>
+                        <label for="${h.id}">${h.extra} ${h.label}</label>
+                    `;
+                    container.appendChild(div);
+                });
+
+                // Event listeners
+                container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                    cb.addEventListener('change', (e) => {
+                        checkState[e.target.id] = e.target.checked;
+                        saveState();
+                        renderHabitos(); // re-render para classe done
+                        updateProgress();
+                    });
+                });
+            }
+
+            // Renderiza tarefas do dia atual
+            function renderTarefas() {
+                const dayIdx = getTodayIndex();
+                const container = document.getElementById('tarefas-list');
+                const dayBadge = document.getElementById('day-badge');
+                dayBadge.textContent = diasSemana[dayIdx];
+
+                container.innerHTML = '';
+                const tarefas = tarefasPorDia[dayIdx] || [];
+
+                if (tarefas.length === 0) {
+                    container.innerHTML = '<div style="color:#7c8b9c; font-size:0.85rem; padding:8px 0;">Dia de descanso / livre</div>';
+                    return;
+                }
+
+                tarefas.forEach((t, idx) => {
+                    const tid = `t${dayIdx}-${idx}`;
+                    const div = document.createElement('div');
+                    div.className = 'check-item' + (checkState[tid] ? ' done' : '');
+                    div.innerHTML = `
+                        <input type="checkbox" id="${tid}" ${checkState[tid] ? 'checked' : ''}>
+                        <label for="${tid}">${t.extra} ${t.label}</label>
+                    `;
+                    container.appendChild(div);
+                });
+
+                container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                    cb.addEventListener('change', (e) => {
+                        checkState[e.target.id] = e.target.checked;
+                        saveState();
+                        renderTarefas(); // re-render para classe done
+                        updateProgress();
+                    });
+                });
+            }
+
+            // Renderiza strip dos dias da semana (destacando hoje)
+            function renderWeekStrip() {
+                const container = document.getElementById('week-strip');
+                const todayIdx = getTodayIndex();
+                container.innerHTML = '';
+                diasSemana.forEach((dia, idx) => {
+                    const span = document.createElement('span');
+                    span.className = 'day-pill' + (idx === todayIdx ? ' active' : '');
+                    span.innerHTML = `<i class="fas fa-circle" style="font-size:0.4rem; color:${idx === todayIdx ? '#7fa9d0' : '#3e5268'};"></i> ${dia}`;
+                    container.appendChild(span);
+                });
+            }
+
+            // Atualiza barra de progresso (hábitos)
+            function updateProgress() {
+                const total = habitosFixos.length;
+                let done = 0;
+                habitosFixos.forEach(h => { if (checkState[h.id]) done++; });
+                const pct = Math.round((done / total) * 100);
+                document.getElementById('progress-fill').style.width = pct + '%';
+                document.getElementById('progress-text').textContent = pct + '%';
+                document.getElementById('footer-progress').textContent = `${done}/${total} hábitos`;
+            }
+
+            // Inicializa tudo
+            function init() {
+                loadState();
+                renderDate();
+                renderHabitos();
+                renderTarefas();
+                renderWeekStrip();
+                updateProgress();
+
+                // Reset button
+                document.getElementById('reset-btn').addEventListener('click', () => {
+                    if (confirm('Resetar todos os checkboxes?')) {
+                        // Zera todos
+                        Object.keys(checkState).forEach(k => checkState[k] = false);
+                        saveState();
+                        renderHabitos();
+                        renderTarefas();
+                        updateProgress();
+                    }
+                });
+
+                // Atualiza dia se virar meia-noite (simples)
+                setInterval(() => {
+                    const now = new Date();
+                    if (now.getHours() === 0 && now.getMinutes() === 0) {
+                        renderDate();
+                        renderTarefas();
+                        renderWeekStrip();
+                    }
+                }, 60000);
+            }
+
+            // Executa
+            init();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛡️ Painel de Alta Performance · Rian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0d10;font-family:'Inter',sans-serif;color:#e8edf2;line-height:1.5;padding:24px 16px}
+.app{max-width:1500px;margin:0 auto}
+
+/* HEADER */
+.header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px}
+.header h1{font-size:1.8rem;font-weight:700;letter-spacing:-.02em;background:linear-gradient(135deg,#fff,#9bb8da);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header h1 i{-webkit-text-fill-color:#5b8ec9;margin-right:8px}
+.date-badge{background:#1a1f26;padding:10px 20px;border-radius:60px;font-weight:500;font-size:.9rem;border:1px solid #2d3640;display:flex;align-items:center;gap:10px}
+.date-badge i{color:#7fa9d0}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:18px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+
+.card{background:#12171d;border-radius:22px;padding:20px 18px;border:1px solid #232b34;box-shadow:0 12px 28px -8px rgba(0,0,0,.7)}
+.card-header{display:flex;align-items:center;gap:9px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #262f3a;flex-wrap:wrap}
+.card-header i.lead{font-size:1.15rem;color:#7fa9d0;width:22px;text-align:center}
+.card-header h2{font-size:1rem;font-weight:600;color:#d3e0ed}
+.badge{margin-left:auto;background:#1f2a35;padding:3px 10px;border-radius:40px;font-size:.68rem;font-weight:600;color:#9bb8da;border:1px solid #314154}
+.add-btn{background:#1f2a35;border:1px solid #314154;color:#9bb8da;padding:4px 11px;border-radius:30px;font-size:.7rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;transition:.15s}
+.add-btn:hover{background:#2b4054;color:#fff}
+.add-btn.ml{margin-left:auto}
+
+/* CHECK LIST */
+.check-list{display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;align-items:center;gap:8px;font-size:.86rem;padding:5px 6px;border-radius:8px;transition:background .12s;cursor:grab;position:relative}
+.check-item:hover{background:#181f27}
+.check-item.dragging{opacity:.4;background:#1f2a35}
+.check-item.drag-over-top{border-top:2px solid #4f9aa3}
+.check-item.drag-over-bottom{border-bottom:2px solid #4f9aa3}
+.check-item .grip{color:#3e5268;font-size:.75rem;cursor:grab;padding:0 2px;user-select:none}
+.check-item input[type=checkbox]{appearance:none;width:18px;height:18px;border:2px solid #3e5268;border-radius:5px;background:#0f141a;cursor:pointer;flex-shrink:0;position:relative;transition:.1s}
+.check-item input[type=checkbox]:checked{background:#2e7d5e;border-color:#2e7d5e}
+.check-item input[type=checkbox]:checked::after{content:"✓";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:11px;font-weight:700}
+.check-item label{cursor:pointer;color:#cbd7e3;flex:1;word-break:break-word}
+.check-item.done label{text-decoration:line-through;color:#6f7e8f}
+.icon-btn{background:none;border:none;color:#5a6b7d;cursor:pointer;font-size:.75rem;padding:2px 4px;border-radius:4px;transition:.12s}
+.icon-btn:hover{color:#e8b86b;background:#1f2a35}
+.icon-btn.del:hover{color:#e05a5a}
+
+/* ROUTINE TABLE */
+.routine-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.routine-table th{text-align:left;padding:5px 3px;color:#7c8b9c;font-weight:500;font-size:.62rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #232b34}
+.routine-table td{padding:6px 3px;border-bottom:1px solid #1a2129;color:#cbd7e3}
+.routine-table tr:last-child td{border-bottom:none}
+
+/* WEEK STRIP */
+.week-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.day-pill{background:#1a2129;border-radius:40px;padding:6px 10px;font-size:.72rem;font-weight:500;display:flex;align-items:center;gap:5px;border:1px solid #2d3640;flex:1 0 auto;justify-content:center}
+.day-pill.active{background:#1f3245;border-color:#4f7aa3;box-shadow:0 0 0 1px #4f7aa3}
+
+/* TREINO */
+.treino-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.treino-item{background:#1a2129;border-radius:11px;padding:7px 10px;font-size:.76rem;display:flex;align-items:center;gap:6px;justify-content:space-between;cursor:grab}
+.treino-item:hover{background:#202b35}
+.treino-item.dragging{opacity:.4}
+.treino-item.drag-over-top{border-top:2px solid #4f9aa3}
+.treino-item.drag-over-bottom{border-bottom:2px solid #4f9aa3}
+.treino-item .grip{color:#3e5268;font-size:.7rem}
+.treino-item i.ico{color:#e8b86b;width:15px;font-size:.85rem}
+.treino-item .treino-actions{display:flex;gap:2px;margin-left:auto}
+
+/* PROGRESS */
+.stat-bar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.progress{flex:1;height:5px;background:#1f2a35;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4f9e7a,#6ec49b);border-radius:10px;width:0%;transition:width .3s}
+.progress-text{font-size:.7rem;color:#9bb8da;font-weight:500;min-width:34px;text-align:right}
+
+/* FOOTER */
+.resumo-footer{margin-top:20px;padding:16px 22px;background:#10151b;border-radius:18px;border:1px solid #232b34;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:.83rem}
+.tag{background:#1c2a37;border-radius:40px;padding:6px 16px;font-weight:500;color:#b7d0ea;display:flex;align-items:center;gap:8px}
+.tag i{color:#e8b86b}
+
+/* FLOATING BUTTONS */
+.float-group{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:50}
+.float-btn{background:#1f2f3f;border:1px solid #405a72;color:#b7d0ea;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.6);transition:.15s}
+.float-btn:hover{background:#2b4054;color:#fff;transform:scale(1.05)}
+
+/* PROMPT MODAL */
+.prompt-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:100}
+.prompt-overlay.active{display:flex}
+.prompt-box{background:#12171d;border:1px solid #314154;border-radius:16px;padding:22px;width:min(420px,90vw)}
+.prompt-box h3{font-size:.95rem;margin-bottom:12px;color:#d3e0ed}
+.prompt-box input{width:100%;background:#0f141a;border:1px solid #2d3640;border-radius:10px;padding:10px 13px;color:#e8edf2;font-size:.88rem;margin-bottom:12px}
+.prompt-box input:focus{outline:none;border-color:#4f7aa3}
+.prompt-actions{display:flex;gap:8px;justify-content:flex-end}
+.prompt-actions button{padding:7px 16px;border-radius:10px;border:1px solid #2d3640;background:#1a2129;color:#cbd7e3;cursor:pointer;font-weight:500;font-size:.82rem}
+.prompt-actions button.primary{background:#2e5a8a;border-color:#4f7aa3;color:#fff}
+
+/* SCROLL */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#0b0d10}
+::-webkit-scrollbar-thumb{background:#2d3e50;border-radius:10px}
+
+textarea.monthly{width:100%;min-height:90px;background:#0f141a;border:1px solid #2d3640;border-radius:10px;padding:10px 12px;color:#e8edf2;font-family:inherit;font-size:.82rem;resize:vertical;margin-top:8px}
+textarea.monthly:focus{outline:none;border-color:#4f7aa3}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <h1><i class="fas fa-bolt"></i> Painel de Alta Performance</h1>
+    <div class="date-badge"><i class="fas fa-calendar-alt"></i><span id="current-date"></span></div>
+  </header>
+
+  <div class="grid">
+
+    <!-- 1. HÁBITOS INEGOCIÁVEIS -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-shield-alt lead"></i><h2>Hábitos Inegociáveis</h2>
+        <button class="add-btn ml" data-add="habitos"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="check-list" id="habitos-list"></div>
+      <div class="stat-bar">
+        <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-text" id="progress-text">0%</span>
+      </div>
+    </div>
+
+    <!-- 2. ROTINA DIÁRIA -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-clock lead"></i><h2>Rotina Diária</h2>
+        <span class="badge">Seg–Sex</span>
+      </div>
+      <table class="routine-table" id="routine-table"></table>
+    </div>
+
+    <!-- 3. TAREFAS DO DIA -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-tasks lead"></i><h2>Tarefas do Dia</h2>
+        <span class="badge" id="day-badge">Seg</span>
+        <button class="add-btn" data-add="tarefas"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="check-list" id="tarefas-list"></div>
+      <div class="week-strip" id="week-strip"></div>
+    </div>
+
+    <!-- 4. ROTINA SEMANAL -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-calendar-week lead"></i><h2>Rotina Semanal</h2>
+        <button class="add-btn ml" data-add="semanal"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="check-list" id="semanal-list"></div>
+    </div>
+
+    <!-- 5. ROTINA MENSAL -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-calendar-alt lead"></i><h2>Rotina Mensal</h2>
+        <button class="add-btn ml" data-add="mensal"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="check-list" id="mensal-list"></div>
+      <textarea class="monthly" id="notas-mes" placeholder="Notas do mês: o que funcionou? O que ajustar?"></textarea>
+    </div>
+
+    <!-- 6. TREINO -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-dumbbell lead"></i><h2>Treino da Semana</h2>
+        <button class="add-btn ml" data-add="treino"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="treino-grid" id="treino-grid"></div>
+    </div>
+
+    <!-- 7. ESTUDOS -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-graduation-cap lead"></i><h2>Estudos</h2>
+        <button class="add-btn ml" data-add="estudos"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="check-list" id="estudos-list"></div>
+    </div>
+
+    <!-- 8. LAZER -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-glass-cheers lead"></i><h2>Lazer & Vida Social</h2>
+        <button class="add-btn ml" data-add="lazer"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="check-list" id="lazer-list"></div>
+    </div>
+
+    <!-- 9. ALPHA -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-crown lead"></i><h2>Alpha Hábitos</h2>
+        <button class="add-btn ml" data-add="alpha"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="check-list" id="alpha-list"></div>
+    </div>
+
+  </div>
+
+  <div class="resumo-footer">
+    <div class="tag"><i class="fas fa-check-circle"></i> <span id="footer-progress">0/10 hábitos</span></div>
+    <div class="tag"><i class="fas fa-brain"></i> Disciplina & constância</div>
+    <div class="tag"><i class="fas fa-hourglass-half"></i> 1% todo dia</div>
+    <div class="tag"><i class="fas fa-shield-alt"></i> Filtro: isso alinha?</div>
+  </div>
+</div>
+
+<!-- FLOAT BUTTONS -->
+<div class="float-group">
+  <div class="float-btn" id="restore-btn" title="Restaurar itens fixos (remove edições/exclusões)"><i class="fas fa-rotate-left"></i></div>
+  <div class="float-btn" id="reset-btn" title="Resetar checkboxes"><i class="fas fa-undo-alt"></i></div>
+</div>
+
+<!-- PROMPT MODAL -->
+<div class="prompt-overlay" id="prompt-overlay">
+  <div class="prompt-box">
+    <h3 id="prompt-title">Novo item</h3>
+    <input id="prompt-input" placeholder="Ex: Revisar PR do projeto X" maxlength="80">
+    <div class="prompt-actions">
+      <button id="prompt-cancel">Cancelar</button>
+      <button class="primary" id="prompt-confirm">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ============================================================
+  //  DADOS BASE (fixos)
+  // ============================================================
+  const habitosFixos = [
+    { id:'h1',  label:'Acordar 05:40',            extra:'⏰' },
+    { id:'h2',  label:'Água + Oração',            extra:'🙏' },
+    { id:'h3',  label:'NoFap',                    extra:'🔒' },
+    { id:'h4',  label:'Banho frio + sol matinal', extra:'☀️' },
+    { id:'h5',  label:'Dieta da roça',            extra:'🍖' },
+    { id:'h6',  label:'Treino do dia',            extra:'🏋️' },
+    { id:'h7',  label:'Bloco principal de TI',    extra:'💻' },
+    { id:'h8',  label:'Leitura (10 páginas)',     extra:'📖' },
+    { id:'h9',  label:'Organização + journaling', extra:'✍️' },
+    { id:'h10', label:'Dormir sem tela',          extra:'😴' },
+  ];
+
+  const blocosRotina = [
+    { hora:'05:40',       bloco:'Acordar + oração + água' },
+    { hora:'06:00',       bloco:'Deslocamento: sol + inglês' },
+    { hora:'07:30–18:00', bloco:'Trabalho CLT' },
+    { hora:'12:00',       bloco:'Almoço: leitura + português' },
+    { hora:'19:30–20:30', bloco:'Treino' },
+    { hora:'21:10–22:00', bloco:'TI (tema do dia)' },
+    { hora:'22:00–22:25', bloco:'Concursos (20+5)' },
+    { hora:'22:25–22:40', bloco:'Faculdade EAD' },
+    { hora:'22:40–22:50', bloco:'Finanças + Matemática' },
+    { hora:'22:50–23:00', bloco:'Fechamento + journaling' },
+    { hora:'23:00',       bloco:'Dormir (sem tela)' },
+  ];
+
+  const treinoFixos = [
+    { id:'tr1', dia:'Seg', desc:'Upper',    icon:'fa-arrow-up' },
+    { id:'tr2', dia:'Ter', desc:'Lower',    icon:'fa-arrow-down' },
+    { id:'tr3', dia:'Qua', desc:'Descanso', icon:'fa-bed' },
+    { id:'tr4', dia:'Qui', desc:'Lower',    icon:'fa-arrow-down' },
+    { id:'tr5', dia:'Sex', desc:'Upper',    icon:'fa-arrow-up' },
+    { id:'tr6', dia:'Sáb', desc:'Pampulha', icon:'fa-bicycle' },
+    { id:'tr7', dia:'Dom', desc:'Futsal',   icon:'fa-futbol' },
+  ];
+
+  const estudosFixos = [
+    { id:'e1', label:'TI – Java/Spring (Seg)',      extra:'💻' },
+    { id:'e2', label:'TI – Python + IA (Ter)',       extra:'💻' },
+    { id:'e3', label:'TI – Projeto/Portfólio (Qua)', extra:'💻' },
+    { id:'e4', label:'TI – Cloud/Docker (Qui)',      extra:'💻' },
+    { id:'e5', label:'TI – Java + algoritmos (Sex)', extra:'💻' },
+    { id:'e6', label:'Concurso – 20min teoria + 5 questões', extra:'🛡️' },
+    { id:'e7', label:'Escola – Mat/Port/Ing',        extra:'🎓' },
+    { id:'e8', label:'Faculdade EAD – 15min',        extra:'🎓' },
+  ];
+
+  const tarefasPorDia = {
+    0: [ { label:'Missa (18h)', extra:'⛪' }, { label:'Futsal / Sol', extra:'⚽' }, { label:'Jogo do Galo', extra:'🐔' }, { label:'Revisão semanal (19h–20h)', extra:'📊' } ],
+    1: [ { label:'Candidatar 1 vaga TI', extra:'📩' }, { label:'SERPRO (concurso)', extra:'🛡️' } ],
+    2: [ { label:'Empreendedorismo + dev pessoal', extra:'🚀' }, { label:'PF (concurso)', extra:'🛡️' }, { label:'Champions League (lazer)', extra:'⚽' } ],
+    3: [ { label:'Projeto / Portfólio', extra:'💻' }, { label:'PRF (concurso)', extra:'🛡️' }, { label:'Empreendedorismo', extra:'🚀' } ],
+    4: [ { label:'Candidatar 1 vaga TI', extra:'📩' }, { label:'Bancos (concurso)', extra:'🛡️' } ],
+    5: [ { label:'Fechar pendências + GitHub', extra:'💻' }, { label:'Revisão livre concurso', extra:'🛡️' }, { label:'Finanças: revisão completa', extra:'💰' }, { label:'Xadrez ou dev pessoal', extra:'♟️' } ],
+    6: [ { label:'Pampulha (bike/corrida)', extra:'🚴' }, { label:'Empreender + Omnitech (10h–12h)', extra:'🚀' }, { label:'Cursos de dev pessoal', extra:'🧑‍🎓' }, { label:'Lazer noturno', extra:'🎮' } ]
+  };
+
+  const mensalFixos = [
+    { id:'m1', label:'Carreira: GitHub · LinkedIn · currículo · vagas', extra:'💻' },
+    { id:'m2', label:'Finanças: renda · gastos · saldo do mês',         extra:'💰' },
+    { id:'m3', label:'Shape: evolução física · treinos cumpridos',      extra:'🏋️' },
+    { id:'m4', label:'Educação: concurso · faculdade · inglês',         extra:'🎓' },
+    { id:'m5', label:'Desenvolvimento: postura · confiança · disciplina', extra:'🧍' },
+  ];
+
+  const lazerFixos = [
+    { id:'l1', label:'Família – 1x/semana (dom)',       extra:'👨‍👩‍👧' },
+    { id:'l2', label:'Restaurante – a cada 2 semanas',   extra:'🍽️' },
+    { id:'l3', label:'Amigos – a cada 2 semanas',        extra:'👥' },
+    { id:'l4', label:'Cinema – 1x/mês',                  extra:'🎬' },
+    { id:'l5', label:'Shopping / passeio – 1x/mês',      extra:'🛍️' },
+    { id:'l6', label:'Bate-volta – 1x/mês',              extra:'✈️' },
+    { id:'l7', label:'Experiência nova – quando surgir', extra:'🎉' },
+  ];
+
+  const alphaFixos = [
+    { id:'a1', label:'Sol diário (40min, inclusive genital)',  extra:'☀️' },
+    { id:'a2', label:'Banho gelado diário',                    extra:'🚿' },
+    { id:'a3', label:'Dieta carnívora / Lion Diet',            extra:'🍖' },
+    { id:'a4', label:'Jejum 16–20h (1–2 refeições)',           extra:'⏳' },
+    { id:'a5', label:'Zero açúcar, trigo, folhas e sementes',  extra:'🚫' },
+    { id:'a6', label:'Zero álcool',                            extra:'🍷' },
+    { id:'a7', label:'Água com sal integral + bicarbonato',    extra:'💧' },
+    { id:'a8', label:'Aterramento (pés na terra)',             extra:'🌱' },
+    { id:'a9', label:'Respiração Wim Hof',                     extra:'🌬️' },
+    { id:'a10',label:'Sem perfume no corpo (só na roupa)',     extra:'👕' },
+    { id:'a11',label:'Pulseira + barras de cobre',             extra:'🧲' },
+    { id:'a12',label:'Sem medicamentos industrializados',      extra:'💊' },
+  ];
+
+  const semanalFixos = [
+    { id:'s1', label:'Seg · Upper + Java/Spring + SERPRO',        extra:'🟦' },
+    { id:'s2', label:'Ter · Lower + Python/IA + PF + Empreender', extra:'🟩' },
+    { id:'s3', label:'Qua · Descanso + Portfólio + PRF',          extra:'🟨' },
+    { id:'s4', label:'Qui · Lower + Cloud/Docker + Bancos',       extra:'🟧' },
+    { id:'s5', label:'Sex · Upper + Java/Algoritmos + Finanças',  extra:'🟥' },
+    { id:'s6', label:'Sáb · Pampulha + Empreender + Omnitech',    extra:'🚴' },
+    { id:'s7', label:'Dom · Futsal + Missa + Revisão semanal',    extra:'⛪' },
+  ];
+
+  const diasSemana = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+  // ============================================================
+  //  ESTADO
+  // ============================================================
+  const STORAGE_KEY = 'rian-painel-v4';
+  let state = {
+    checks: {},
+    // cada lista guarda um array de objetos: { id, label, extra, custom }
+    // a ORDEM do array É a ordem exibida. Fixos editados passam a viver aqui.
+    lists: {
+      habitos: [], tarefas: {}, semanal: [], mensal: [],
+      treino: [], estudos: [], lazer: [], alpha: []
+    },
+    deleted: {},   // ids de fixos "removidos" (mas restauráveis)
+    notasMes: ''
+  };
+
+  // Base de fixos por lista, indexado por id
+  const FIXOS = {
+    habitos: Object.fromEntries(habitosFixos.map(x=>[x.id,x])),
+    tarefas: Object.fromEntries(Object.entries(tarefasPorDia).map(([d,arr]) =>
+      [d, Object.fromEntries(arr.map((t,i)=>[`t${d}-${i}`, t]))]
+    )),
+    semanal: Object.fromEntries(semanalFixos.map(x=>[x.id,x])),
+    mensal: Object.fromEntries(mensalFixos.map(x=>[x.id,x])),
+    treino: Object.fromEntries(treinoFixos.map(x=>[x.id,x])),
+    estudos: Object.fromEntries(estudosFixos.map(x=>[x.id,x])),
+    lazer: Object.fromEntries(lazerFixos.map(x=>[x.id,x])),
+    alpha: Object.fromEntries(alphaFixos.map(x=>[x.id,x])),
+  };
+
+  // Retorna a lista completa de um tipo (fixos + custom, na ordem salva)
+  function getList(kind, day){
+    if (kind === 'tarefas'){
+      const key = String(day);
+      const saved = state.lists.tarefas[key];
+      if (!saved){
+        // inicializa com os fixos do dia
+        const fixosDoDia = Object.entries(FIXOS.tarefas[day] || {}).map(([id, t]) =>
+          ({ id, label:t.label, extra:t.extra, custom:false })
+        );
+        state.lists.tarefas[key] = fixosDoDia;
+        return fixosDoDia;
+      }
+      // remove fixos deletados que estão na lista (deixamos a lista intacta,
+      // o filtro de "deletado" acontece na renderização — mas como aqui já
+      // é a lista-mestra, mantemos tudo)
+      return saved;
+    }
+    const saved = state.lists[kind];
+    if (!saved || saved.length === 0){
+      // inicializa a partir dos fixos, se vazio
+      const fixos = Object.values(FIXOS[kind]);
+      const init = fixos.map(x => ({ id:x.id, label:x.label, extra:x.extra, custom:false }));
+      state.lists[kind] = init;
+      return init;
+    }
+    return saved;
+  }
+
+  function isDeleted(kind, id, day){
+    if (kind === 'tarefas') return !!(state.deleted[`tarefas:${day}:${id}`]);
+    return !!(state.deleted[`${kind}:${id}`]);
+  }
+
+  function markDeleted(kind, id, day){
+    if (kind === 'tarefas') state.deleted[`tarefas:${day}:${id}`] = true;
+    else state.deleted[`${kind}:${id}`] = true;
+  }
+
+  function unmarkDeleted(kind, id, day){
+    if (kind === 'tarefas') delete state.deleted[`tarefas:${day}:${id}`];
+    else delete state.deleted[`${kind}:${id}`];
+  }
+
+  function loadState(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        const p = JSON.parse(raw);
+        if (p.checks) state.checks = p.checks;
+        if (p.lists) state.lists = Object.assign(state.lists, p.lists);
+        if (p.deleted) state.deleted = p.deleted;
+        if (p.notasMes) state.notasMes = p.notasMes;
+      }
+    } catch(e){ console.warn(e); }
+  }
+  function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+  // ============================================================
+  //  HELPERS
+  // ============================================================
+  function todayIdx(){ return new Date().getDay(); }
+
+  function nextCustomId(kind){
+    const list = kind === 'tarefas' ? null : state.lists[kind];
+    if (kind === 'tarefas'){
+      // gera id único global para tarefas
+      return 'custom-t-' + Date.now() + '-' + Math.floor(Math.random()*1000);
+    }
+    return 'custom-' + kind + '-' + Date.now() + '-' + Math.floor(Math.random()*1000);
+  }
+
+  // ============================================================
+  //  RENDER: header / rotina / treino / weekstrip
+  // ============================================================
+  function renderDate(){
+    const now = new Date();
+    let s = now.toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    s = s.charAt(0).toUpperCase()+s.slice(1);
+    document.getElementById('current-date').textContent = s;
+  }
+
+  function renderRotina(){
+    const t = document.getElementById('routine-table');
+    t.innerHTML = '<tr><th>Horário</th><th>Bloco</th></tr>' +
+      blocosRotina.map(b => `<tr><td>${b.hora}</td><td>${b.bloco}</td></tr>`).join('');
+  }
+
+  function renderWeekStrip(){
+    const c = document.getElementById('week-strip');
+    const today = todayIdx();
+    c.innerHTML = diasSemana.map((d,i) =>
+      `<span class="day-pill ${i===today?'active':''}"><i class="fas fa-circle" style="font-size:.4rem;color:${i===today?'#7fa9d0':'#3e5268'}"></i> ${d}</span>`
+    ).join('');
+  }
+
+  // ============================================================
+  //  RENDER: CHECKLIST COM DRAG / EDIT / DELETE
+  // ============================================================
+  function renderChecklist(containerId, kind, day, onChanged){
+    const c = document.getElementById(containerId);
+    c.innerHTML = '';
+    const all = getList(kind, day);
+    const visible = all.filter(item => !isDeleted(kind, item.id, day));
+    if (!visible.length){
+      c.innerHTML = '<div style="color:#7c8b9c;font-size:.78rem;padding:5px 0">Nada aqui.</div>';
+      return;
+    }
+    visible.forEach((item, idx) => {
+      const checked = !!state.checks[item.id];
+      const div = document.createElement('div');
+      div.className = 'check-item' + (checked?' done':'');
+      div.dataset.id = item.id;
+      div.dataset.kind = kind;
+      div.dataset.day = day ?? '';
+      div.draggable = true;
+      div.innerHTML = `
+        <span class="grip"><i class="fas fa-grip-vertical"></i></span>
+        <input type="checkbox" id="${item.id}" ${checked?'checked':''}>
+        <label for="${item.id}">${item.extra||''} ${item.label}</label>
+        <button class="icon-btn edit" title="Editar"><i class="fas fa-pen"></i></button>
+        <button class="icon-btn del" title="Excluir"><i class="fas fa-trash"></i></button>
+      `;
+      c.appendChild(div);
+    });
+
+    // checkbox
+    c.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+      cb.addEventListener('change', e=>{
+        state.checks[e.target.id] = e.target.checked;
+        saveState();
+        if (onChanged) onChanged();
+      });
+    });
+
+    // edit
+    c.querySelectorAll('.icon-btn.edit').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        e.stopPropagation();
+        const itemEl = btn.closest('.check-item');
+        openPrompt('edit', kind, itemEl.dataset.id, day, onChanged);
+      });
+    });
+
+    // delete
+    c.querySelectorAll('.icon-btn.del').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        e.stopPropagation();
+        const itemEl = btn.closest('.check-item');
+        if (!confirm('Excluir este item? (dá pra restaurar no botão ↺)')) return;
+        const id = itemEl.dataset.id;
+        markDeleted(kind, id, day);
+        delete state.checks[id];
+        saveState();
+        if (onChanged) onChanged();
+      });
+    });
+
+    // DRAG AND DROP
+    attachDrag(c, kind, day, onChanged);
+  }
+
+  // Drag-and-drop genérico
+  let dragSrcEl = null;
+  let dragSrcKind = null;
+  let dragSrcDay = null;
+
+  function attachDrag(container, kind, day, onChanged){
+    const items = container.querySelectorAll('.check-item');
+    items.forEach(item=>{
+      item.addEventListener('dragstart', e=>{
+        dragSrcEl = item;
+        dragSrcKind = kind;
+        dragSrcDay = day;
+        item.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', item.dataset.id);
+      });
+      item.addEventListener('dragend', ()=>{
+        item.classList.remove('dragging');
+        container.querySelectorAll('.check-item').forEach(x=>{
+          x.classList.remove('drag-over-top','drag-over-bottom');
+        });
+        dragSrcEl = null;
+      });
+      item.addEventListener('dragover', e=>{
+        e.preventDefault();
+        if (!dragSrcEl || dragSrcEl === item) return;
+        if (dragSrcKind !== kind || dragSrcDay !== day) return;
+        const rect = item.getBoundingClientRect();
+        const mid = rect.top + rect.height/2;
+        item.classList.toggle('drag-over-top', e.clientY < mid);
+        item.classList.toggle('drag-over-bottom', e.clientY >= mid);
+      });
+      item.addEventListener('dragleave', ()=>{
+        item.classList.remove('drag-over-top','drag-over-bottom');
+      });
+      item.addEventListener('drop', e=>{
+        e.preventDefault();
+        if (!dragSrcEl || dragSrcEl === item) return;
+        if (dragSrcKind !== kind || dragSrcDay !== day) return;
+        const rect = item.getBoundingClientRect();
+        const mid = rect.top + rect.height/2;
+        const insertAfter = e.clientY >= mid;
+
+        const list = getList(kind, day);
+        const srcId = dragSrcEl.dataset.id;
+        const dstId = item.dataset.id;
+        const srcIdx = list.findIndex(x => x.id === srcId);
+        const dstIdx = list.findIndex(x => x.id === dstId);
+        if (srcIdx < 0 || dstIdx < 0) return;
+
+        const [moved] = list.splice(srcIdx, 1);
+        let newIdx = list.findIndex(x => x.id === dstId);
+        if (newIdx < 0) newIdx = list.length;
+        const finalIdx = insertAfter ? newIdx + 1 : newIdx;
+        list.splice(finalIdx, 0, moved);
+
+        if (kind === 'tarefas') state.lists.tarefas[String(day)] = list;
+        else state.lists[kind] = list;
+        saveState();
+
+        container.querySelectorAll('.check-item').forEach(x=>{
+          x.classList.remove('drag-over-top','drag-over-bottom');
+        });
+        if (onChanged) onChanged();
+      });
+    });
+  }
+
+  // ============================================================
+  //  RENDER: TREINO (com drag + edit + del)
+  // ============================================================
+  function renderTreino(){
+    const g = document.getElementById('treino-grid');
+    const list = getList('treino');
+    const visible = list.filter(item => !isDeleted('treino', item.id));
+    g.innerHTML = visible.map(t=>`
+      <div class="treino-item" draggable="true" data-id="${t.id}" data-kind="treino">
+        <span class="grip"><i class="fas fa-grip-vertical"></i></span>
+        <span><i class="fas ${t.icon||'fa-dumbbell'} ico"></i> ${t.dia||''}${t.dia?' · ':''}${t.desc||t.label||''}</span>
+        <span class="treino-actions">
+          <button class="icon-btn edit" title="Editar"><i class="fas fa-pen"></i></button>
+          <button class="icon-btn del" title="Excluir"><i class="fas fa-trash"></i></button>
+        </span>
+      </div>
+    `).join('');
+
+    g.querySelectorAll('.icon-btn.edit').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        e.stopPropagation();
+        const itemEl = btn.closest('.treino-item');
+        openPrompt('edit', 'treino', itemEl.dataset.id);
+      });
+    });
+    g.querySelectorAll('.icon-btn.del').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        e.stopPropagation();
+        const itemEl = btn.closest('.treino-item');
+        if (!confirm('Excluir este treino?')) return;
+        markDeleted('treino', itemEl.dataset.id);
+        saveState(); renderTreino();
+      });
+    });
+
+    // drag específico de treino (usa estrutura similar)
+    const items = g.querySelectorAll('.treino-item');
+    items.forEach(item=>{
+      item.addEventListener('dragstart', e=>{
+        dragSrcEl = item;
+        dragSrcKind = 'treino';
+        dragSrcDay = null;
+        item.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', item.dataset.id);
+      });
+      item.addEventListener('dragend', ()=>{
+        item.classList.remove('dragging');
+        g.querySelectorAll('.treino-item').forEach(x=>{
+          x.classList.remove('drag-over-top','drag-over-bottom');
+        });
+        dragSrcEl = null;
+      });
+      item.addEventListener('dragover', e=>{
+        e.preventDefault();
+        if (!dragSrcEl || dragSrcEl === item) return;
+        if (dragSrcKind !== 'treino') return;
+        const rect = item.getBoundingClientRect();
+        const mid = rect.top + rect.height/2;
+        item.classList.toggle('drag-over-top', e.clientY < mid);
+        item.classList.toggle('drag-over-bottom', e.clientY >= mid);
+      });
+      item.addEventListener('dragleave', ()=>{
+        item.classList.remove('drag-over-top','drag-over-bottom');
+      });
+      item.addEventListener('drop', e=>{
+        e.preventDefault();
+        if (!dragSrcEl || dragSrcEl === item) return;
+        if (dragSrcKind !== 'treino') return;
+        const rect = item.getBoundingClientRect();
+        const mid = rect.top + rect.height/2;
+        const insertAfter = e.clientY >= mid;
+        const list = getList('treino');
+        const srcId = dragSrcEl.dataset.id;
+        const dstId = item.dataset.id;
+        const srcIdx = list.findIndex(x=>x.id===srcId);
+        const dstIdx = list.findIndex(x=>x.id===dstId);
+        if (srcIdx<0||dstIdx<0) return;
+        const [moved] = list.splice(srcIdx,1);
+        let newIdx = list.findIndex(x=>x.id===dstId);
+        if (newIdx<0) newIdx = list.length;
+        list.splice(insertAfter?newIdx+1:newIdx, 0, moved);
+        state.lists.treino = list;
+        saveState(); renderTreino();
+        g.querySelectorAll('.treino-item').forEach(x=>{
+          x.classList.remove('drag-over-top','drag-over-bottom');
+        });
+      });
+    });
+  }
+
+  // ============================================================
+  //  RENDER: MENSAL (checklist + textarea)
+  // ============================================================
+  function renderMensal(){
+    renderChecklist('mensal-list', 'mensal', null, renderMensal);
+    const ta = document.getElementById('notas-mes');
+    if (ta.value !== state.notasMes){
+      ta.value = state.notasMes || '';
+    }
+    ta.oninput = ()=>{ state.notasMes = ta.value; saveState(); };
+  }
+
+  // ============================================================
+  //  RENDER: HÁBITOS + PROGRESSO
+  // ============================================================
+  function renderHabitos(){
+    renderChecklist('habitos-list', 'habitos', null, ()=>{ renderHabitos(); });
+    updateProgress();
+  }
+
+  function updateProgress(){
+    const list = getList('habitos').filter(x => !isDeleted('habitos', x.id));
+    let done = 0;
+    list.forEach(h=>{ if (state.checks[h.id]) done++; });
+    const total = list.length;
+    const pct = total ? Math.round(done/total*100) : 0;
+    document.getElementById('progress-fill').style.width = pct+'%';
+    document.getElementById('progress-text').textContent = pct+'%';
+    document.getElementById('footer-progress').textContent = `${done}/${total} hábitos`;
+  }
+
+  // ============================================================
+  //  RENDER: TAREFAS DO DIA
+  // ============================================================
+  function renderTarefas(){
+    const day = todayIdx();
+    document.getElementById('day-badge').textContent = diasSemana[day];
+    renderChecklist('tarefas-list', 'tarefas', day, ()=>renderTarefas());
+  }
+
+  // ============================================================
+  //  PROMPT: ADD / EDIT
+  // ============================================================
+  let addTarget = null;      // 'habitos' | 'tarefas' | ... 
+  let editMode = null;       // { kind, id, day, onChanged }
+  const promptTitles = {
+    habitos:'Novo hábito',
+    tarefas:'Nova tarefa (dia atual)',
+    semanal:'Nova linha na rotina semanal',
+    mensal:'Novo item de revisão mensal',
+    treino:'Novo treino (ex: "Qua · Natação")',
+    estudos:'Novo item de estudo',
+    lazer:'Novo item de lazer',
+    alpha:'Novo alpha hábito',
+  };
+
+  function openPrompt(mode, kind, id, day, onChanged){
+    if (mode === 'add'){
+      addTarget = kind;
+      editMode = null;
+      document.getElementById('prompt-title').textContent = promptTitles[kind] || 'Novo item';
+      document.getElementById('prompt-input').value = '';
+    } else {
+      addTarget = null;
+      editMode = { kind, id, day, onChanged };
+      document.getElementById('prompt-title').textContent = 'Editar item';
+      // pega o texto atual
+      let current = '';
+      if (kind === 'tarefas'){
+        const list = getList('tarefas', day);
+        const item = list.find(x=>x.id===id);
+        if (item) current = item.label || '';
+      } else if (kind === 'treino'){
+        const list = getList('treino');
+        const item = list.find(x=>x.id===id);
+        if (item) current = (item.dia?item.dia+' · ':'') + (item.desc||item.label||'');
+      } else {
+        const list = getList(kind);
+        const item = list.find(x=>x.id===id);
+        if (item) current = item.label || '';
+      }
+      document.getElementById('prompt-input').value = current;
+    }
+    document.getElementById('prompt-overlay').classList.add('active');
+    setTimeout(()=>document.getElementById('prompt-input').focus(), 50);
+  }
+  function closePrompt(){
+    document.getElementById('prompt-overlay').classList.remove('active');
+    addTarget = null; editMode = null;
+  }
+
+  document.getElementById('prompt-cancel').addEventListener('click', closePrompt);
+  document.getElementById('prompt-overlay').addEventListener('click', e=>{ if(e.target.id==='prompt-overlay') closePrompt(); });
+  document.getElementById('prompt-input').addEventListener('keydown', e=>{
+    if (e.key==='Enter') document.getElementById('prompt-confirm').click();
+    if (e.key==='Escape') closePrompt();
+  });
+
+  document.getElementById('prompt-confirm').addEventListener('click', ()=>{
+    const val = document.getElementById('prompt-input').value.trim();
+    if (!val) return;
+    const day = todayIdx();
+
+    if (addTarget){
+      // ADICIONAR
+      if (addTarget === 'tarefas'){
+        if (!state.lists.tarefas[String(day)]) getList('tarefas', day);
+        const id = 'custom-t-' + Date.now();
+        state.lists.tarefas[String(day)].push({ id, label:val, extra:'⭐', custom:true });
+        saveState();
+        renderTarefas();
+      } else if (addTarget === 'treino'){
+        const parts = val.split('·').map(s=>s.trim());
+        const dia = parts[0] || 'Seg';
+        const desc = parts[1] || val;
+        const id = 'custom-treino-' + Date.now();
+        getList('treino').push({ id, dia, desc, icon:'fa-dumbbell', custom:true });
+        saveState();
+        renderTreino();
+      } else {
+        const id = 'custom-' + addTarget + '-' + Date.now();
+        getList(addTarget).push({ id, label:val, extra:'⭐', custom:true });
+        saveState();
+        if (addTarget === 'habitos') renderHabitos();
+        else if (addTarget === 'semanal') renderChecklist('semanal-list','semanal',null,renderSemanal);
+        else if (addTarget === 'mensal') renderMensal();
+        else if (addTarget === 'estudos') renderEstudos();
+        else if (addTarget === 'lazer') renderLazer();
+        else if (addTarget === 'alpha') renderAlpha();
+        // semanal precisa de função específica
+        if (addTarget === 'semanal') renderSemanal();
+      }
+    } else if (editMode){
+      // EDITAR
+      const { kind, id, day, onChanged } = editMode;
+      if (kind === 'treino'){
+        const list = getList('treino');
+        const item = list.find(x=>x.id===id);
+        if (item){
+          const parts = val.split('·').map(s=>s.trim());
+          item.dia = parts[0] || 'Seg';
+          item.desc = parts[1] || val;
+          item.label = undefined;
+        }
+        saveState();
+        renderTreino();
+      } else if (kind === 'tarefas'){
+        const list = getList('tarefas', day);
+        const item = list.find(x=>x.id===id);
+        if (item) item.label = val;
+        saveState();
+        renderTarefas();
+      } else {
+        const list = getList(kind);
+        const item = list.find(x=>x.id===id);
+        if (item) item.label = val;
+        saveState();
+        if (kind === 'habitos') renderHabitos();
+        else if (kind === 'semanal') renderSemanal();
+        else if (kind === 'mensal') renderMensal();
+        else if (kind === 'estudos') renderEstudos();
+        else if (kind === 'lazer') renderLazer();
+        else if (kind === 'alpha') renderAlpha();
+      }
+    }
+    closePrompt();
+  });
+
+  // binds dos botões +
+  document.querySelectorAll('[data-add]').forEach(btn=>{
+    btn.addEventListener('click', ()=>openPrompt('add', btn.dataset.add));
+  });
+
+  // ============================================================
+  //  RENDER: wrapper functions (makeSimpleRenderer não serve mais
+  //  porque precisamos de edit/drag — usamos renderChecklist direto)
+  // ============================================================
+  function renderSemanal(){
+    renderChecklist('semanal-list', 'semanal', null, ()=>renderSemanal());
+  }
+  function renderEstudos(){
+    renderChecklist('estudos-list', 'estudos', null, ()=>renderEstudos());
+  }
+  function renderLazer(){
+    renderChecklist('lazer-list', 'lazer', null, ()=>renderLazer());
+  }
+  function renderAlpha(){
+    renderChecklist('alpha-list', 'alpha', null, ()=>renderAlpha());
+  }
+
+  // ============================================================
+  //  RESET & RESTORE
+  // ============================================================
+  document.getElementById('reset-btn').addEventListener('click', ()=>{
+    if (confirm('Resetar todos os checkboxes? (itens editados/adicionados/excluídos são mantidos)')){
+      state.checks = {};
+      saveState();
+      renderHabitos(); renderTarefas();
+      renderSemanal(); renderMensal(); renderTreino();
+      renderEstudos(); renderLazer(); renderAlpha();
+    }
+  });
+
+  document.getElementById('restore-btn').addEventListener('click', ()=>{
+    if (!confirm('Restaurar TODOS os itens fixos? Isso apaga edições, exclusões e adições — mas mantém os checkboxes.')){
+      return;
+    }
+    state.lists = {
+      habitos: [], tarefas: {}, semanal: [], mensal: [],
+      treino: [], estudos: [], lazer: [], alpha: []
+    };
+    state.deleted = {};
+    saveState();
+    renderHabitos(); renderTarefas();
+    renderSemanal(); renderMensal(); renderTreino();
+    renderEstudos(); renderLazer(); renderAlpha();
+  });
+
+  // ============================================================
+  //  INIT
+  // ============================================================
+  function init(){
+    loadState();
+    renderDate();
+    renderRotina();
+    renderTreino();
+    renderHabitos();
+    renderTarefas();
+    renderSemanal();
+    renderMensal();
+    renderEstudos();
+    renderLazer();
+    renderAlpha();
+    renderWeekStrip();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

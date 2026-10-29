@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛡️ Painel de Alta Performance · Rian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0d10;font-family:'Inter',sans-serif;color:#e8edf2;line-height:1.5;padding:24px 16px}
+.app{max-width:1400px;margin:0 auto}
+
+/* NAV */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid #232b34;padding-bottom:12px}
+.tab{background:#12171d;border:1px solid #232b34;color:#9bb8da;padding:9px 18px;border-radius:40px;cursor:pointer;font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:8px;transition:.15s}
+.tab:hover{border-color:#3e5268;color:#d3e0ed}
+.tab.active{background:#1f3245;border-color:#4f7aa3;color:#fff;box-shadow:0 0 0 1px #4f7aa3}
+
+/* HEADER */
+.header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:20px;gap:16px}
+.header h1{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;background:linear-gradient(135deg,#fff,#9bb8da);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header h1 i{-webkit-text-fill-color:#5b8ec9;margin-right:8px}
+.date-badge{background:#1a1f26;padding:10px 20px;border-radius:60px;font-weight:500;font-size:.9rem;border:1px solid #2d3640;display:flex;align-items:center;gap:10px}
+.date-badge i{color:#7fa9d0}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:20px;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px}
+@media(max-width:1100px){.grid,.grid2{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.grid,.grid2{grid-template-columns:1fr}}
+
+.card{background:#12171d;border-radius:24px;padding:22px 20px;border:1px solid #232b34;box-shadow:0 12px 28px -8px rgba(0,0,0,.7)}
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #262f3a}
+.card-header i{font-size:1.2rem;color:#7fa9d0;width:26px}
+.card-header h2{font-size:1.05rem;font-weight:600;color:#d3e0ed}
+.badge{margin-left:auto;background:#1f2a35;padding:4px 12px;border-radius:40px;font-size:.7rem;font-weight:600;color:#9bb8da;border:1px solid #314154}
+.add-btn{margin-left:auto;background:#1f2a35;border:1px solid #314154;color:#9bb8da;padding:5px 12px;border-radius:30px;font-size:.7rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.add-btn:hover{background:#2b4054;color:#fff}
+
+/* CHECK LIST */
+.check-list{display:flex;flex-direction:column;gap:12px}
+.check-item{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;padding:2px 0}
+.check-item input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #3e5268;border-radius:6px;background:#0f141a;cursor:pointer;flex-shrink:0;margin-top:1px;position:relative;transition:.1s}
+.check-item input[type=checkbox]:checked{background:#2e7d5e;border-color:#2e7d5e}
+.check-item input[type=checkbox]:checked::after{content:"✓";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:12px;font-weight:700}
+.check-item label{cursor:pointer;color:#cbd7e3;flex:1}
+.check-item.done label{text-decoration:line-through;color:#6f7e8f}
+.del-btn{background:none;border:none;color:#5a6b7d;cursor:pointer;font-size:.8rem;padding:2px 4px}
+.del-btn:hover{color:#e05a5a}
+
+/* ROUTINE TABLE */
+.routine-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.routine-table th{text-align:left;padding:6px 4px;color:#7c8b9c;font-weight:500;font-size:.65rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #232b34}
+.routine-table td{padding:7px 4px;border-bottom:1px solid #1a2129;color:#cbd7e3}
+.routine-table tr:last-child td{border-bottom:none}
+
+/* WEEK STRIP */
+.week-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.day-pill{background:#1a2129;border-radius:40px;padding:7px 12px;font-size:.75rem;font-weight:500;display:flex;align-items:center;gap:6px;border:1px solid #2d3640;flex:1 0 auto;justify-content:center}
+.day-pill.active{background:#1f3245;border-color:#4f7aa3;box-shadow:0 0 0 1px #4f7aa3}
+
+/* TREINO */
+.treino-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.treino-item{background:#1a2129;border-radius:12px;padding:8px 12px;font-size:.8rem;display:flex;align-items:center;gap:8px}
+.treino-item i{color:#e8b86b;width:18px}
+
+/* PROGRESS */
+.stat-bar{display:flex;align-items:center;gap:12px;margin-top:14px}
+.progress{flex:1;height:6px;background:#1f2a35;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4f9e7a,#6ec49b);border-radius:10px;width:0%;transition:width .3s}
+.progress-text{font-size:.72rem;color:#9bb8da;font-weight:500;min-width:36px;text-align:right}
+
+/* FOOTER */
+.resumo-footer{margin-top:22px;padding:18px 22px;background:#10151b;border-radius:20px;border:1px solid #232b34;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:.85rem}
+.tag{background:#1c2a37;border-radius:40px;padding:6px 18px;font-weight:500;color:#b7d0ea;display:flex;align-items:center;gap:8px}
+.tag i{color:#e8b86b}
+
+/* RESET */
+.reset-btn{position:fixed;bottom:28px;right:28px;background:#1f2f3f;border:1px solid #405a72;color:#b7d0ea;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.6);z-index:50}
+.reset-btn:hover{background:#2b4054;color:#fff;transform:scale(1.05)}
+
+/* VIEWS */
+.view{display:none}
+.view.active{display:block}
+
+/* PROMPT MODAL (simples) */
+.prompt-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:100}
+.prompt-overlay.active{display:flex}
+.prompt-box{background:#12171d;border:1px solid #314154;border-radius:16px;padding:24px;width:min(420px,90vw)}
+.prompt-box h3{font-size:1rem;margin-bottom:14px;color:#d3e0ed}
+.prompt-box input{width:100%;background:#0f141a;border:1px solid #2d3640;border-radius:10px;padding:10px 14px;color:#e8edf2;font-size:.9rem;margin-bottom:14px}
+.prompt-box input:focus{outline:none;border-color:#4f7aa3}
+.prompt-actions{display:flex;gap:8px;justify-content:flex-end}
+.prompt-actions button{padding:8px 18px;border-radius:10px;border:1px solid #2d3640;background:#1a2129;color:#cbd7e3;cursor:pointer;font-weight:500;font-size:.85rem}
+.prompt-actions button.primary{background:#2e5a8a;border-color:#4f7aa3;color:#fff}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1><i class="fas fa-bolt"></i> Painel de Alta Performance</h1>
+    <div class="date-badge"><i class="fas fa-calendar-alt"></i><span id="current-date"></span></div>
+  </header>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-view="diario"><i class="fas fa-sun"></i> Diário</button>
+    <button class="tab" data-view="semanal"><i class="fas fa-calendar-week"></i> Semanal</button>
+    <button class="tab" data-view="mensal"><i class="fas fa-calendar-alt"></i> Mensal</button>
+  </div>
+
+  <!-- ================= VIEW DIÁRIO ================= -->
+  <div class="view active" id="view-diario">
+    <div class="grid">
+      <!-- HÁBITOS -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-shield-alt"></i><h2>Hábitos Inegociáveis</h2>
+          <button class="add-btn" data-target="habitos"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="check-list" id="habitos-list"></div>
+        <div class="stat-bar">
+          <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+          <span class="progress-text" id="progress-text">0%</span>
+        </div>
+      </div>
+
+      <!-- ROTINA DIÁRIA -->
+      <div class="card">
+        <div class="card-header"><i class="fas fa-clock"></i><h2>Rotina Diária</h2><span class="badge">Seg–Sex</span></div>
+        <table class="routine-table" id="routine-table"></table>
+      </div>
+
+      <!-- TAREFAS DO DIA -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-tasks"></i><h2>Tarefas do Dia</h2>
+          <span class="badge" id="day-badge">Seg</span>
+          <button class="add-btn" data-target="tarefas"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="check-list" id="tarefas-list"></div>
+        <div class="week-strip" id="week-strip"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <!-- TREINO -->
+      <div class="card">
+        <div class="card-header"><i class="fas fa-dumbbell"></i><h2>Treino da Semana</h2></div>
+        <div class="treino-grid" id="treino-grid"></div>
+      </div>
+
+      <!-- ESTUDOS -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-graduation-cap"></i><h2>Estudos</h2>
+          <button class="add-btn" data-target="estudos"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="check-list" id="estudos-list"></div>
+      </div>
+
+      <!-- RESUMO ALPHA -->
+      <div class="card">
+        <div class="card-header"><i class="fas fa-crown"></i><h2>Resumo Alpha</h2></div>
+        <div id="resumo-alpha" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VIEW SEMANAL ================= -->
+  <div class="view" id="view-semanal">
+    <div class="card" style="overflow-x:auto">
+      <div class="card-header"><i class="fas fa-calendar-week"></i><h2>Visão Semanal</h2></div>
+      <table class="routine-table" id="semanal-table" style="min-width:700px"></table>
+    </div>
+  </div>
+
+  <!-- ================= VIEW MENSAL ================= -->
+  <div class="view" id="view-mensal">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header"><i class="fas fa-list-check"></i><h2>Revisão Mensal</h2></div>
+        <div class="check-list" id="mensal-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><i class="fas fa-chart-line"></i><h2>Notas do Mês</h2></div>
+        <textarea id="notas-mes" style="width:100%;min-height:180px;background:#0f141a;border:1px solid #2d3640;border-radius:12px;padding:14px;color:#e8edf2;font-family:inherit;font-size:.9rem;resize:vertical" placeholder="O que funcionou? O que ajustar? Progresso em TI, concurso, shape, finanças..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="resumo-footer">
+    <div class="tag"><i class="fas fa-check-circle"></i> <span id="footer-progress">0/10 hábitos</span></div>
+    <div class="tag"><i class="fas fa-brain"></i> Disciplina & constância</div>
+    <div class="tag"><i class="fas fa-hourglass-half"></i> 1% todo dia</div>
+    <div class="tag"><i class="fas fa-shield-alt"></i> Filtro: isso alinha?</div>
+  </div>
+</div>
+
+<!-- RESET -->
+<div class="reset-btn" id="reset-btn" title="Resetar checkboxes"><i class="fas fa-undo-alt"></i></div>
+
+<!-- PROMPT MODAL -->
+<div class="prompt-overlay" id="prompt-overlay">
+  <div class="prompt-box">
+    <h3 id="prompt-title">Novo item</h3>
+    <input id="prompt-input" placeholder="Ex: Revisar PR do projeto X" maxlength="80">
+    <div class="prompt-actions">
+      <button id="prompt-cancel">Cancelar</button>
+      <button class="primary" id="prompt-confirm">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ============================================================
+  //  DADOS BASE  (você edita aqui!)
+  // ============================================================
+
+  // Hábitos fixos (não removíveis)
+  const habitosFixos = [
+    { id:'h1',  label:'Acordar 05:40',            extra:'⏰' },
+    { id:'h2',  label:'Água + Oração',            extra:'🙏' },
+    { id:'h3',  label:'NoFap',                    extra:'🔒' },
+    { id:'h4',  label:'Banho frio + sol matinal', extra:'☀️' },
+    { id:'h5',  label:'Dieta da roça',            extra:'🍖' },
+    { id:'h6',  label:'Treino do dia',            extra:'🏋️' },
+    { id:'h7',  label:'Bloco principal de TI',    extra:'💻' },
+    { id:'h8',  label:'Leitura (10 páginas)',     extra:'📖' },
+    { id:'h9',  label:'Organização + journaling', extra:'✍️' },
+    { id:'h10', label:'Dormir sem tela',          extra:'😴' },
+  ];
+
+  // Rotina diária (tabela)
+  const blocosRotina = [
+    { hora:'05:40',        bloco:'Acordar + oração + água' },
+    { hora:'06:00',        bloco:'Deslocamento: sol + inglês' },
+    { hora:'07:30–18:00',  bloco:'Trabalho CLT' },
+    { hora:'12:00',        bloco:'Almoço: leitura + português' },
+    { hora:'19:30–20:30',  bloco:'Treino' },
+    { hora:'21:10–22:00',  bloco:'TI (tema do dia)' },
+    { hora:'22:00–22:25',  bloco:'Concursos (20+5)' },
+    { hora:'22:25–22:40',  bloco:'Faculdade EAD' },
+    { hora:'22:40–22:50',  bloco:'Finanças + Matemática' },
+    { hora:'22:50–23:00',  bloco:'Fechamento + journaling' },
+    { hora:'23:00',        bloco:'Dormir (sem tela)' },
+  ];
+
+  // Treino
+  const treinoSemana = [
+    { dia:'Seg', desc:'Upper',    icon:'fa-arrow-up' },
+    { dia:'Ter', desc:'Lower',    icon:'fa-arrow-down' },
+    { dia:'Qua', desc:'Descanso', icon:'fa-bed' },
+    { dia:'Qui', desc:'Lower',    icon:'fa-arrow-down' },
+    { dia:'Sex', desc:'Upper',    icon:'fa-arrow-up' },
+    { dia:'Sáb', desc:'Pampulha', icon:'fa-bicycle' },
+    { dia:'Dom', desc:'Futsal',   icon:'fa-futbol' },
+  ];
+
+  // Estudos (checklist separado)
+  const estudosFixos = [
+    { id:'e1', label:'TI – Java/Spring (Seg)',      extra:'💻' },
+    { id:'e2', label:'TI – Python + IA (Ter)',       extra:'💻' },
+    { id:'e3', label:'TI – Projeto/Portfólio (Qua)', extra:'💻' },
+    { id:'e4', label:'TI – Cloud/Docker (Qui)',      extra:'💻' },
+    { id:'e5', label:'TI – Java + algoritmos (Sex)', extra:'💻' },
+    { id:'e6', label:'Concurso – 20min teoria + 5 questões', extra:'🛡️' },
+    { id:'e7', label:'Escola – Mat/Port/Ing',        extra:'🎓' },
+    { id:'e8', label:'Faculdade EAD – 15min',        extra:'🎓' },
+  ];
+
+  // Tarefas por dia (0=Dom ... 6=Sáb)
+  const tarefasPorDia = {
+    0: [ // Domingo
+      { label:'Missa (18h)',                 extra:'⛪' },
+      { label:'Futsal / Sol',                extra:'⚽' },
+      { label:'Jogo do Galo',                extra:'🐔' },
+      { label:'Revisão semanal (19h–20h)',   extra:'📊' },
+    ],
+    1: [ // Segunda
+      { label:'Candidatar 1 vaga TI',        extra:'📩' },
+      { label:'SERPRO (concurso)',           extra:'🛡️' },
+    ],
+    2: [ // Terça
+      { label:'Empreendedorismo + dev pessoal', extra:'🚀' },
+      { label:'PF (concurso)',                  extra:'🛡️' },
+      { label:'Champions League (lazer)',       extra:'⚽' },
+    ],
+    3: [ // Quarta
+      { label:'Projeto / Portfólio',  extra:'💻' },
+      { label:'PRF (concurso)',       extra:'🛡️' },
+      { label:'Empreendedorismo',     extra:'🚀' },
+    ],
+    4: [ // Quinta
+      { label:'Candidatar 1 vaga TI', extra:'📩' },
+      { label:'Bancos (concurso)',    extra:'🛡️' },
+    ],
+    5: [ // Sexta
+      { label:'Fechar pendências + GitHub', extra:'💻' },
+      { label:'Revisão livre concurso',     extra:'🛡️' },
+      { label:'Finanças: revisão completa', extra:'💰' },
+      { label:'Xadrez ou dev pessoal',      extra:'♟️' },
+    ],
+    6: [ // Sábado
+      { label:'Pampulha (bike/corrida)',        extra:'🚴' },
+      { label:'Empreender + Omnitech (10h–12h)', extra:'🚀' },
+      { label:'Cursos de dev pessoal',          extra:'🧑‍🎓' },
+      { label:'Lazer noturno',                  extra:'🎮' },
+    ]
+  };
+
+  // Revisão mensal (fixa, com checkbox)
+  const mensalFixos = [
+    { id:'m1', label:'Carreira: GitHub · LinkedIn · currículo · vagas', extra:'💻' },
+    { id:'m2', label:'Finanças: renda · gastos · saldo do mês',         extra:'💰' },
+    { id:'m3', label:'Shape: evolução física · treinos cumpridos',      extra:'🏋️' },
+    { id:'m4', label:'Educação: concurso · faculdade · inglês',         extra:'🎓' },
+    { id:'m5', label:'Desenvolvimento: postura · confiança · disciplina', extra:'🧍' },
+  ];
+
+  const diasSemana = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+  // ============================================================
+  //  ESTADO (persistência)
+  // ============================================================
+  const STORAGE_KEY = 'rian-painel-v2';
+  let state = {
+    checks: {},          // id -> true/false
+    custom: {            // itens adicionados por você
+      habitos: [],
+      tarefas: {},       // por dia: { 0: [...], 1: [...] }
+      estudos: []
+    },
+    notasMes: ''
+  };
+
+  function loadState(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = Object.assign(state, parsed);
+      }
+    } catch(e){ console.warn('Erro ao carregar state', e); }
+    // garante estrutura
+    if (!state.custom.tarefas) state.custom.tarefas = {};
+    if (!state.custom.habitos) state.custom.habitos = [];
+    if (!state.custom.estudos) state.custom.estudos = [];
+  }
+  function saveState(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  // ============================================================
+  //  HELPERS
+  // ============================================================
+  function todayIdx(){ return new Date().getDay(); }
+
+  function getHabitos(){
+    return [
+      ...habitosFixos,
+      ...state.custom.habitos.map((c,i)=>({ id:'ch'+i, label:c.label, extra:c.extra||'⭐', custom:true }))
+    ];
+  }
+  function getTarefasDia(day){
+    const base = (tarefasPorDia[day]||[]).map((t,i)=>({ id:`t${day}-${i}`, label:t.label, extra:t.extra }));
+    const custom = (state.custom.tarefas[day]||[]).map((t,i)=>({ id:`ct${day}-${i}`, label:t.label, extra:t.extra||'⭐', custom:true }));
+    return [...base, ...custom];
+  }
+  function getEstudos(){
+    return [
+      ...estudosFixos,
+      ...state.custom.estudos.map((c,i)=>({ id:'ce'+i, label:c.label, extra:c.extra||'⭐', custom:true }))
+    ];
+  }
+
+  // ============================================================
+  //  RENDER: HEADER
+  // ============================================================
+  function renderDate(){
+    const now = new Date();
+    let s = now.toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    s = s.charAt(0).toUpperCase()+s.slice(1);
+    document.getElementById('current-date').textContent = s;
+  }
+
+  // ============================================================
+  //  RENDER: CHECKLIST GENÉRICA
+  // ============================================================
+  function renderChecklist(containerId, items, onToggle, onDelete){
+    const c = document.getElementById(containerId);
+    c.innerHTML = '';
+    if (!items.length){
+      c.innerHTML = '<div style="color:#7c8b9c;font-size:.8rem;padding:6px 0">Nada aqui ainda.</div>';
+      return;
+    }
+    items.forEach(item => {
+      const checked = !!state.checks[item.id];
+      const div = document.createElement('div');
+      div.className = 'check-item' + (checked ? ' done' : '');
+      div.innerHTML = `
+        <input type="checkbox" id="${item.id}" ${checked?'checked':''}>
+        <label for="${item.id}">${item.extra||''} ${item.label}</label>
+        ${item.custom ? `<button class="del-btn" data-id="${item.id}" title="Remover"><i class="fas fa-trash"></i></button>` : ''}
+      `;
+      c.appendChild(div);
+    });
+    c.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+      cb.addEventListener('change', e=>{
+        state.checks[e.target.id] = e.target.checked;
+        saveState(); onToggle && onToggle();
+      });
+    });
+    c.querySelectorAll('.del-btn').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        e.stopPropagation();
+        onDelete && onDelete(btn.dataset.id);
+      });
+    });
+  }
+
+  // ============================================================
+  //  RENDER: HÁBITOS
+  // ============================================================
+  function renderHabitos(){
+    const items = getHabitos();
+    renderChecklist('habitos-list', items,
+      () => { renderHabitos(); updateProgress(); },
+      (id) => {
+        const idx = parseInt(id.replace('ch',''));
+        if (!isNaN(idx) && confirm('Remover este hábito?')){
+          state.custom.habitos.splice(idx,1);
+          delete state.checks[id];
+          saveState(); renderHabitos(); updateProgress();
+        }
+      }
+    );
+  }
+
+  function updateProgress(){
+    const total = getHabitos().length;
+    let done = 0;
+    getHabitos().forEach(h => { if (state.checks[h.id]) done++; });
+    const pct = total ? Math.round(done/total*100) : 0;
+    document.getElementById('progress-fill').style.width = pct+'%';
+    document.getElementById('progress-text').textContent = pct+'%';
+    document.getElementById('footer-progress').textContent = `${done}/${total} hábitos`;
+  }
+
+  // ============================================================
+  //  RENDER: TAREFAS DO DIA
+  // ============================================================
+  function renderTarefas(){
+    const day = todayIdx();
+    document.getElementById('day-badge').textContent = diasSemana[day];
+    const items = getTarefasDia(day);
+    renderChecklist('tarefas-list', items,
+      () => renderTarefas(),
+      (id) => {
+        if (id.startsWith('ct')){
+          const idx = parseInt(id.replace(`ct${day}-`,''));
+          if (!isNaN(idx) && confirm('Remover esta tarefa?')){
+            state.custom.tarefas[day].splice(idx,1);
+            delete state.checks[id];
+            saveState(); renderTarefas();
+          }
+        }
+      }
+    );
+  }
+
+  // ============================================================
+  //  RENDER: ESTUDOS
+  // ============================================================
+  function renderEstudos(){
+    const items = getEstudos();
+    renderChecklist('estudos-list', items,
+      () => renderEstudos(),
+      (id) => {
+        const idx = parseInt(id.replace('ce',''));
+        if (!isNaN(idx) && confirm('Remover este item de estudo?')){
+          state.custom.estudos.splice(idx,1);
+          delete state.checks[id];
+          saveState(); renderEstudos();
+        }
+      }
+    );
+  }
+
+  // ============================================================
+  //  RENDER: ROTINA + TREINO
+  // ============================================================
+  function renderRotina(){
+    const t = document.getElementById('routine-table');
+    t.innerHTML = '<tr><th>Horário</th><th>Bloco</th></tr>' +
+      blocosRotina.map(b => `<tr><td>${b.hora}</td><td>${b.bloco}</td></tr>`).join('');
+  }
+
+  function renderTreino(){
+    const g = document.getElementById('treino-grid');
+    g.innerHTML = treinoSemana.map(t =>
+      `<div class="treino-item"><i class="fas ${t.icon}"></i> ${t.dia} · ${t.desc}</div>`
+    ).join('');
+  }
+
+  // ============================================================
+  //  RENDER: WEEK STRIP
+  // ============================================================
+  function renderWeekStrip(){
+    const c = document.getElementById('week-strip');
+    const today = todayIdx();
+    c.innerHTML = diasSemana.map((d,i) =>
+      `<span class="day-pill ${i===today?'active':''}"><i class="fas fa-circle" style="font-size:.4rem;color:${i===today?'#7fa9d0':'#3e5268'}"></i> ${d}</span>`
+    ).join('');
+  }
+
+  // ============================================================
+  //  RENDER: RESUMO ALPHA
+  // ============================================================
+  function renderResumoAlpha(){
+    const itens = [
+      { icon:'fa-sun',        color:'#e8b86b', titulo:'Sol diário',       sub:'40 min, inclusive genital' },
+      { icon:'fa-tint',       color:'#7fa9d0', titulo:'Banho gelado',      sub:'Reset do sistema nervoso' },
+      { icon:'fa-drumstick-bite', color:'#b8734b', titulo:'Dieta carnívora', sub:'Zero açúcar, trigo e sementes' },
+      { icon:'fa-fist-raised',color:'#9b7fa0', titulo:'NoFap',            sub:'Energia transmutada' },
+    ];
+    document.getElementById('resumo-alpha').innerHTML = itens.map(i =>
+      `<div style="display:flex;gap:10px;align-items:center;background:#1a2129;border-radius:12px;padding:10px 14px">
+        <i class="fas ${i.icon}" style="color:${i.color};font-size:1.3rem"></i>
+        <div><strong style="font-size:.85rem">${i.titulo}</strong><br><span style="font-size:.72rem;color:#9bb8da">${i.sub}</span></div>
+      </div>`
+    ).join('');
+  }
+
+  // ============================================================
+  //  RENDER: VIEW SEMANAL
+  // ============================================================
+  function renderSemanal(){
+    const t = document.getElementById('semanal-table');
+    const rows = blocosRotina.map(b =>
+      `<tr><td>${b.hora}</td><td>${b.bloco}</td><td style="color:#7c8b9c;font-size:.75rem">${diasSemana.map(d=>d).join(' · ')}</td></tr>`
+    ).join('');
+    // Tabela principal: rotina x dias (simplificada — mostra blocos + tarefas-chave por dia)
+    let html = `<tr><th>Horário</th><th>Bloco</th><th>Dias</th></tr>${rows}`;
+    // Adiciona linhas de tarefas específicas por dia
+    html += `<tr><td colspan="3" style="padding-top:14px;color:#7c8b9c;font-size:.7rem;text-transform:uppercase">Tarefas específicas por dia</td></tr>`;
+    Object.keys(tarefasPorDia).forEach(day => {
+      const d = parseInt(day);
+      tarefasPorDia[day].forEach((t, i) => {
+        html += `<tr><td>${diasSemana[d]}</td><td>${t.extra} ${t.label}</td><td></td></tr>`;
+      });
+    });
+    t.innerHTML = html;
+  }
+
+  // ============================================================
+  //  RENDER: VIEW MENSAL
+  // ============================================================
+  function renderMensal(){
+    const items = mensalFixos;
+    renderChecklist('mensal-list', items, () => renderMensal(), null);
+    const ta = document.getElementById('notas-mes');
+    ta.value = state.notasMes || '';
+    ta.oninput = () => { state.notasMes = ta.value; saveState(); };
+  }
+
+  // ============================================================
+  //  ADD / REMOVE
+  // ============================================================
+  let currentAddTarget = null;
+  function openPrompt(target, title){
+    currentAddTarget = target;
+    document.getElementById('prompt-title').textContent = title;
+    document.getElementById('prompt-input').value = '';
+    document.getElementById('prompt-overlay').classList.add('active');
+    setTimeout(()=>document.getElementById('prompt-input').focus(), 50);
+  }
+  function closePrompt(){ document.getElementById('prompt-overlay').classList.remove('active'); }
+
+  document.getElementById('prompt-cancel').addEventListener('click', closePrompt);
+  document.getElementById('prompt-overlay').addEventListener('click', e=>{ if(e.target.id==='prompt-overlay') closePrompt(); });
+  document.getElementById('prompt-input').addEventListener('keydown', e=>{
+    if (e.key==='Enter') document.getElementById('prompt-confirm').click();
+    if (e.key==='Escape') closePrompt();
+  });
+  document.getElementById('prompt-confirm').addEventListener('click', ()=>{
+    const val = document.getElementById('prompt-input').value.trim();
+    if (!val) return;
+    if (currentAddTarget === 'habitos'){
+      state.custom.habitos.push({ label: val, extra: '⭐' });
+      renderHabitos(); updateProgress();
+    } else if (currentAddTarget === 'estudos'){
+      state.custom.estudos.push({ label: val, extra: '⭐' });
+      renderEstudos();
+    } else if (currentAddTarget === 'tarefas'){
+      const day = todayIdx();
+      if (!state.custom.tarefas[day]) state.custom.tarefas[day] = [];
+      state.custom.tarefas[day].push({ label: val, extra: '⭐' });
+      renderTarefas();
+    }
+    saveState();
+    closePrompt();
+  });
+
+  document.querySelectorAll('.add-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const target = btn.dataset.target;
+      const titles = {
+        habitos: 'Novo hábito',
+        tarefas: 'Nova tarefa (dia atual)',
+        estudos: 'Novo item de estudo'
+      };
+      openPrompt(target, titles[target] || 'Novo item');
+    });
+  });
+
+  // ============================================================
+  //  TABS
+  // ============================================================
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('view-'+tab.dataset.view).classList.add('active');
+      if (tab.dataset.view==='semanal') renderSemanal();
+      if (tab.dataset.view==='mensal')  renderMensal();
+    });
+  });
+
+  // ============================================================
+  //  RESET
+  // ============================================================
+  document.getElementById('reset-btn').addEventListener('click', ()=>{
+    if (confirm('Resetar todos os checkboxes? (itens adicionados serão mantidos)')){
+      state.checks = {};
+      saveState();
+      renderHabitos(); updateProgress(); renderTarefas(); renderEstudos();
+      if (document.getElementById('view-mensal').classList.contains('active')) renderMensal();
+    }
+  });
+
+  // ============================================================
+  //  INIT
+  // ============================================================
+  function init(){
+    loadState();
+    renderDate();
+    renderRotina();
+    renderTreino();
+    renderHabitos();
+    updateProgress();
+    renderTarefas();
+    renderEstudos();
+    renderWeekStrip();
+    renderResumoAlpha();
+    renderSemanal();
+    renderMensal();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

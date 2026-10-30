@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏠 Rian · Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg:#0b0d10;
+    --card:#12171d;
+    --card-hover:#181f27;
+    --line:#232b34;
+    --text:#e8edf2;
+    --text-dim:#9bb8da;
+    --text-faint:#6f7e8f;
+    --accent:#7fa9d0;
+    --accent-2:#e8b86b;
+    --green:#4f9e7a;
+  }
+  body {
+    background:var(--bg);
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    padding:48px 24px;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    line-height:1.5;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(127,169,208,0.08), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(232,184,107,0.06), transparent 40%);
+  }
+  .wrap { width:100%; max-width:1200px; }
+
+  /* Header */
+  .hero { text-align:center; margin-bottom:56px; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:#1a2129; border:1px solid #2d3640;
+    padding:6px 16px; border-radius:40px;
+    font-size:.78rem; color:var(--text-dim);
+    font-weight:500; letter-spacing:.02em;
+    margin-bottom:20px;
+  }
+  .hero-badge i { color:var(--accent-2); }
+  .hero h1 {
+    font-size:clamp(2rem,5vw,3.4rem);
+    font-weight:800; letter-spacing:-.03em;
+    line-height:1.05; margin-bottom:16px;
+    background:linear-gradient(135deg,#fff 0%,#9bb8da 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero h1 i {
+    -webkit-text-fill-color:var(--accent);
+    margin-right:12px;
+  }
+  .hero p {
+    color:var(--text-dim); font-size:1.05rem;
+    max-width:560px; margin:0 auto;
+  }
+
+  /* Grid de cards */
+  .cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:22px;
+    margin-bottom:48px;
+  }
+  .card {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:32px 26px;
+    text-decoration:none;
+    color:inherit;
+    transition:all .25s ease;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    min-height:220px;
+    cursor:pointer;
+  }
+  .card::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(135deg, transparent 60%, rgba(127,169,208,0.06));
+    opacity:0; transition:opacity .25s;
+    pointer-events:none;
+  }
+  .card:hover {
+    border-color:var(--accent);
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px -12px rgba(0,0,0,0.8);
+    background:var(--card-hover);
+  }
+  .card:hover::before { opacity:1; }
+
+  .card-icon {
+    width:52px; height:52px;
+    border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem;
+    margin-bottom:22px;
+    background:rgba(127,169,208,0.12);
+    color:var(--accent);
+    transition:all .25s;
+  }
+  .card:hover .card-icon {
+    background:var(--accent);
+    color:#0b0d10;
+    transform:scale(1.08) rotate(-3deg);
+  }
+
+  .card h2 {
+    font-size:1.25rem; font-weight:700;
+    margin-bottom:8px; color:var(--text);
+    letter-spacing:-.01em;
+  }
+  .card p {
+    font-size:.9rem; color:var(--text-faint);
+    flex:1;
+  }
+  .card-arrow {
+    margin-top:20px;
+    font-size:.85rem; font-weight:600;
+    color:var(--accent);
+    display:flex; align-items:center; gap:8px;
+    transition:gap .2s;
+  }
+  .card:hover .card-arrow { gap:14px; }
+
+  /* Cores específicas por card */
+  .card.rotina .card-icon {
+    background:rgba(79,158,122,0.12); color:var(--green);
+  }
+  .card.rotina:hover .card-icon { background:var(--green); color:#0b0d10; }
+  .card.rotina:hover { border-color:var(--green); }
+  .card.rotina .card-arrow { color:var(--green); }
+
+  .card.financas .card-icon {
+    background:rgba(232,184,107,0.12); color:var(--accent-2);
+  }
+  .card.financas:hover .card-icon { background:var(--accent-2); color:#0b0d10; }
+  .card.financas:hover { border-color:var(--accent-2); }
+  .card.financas .card-arrow { color:var(--accent-2); }
+
+  .card.roadmap .card-icon {
+    background:rgba(127,169,208,0.12); color:var(--accent);
+  }
+
+  /* Card "em breve" */
+  .card.wip {
+    opacity:.55;
+    cursor:not-allowed;
+    pointer-events:none;
+  }
+  .card.wip .card-arrow { color:var(--text-faint); }
+
+  /* Footer */
+  .foot {
+    text-align:center;
+    color:var(--text-faint);
+    font-size:.82rem;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .foot i { color:var(--accent); }
+
+  /* Responsivo */
+  @media (max-width:600px) {
+    body { padding:32px 16px; }
+    .hero { margin-bottom:40px; }
+    .cards { gap:16px; }
+    .card { padding:26px 22px; min-height:200px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-badge">
+      <i class="fas fa-bolt"></i>
+      Rian · Personal Hub
+    </div>
+    <h1><i class="fas fa-house"></i>Bem-vindo ao seu Hub</h1>
+    <p>Escolha onde quer entrar. Cada página é um sistema separado, mas todos moram aqui.</p>
+  </header>
+
+  <main class="cards">
+    <!-- ROTINA -->
+    <a href="/Hub-rian/rotina_habits7.html" class="card rotina">
+      <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+      <h2>Rotina</h2>
+      <p>Hábitos, tarefas do dia, treinos, estudos, lazer e revisões — seu painel de alta performance.</p>
+      <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <!-- ROADMAP TI -->
+    <a href="/Areatiomnitech.html" class="card roadmap">
+      <div class="card-icon"><i class="fas fa-code"></i></div>
+      <h2>Roadmap TI</h2>
+      <p>AreaTIOmnitech — mapa de domínios, fases de estudo e progresso da jornada em TI.</p>
+      <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <!-- FINANÇAS -->
+    <a href="/" class="card financas">
+      <div class="card-icon"><i class="fas fa-coins"></i></div>
+      <h2>Finanças</h2>
+      <p>Controle de gastos, orçamento, receitas e a evolução do seu patrimônio mês a mês.</p>
+      <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+    </a>
+  </main>
+
+  <footer class="foot">
+    <i class="fas fa-shield-alt"></i>
+    <span>1% todo dia · disciplina & constância</span>
+    <i class="fas fa-shield-alt"></i>
+  </footer>
+
+</div>
+</body>
+</html>

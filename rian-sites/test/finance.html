@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro 2026 · Painel Completo</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 24px 16px;
+            color: #0f172a;
+        }
+
+        .dashboard {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 i {
+            color: #0b3b5c;
+            background: #e2e8f0;
+            padding: 8px;
+            border-radius: 14px;
+        }
+
+        .header-badge {
+            background: #1e293b;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            gap: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .header-badge span i {
+            margin-right: 6px;
+            color: #facc15;
+        }
+
+        /* grid layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e9eef3;
+            transition: all 0.1s ease;
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748b;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+
+        .card-title i {
+            color: #3b82f6;
+            width: 20px;
+            font-size: 1.1rem;
+        }
+
+        .col-span-3 { grid-column: span 3; }
+        .col-span-4 { grid-column: span 4; }
+        .col-span-5 { grid-column: span 5; }
+        .col-span-6 { grid-column: span 6; }
+        .col-span-7 { grid-column: span 7; }
+        .col-span-8 { grid-column: span 8; }
+        .col-span-9 { grid-column: span 9; }
+        .col-span-12 { grid-column: span 12; }
+
+        /* Tabelas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            padding: 8px 4px 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 8px 4px 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .value {
+            font-weight: 600;
+            text-align: right;
+            font-family: 'JetBrains Mono', 'SF Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .total-row td {
+            font-weight: 700;
+            border-top: 2px solid #cbd5e1;
+            padding-top: 12px;
+            color: #0f172a;
+        }
+
+        .positive { color: #059669; }
+        .negative { color: #dc2626; }
+        .neutral { color: #475569; }
+
+        .tag {
+            background: #eef2ff;
+            color: #4338ca;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .meta-input {
+            width: 80px;
+            padding: 6px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            background: #f8fafc;
+        }
+
+        .meta-input:focus {
+            outline: 2px solid #3b82f6;
+            border-color: transparent;
+            background: white;
+        }
+
+        /* Small cards indicators */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 14px 16px;
+            border: 1px solid #eef2f6;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .stat-value small {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 6px;
+            border-radius: 10px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 6px;
+            border-radius: 10px;
+            background: #3b82f6;
+            width: 0%;
+        }
+
+        .badge-ok {
+            background: #dcfce7;
+            color: #166534;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .dica {
+            font-size: 0.75rem;
+            color: #475569;
+            background: #fef9c3;
+            padding: 12px 14px;
+            border-radius: 16px;
+            margin-top: 12px;
+            border-left: 4px solid #eab308;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 14px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .grid {
+                gap: 16px;
+            }
+            .col-span-3, .col-span-4, .col-span-5, .col-span-6, .col-span-7, .col-span-8, .col-span-9 {
+                grid-column: span 12;
+            }
+            .header h1 { font-size: 1.6rem; }
+        }
+
+        .scroll-x {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>
+            <i class="fas fa-chart-pie"></i> 
+            Controle Financeiro 2026
+        </h1>
+        <div class="header-badge">
+            <span><i class="fas fa-wallet"></i> R$ 1.600 base</span>
+            <span><i class="fas fa-credit-card"></i> Meta cartões R$ 200</span>
+            <span><i class="fas fa-piggy-bank"></i> Investir R$ 530</span>
+        </div>
+    </div>
+
+    <!-- GRID PRINCIPAL -->
+    <div class="grid">
+
+        <!-- COLUNA ESQUERDA: RESUMO MENSAL (similar à planilha CONTROLE FINANCEIRO) -->
+        <div class="col-span-7">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-calendar-alt"></i> Receitas e Gastos por Mês (2026)</div>
+                <div class="scroll-x">
+                    <table id="tabelaResumo">
+                        <thead>
+                            <tr>
+                                <th>Categoria</th>
+                                <th>Jan</th>
+                                <th>Fev</th>
+                                <th>Mar</th>
+                                <th>Abr</th>
+                                <th>Mai</th>
+                                <th>Jun</th>
+                                <th>Jul</th>
+                                <th>Ago</th>
+                                <th>Set</th>
+                                <th>Out</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyResumo">
+                            <!-- preenchido por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUNA DIREITA: CARTÕES E METAS -->
+        <div class="col-span-5">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-credit-card"></i> Limite mensal dos cartões</div>
+                <table>
+                    <thead><tr><th>Cartão</th><th>Limite</th><th>Gasto real</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>Inter</td><td>R$ 80,00</td><td id="gastoInter">R$ 2.566</td><td><span class="badge-ok">+</span></td></tr>
+                        <tr><td>Bradesco</td><td>R$ 80,00</td><td id="gastoBradesco">R$ 2.012</td><td><span class="badge-ok">+</span></td></tr>
+                        <tr><td>Amazon</td><td>R$ 40,00</td><td id="gastoAmazon">R$ 1.063</td><td><span class="badge-ok">+</span></td></tr>
+                        <tr><td>Pai (Carrefour)</td><td>R$ 250,00</td><td id="gastoPai">R$ 2.157</td><td><span class="badge-ok">+</span></td></tr>
+                        <tr class="total-row"><td>Total</td><td>R$ 450,00</td><td>R$ 7.798</td><td></td></tr>
+                    </tbody>
+                </table>
+                <div class="dica"><i class="fas fa-lightbulb"></i> Meta: reduzir para R$ 200/mês. Prioridade: quitar parcelas.</div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <div class="card-title"><i class="fas fa-flag"></i> Metas e investimentos</div>
+                <div class="stats-grid">
+                    <div class="stat-item"><div class="stat-label">Reserva emergência</div><div class="stat-value">R$ 5.000 <small>✅</small></div><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div>
+                    <div class="stat-item"><div class="stat-label">Zerar cartões</div><div class="stat-value">R$ 3.317 <small>⚠️</small></div><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div></div>
+                </div>
+                <hr>
+                <div style="display: flex; justify-content: space-between; font-size:0.85rem;">
+                    <span><i class="fas fa-chart-line"></i> Aportes 2026: <strong>R$ 1.761,70</strong></span>
+                    <span><i class="fas fa-coins"></i> Saldo médio: <strong class="positive">R$ 153/mês</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FIXOS E VARIÁVEIS DETALHADOS -->
+        <div class="col-span-6">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-file-invoice"></i> Gastos fixos mensais (média)</div>
+                <table>
+                    <thead><tr><th>Despesa</th><th>Valor</th><th>Observação</th></tr></thead>
+                    <tbody>
+                        <tr><td>Wi-Fi</td><td class="value">R$ 762 (total)</td><td>Média R$ 95</td></tr>
+                        <tr><td>Dentista / Saúde</td><td class="value">R$ 510</td><td>Média R$ 73</td></tr>
+                        <tr><td>Luz</td><td class="value">R$ 100</td><td>único</td></tr>
+                        <tr><td>Faculdade (Estácio)</td><td class="value">R$ 1.920</td><td>parcelas</td></tr>
+                        <tr><td>Internet móvel</td><td class="value">R$ 150</td><td>—</td></tr>
+                        <tr><td>Carro / CNH</td><td class="value">R$ 635</td><td>—</td></tr>
+                        <tr class="total-row"><td>Total fixo (ano)</td><td class="value">R$ 5.367,63</td><td>média R$ 447/mês</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-span-6">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-shopping-bag"></i> Gastos variáveis (ano)</div>
+                <table>
+                    <thead><tr><th>Categoria</th><th>Total</th><th>Média</th></tr></thead>
+                    <tbody>
+                        <tr><td>Esportes</td><td class="value">R$ 415</td><td class="value">R$ 34,58</td></tr>
+                        <tr><td>Cabelo</td><td class="value">R$ 360</td><td class="value">R$ 30,00</td></tr>
+                        <tr><td>Alimentação / Lazer</td><td class="value">R$ 375</td><td class="value">R$ 31,25</td></tr>
+                        <tr><td>Compras / Shopping</td><td class="value">R$ 720</td><td class="value">R$ 60,00</td></tr>
+                        <tr><td>Viagens</td><td class="value">R$ 771</td><td class="value">R$ 64,25</td></tr>
+                        <tr><td>Família / Outros</td><td class="value">R$ 471,94</td><td class="value">R$ 39,33</td></tr>
+                        <tr class="total-row"><td>Total variáveis</td><td class="value">R$ 3.112,94</td><td class="value">R$ 259,41</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SIMULADOR VIDA INDEPENDENTE (resumido) -->
+        <div class="col-span-12">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-rocket"></i> Simulador — vida independente (BH, 21 anos)</div>
+                <div class="grid" style="gap: 16px; margin-bottom: 0;">
+                    <div class="col-span-4" style="grid-column: span 4;">
+                        <div style="font-weight:600; margin-bottom: 8px;">Sem carro</div>
+                        <table>
+                            <tr><td>Aluguel kitnet</td><td class="value">800</td></tr>
+                            <tr><td>Internet + celular</td><td class="value">120</td></tr>
+                            <tr><td>Energia + gás</td><td class="value">149</td></tr>
+                            <tr><td>Faculdade</td><td class="value">250</td></tr>
+                            <tr><td>Mercado</td><td class="value">700</td></tr>
+                            <tr><td>Lazer</td><td class="value">370</td></tr>
+                            <tr class="total-row"><td>Custo total</td><td class="value">3.644</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-span-4" style="grid-column: span 4;">
+                        <div style="font-weight:600; margin-bottom: 8px;">Com carro (Civic G8)</div>
+                        <table>
+                            <tr><td>Aluguel + carro</td><td class="value">2.100</td></tr>
+                            <tr><td>Combustível + manutenção</td><td class="value">570</td></tr>
+                            <tr><td>Seguro + IPVA</td><td class="value">260</td></tr>
+                            <tr><td>Mercado + lazer</td><td class="value">1.300</td></tr>
+                            <tr><td>Outros fixos</td><td class="value">1.449</td></tr>
+                            <tr class="total-row"><td>Custo total</td><td class="value">6.309</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-span-4" style="grid-column: span 4;">
+                        <div class="dica" style="margin-top:0;">
+                            <i class="fas fa-exclamation-triangle"></i> <strong>Recomendação:</strong> quite os cartões (R$ 3.317) antes de sair de casa. Reserve R$ 5k para mudança. Carro compromete 25% da renda.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTÓRICO DE APORTES 2025/2026 -->
+        <div class="col-span-12">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-chart-simple"></i> Histórico de aportes 2025 & 2026</div>
+                <div class="scroll-x">
+                    <table>
+                        <thead><tr><th>Ativo</th><th>2025</th><th>2026</th><th>Total</th></tr></thead>
+                        <tbody>
+                            <tr><td>Bitcoin</td><td>R$ 200</td><td>R$ 100</td><td>R$ 300</td></tr>
+                            <tr><td>FIIs</td><td>R$ 9,70</td><td>R$ 0</td><td>R$ 9,70</td></tr>
+                            <tr><td>Tesouro Selic</td><td>R$ 1.672</td><td>R$ 500</td><td>R$ 2.172</td></tr>
+                            <tr><td>ETF Internacional</td><td>R$ 1.200</td><td>—</td><td>R$ 1.200</td></tr>
+                            <tr><td>Dólar</td><td>R$ 1.352</td><td>R$ 1.052</td><td>R$ 2.404</td></tr>
+                            <tr><td>CDB</td><td>R$ 1.000</td><td>—</td><td>R$ 1.000</td></tr>
+                            <tr class="total-row"><td>Total</td><td>R$ 5.445</td><td>R$ 1.761,70</td><td>R$ 7.206,70</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTA DE DESEJOS / DÍVIDAS -->
+        <div class="col-span-6">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-check-circle"></i> Dívidas encerradas</div>
+                <table>
+                    <tr><td>Roupas</td><td class="value">R$ 1.300</td><td><span class="badge-ok">PAGO</span></td></tr>
+                    <tr><td>TV</td><td class="value">R$ 2.500</td><td><span class="badge-ok">PAGO</span></td></tr>
+                    <tr><td>Celular</td><td class="value">—</td><td><span class="badge-ok">PAGO</span></td></tr>
+                    <tr><td>Xbox One</td><td class="value">R$ 1.100</td><td><span class="badge-ok">PAGO</span></td></tr>
+                </table>
+                <hr>
+                <div style="font-size:0.85rem; display: flex; justify-content: space-between;">
+                    <span><i class="fas fa-hourglass-half"></i> Parcelas em aberto</span>
+                    <strong>R$ 3.317</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-6">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-gift"></i> Lista de desejos (prioridades)</div>
+                <table>
+                    <tr><td>CNH (finalizar)</td><td class="value">—</td><td><span class="tag">🔴 Alta</span></td></tr>
+                    <tr><td>Xadrez</td><td class="value">—</td><td><span class="tag">🟢 Alta</span></td></tr>
+                    <tr><td>Agenda 2027</td><td class="value">—</td><td><span class="tag">🟢 Alta</span></td></tr>
+                    <tr><td>Notebook</td><td class="value">—</td><td><span class="tag">🟡 Médio</span></td></tr>
+                    <tr><td>Microondas</td><td class="value">—</td><td><span class="tag">🟡 Médio</span></td></tr>
+                </table>
+            </div>
+        </div>
+
+    </div> <!-- fecha grid -->
+
+    <!-- RODAPÉ COM INFORMAÇÃO -->
+    <div style="text-align: center; font-size:0.75rem; color:#94a3b8; margin-top: 30px;">
+        <i class="fas fa-database"></i> Dados consolidados da planilha · Atualizado 2026
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Dados extraídos da planilha (receitas e gastos por mês)
+        const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out'];
+        
+        // Dados conforme planilha "CONTROLE FINANCEIRO 2026"
+        const receita = {
+            salario5: [0, 0, 0, 915, 866, 820, 0, 840, 860, 865],
+            salario20: [0, 0, 0, 761, 761, 0, 742, 761, 760, 761],
+        };
+        // totais mensais extraídos (para exibição)
+        const totaisReceita = [0, 0, 0, 1676, 1627, 820, 742, 1601, 1620, 1626];
+        const totaisFixos = [479, 544, 1163, 180, 889, 460, 362, 392, 512.63, 386];
+        const totaisCartoes = [130, 675, 444, 1094, 1042, 949, 1090, 944, 635, 795];
+        const totaisVariaveis = [0, 466, 245, 128.94, 363, 524, 393, 112, 589, 292];
+        const totaisInvest = [0, 0, 0, 500, 0, 0, 0, 0, 0, 0];
+        const saldo = [-609, -1685, -1852, -226.94, -667, -1933, -1845, 153, -116.63, 153];
+
+        // Função para formatar moeda
+        function formatBRL(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Construir tabela de resumo
+        const tbody = document.getElementById('tbodyResumo');
+        const categorias = [
+            { nome: 'Receita total', dados: totaisReceita, tipo: 'receita' },
+            { nome: 'Gastos fixos', dados: totaisFixos, tipo: 'fixo' },
+            { nome: 'Cartões', dados: totaisCartoes, tipo: 'cartao' },
+            { nome: 'Gastos variáveis', dados: totaisVariaveis, tipo: 'variavel' },
+            { nome: 'Investimentos', dados: totaisInvest, tipo: 'invest' },
+            { nome: 'Saldo', dados: saldo, tipo: 'saldo' }
+        ];
+
+        categorias.forEach(cat => {
+            const tr = document.createElement('tr');
+            // Nome
+            const tdNome = document.createElement('td');
+            tdNome.textContent = cat.nome;
+            tr.appendChild(tdNome);
+
+            // Meses
+            cat.dados.forEach((valor, idx) => {
+                const td = document.createElement('td');
+                td.className = 'value';
+                if (cat.tipo === 'saldo') {
+                    td.textContent = formatBRL(valor);
+                    td.classList.add(valor >= 0 ? 'positive' : 'negative');
+                } else if (valor !== 0) {
+                    td.textContent = formatBRL(valor);
+                } else {
+                    td.textContent = '—';
+                }
+                tr.appendChild(td);
+            });
+
+            // Total (soma simples)
+            const total = cat.dados.reduce((acc, v) => acc + v, 0);
+            const tdTotal = document.createElement('td');
+            tdTotal.className = 'value total-row';
+            if (cat.tipo === 'saldo') {
+                tdTotal.textContent = formatBRL(total);
+                tdTotal.classList.add(total >= 0 ? 'positive' : 'negative');
+            } else {
+                tdTotal.textContent = formatBRL(total);
+            }
+            tr.appendChild(tdTotal);
+            tbody.appendChild(tr);
+        });
+
+        // Atualizar alguns valores de cartões com base nos totais (já inline no HTML, mas mantemos consistência)
+        // Vamos apenas exibir os valores reais anuais nos cards (já estão estáticos no HTML)
+
+        // Adicionar linha extra de totais gerais? já temos total na tabela.
+
+        // Inputs de meta (se necessário) - mas mantivemos estático.
+
+        // Pequena interação: destacar linha do saldo
+        // (opcional)
+
+        // Atualizar ano no header (já está 2026)
+
+        // Verificação de dados
+        console.log('Dashboard financeiro carregado');
+    })();
+</script>
+
+<!-- Nenhuma dependência externa além do Font Awesome -->
+</body>
+</html>

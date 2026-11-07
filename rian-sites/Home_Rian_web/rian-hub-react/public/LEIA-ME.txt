@@ -1,0 +1,5 @@
+Coloque aqui os HTMLs antigos para continuarem funcionando pelos cards:
+  Routine_habits.html
+  Areatiomnitech.html
+  Finance.html
+(Home.html NAO precisa: ela virou o src/App.jsx)

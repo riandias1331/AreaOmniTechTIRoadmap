@@ -1,6 +1,0 @@
-.page { display: flex; flex-direction: column; gap: 20px; }
-.msg { color: var(--text-dim); font-size: 0.9rem; line-height: 1.7; }
-.msg code {
-  background: var(--bg); padding: 2px 6px; border-radius: 4px;
-  font-family: monospace; font-size: 0.85em; color: var(--accent-2);
-}

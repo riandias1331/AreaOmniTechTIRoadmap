@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rian Hub · API</title>
+  <style>
+    body { background:#0b0d10; color:#e8edf2; font:16px/1.6 system-ui,sans-serif; display:grid; place-items:center; min-height:100vh; margin:0 }
+    main { background:#12171d; border:1px solid #232b34; border-radius:18px; padding:32px 40px; min-width:320px }
+    h1 { margin:0 0 16px; font-size:1.3rem }
+    ul { padding:0 } li { list-style:none; margin:6px 0 }
+    small { color:#6f7e8f }
+    .ok { color:#4f9e7a } .off { color:#c75c5c }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🏠 Rian Hub · API</h1>
+    <ul>
+      <li>MongoDB (rotina · roadmap): <span class="<%= mongo ? 'ok' : 'off' %>">● <%= mongo ? 'online' : 'offline' %></span></li>
+      <li>Neon Postgres (finanças): <span class="<%= pg ? 'ok' : 'off' %>">● <%= pg ? 'online' : 'offline' %></span></li>
+    </ul>
+    <small>GET /health/db · /api/routine · /api/roadmap · /api/finance</small>
+  </main>
+</body>
+</html>

@@ -1,0 +1,122 @@
+-- Gerado a partir de src/models/finance.models.ts (o servidor cria estas tabelas sozinho na subida).
+-- Use este arquivo para conferir ou rodar manualmente no SQL Editor do Neon.
+
+CREATE TABLE IF NOT EXISTS fin_settings (
+  key TEXT PRIMARY KEY,
+  value JSONB NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS fin_fixos_meta (
+  id SERIAL PRIMARY KEY,
+  "despesa" TEXT NOT NULL DEFAULT '',
+  "valor" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "status" TEXT NOT NULL DEFAULT '',
+  "obs" TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS fin_fixos_atual (
+  id SERIAL PRIMARY KEY,
+  "despesa" TEXT NOT NULL DEFAULT '',
+  "valor" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "status" TEXT NOT NULL DEFAULT '',
+  "obs" TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS fin_cartoes_limite (
+  id SERIAL PRIMARY KEY,
+  "cartao" TEXT NOT NULL DEFAULT '',
+  "limite" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "gasto" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "status" TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS fin_parcelas_futuras (
+  id SERIAL PRIMARY KEY,
+  "cartao" TEXT NOT NULL DEFAULT '',
+  "jun" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "jul" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "ago" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "set" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "out" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "nov" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "dez" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS fin_investimentos (
+  id SERIAL PRIMARY KEY,
+  "nome" TEXT NOT NULL DEFAULT '',
+  "valor" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "prioridade" TEXT NOT NULL DEFAULT '',
+  "meta" TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS fin_metas (
+  id SERIAL PRIMARY KEY,
+  "nome" TEXT NOT NULL DEFAULT '',
+  "valor" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "concluido" BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS fin_lazer (
+  id SERIAL PRIMARY KEY,
+  "categoria" TEXT NOT NULL DEFAULT '',
+  "valor" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "obs" TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS fin_aportes (
+  id SERIAL PRIMARY KEY,
+  "investimento" TEXT NOT NULL DEFAULT '',
+  "jan" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "fev" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "mar" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "abr" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "mai" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "jun" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "jul" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "ago" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "set" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "out" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "nov" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "dez" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS fin_dividas (
+  id SERIAL PRIMARY KEY,
+  "item" TEXT NOT NULL DEFAULT '',
+  "total" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "pago" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "status" TEXT NOT NULL DEFAULT '',
+  "obs" TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS fin_desejos (
+  id SERIAL PRIMARY KEY,
+  "item" TEXT NOT NULL DEFAULT '',
+  "valor" NUMERIC(14,2) NOT NULL DEFAULT 0,
+  "comprado" BOOLEAN NOT NULL DEFAULT false,
+  "categoria" TEXT NOT NULL DEFAULT '',
+  "obs" TEXT NOT NULL DEFAULT '',
+  "prioridade" TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+

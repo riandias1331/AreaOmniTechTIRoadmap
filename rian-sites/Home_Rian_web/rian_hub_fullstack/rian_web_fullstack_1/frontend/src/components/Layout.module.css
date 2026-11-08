@@ -1,0 +1,16 @@
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.header {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding: 14px 24px; border-bottom: 1px solid var(--line);
+  background: rgba(11,13,16,0.85); backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 50;
+}
+.brand { font-weight: 800; letter-spacing: -0.01em; font-size: 1.05rem; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.link {
+  padding: 7px 14px; border-radius: 99px; font-size: 0.85rem;
+  color: var(--text-dim); font-weight: 600; transition: 0.15s;
+}
+.link:hover { background: var(--line); color: var(--text); }
+.link.active { background: var(--accent); color: var(--bg); }
+.main { flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; padding: 24px; }

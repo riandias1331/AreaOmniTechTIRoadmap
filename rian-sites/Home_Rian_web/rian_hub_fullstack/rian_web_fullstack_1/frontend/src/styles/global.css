@@ -1,0 +1,28 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0b0d10;
+  --bg-card: #12171d;
+  --bg-card-hover: #181f27;
+  --line: #232b34;
+  --text: #e8edf2;
+  --text-dim: #9bb8da;
+  --text-faint: #6f7e8f;
+  --accent: #7fa9d0;
+  --accent-2: #e8b86b;
+  --green: #4f9e7a;
+  --red: #c75c5c;
+  --radius: 14px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(127,169,208,0.08), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(232,184,107,0.06), transparent 40%);
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+::selection { background: var(--accent); color: var(--bg); }

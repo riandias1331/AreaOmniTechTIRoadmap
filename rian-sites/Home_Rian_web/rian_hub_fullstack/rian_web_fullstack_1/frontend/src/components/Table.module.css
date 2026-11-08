@@ -1,0 +1,17 @@
+.wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 500px; }
+.table th {
+  text-align: left; padding: 10px 12px; background: var(--bg-card-hover);
+  color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.05em; font-weight: 600;
+}
+.table td { padding: 9px 12px; border-top: 1px solid var(--line); }
+.table tbody tr:hover { background: var(--bg-card-hover); }
+.actions { white-space: nowrap; text-align: right; }
+.icon {
+  padding: 4px 8px; border-radius: 6px; color: var(--text-dim);
+  transition: 0.15s;
+}
+.icon:hover { background: var(--line); color: var(--text); }
+.icon.danger:hover { color: var(--red); }
+.empty { color: var(--text-faint); padding: 20px; text-align: center; font-size: 0.9rem; }

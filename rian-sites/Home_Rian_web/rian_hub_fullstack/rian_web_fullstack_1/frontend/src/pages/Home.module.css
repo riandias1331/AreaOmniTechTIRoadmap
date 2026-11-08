@@ -1,0 +1,40 @@
+.page { padding: 20px 0; }
+.hero { text-align: center; margin-bottom: 48px; }
+.badge {
+  display: inline-block; padding: 6px 16px; border-radius: 40px;
+  background: var(--bg-card); border: 1px solid var(--line);
+  color: var(--text-dim); font-size: 0.78rem; font-weight: 500;
+  margin-bottom: 18px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem); font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 14px;
+  background: linear-gradient(135deg, #fff 0%, #9bb8da 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { color: var(--text-dim); max-width: 560px; margin: 0 auto; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--bg-card); border: 1px solid var(--line);
+  border-radius: 20px; padding: 28px 24px;
+  display: flex; flex-direction: column; min-height: 200px;
+  transition: 0.25s;
+}
+.card:hover {
+  border-color: var(--accent-local, var(--accent));
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+}
+.icon {
+  width: 50px; height: 50px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 18px;
+  background: rgba(127,169,208,0.1);
+}
+.card h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+.card p { color: var(--text-faint); font-size: 0.9rem; flex: 1; }
+.arrow { margin-top: 16px; color: var(--accent-local, var(--accent)); font-weight: 600; font-size: 0.85rem; }

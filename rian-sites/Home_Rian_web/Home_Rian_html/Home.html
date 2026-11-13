@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<!-- <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%223%22 y=%223%22 width=%2294%22 height=%2294%22 rx=%2222%22 fill=%22%2312171d%22 stroke=%2２%237fa9d0%２２ stroke-width=%２２6%２２/><text x=%２２50%２２ y=%２２70%２２ font-size=%２２58%２２ text-anchor=%２＋试middle%２＋试>🏠</text></svg>"> -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%2312171d%22/><text x=%2250%22 y=%2278%22 font-size=%2280%22 text-anchor=%22middle%22>🏠</text></svg>">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -22,6 +21,11 @@
     --accent:#7fa9d0;
     --accent-2:#e8b86b;
     --green:#4f9e7a;
+    --purple:#a78bda;
+    --rose:#d97b8f;
+    --orange:#e08a5a;
+    --teal:#5bbcc4;
+    --yellow:#d6c25a;
   }
   body {
     background:var(--bg);
@@ -74,6 +78,8 @@
     margin-bottom:48px;
   }
   .card {
+    --c:var(--accent);
+    --c-bg:rgba(127,169,208,0.12);
     background:var(--card);
     border:1px solid var(--line);
     border-radius:22px;
@@ -95,7 +101,7 @@
     pointer-events:none;
   }
   .card:hover {
-    border-color:var(--accent);
+    border-color:var(--c);
     transform:translateY(-4px);
     box-shadow:0 20px 40px -12px rgba(0,0,0,0.8);
     background:var(--card-hover);
@@ -108,12 +114,12 @@
     display:flex; align-items:center; justify-content:center;
     font-size:1.5rem;
     margin-bottom:22px;
-    background:rgba(127,169,208,0.12);
-    color:var(--accent);
+    background:var(--c-bg);
+    color:var(--c);
     transition:all .25s;
   }
   .card:hover .card-icon {
-    background:var(--accent);
+    background:var(--c);
     color:#0b0d10;
     transform:scale(1.08) rotate(-3deg);
   }
@@ -130,30 +136,22 @@
   .card-arrow {
     margin-top:20px;
     font-size:.85rem; font-weight:600;
-    color:var(--accent);
+    color:var(--c);
     display:flex; align-items:center; gap:8px;
     transition:gap .2s;
   }
   .card:hover .card-arrow { gap:14px; }
 
-  /* Cores específicas por card */
-  .card.rotina .card-icon {
-    background:rgba(79,158,122,0.12); color:var(--green);
-  }
-  .card.rotina:hover .card-icon { background:var(--green); color:#0b0d10; }
-  .card.rotina:hover { border-color:var(--green); }
-  .card.rotina .card-arrow { color:var(--green); }
-
-  .card.financas .card-icon {
-    background:rgba(232,184,107,0.12); color:var(--accent-2);
-  }
-  .card.financas:hover .card-icon { background:var(--accent-2); color:#0b0d10; }
-  .card.financas:hover { border-color:var(--accent-2); }
-  .card.financas .card-arrow { color:var(--accent-2); }
-
-  .card.roadmap .card-icon {
-    background:rgba(127,169,208,0.12); color:var(--accent);
-  }
+  /* Cores por card */
+  .card.rian          { --c:var(--accent);   --c-bg:rgba(127,169,208,0.12); }
+  .card.desenvolvimento { --c:var(--purple); --c-bg:rgba(167,139,218,0.12); }
+  .card.work          { --c:var(--orange);   --c-bg:rgba(224,138,90,0.12); }
+  .card.rotina        { --c:var(--green);    --c-bg:rgba(79,158,122,0.12); }
+  .card.roadmap       { --c:var(--accent);   --c-bg:rgba(127,169,208,0.12); }
+  .card.financas      { --c:var(--accent-2); --c-bg:rgba(232,184,107,0.12); }
+  .card.escola        { --c:var(--teal);     --c-bg:rgba(91,188,196,0.12); }
+  .card.concursos     { --c:var(--rose);     --c-bg:rgba(217,123,143,0.12); }
+  .card.hobbies       { --c:var(--yellow);   --c-bg:rgba(214,194,90,0.12); }
 
   /* Card "em breve" */
   .card.wip {
@@ -200,9 +198,33 @@
   </header>
 
   <main class="cards">
+    <!-- RIAN -->
+    <a href="./Rian.html" class="card rian">
+      <div class="card-icon"><span>🎯</span></div>
+      <h2>Rian</h2>
+      <p>Objetivos, sonhos, metas e progresso atual — quem você é e para onde está indo.</p>
+      <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <!-- DESENVOLVIMENTO PESSOAL -->
+    <a href="./Desenvolvimento_pessoal.html" class="card desenvolvimento">
+      <div class="card-icon"><span>🌱</span></div>
+      <h2>Desenvolvimento Pessoal</h2>
+      <p>Mentalidade, leitura, autoconhecimento e evolução contínua em todas as áreas da vida.</p>
+      <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <!-- WORK -->
+    <a href="./Work.html" class="card work">
+      <div class="card-icon"><span>💼</span></div>
+      <h2>Work</h2>
+      <p>Trabalho, projetos, tarefas profissionais e acompanhamento da carreira.</p>
+      <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+    </a>
+
     <!-- ROTINA -->
     <a href="./Routine_habits.html" class="card rotina">
-      <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+      <div class="card-icon"><span>🛡️</span></div>
       <h2>Rotina</h2>
       <p>Hábitos, tarefas do dia, treinos, estudos, lazer e revisões — seu painel de alta performance.</p>
       <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
@@ -210,7 +232,7 @@
 
     <!-- ROADMAP TI -->
     <a href="./Areatiomnitech.html" class="card roadmap">
-      <div class="card-icon"><i class="fas fa-code"></i></div>
+      <div class="card-icon"><span>💻</span></div>
       <h2>Roadmap TI</h2>
       <p>AreaTIOmnitech — mapa de domínios, fases de estudo e progresso da jornada em TI.</p>
       <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
@@ -218,9 +240,33 @@
 
     <!-- FINANÇAS -->
     <a href="./Finance.html" class="card financas">
-      <div class="card-icon"><i class="fas fa-coins"></i></div>
+      <div class="card-icon"><span>💰</span></div>
       <h2>Finanças</h2>
       <p>Controle de gastos, orçamento, receitas e a evolução do seu patrimônio mês a mês.</p>
+      <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <!-- ESCOLA -->
+    <a href="./Escola.html" class="card escola">
+      <div class="card-icon"><span>🎓</span></div>
+      <h2>Escola</h2>
+      <p>Inglês, português, matemática, geografia, ciências, história, física e química.</p>
+      <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <!-- CONCURSOS -->
+    <a href="./Concursos.html" class="card concursos">
+      <div class="card-icon"><span>📝</span></div>
+      <h2>Concursos</h2>
+      <p>Editais, cronograma de estudos, matérias e acompanhamento da preparação.</p>
+      <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <!-- HOBBIES -->
+    <a href="./Hobbies.html" class="card hobbies">
+      <div class="card-icon"><span>🎨</span></div>
+      <h2>Hobbies</h2>
+      <p>Seus passatempos, projetos criativos e tudo que você faz por prazer.</p>
       <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
     </a>
   </main>

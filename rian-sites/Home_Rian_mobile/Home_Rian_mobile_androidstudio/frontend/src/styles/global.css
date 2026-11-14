@@ -1,0 +1,11 @@
+#root { width: 100%; }
+
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-y: none; }
+
+/* telas de toque: alvos maiores e sem zoom automático do iOS ao focar em campos */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
+  button, a { touch-action: manipulation; }
+  .btn-icon, .ib { min-width: 40px; min-height: 40px; }
+}

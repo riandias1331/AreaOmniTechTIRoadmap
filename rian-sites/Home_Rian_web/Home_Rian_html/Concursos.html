@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concursos · Rian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%2312171d%22/><text x=%2250%22 y=%2278%22 font-size=%2280%22 text-anchor=%22middle%22>📝</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0d10;--card:#12171d;--hover:#181f27;--line:#232b34;--text:#e8edf2;--dim:#9bb8da;--faint:#6f7e8f;--accent:#7fa9d0;--gold:#e8b86b;--green:#4f9e7a;--rose:#d97b8f;--purple:#a78bda}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;
+background-image:radial-gradient(circle at 15% 5%,rgba(127,169,208,.09),transparent 40%),radial-gradient(circle at 85% 60%,rgba(232,184,107,.06),transparent 40%);background-attachment:fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;height:56px;white-space:nowrap}
+nav a{color:var(--dim);text-decoration:none;font-size:.85rem;font-weight:500;padding:6px 12px;border-radius:20px;transition:.2s}
+nav a:hover{background:#1a2129;color:var(--text)}
+nav .back{margin-right:auto;color:var(--gold);font-weight:600}
+.hero{text-align:center;padding:80px 0 56px}
+.badge{display:inline-flex;gap:8px;background:#1a2129;border:1px solid #2d3640;padding:6px 16px;border-radius:40px;font-size:.78rem;color:var(--dim);margin-bottom:22px}
+.hero h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:18px;background:linear-gradient(135deg,#fff,#7fa9d0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--dim);font-size:1.1rem;max-width:640px;margin:0 auto 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:rgba(127,169,208,.1);border:1px solid rgba(127,169,208,.25);color:var(--accent);padding:5px 14px;border-radius:30px;font-size:.82rem;font-weight:500}
+.chip.g{background:rgba(232,184,107,.1);border-color:rgba(232,184,107,.3);color:var(--gold)}
+.chip.p{background:rgba(167,139,218,.1);border-color:rgba(167,139,218,.3);color:var(--purple)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:72px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;position:relative}
+.stat b{display:block;font-size:2rem;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+.stat span{font-size:.8rem;color:var(--faint)}
+section{margin-bottom:72px}
+h2{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--faint);margin-bottom:26px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.25s}
+.card:hover{border-color:var(--accent);background:var(--hover);transform:translateY(-3px)}
+.card .e{font-size:1.8rem;margin-bottom:12px}
+.card h3{font-size:1.05rem;margin-bottom:8px}
+.card p,.card li{color:var(--dim);font-size:.9rem}
+.card ul{list-style:none;display:grid;gap:4px}
+.card li::before{content:"›";color:var(--accent);margin-right:8px}
+.quote{background:linear-gradient(135deg,rgba(127,169,208,.12),rgba(232,184,107,.08));border:1px solid var(--line);border-radius:24px;padding:40px 28px;text-align:center;font-size:clamp(1.2rem,3vw,1.7rem);font-weight:700;letter-spacing:-.01em;margin-bottom:72px}
+.quote small{display:block;color:var(--faint);font-weight:500;font-size:.85rem;margin-top:10px}
+.bar{height:10px;background:#1a2129;border-radius:10px;overflow:hidden;margin-bottom:28px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--accent));transition:width .5s}
+.tl{border-left:2px solid var(--line);margin-left:8px;display:grid;gap:22px}
+.yr{position:relative;padding-left:28px}
+.yr::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.yr.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(232,184,107,.2)}
+.yr h3{font-size:1rem;margin-bottom:8px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.yr h3 span{color:var(--faint);font-weight:500;margin-left:8px;font-size:.85rem}
+.yr .now-tag{background:var(--gold);color:#0b0d10;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;cursor:pointer;font-size:.9rem;color:var(--dim);transition:.2s;user-select:none}
+.task:hover{background:var(--card)}
+.task .box{flex:none;width:18px;height:18px;margin-top:3px;border:2px solid #3a4652;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#0b0d10}
+.task.done{color:var(--faint);text-decoration:line-through}
+.task.done .box{background:var(--green);border-color:var(--green)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.pri h3{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;text-align:center;color:var(--faint);font-size:.85rem}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){.hero{padding:56px 0 40px}}
+
+.ctl{display:inline-flex;gap:4px;margin-left:auto;flex:none}
+.card>.ctl{position:absolute;top:10px;right:10px}
+.ctl button,.mini{background:#1a2129;border:1px solid #2d3640;color:var(--dim);border-radius:8px;padding:2px 8px;font-size:.75rem;cursor:pointer;font-family:inherit}
+.ctl button:hover,.mini:hover{background:var(--accent);color:#0b0d10}
+.ctl button:last-child:hover{background:var(--rose)}
+.mini{margin-left:10px;vertical-align:middle}
+.add{display:block;margin:14px 0 0;background:transparent;border:1px dashed #3a4652;color:var(--faint);border-radius:12px;padding:10px 16px;font-family:inherit;font-size:.85rem;cursor:pointer;transition:.2s}
+.add:hover{border-color:var(--accent);color:var(--accent)}
+.add.sm{padding:5px 12px;margin-top:8px;font-size:.78rem}
+.chips.l{justify-content:flex-start;margin-top:12px}
+.stat .ctl{margin:8px 0 0}
+.tool{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tool button{background:var(--card);border:1px solid #2d3640;color:var(--text);border-radius:30px;padding:10px 18px;font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer;box-shadow:0 8px 24px -8px #000}
+.tool button:hover{border-color:var(--accent)}.tool .on{background:var(--gold);color:#0b0d10;border-color:var(--gold)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.md{background:var(--card);border:1px solid #2d3640;border-radius:20px;padding:26px;width:100%;max-width:480px;max-height:90vh;overflow:auto}
+.md h3{margin-bottom:16px}.md label{display:block;font-size:.78rem;color:var(--faint);margin:12px 0 4px}
+.md input,.md textarea,.md select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:.9rem}
+.md textarea{min-height:90px;resize:vertical}
+.md .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.md .row button{border-radius:10px;padding:9px 18px;border:1px solid #2d3640;background:#1a2129;color:var(--text);cursor:pointer;font-family:inherit;font-weight:600}
+.md .row .ok{background:var(--accent);color:#0b0d10;border-color:var(--accent)}
+.card h3 a{color:var(--accent);text-decoration:none}.card h3 a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+table th{text-align:left;color:var(--faint);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+table td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--dim)}
+table tr:hover td{background:var(--hover)}
+.tbl-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 14px;overflow-x:auto}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="back" href="./Hub.html">← Hub</a>
+<a href="#bh">BH</a><a href="#ti">TI</a><a href="#policia">PF &amp; PRF</a><a href="#salarios">Salários</a><a href="#roadmap">Roadmap</a><a href="#taf">TAF</a><a href="#checklist">Checklist</a>
+</div></nav>
+<div class="wrap">
+<header class="hero" id="hero"></header>
+<div class="stats" id="stats"></div>
+<section id="bh"></section>
+<section id="ti"></section>
+<section id="policia"></section>
+<section id="salarios"></section>
+<div class="quote" id="quote"></div>
+<section id="roadmap"></section>
+<section id="taf"></section>
+<section id="checklist"></section>
+</div>
+<footer><div class="wrap">📝 Concursos · 1% todo dia · disciplina &amp; constância<br><a href="./Hub.html">← Voltar ao Hub</a></div></footer>
+<div class="tool" id="tool"></div>
+<input type="file" id="imp" accept=".json" hidden>
+<script>
+const KEY="concursos-data-v1";
+const L=(e,t,p,l,c,u,cc)=>({e,t,p,l,c,u,cc});
+const DEF={
+hero:{badge:"📝 Concursos · BH · TI · PF · PRF · SERPRO",name:"Concursos",tag:"Estratégia híbrida: TI como plano principal, concurso como plano B inteligente. Foco em SERPRO, PF e PRF — sem largar a carreira técnica.",chips:["Belo Horizonte","SERPRO","Polícia Federal","PRF","TI / Backend","Plano B"]},
+stats:[{auto:1,l:"do roadmap concluído"},{v:"SERPRO",l:"melhor encaixe TI"},{v:"PF",l:"maior salário"},{v:"PRF",l:"mais viável no curto prazo"}],
+quote:{t:"“Não troque uma vantagem construída por medo de mudança.”",s:"TI primeiro. Concurso como plano B inteligente."},
+cs:{
+bh:{t:"Concursos em Belo Horizonte",s:"O que dá para fazer morando em BH — provas costumam acontecer na própria cidade.",cards:[
+L("🏙️","BH não limita nada",null,["Provas de PF, PRF e SERPRO normalmente acontecem em BH","Trabalho pode ser em outro estado após a posse","Unidades da PF em BH (imigração e passaportes)","Superintendência Regional da PRF em Minas Gerais","SERPRO possui unidades e equipes em BH"]),
+L("🕵️","PF em BH",null,["Unidades da Polícia Federal na cidade","Posto de passaportes no Shopping Ponteio (atendimento ao público)","Agentes, escrivães e servidores administrativos no atendimento","Delegados e peritos atuam em investigações e perícia"]),
+L("🚔","PRF em BH",null,["Superintendência Regional em Minas Gerais","Postos operacionais espalhados pelo estado","Patrulhamento de rodovias federais"]),
+L("💻","SERPRO em BH",null,["Unidades e equipes do SERPRO na cidade","Vagas em concursos nacionais podem lotar em BH","Possibilidade de home office"])]},
+ti:{t:"Foco TI — SERPRO e carreiras tech",s:"O que combina com sua formação e prática.",cards:[
+L("💻","SERPRO — Analista de Sistemas","Desenvolvimento backend, cloud, banco de dados, APIs e arquitetura.",["Salário ~R$ 7k a R$ 9k + benefícios","Crescimento estável","Concurso válido até 2027 (verificar edital)","Melhor encaixe para quem é Java/Spring/Node/Cloud"]),
+L("☁️","SERPRO — Infraestrutura",null,["Redes","Cloud","Data Centers","Segurança"]),
+L("🔐","SERPRO — Segurança da Informação",null,["Cybersecurity","SOC","Monitoramento","Resposta a incidentes"]),
+L("🧪","PF — Perito Criminal Federal (TI)","Informática forense, segurança da informação, computação, engenharia de software e redes.",["Salário inicial ~R$ 27,8 mil","Carreira de elite técnica","Exige formação específica na especialidade"]),
+L("🕵️","PF — Agente / Escrivão","Qualquer curso superior. Salário inicial ~R$ 14,7 mil."),
+L("🚔","PRF — Policial Rodoviário","Qualquer curso superior + CNH B. Salário inicial ~R$ 12k a R$ 13k.")]},
+policia:{t:"PF & PRF — comparativo direto",s:"Dificuldade, salário e perfil.",cards:[
+L("🕵️","Polícia Federal",null,["Prova mais ampla e profunda","Contabilidade, Estatística e Direito detalhado","Perfil investigativo","Salário inicial ~R$ 14,7 mil (agente/escrivão/papiloscopista)","Delegado e Perito: ~R$ 27,8 mil inicial"]),
+L("🚔","Polícia Rodoviária Federal",null,["Conteúdo mais enxuto","Foco operacional: trânsito, leis, fiscalização","Física básica cai um pouco","Salário inicial ~R$ 12,3 mil","Topo ~R$ 23 mil"]),
+L("⚖️","Qual escolher?",null,["Quer passar mais rápido → PRF","Quer algo mais técnico/prestígio → PF","Quer equilíbrio → começa PRF, depois tenta PF","Para TI: Perito PF e SERPRO são os mais fortes"]),
+L("⚠️","Dica que muda o jogo","Se ainda trabalha/estuda e não tem base forte, PRF é muito mais viável no curto prazo.")]},
+salarios:{t:"Concursos com maior salário",s:"Comparativo direto (valores de referência 2026 — sempre confira o edital vigente).",cards:[
+L("🥇","Delegado / Perito PF","~R$ 27,8 mil inicial · topo ~R$ 41 mil+",["Nível mais alto da PF","Exige Direito + experiência (Delegado) ou formação específica (Perito)"]),
+L("🥈","Agente / Escrivão / Papiloscopista PF","~R$ 14,7 mil inicial · topo ~R$ 25,2 mil",["Qualquer curso superior","Carreira investigativa"]),
+L("🥉","PRF","~R$ 12,3 mil inicial · topo ~R$ 23 mil",["Qualquer superior + CNH B","Carreira operacional"]),
+L("💻","SERPRO","~R$ 7k a R$ 9k + benefícios",["TI + estabilidade","Possível home office","Crescimento estável"])]},
+},
+ck:{
+roadmap:{t:"Superroadmap 1 Ano — PF + PRF + SERPRO",s:"Núcleo comum → trilhas específicas → revisão e simulados. Para quem estuda part-time.",groups:[
+{n:"Mês 1–3 — Fundação",c:"#7fa9d0",tasks:[["Português (interpretação, gramática, concordância)"],["Raciocínio Lógico (proposições, tabela verdade)"],["Informática (Windows, Linux, Office, redes básicas)"],["Constitucional (direitos fundamentais, art. 37)"],["Questões: 10–15/dia por matéria"],["TAF: base aeróbica e adaptação de força"]]},
+{n:"Mês 4–6 — Núcleo Jurídico",c:"#e8b86b",tasks:[["Administrativo (princípios, atos, licitações)"],["Penal (teoria do crime, excludentes, penas)"],["Processo Penal (inquérito, prisão, provas)"],["Legislação Especial (drogas, organização criminosa, lavagem)"],["Estatística (média, desvio padrão, probabilidade)"],["Questões: 20–30/dia + revisão semanal"]]},
+{n:"Mês 7–9 — Trilhas Específicas",c:"#a78bda",tasks:[["PF: Contabilidade + Direitos Humanos + Criminologia"],["PRF: CTB + Resoluções CONTRAN + Física"],["SERPRO: revisão do edital de TI + questões da banca"],["Questões: 30–40/dia + mini-simulado semanal"],["TAF: treino específico nos moldes do edital"]]},
+{n:"Mês 10–12 — Integração e Reta Final",c:"#4f9e7a",tasks:[["Revisão cruzada do núcleo comum"],["Simulados completos semanais (cronometrados)"],["Leitura verticalizada do edital"],["TAF: pico (mês 10) e taper (mês 12)"],["Descanso estratégico antes da prova"],["Revisão de erros históricos"]]}]},
+taf:{t:"TAF — Prioridade 10/10",s:"Começa no Mês 1. Os índices exatos variam por edital, sexo e idade — sempre extraia do edital vigente.",groups:[
+{n:"Mês 1–2 — Base",c:"#7fa9d0",tasks:[["Corrida contínua leve, 3x/semana"],["Flexões, barra (ou assistida), abdominais"],["Mobilidade e alongamento"]]},
+{n:"Mês 3–5 — Desenvolvimento",c:"#e8b86b",tasks:[["Corrida com progressão de distância/tempo"],["Aumento progressivo de séries e repetições"],["Teste de Cooper periódico"],["Natação (se exigida): 1–2x/semana"]]},
+{n:"Mês 6–9 — Intensificação",c:"#a78bda",tasks:[["Treino específico nos moldes do teste oficial"],["Simulação do TAF completo 1x/mês"],["Ajuste fino conforme índice mínimo do edital"]]},
+{n:"Mês 10–12 — Pico e Taper",c:"#4f9e7a",tasks:[["Mês 10: alta intensidade, simulações semanais"],["Mês 11–12: reduzir volume, manter intensidade"],["Última semana: treino leve, sem overtraining"]]}]},
+checklist:{t:"Checklist do Superroadmap",s:"Núcleo comum, trilha TI e processo completo.",groups:[
+{n:"Núcleo Comum (PF + PRF + SERPRO)",c:"#7fa9d0",tasks:[["Português"],["Raciocínio Lógico-Matemático"],["Informática / TI"],["Direito Constitucional"],["Direito Administrativo"],["Ética no Serviço Público"]]},
+{n:"Núcleo Policial (PF + PRF)",c:"#d97b8f",tasks:[["Direito Penal"],["Processo Penal"],["Legislação Especial"],["Direitos Humanos"],["Contabilidade (PF)"],["CTB (PRF)"]]},
+{n:"Trilha TI / SERPRO (contínua)",c:"#4f9e7a",tasks:[["Java: sintaxe, OOP, coleções, streams"],["SQL / PostgreSQL / modelagem"],["APIs REST + HTTP"],["Spring / Spring Boot + JPA"],["Testes (JUnit)"],["Redes (OSI/TCP-IP)"],["Arquitetura e Design Patterns"],["Segurança aplicada a backend"],["Docker + noções de cloud"]]},
+{n:"Processo Completo",c:"#e8b86b",tasks:[["PF: Edital → Objetiva → Discursiva → Médicos → TAF → Psicológico → Investigação social → Curso de formação → Nomeação"],["PRF: Edital → Objetiva → Discursiva → TAF → Médicos → Psicológico → Curso → Nomeação"],["SERPRO: Edital → Objetiva → Convocação → Exames admissionais → Posse"]]},
+{n:"Rotina de Questões",c:"#a78bda",tasks:[["Mês 1–3: 10–15/dia, sem cronômetro"],["Mês 4–6: 20–30/dia + revisão semanal"],["Mês 7–9: 30–40/dia + mini-simulado"],["Mês 10: simulados completos quinzenais"],["Mês 11: simulados semanais"],["Mês 12: 1–2 simulados + revisão de erros"]]}]}
+};
+const TK=t=>Array.isArray(t)?{t:t[0],d:!!t[1]}:t;
+function norm(d){Object.values(d.ck).forEach(s=>s.groups.forEach(g=>g.tasks=g.tasks.map(TK)));return d}
+for(const k in DEF.cs)DEF.cs[k].cards.forEach(c=>{for(const f in c)if(c[f]==null)delete c[f]});
+let D,edit=false;
+function load(){try{const r=localStorage.getItem(KEY);if(r)return norm(JSON.parse(r))}catch(e){}return norm(structuredClone(DEF))}
+D=load();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const btn=(x,c,f)=>{const b=el("button",c,x);b.onclick=e=>{e.stopPropagation();f()};return b};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function commit(){save();render()}
+function mv(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit()}
+function ctl(a,i,ed){const w=el("span","ctl");w.append(btn("↑","",()=>mv(a,i,-1)),btn("↓","",()=>mv(a,i,1)),btn("✎","",ed),btn("✕","",()=>{if(confirm("Excluir este item?")){a.splice(i,1);commit()}}));return w}
+function modal(title,fields,ok){
+const ov=el("div","ov"),m=el("div","md");m.append(el("h3","",esc(title)));
+const inp={};
+fields.forEach(f=>{m.append(el("label","",esc(f.l)));let i;
+if(f.t==="area")i=el("textarea");else if(f.t==="sel"){i=el("select");f.o.forEach(o=>{const op=el("option","",esc(o[1]));op.value=o[0];i.append(op)})}else i=el("input");
+i.value=f.v==null?"":f.v;inp[f.k]=i;m.append(i)});
+const r=el("div","row"),close=()=>ov.remove();
+r.append(btn("Cancelar","",close),btn("Salvar","ok",()=>{const v={};for(const k in inp)v[k]=inp[k].value;close();ok(v)}));
+m.append(r);ov.append(m);ov.onclick=e=>{if(e.target===ov)close()};document.body.append(ov);const f=m.querySelector("input,textarea");if(f)f.focus()}
+function secHead(sec){const d=el("div","sh",`<h2>${esc(sec.t)}</h2><p class="sub">${esc(sec.s)}</p>`);
+if(edit)d.querySelector("h2").append(btn("✎","mini",()=>modal("Editar título",[{k:"t",l:"Título",v:sec.t},{k:"s",l:"Subtítulo",v:sec.s}],v=>{Object.assign(sec,v);commit()})));return d}
+const lines=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),csv=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
+function cardModal(c,arr){const o=c||{};modal(c?"Editar card":"Novo card",[
+{k:"e",l:"Emoji",v:o.e||"⭐"},{k:"t",l:"Título",v:o.t},{k:"p",l:"Texto",t:"area",v:o.p},{k:"u",l:"Link (opcional, https://...)",v:o.u},
+{k:"l",l:"Lista (um item por linha)",t:"area",v:(o.l||[]).join("\n")},{k:"c",l:"Etiquetas (separadas por vírgula)",v:(o.c||[]).join(", ")},
+{k:"cc",l:"Cor das etiquetas",t:"sel",v:o.cc||"",o:[["","Azul"],["g","Dourado"],["p","Roxo"]]}],
+v=>{const n={e:v.e,t:v.t,p:v.p,u:v.u.trim(),l:lines(v.l),c:csv(v.c),cc:v.cc};if(c)Object.assign(c,n);else arr.push(n);commit()})}
+function cardSection(id){const sec=D.cs[id],box=$("#"+id);box.innerHTML="";box.append(secHead(sec));const g=el("div","grid");
+sec.cards.forEach((c,i)=>{const d=el("div","card",`<div class="e">${esc(c.e)}</div><h3>${c.u&&/^https?:/.test(c.u)?`<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)} ↗</a>`:esc(c.t)}</h3>`+(c.p?`<p>${esc(c.p)}</p>`:"")+(c.l&&c.l.length?`<ul>${c.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(c.c&&c.c.length?`<div class="chips l">${c.c.map(x=>`<span class="chip ${c.cc||""}">${esc(x)}</span>`).join("")}</div>`:""));
+if(edit)d.prepend(ctl(sec.cards,i,()=>cardModal(c)));g.append(d)});
+box.append(g);if(edit)box.append(btn("+ Adicionar card","add",()=>cardModal(null,sec.cards)))}
+function taskModal(t,arr){modal(t?"Editar tarefa":"Nova tarefa",[{k:"t",l:"Texto",v:t&&t.t},{k:"d",l:"Status",t:"sel",v:t&&t.d?"1":"0",o:[["0","Pendente"],["1","Concluída"]]}],v=>{if(!v.t.trim())return;const n={t:v.t.trim(),d:v.d==="1"};if(t)Object.assign(t,n);else arr.push(n);commit()})}
+function taskList(arr,box){arr.forEach((t,i)=>{const r=el("div","task"+(t.d?" done":""),`<span class="box">${t.d?"✓":""}</span><span class="tx">${esc(t.t)}</span>`);
+r.onclick=()=>{t.d=!t.d;commit()};if(edit)r.append(ctl(arr,i,()=>taskModal(t,arr)));box.append(r)});
+if(edit)box.append(btn("+ tarefa","add sm",()=>taskModal(null,arr)))}
+const COL=[["#d97b8f","Rosa"],["#e8b86b","Dourado"],["#4f9e7a","Verde"],["#7fa9d0","Azul"],["#a78bda","Roxo"]];
+function grpModal(arr,g){modal(g?"Editar grupo":"Novo grupo",[{k:"n",l:"Nome",v:g&&g.n},{k:"c",l:"Cor",t:"sel",v:g?g.c:"#7fa9d0",o:COL}],v=>{if(g)Object.assign(g,v);else arr.push({n:v.n,c:v.c,tasks:[]});commit()})}
+function checkSection(id){const S=D.ck[id],b=$("#"+id);if(!S||!b)return;b.innerHTML="";b.append(secHead(S));const two=el("div","two");
+S.groups.forEach((g,i)=>{const c=el("div","card pri",`<h3><i class="dot" style="background:${g.c}"></i>${esc(g.n)}</h3>`);if(edit)c.prepend(ctl(S.groups,i,()=>grpModal(S.groups,g)));taskList(g.tasks,c);two.append(c)});
+b.append(two);if(edit)b.append(btn("+ Adicionar grupo","add",()=>grpModal(S.groups,null)))}
+function render(){
+const H=D.hero,hb=$("#hero");hb.innerHTML=`<div class="badge">${esc(H.badge)}</div><h1>${esc(H.name)}</h1><p>${esc(H.tag)}</p><div class="chips">${H.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>`;
+if(edit)hb.append(btn("✎ Editar topo","add",()=>modal("Editar topo",[{k:"badge",l:"Selo",v:H.badge},{k:"name",l:"Nome",v:H.name},{k:"tag",l:"Frase",t:"area",v:H.tag},{k:"chips",l:"Etiquetas (vírgula)",v:H.chips.join(", ")}],v=>{H.badge=v.badge;H.name=v.name;H.tag=v.tag;H.chips=csv(v.chips);commit()})));
+let n=0,d=0;const cnt=t=>{n++;if(t.d)d++};Object.values(D.ck).forEach(s=>s.groups.forEach(g=>g.tasks.forEach(cnt)));const p=n?Math.round(d/n*100):0;
+const sb=$("#stats");sb.innerHTML="";
+D.stats.forEach((s,i)=>{const b=el("div","stat",`<b>${s.auto?p+"%":esc(s.v)}</b><span>${esc(s.l)}</span>`);
+if(edit)b.append(ctl(D.stats,i,()=>modal("Editar número",(s.auto?[]:[{k:"v",l:"Valor",v:s.v}]).concat([{k:"l",l:"Descrição",v:s.l}]),v=>{Object.assign(s,v);commit()})));sb.append(b)});
+if(edit)sb.append(btn("+ número","add",()=>modal("Novo número",[{k:"v",l:"Valor"},{k:"l",l:"Descrição"}],v=>{D.stats.push(v);commit()})));
+["bh","ti","policia","salarios"].forEach(cardSection);
+const Q=D.quote,qb=$("#quote");qb.innerHTML=`${esc(Q.t)}<small>${esc(Q.s)}</small>`;
+if(edit)qb.append(btn("✎ Editar frase","add",()=>modal("Editar frase",[{k:"t",l:"Frase",t:"area",v:Q.t},{k:"s",l:"Legenda",v:Q.s}],v=>{Object.assign(Q,v);commit()})));
+checkSection("roadmap");checkSection("taf");checkSection("checklist");
+const tool=$("#tool");tool.innerHTML="";
+if(edit){tool.append(btn("⬇ Exportar","",()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download="concursos-dados.json";a.click()}),
+btn("⬆ Importar","",()=>$("#imp").click()),
+btn("↺ Restaurar","",()=>{if(confirm("Voltar ao conteúdo original? Suas edições serão perdidas.")){D=norm(structuredClone(DEF));commit()}}))}
+tool.append(btn(edit?"✓ Concluir edição":"✏️ Editar",edit?"on":"",()=>{edit=!edit;render()}));
+}
+$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.cs||!x.ck)throw 0;D=norm(x);commit()}catch(_){alert("Arquivo inválido.")}};r.readAsText(f);e.target.value=""};
+render();
+</script>
+</body>
+</html>

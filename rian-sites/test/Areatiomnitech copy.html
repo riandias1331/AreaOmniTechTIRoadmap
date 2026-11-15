@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AreaTIOmnitech — Domain Map & Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+    <!-- <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%223%22 y=%223%22 width=%2294%22 height=%2294%22 rx=%2222%22 fill=%22%2312171d%22 stroke=%22%237fa9d0%22 stroke-width=%226%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22>💻</text></svg>"> -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%2312171d%22/><text x=%2250%22 y=%2278%22 font-size=%2280%22 text-anchor=%22middle%22>💻</text></svg>">
+  <style>
+    :root {
+      --bg: #0A0E14;
+      --bg-2: #0E141D;
+      --panel: #10161F;
+      --panel-2: #141B26;
+      --line: #232C3A;
+      --line-soft: #1A222E;
+      --text: #E8EBF0;
+      --text-dim: #7E8AA0;
+      --text-faint: #4D5666;
+      --steel: #7C9CBF;
+      --amber: #D4A24C;
+      --green: #5FA88A;
+      --red: #C75C5C;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--steel);
+      color: var(--bg);
+    }
+
+    :focus-visible {
+      outline: 1.5px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Background */
+    .hud-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--line-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: 0.45;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 75%);
+    }
+
+    .scan-line {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 1px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(124, 156, 191, 0.5), transparent);
+      box-shadow: 0 0 20px rgba(124, 156, 191, 0.3);
+      animation: scan 9s linear infinite;
+    }
+
+    @keyframes scan {
+      0% {
+        top: 0%;
+        opacity: 0;
+      }
+
+      5% {
+        opacity: 1;
+      }
+
+      95% {
+        opacity: 1;
+      }
+
+      100% {
+        top: 100%;
+        opacity: 0;
+      }
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 14, 20, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-name {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--text-dim);
+    }
+
+    .brand-name strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--steel);
+    }
+
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-faint);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+    }
+
+    .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 0 50px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: var(--steel);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--amber);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      max-width: 900px;
+    }
+
+    .hero-title .dim {
+      color: var(--text-faint);
+    }
+
+    .hero-title .accent {
+      color: var(--steel);
+    }
+
+    .hero-sub {
+      margin-top: 24px;
+      font-size: 16px;
+      color: var(--text-dim);
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 36px;
+      margin-top: 42px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      font-family: var(--mono);
+    }
+
+    .meta-num {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    /* Control bar */
+    .control-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+    }
+
+    .search-box input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-faint);
+    }
+
+    .filter-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      color: var(--text-dim);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--text-faint);
+      color: var(--text);
+    }
+
+    .filter-chip.active {
+      background: var(--steel);
+      color: var(--bg);
+      border-color: var(--steel);
+    }
+
+    /* Node grid */
+    .map-section {
+      position: relative;
+      z-index: 2;
+      padding: 60px 0 90px;
+    }
+
+    .map-head {
+      margin-bottom: 32px;
+    }
+
+    .map-head h2 {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--text-faint);
+      text-transform: uppercase;
+    }
+
+    .map-count {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .node {
+      position: relative;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 26px 24px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s;
+    }
+
+    .node:hover {
+      background: var(--panel);
+    }
+
+    .node[data-hidden="true"] {
+      display: none;
+    }
+
+    .node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .node-coord {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-faint);
+      letter-spacing: 0.04em;
+    }
+
+    .node-status {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border: 1px solid currentColor;
+    }
+
+    .status-active {
+      color: var(--green);
+    }
+
+    .status-explore {
+      color: var(--amber);
+    }
+
+    .status-queued {
+      color: var(--text-faint);
+    }
+
+    .node-icon {
+      font-family: var(--mono);
+      font-size: 20px;
+      color: var(--steel);
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .node-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .node-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .node-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .node-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-faint);
+      border: 1px solid var(--line-soft);
+      padding: 2px 7px;
+    }
+
+    .legend-band {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      padding: 40px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════ ROADMAP SECTION ═══════════════ */
+    #roadmap {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      padding: 80px 0 100px;
+      background: var(--bg-2);
+    }
+
+    .rm-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .rm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .rm-header h1 {
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .rm-header h1 small {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      font-weight: 400;
+      margin-top: 6px;
+    }
+
+    .rm-header button {
+      font-family: var(--mono);
+      font-size: 12px;
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: border-color 0.15s;
+    }
+
+    .rm-header button:hover {
+      border-color: var(--steel);
+    }
+
+    /* Stats */
+    .rm-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .rm-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .rm-card b {
+      display: block;
+      font-size: 1.55rem;
+      font-family: var(--mono);
+      line-height: 1.2;
+    }
+
+    .rm-card span {
+      color: var(--text-dim);
+      font-size: 0.82rem;
+    }
+
+    .rm-bar {
+      display: block;
+      height: 6px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .rm-bar>b {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--steel);
+      transition: width 0.35s;
+    }
+
+    .rm-card.full .rm-bar>b {
+      background: var(--green);
+    }
+
+    /* Controls */
+    .rm-ctl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .rm-ctl input,
+    .rm-ctl select,
+    .rm-ctl button {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 13px;
+      color: var(--text);
+    }
+
+    .rm-ctl input {
+      flex: 1;
+      min-width: 160px;
+      outline: none;
+    }
+
+    .rm-ctl input:focus,
+    .rm-ctl select:focus {
+      border-color: var(--steel);
+    }
+
+    .rm-ctl button:hover {
+      border-color: var(--steel);
+    }
+
+    .rm-ctl button.active {
+      background: var(--steel);
+      color: var(--bg);
+      border-color: var(--steel);
+    }
+
+    #un {
+      display: none;
+    }
+
+    #un.show {
+      display: inline-block;
+    }
+
+    .rm-msg {
+      min-height: 1.3em;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    /* Phase cards */
+    details.ph {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.ph.full {
+      border-color: var(--green);
+    }
+
+    details.ph summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 14px;
+      align-items: center;
+      list-style: none;
+    }
+
+    details.ph summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.ph summary strong {
+      font-size: 0.98rem;
+      font-family: var(--mono);
+    }
+
+    details.ph summary em {
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      font-style: normal;
+    }
+
+    details.ph summary .rm-bar {
+      grid-column: 1 / -1;
+    }
+
+    .ph-cnt {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      font-family: var(--mono);
+    }
+
+    .ph-body {
+      padding: 0 16px 16px;
+    }
+
+    .sub {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .sub-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-head h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      font-weight: 600;
+      flex: 1;
+    }
+
+    ul.ck {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul.ck li {
+      display: flex;
+      gap: 8px;
+      padding: 5px 0;
+      align-items: flex-start;
+    }
+
+    ul.ck li label {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      align-items: flex-start;
+    }
+
+    ul.ck li input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--steel);
+      width: 15px;
+      height: 15px;
+      flex: none;
+    }
+
+    ul.ck li.done span {
+      text-decoration: line-through;
+      color: var(--text-faint);
+    }
+
+    ul.ck li span {
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    /* Edit mode controls */
+    .edit-btns {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .edit-btns button {
+      font-family: var(--mono);
+      font-size: 11px;
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      transition: all 0.15s;
+    }
+
+    .edit-btns button:hover {
+      border-color: var(--steel);
+      color: var(--text);
+    }
+
+    .edit-btns button.del:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .edit-input {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: var(--text);
+      width: 100%;
+      outline: none;
+    }
+
+    .edit-input:focus {
+      border-color: var(--steel);
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .add-row input {
+      flex: 1;
+      min-width: 140px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .add-row input:focus {
+      border-color: var(--steel);
+    }
+
+    .add-row button {
+      font-family: var(--mono);
+      font-size: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      color: var(--text-dim);
+      transition: all 0.15s;
+    }
+
+    .add-row button:hover {
+      border-color: var(--steel);
+      color: var(--text);
+    }
+
+    .phase-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .phase-actions button {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 7px 12px;
+      color: var(--text-dim);
+    }
+
+    .phase-actions button:hover {
+      border-color: var(--steel);
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer .footer-text {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-faint);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .node-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .node-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-inner,
+      .wrap {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      nav .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 120px;
+        min-height: auto;
+      }
+
+      .hero-meta {
+        gap: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hud-grid" aria-hidden="true"></div>
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-name"><strong>AreaTIOmnitech</strong> / domain map</span>
+      </div>
+      <nav>
+        <div class="nav-links" style="display:flex;gap:28px;margin-right:20px;">
+          <a href="./Hub.html">Hub</a>
+          <a href="#mapa">Map</a>
+          <a href="#roadmap">Roadmap</a>
+        </div>
+        <div class="nav-status"><span class="dot-live"></span> system online</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════ PART 1: DOMAIN MAP ═══════════════ -->
+  <section class="hero wrap">
+    <p class="hero-eyebrow">Personal dashboard · Rian / Regidsoft</p>
+    <h1 class="hero-title">
+      <span class="accent">17</span> IT territories.<br>
+      <span class="dim">One map to navigate them all.</span>
+    </h1>
+    <p class="hero-sub">AreaTIOmnitech brings together everything you're building — from bit to deploy, from circuit to
+      AI model. It's not one area of IT. It's all of them.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="meta-num">17</div>
+        <div class="meta-label">mapped domains</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">60+</div>
+        <div class="meta-label">technologies tracked</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">∞</div>
+        <div class="meta-label">years of journey</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="mapa">
+    <div class="control-bar">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.3-4.3" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="search domain, language, tool...">
+      </div>
+      <button class="filter-chip active" data-filter="all">ALL</button>
+      <button class="filter-chip" data-filter="active">IN PROGRESS</button>
+      <button class="filter-chip" data-filter="explore">EXPLORING</button>
+      <button class="filter-chip" data-filter="queued">QUEUED</button>
+    </div>
+  </section>
+
+  <section class="map-section wrap">
+    <div class="map-head">
+      <h2>// domains — areatiomnitech.map</h2>
+      <p class="map-count"><span id="visibleCount">17</span> of 17 nodes visible</p>
+    </div>
+    <div class="node-grid" id="nodeGrid"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="legend-band">
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--green)"></div>IN PROGRESS — active use or study
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--amber)"></div>EXPLORING — first steps
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--text-faint)"></div>QUEUED — not started yet
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PART 2: ROADMAP ═══════════════ -->
+  <section id="roadmap">
+    <div class="rm-inner">
+      <div class="rm-header">
+        <h1>
+          AreaTIOmnitech Roadmap 2027
+          <small>Track phases, sub-phases, checklists and study progress</small>
+        </h1>
+        <button id="th" title="Toggle theme">Theme</button>
+      </div>
+
+      <div class="rm-stats" id="stats">
+        <div class="rm-card"><b id="s1">0%</b><span>Overall progress</span><span class="rm-bar"><b id="gb"></b></span>
+        </div>
+        <div class="rm-card"><b id="s2">0</b><span>Tasks completed</span></div>
+        <div class="rm-card"><b id="s3">0</b><span>Phases completed</span></div>
+        <div class="rm-card"><b id="s4">0</b><span>Sub-phases</span></div>
+      </div>
+
+      <div class="rm-ctl">
+        <input id="q" type="search" placeholder="Search topic (docker, jwt, react...)">
+        <select id="f">
+          <option value="all">All</option>
+          <option value="todo">Pending</option>
+          <option value="done">Completed</option>
+        </select>
+        <button id="ex">Expand</button>
+        <button id="co">Collapse</button>
+        <button id="ed">Edit roadmap</button>
+        <button id="un">↩ Undo</button>
+      </div>
+
+      <p class="rm-msg" id="msg" role="status"></p>
+      <div id="phases"></div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <span class="footer-text">areatiomnitech · static build · localStorage persistence</span>
+    <span class="footer-text">map + interactive roadmap</span>
+  </footer>
+
+  <script>
+    /* ═══════════════ DOMAIN MAP ═══════════════ */
+    const nodes = [
+      { id: 'math', coord: 'A1', icon: '∑', name: 'Mathematical Foundations', desc: 'Linear algebra, statistics, discrete math — the base for AI and algorithms.', tags: ['Linear Algebra', 'Stats', 'Graphs'], status: 'explore' },
+      { id: 'hardware', coord: 'A2', icon: '▣', name: 'Hardware & CS', desc: 'CPU, RAM, binary, von Neumann architecture and basic troubleshooting.', tags: ['CPU', 'Binary', 'Architecture'], status: 'explore' },
+      { id: 'os', coord: 'A3', icon: '⌘', name: 'Operating Systems', desc: 'Linux deeply, processes, memory, VMs and system administration.', tags: ['Linux', 'Bash', 'VirtualBox'], status: 'active' },
+      { id: 'network', coord: 'B1', icon: '⬡', name: 'Networking', desc: 'OSI/TCP-IP, HTTP, DNS, subnetting, Wireshark and basic security.', tags: ['TCP/IP', 'HTTP', 'Wireshark'], status: 'explore' },
+      { id: 'dsa', coord: 'B2', icon: '◈', name: 'DSA & Algorithms', desc: 'Big-O, arrays, trees, graphs, Blind 75 and NeetCode 150.', tags: ['LeetCode', 'Big-O', 'Graphs'], status: 'queued' },
+      { id: 'git', coord: 'B3', icon: '⎇', name: 'Git & GitHub', desc: 'Branching, PRs, rebase, conventional commits and open source.', tags: ['Git', 'GitHub', 'PRs'], status: 'active' },
+      { id: 'frontend', coord: 'C1', icon: '⬚', name: 'Front-End', desc: 'HTML, CSS, TypeScript, React, Next.js and Tailwind.', tags: ['React', 'Next.js', 'TS'], status: 'active' },
+      { id: 'backend', coord: 'C2', icon: '⬡', name: 'Back-End', desc: 'Spring Boot, Node.js, Express, JWT, validation and REST APIs.', tags: ['Spring', 'Node', 'JWT'], status: 'active' },
+      { id: 'database', coord: 'C3', icon: '▣', name: 'Databases', desc: 'PostgreSQL, MongoDB, Prisma, Redis and advanced SQL.', tags: ['PostgreSQL', 'MongoDB', 'Prisma'], status: 'queued' },
+      { id: 'devops', coord: 'D1', icon: '⚙', name: 'DevOps & Docker', desc: 'Docker, Compose, multi-stage builds, CI/CD and Kubernetes basics.', tags: ['Docker', 'CI/CD', 'K8s'], status: 'explore' },
+      { id: 'cloud', coord: 'D2', icon: '☁', name: 'Cloud', desc: 'AWS (EC2, S3, Lambda, RDS), GCP Cloud Run and Azure basics.', tags: ['AWS', 'GCP', 'Terraform'], status: 'queued' },
+      { id: 'security', coord: 'D3', icon: '🔒', name: 'Security', desc: 'OWASP Top 10, JWT hardening, Helmet, rate limiting and basic pentest.', tags: ['OWASP', 'JWT', 'ZAP'], status: 'queued' },
+      { id: 'ai', coord: 'E1', icon: '◈', name: 'AI & Data Science', desc: 'Python, Pandas, scikit-learn, LangChain, RAG and agents.', tags: ['Python', 'LangChain', 'RAG'], status: 'queued' },
+      { id: 'mobile', coord: 'E2', icon: '▣', name: 'Mobile', desc: 'Flutter or Kotlin + Jetpack Compose for cross-platform apps.', tags: ['Flutter', 'Kotlin'], status: 'queued' },
+      { id: 'games', coord: 'E3', icon: '▶', name: 'Games', desc: 'Unity + C# — 2D platformers, FPS prototypes and physics.', tags: ['Unity', 'C#'], status: 'queued' },
+      { id: 'desktop', coord: 'F1', icon: '▢', name: 'Desktop', desc: 'Electron and Tauri for cross-platform desktop applications.', tags: ['Electron', 'Tauri'], status: 'queued' },
+      { id: 'career', coord: 'F2', icon: '★', name: 'Career', desc: 'Portfolio, resume, LinkedIn, mock interviews and freelancing.', tags: ['GitHub', 'LinkedIn', 'Portfolio'], status: 'explore' }
+    ];
+
+    const nodeGrid = document.getElementById('nodeGrid');
+    const searchInput = document.getElementById('searchInput');
+    const visibleCount = document.getElementById('visibleCount');
+    let currentFilter = 'all';
+
+    function renderNodes() {
+      const q = (searchInput.value || '').toLowerCase().trim();
+      let visible = 0;
+      nodeGrid.innerHTML = nodes.map(n => {
+        const matchFilter = currentFilter === 'all' || n.status === currentFilter;
+        const matchSearch = !q || n.name.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q) || n.tags.some(t => t.toLowerCase().includes(q));
+        const show = matchFilter && matchSearch;
+        if (show) visible++;
+        return `
+      <div class="node" data-hidden="${show ? 'false' : 'true'}" data-status="${n.status}">
+        <div class="node-top">
+          <span class="node-coord">${n.coord}</span>
+          <span class="node-status status-${n.status}">${n.status}</span>
+        </div>
+        <div class="node-icon">${n.icon}</div>
+        <div class="node-name">${n.name}</div>
+        <div class="node-desc">${n.desc}</div>
+        <div class="node-tags">${n.tags.map(t => `<span class="node-tag">${t}</span>`).join('')}</div>
+      </div>`;
+      }).join('');
+      visibleCount.textContent = visible;
+    }
+
+    searchInput.addEventListener('input', renderNodes);
+    document.querySelectorAll('.filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderNodes();
+      });
+    });
+    renderNodes();
+
+    /* ═══════════════ ROADMAP ═══════════════ */
+    const P = [
+      ["Phase 0 · Mathematical Foundations", "4 weeks", [
+        ["Core Mathematics", [
+          "+Linear algebra: vectors, matrices, eigenvalues",
+          "+Statistics: mean, variance, distributions",
+          "+Discrete math: sets, logic, basic graph theory",
+          "Solve 5 linear algebra problems on Khan Academy",
+          "Project: Jupyter notebook with NumPy + Matplotlib",
+          "Publish notebook on GitHub / Google Colab"
+        ]]
+      ]],
+      ["Phase 1 · IT Foundations", "4-6 weeks", [
+        ["1.1 Hardware & Computer Science", [
+          "+CPU, RAM, GPU, storage",
+          "+Binary and hexadecimal",
+          "+Von Neumann architecture",
+          "Project: Ubuntu VM in VirtualBox"
+        ]],
+        ["1.2 Operating Systems & Virtualization", [
+          "+Kernel, processes, memory, file systems",
+          "+Linux CLI mastery (pipes, grep, sed, awk)",
+          "+Windows × Linux × macOS comparison",
+          "Other hypervisors (VMware, Proxmox)",
+          "Dual-boot Linux",
+          "System administration: apt, systemd, journalctl"
+        ]],
+        ["1.3 Terminal and Bash", [
+          "+Navigation, permissions, processes",
+          "+First Bash scripts",
+          "Backup script to .tar.gz",
+          "OverTheWire Bandit (10+ levels)"
+        ]],
+        ["1.4 Internet and Networking", [
+          "+OSI and TCP/IP models",
+          "+IP addressing and subnetting",
+          "+HTTP/HTTPS, DNS, TCP",
+          "Wireshark traffic analysis",
+          "Project: Document a home network setup"
+        ]],
+        ["1.5 Programming Logic", [
+          "+Variables, control structures, OOP basics",
+          "+Async/await and error handling",
+          "+Basic data structures",
+          "CLI to-do list app"
+        ]],
+        ["1.6 Embedded (Optional)", [
+          "Arduino / ESP32 basics",
+          "Sensors and actuators",
+          "Small IoT project"
+        ]]
+      ]],
+      ["Phase 2 · Core Programming Skills", "8-10 weeks", [
+        ["2.1 Data Structures & Algorithms", [
+          "Master Big-O analysis",
+          "Arrays, Strings, Two Pointers, Sliding Window",
+          "Linked Lists, Stacks, Queues, Hash Maps",
+          "Trees, BST, Heaps, Graphs (DFS/BFS)",
+          "Binary Search variations + Sorting",
+          "Complete Blind 75",
+          "Complete NeetCode 150",
+          "50+ LeetCode Medium under interview conditions"
+        ]],
+        ["2.2 Git & GitHub", [
+          "+Init, commit, branch, merge, push/pull",
+          "+.gitignore and professional README",
+          "Contribute to an open-source project",
+          "Pull Request workflow"
+        ]]
+      ]],
+      ["Phase 3 · Front-End Web Development", "6-8 weeks", [
+        ["3.1 HTML, CSS & JavaScript", [
+          "+Semantic HTML + accessibility",
+          "+Flexbox and Grid",
+          "+DOM manipulation and events",
+          "+Fetch API + async/await",
+          "Responsive portfolio project"
+        ]],
+        ["3.2 React & Next.js", [
+          "+Components, props, useState, useEffect",
+          "+React Router",
+          "Next.js basics",
+          "Tailwind CSS",
+          "react-hook-form + Zod",
+          "Deploy to Vercel"
+        ]]
+      ]],
+      ["Phase 4 · Back-End Development", "6-8 weeks", [
+        ["4.1 Node.js + TypeScript", [
+          "+Express server with MVC structure",
+          "+Middlewares (cors, helmet, morgan)",
+          "+JWT authentication",
+          "+BCrypt password hashing",
+          "+Validation (Zod)",
+          "+File uploads (Multer)",
+          "API tests with Jest + Supertest"
+        ]],
+        ["4.3 Java + Spring Boot", [
+          "Spring Initializr + project structure",
+          "REST Controllers",
+          "Services + Repositories",
+          "Spring Security + JWT",
+          "Jakarta Validation",
+          "JUnit + MockMvc tests",
+          "Project: Rebuild To-Do API in Spring Boot"
+        ]]
+      ]],
+      ["Phase 5 · Databases", "6-8 weeks", [
+        ["Databases", [
+          "PostgreSQL + advanced SQL",
+          "Prisma ORM",
+          "MongoDB + Mongoose",
+          "Redis basics",
+          "Project: Blog using both PostgreSQL and MongoDB"
+        ]]
+      ]],
+      ["Phase 6 · Data Science & AI", "8-10 weeks", [
+        ["Data Science & AI", [
+          "Python (Pandas, NumPy, Matplotlib)",
+          "scikit-learn basics",
+          "LangChain / LlamaIndex",
+          "RAG systems",
+          "Simple AI agents",
+          "Project: Chatbot with RAG + price predictor"
+        ]]
+      ]],
+      ["Phase 7 · Platform-Specific", "8-10 weeks", [
+        ["Choose 1-2 tracks", [
+          "Mobile: Flutter or Kotlin",
+          "Desktop: Electron or Tauri",
+          "Games: Unity + C#",
+          "Embedded: Arduino / ESP32"
+        ]]
+      ]],
+      ["Phase 8 · DevOps & Cloud", "6-8 weeks", [
+        ["Docker", [
+          "Dockerfile + multi-stage builds",
+          "Docker Compose",
+          "Volumes, networks, optimization"
+        ]],
+        ["Cloud", [
+          "AWS: EC2, S3, Lambda, RDS, IAM, VPC",
+          "GCP: Cloud Run, Compute Engine, Cloud SQL",
+          "Basic Terraform",
+          "Project: Full-stack app deployed with Docker + Cloud"
+        ]]
+      ]],
+      ["Phase 9 · Security", "6-8 weeks", [
+        ["Security", [
+          "CIA triad + OWASP Top 10",
+          "Secure JWT + Helmet + Rate limiting",
+          "OWASP ZAP testing",
+          "Project: Security audit of your own API"
+        ]]
+      ]],
+      ["Phase 10 · Testing & Architecture", "6-8 weeks", [
+        ["Testing & Architecture", [
+          "Unit + Integration tests",
+          "TDD mindset",
+          "Clean Architecture / layered design",
+          "Design Patterns (Repository, Factory, Strategy)",
+          "Swagger / OpenAPI",
+          "Project: Refactor API to Clean Architecture + >80% coverage"
+        ]]
+      ]],
+      ["Phase 11 · Advanced DevOps", "4-6 weeks", [
+        ["Advanced DevOps", [
+          "GitHub Actions pipelines",
+          "Kubernetes basics + Helm",
+          "Prometheus + Grafana",
+          "Multi-cloud CI/CD concept"
+        ]]
+      ]],
+      ["Phase 12 · Emerging Technologies", "8-10 weeks", [
+        ["Emerging", [
+          "Blockchain: Solidity + simple dApp",
+          "Quantum: Qiskit basics",
+          "VR concepts (optional)"
+        ]]
+      ]],
+      ["Phase 13 · Career Preparation", "6-8 weeks", [
+        ["Career", [
+          "GitHub portfolio (6-10 quality projects)",
+          "Technical resume + LinkedIn",
+          "Mock interviews",
+          "Freelancing profiles (Upwork/Fiverr)",
+          "Key certifications (AWS Cloud Practitioner, etc.)",
+          "Final project: OmniTech showcase platform"
+        ]]
+      ]]
+    ];
+
+    const K = "omni-roadmap-v3-EN";
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    function conv(done) {
+      return P.map((p, i) => ({
+        t: p[0],
+        w: p[1],
+        o: 0,
+        s: p[2].map((s, j) => ({
+          t: s[0],
+          i: s[1].map((t, k) => ({
+            t: t.replace(/^\+/, ""),
+            d: done ? (done[i + "." + j + "." + k] ? 1 : 0) : (t[0] === "+" ? 1 : 0)
+          }))
+        }))
+      }));
+    }
+
+    let S = { rm: null, theme: "" };
+    let edit = 0;
+    let prev = null;
+
+    function load() {
+      try {
+        const r = localStorage.getItem(K);
+        if (r) Object.assign(S, JSON.parse(r));
+      } catch (e) { }
+      if (!Array.isArray(S.rm)) S.rm = conv();
+    }
+
+    function save() {
+      try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { }
+    }
+
+    function snap() {
+      prev = JSON.stringify(S.rm);
+      $("#un").classList.add("show");
+    }
+
+    function say(msg) {
+      const el = $("#msg");
+      el.textContent = msg || "";
+      if (msg) setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3200);
+    }
+
+    function move(arr, from, to) {
+      if (to < 0 || to >= arr.length) return;
+      const [item] = arr.splice(from, 1);
+      arr.splice(to, 0, item);
+    }
+
+    function render() {
+      const q = ($("#q").value || "").toLowerCase().trim();
+      const f = $("#f").value;
+      let total = 0, done = 0, phasesDone = 0, subCount = 0;
+
+      const html = S.rm.map((ph, pi) => {
+        let pDone = 0, pTotal = 0;
+        const subs = ph.s.map((sc, si) => {
+          subCount++;
+          const items = sc.i.map((it, ii) => {
+            pTotal++; total++;
+            if (it.d) { pDone++; done++; }
+            const show = (!q || it.t.toLowerCase().includes(q) || sc.t.toLowerCase().includes(q) || ph.t.toLowerCase().includes(q))
+              && (f === "all" || (f === "done" && it.d) || (f === "todo" && !it.d));
+            if (!show && (q || f !== "all")) return "";
+            return `<li class="${it.d ? "done" : ""}">
+          <label>
+            <input type="checkbox" data-a="ck" data-p="${pi}" data-s="${si}" data-i="${ii}" ${it.d ? "checked" : ""} ${edit ? "disabled" : ""}>
+            ${edit
+                ? `<input class="edit-input" data-a="it" data-p="${pi}" data-s="${si}" data-i="${ii}" value="${esc(it.t)}">`
+                : `<span>${esc(it.t)}</span>`}
+          </label>
+          ${edit ? `<div class="edit-btns">
+            <button data-a="iu" data-p="${pi}" data-s="${si}" data-i="${ii}" title="Move up">↑</button>
+            <button data-a="id" data-p="${pi}" data-s="${si}" data-i="${ii}" title="Move down">↓</button>
+            <button class="del" data-a="di" data-p="${pi}" data-s="${si}" data-i="${ii}" title="Delete">✕</button>
+          </div>` : ""}
+        </li>`;
+          }).join("");
+
+          if (q && !items && !sc.t.toLowerCase().includes(q) && !ph.t.toLowerCase().includes(q)) return "";
+          return `<div class="sub">
+        <div class="sub-head">
+          ${edit
+              ? `<input class="edit-input" data-a="st" data-p="${pi}" data-s="${si}" value="${esc(sc.t)}" style="flex:1">`
+              : `<h3>${esc(sc.t)}</h3>`}
+          ${edit ? `<div class="edit-btns">
+            <button data-a="su" data-p="${pi}" data-s="${si}" title="Move sub-phase up">↑</button>
+            <button data-a="sd" data-p="${pi}" data-s="${si}" title="Move sub-phase down">↓</button>
+            <button class="del" data-a="ds" data-p="${pi}" data-s="${si}" title="Delete sub-phase">✕</button>
+          </div>` : ""}
+        </div>
+        <ul class="ck">${items}</ul>
+        ${edit ? `<div class="add-row">
+          <input data-a="ai" data-p="${pi}" data-s="${si}" placeholder="New checklist item...">
+          <button data-a="ai-btn" data-p="${pi}" data-s="${si}">+ Item</button>
+        </div>` : ""}
+      </div>`;
+        }).join("");
+
+        if (pTotal > 0 && pDone === pTotal) phasesDone++;
+        const pct = pTotal ? Math.round(pDone / pTotal * 100) : 0;
+        const open = ph.o || (q || f !== "all");
+
+        return `<details class="ph ${pct === 100 ? "full" : ""}" data-p="${pi}" ${open ? "open" : ""}>
+      <summary>
+        <div>
+          ${edit
+            ? `<input class="edit-input" data-a="pt" data-p="${pi}" value="${esc(ph.t)}">`
+            : `<strong>${esc(ph.t)}</strong>`}
+          <em>${esc(ph.w || "")}</em>
+        </div>
+        <span class="ph-cnt">${pDone}/${pTotal}</span>
+        <span class="rm-bar"><b style="width:${pct}%"></b></span>
+      </summary>
+      <div class="ph-body">
+        ${edit ? `<div class="edit-btns" style="margin-bottom:10px">
+          <button data-a="pu" data-p="${pi}" title="Move phase up">↑ Phase</button>
+          <button data-a="pd" data-p="${pi}" title="Move phase down">↓ Phase</button>
+          <button class="del" data-a="dp" data-p="${pi}" title="Delete phase">Delete Phase</button>
+        </div>` : ""}
+        ${subs}
+        ${edit ? `<div class="phase-actions">
+          <button data-a="as" data-p="${pi}">+ Add Sub-phase</button>
+        </div>` : ""}
+      </div>
+    </details>`;
+      }).join("");
+
+      $("#phases").innerHTML = html + (edit ? `<div class="phase-actions" style="margin-top:18px">
+    <button data-a="ap">+ Add New Phase</button>
+  </div>` : "");
+
+      const overall = total ? Math.round(done / total * 100) : 0;
+      $("#s1").textContent = overall + "%";
+      $("#gb").style.width = overall + "%";
+      $("#s2").textContent = done;
+      $("#s3").textContent = phasesDone;
+      $("#s4").textContent = subCount;
+      document.querySelector("#stats .rm-card").classList.toggle("full", overall === 100);
+      $("#ed").classList.toggle("active", !!edit);
+    }
+
+    /* Events */
+    document.addEventListener("change", e => {
+      const t = e.target;
+      if (!t.dataset || !t.dataset.a) return;
+      const { a, p, s, i } = t.dataset;
+      if (a === "ck") {
+        S.rm[+p].s[+s].i[+i].d = t.checked ? 1 : 0;
+        save(); render();
+      }
+    });
+
+    document.addEventListener("focusout", e => {
+      const t = e.target;
+      if (!t.dataset || !t.dataset.a) return;
+      const { a, p, s, i } = t.dataset;
+      const v = t.value.trim();
+      if (a === "it" && S.rm[+p]?.s[+s]?.i[+i]) {
+        if (v) S.rm[+p].s[+s].i[+i].t = v;
+        save();
+      } else if (a === "st" && S.rm[+p]?.s[+s]) {
+        if (v) S.rm[+p].s[+s].t = v;
+        save();
+      } else if (a === "pt" && S.rm[+p]) {
+        if (v) S.rm[+p].t = v;
+        save();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      const t = e.target;
+      if (!t.dataset || !t.dataset.a) return;
+      if (t.dataset.a === "ai") {
+        e.preventDefault();
+        const p = +t.dataset.p, s = +t.dataset.s, v = t.value.trim();
+        if (!v) return;
+        snap();
+        S.rm[p].s[s].i.push({ t: v, d: 0 });
+        t.value = "";
+        save(); render(); say("Item added.");
+      }
+    });
+
+    document.addEventListener("click", e => {
+      const b = e.target.closest("button[data-a]");
+      if (!b) return;
+      const { a, p, s, i } = b.dataset;
+      const pi = p != null ? +p : null;
+      const si = s != null ? +s : null;
+      const ii = i != null ? +i : null;
+
+      if (a === "ai-btn") {
+        const input = $(`input[data-a="ai"][data-p="${pi}"][data-s="${si}"]`);
+        const v = input?.value.trim();
+        if (!v) return;
+        snap();
+        S.rm[pi].s[si].i.push({ t: v, d: 0 });
+        save(); render(); say("Item added.");
+        return;
+      }
+
+      snap();
+
+      if (a === "di") { S.rm[pi].s[si].i.splice(ii, 1); say("Item removed."); }
+      else if (a === "ds") { S.rm[pi].s.splice(si, 1); say("Sub-phase removed."); }
+      else if (a === "dp") { S.rm.splice(pi, 1); say("Phase removed."); }
+      else if (a === "iu") { move(S.rm[pi].s[si].i, ii, ii - 1); }
+      else if (a === "id") { move(S.rm[pi].s[si].i, ii, ii + 1); }
+      else if (a === "su") { move(S.rm[pi].s, si, si - 1); }
+      else if (a === "sd") { move(S.rm[pi].s, si, si + 1); }
+      else if (a === "pu") { move(S.rm, pi, pi - 1); }
+      else if (a === "pd") { move(S.rm, pi, pi + 1); }
+      else if (a === "as") {
+        S.rm[pi].s.push({ t: "New Sub-phase", i: [] });
+        S.rm[pi].o = 1;
+        say("Sub-phase added. Rename it.");
+      }
+      else if (a === "ap") {
+        S.rm.push({ t: "New Phase", w: "", o: 1, s: [] });
+        say("Phase added. Rename it.");
+      }
+      else return;
+
+      save(); render();
+    });
+
+    document.addEventListener("toggle", e => {
+      const d = e.target;
+      if (d.matches?.("details.ph") && !$("#q").value && $("#f").value === "all") {
+        const ph = S.rm[d.dataset.p];
+        if (ph && ph.o !== (d.open ? 1 : 0)) {
+          ph.o = d.open ? 1 : 0;
+          save();
+        }
+      }
+    }, true);
+
+    $("#q").oninput = $("#f").onchange = render;
+    $("#ex").onclick = () => { S.rm.forEach(p => p.o = 1); save(); render(); };
+    $("#co").onclick = () => { S.rm.forEach(p => p.o = 0); save(); render(); };
+    $("#ed").onclick = () => { edit = edit ? 0 : 1; render(); say(edit ? "Edit mode ON — reorder, rename, add or delete." : "Edit mode OFF"); };
+    $("#un").onclick = () => {
+      if (prev) {
+        S.rm = JSON.parse(prev);
+        prev = null;
+        $("#un").classList.remove("show");
+        save(); render(); say("Undone.");
+      }
+    };
+    $("#th").onclick = () => {
+      document.body.style.filter = document.body.style.filter ? "" : "invert(0.92) hue-rotate(180deg)";
+    };
+
+    load();
+    render();
+  </script>
+</body>
+
+</html>

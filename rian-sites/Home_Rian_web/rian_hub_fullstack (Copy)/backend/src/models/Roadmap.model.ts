@@ -5,6 +5,7 @@ const itemSchema = new Schema({ t: { type: String, default: '' }, d: { type: Num
 const subSchema = new Schema({ t: { type: String, default: '' }, i: { type: [itemSchema], default: () => [] } }, { _id: false });
 const phaseSchema = new Schema(
   {
+    num: { type: String, default: '' },   // ← ADICIONE
     t: { type: String, default: '' }, // título
     w: { type: String, default: '' }, // duração
     o: { type: Number, default: 0 }, // aberta?

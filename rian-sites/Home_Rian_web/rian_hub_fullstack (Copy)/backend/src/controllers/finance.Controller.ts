@@ -30,3 +30,12 @@ export const remove = asyncHandler(async (req, res) => {
   await service.remove(req.params.entity, parseId(req.params.id));
   res.status(204).end();
 });
+
+
+export const getPlanilha = asyncHandler(async (_req, res) => {
+  res.json({ planilha: await service.getPlanilha() });
+});
+
+export const setPlanilha = asyncHandler(async (req, res) => {
+  res.json({ planilha: await service.setPlanilha(req.body?.planilha) });
+});

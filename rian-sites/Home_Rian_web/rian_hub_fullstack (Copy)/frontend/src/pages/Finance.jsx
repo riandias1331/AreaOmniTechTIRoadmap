@@ -8,8 +8,8 @@ import { api } from '../api/client.js'
 import { DEFAULT_SALARIO, FINANCE_DEFAULTS } from '../data/financeDefaults.js'
 
 /* ---------- configuração das tabelas (slug = rota da API) ---------- */
-// coluna: [chave, rótulo, tipo]  tipo: text (padrão) | money | dash (money ou "—") | bool
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+const MESES_LABEL = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
 const FIX = [['despesa', 'Despesa'], ['valor', 'Valor', 'money'], ['status', 'Status'], ['obs', 'Obs']]
 const FIX_BLANK = { despesa: '', valor: 0, status: '✅ Fixo', obs: '' }
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
@@ -82,7 +82,7 @@ async function loadFinance() {
   return api.put('/finance/import', legacyFinance() || { salario: DEFAULT_SALARIO, data: FINANCE_DEFAULTS })
 }
 
-/* ---------- modal ---------- */
+/* ---------- modal genérico ---------- */
 function FModal({ title, cols, values, onSave, onClose }) {
   const [v, setV] = useState(values)
   const ref = useRef(null)
@@ -100,7 +100,7 @@ function FModal({ title, cols, values, onSave, onClose }) {
               <input type="checkbox" style={{ transform: 'scale(1.3)' }} checked={!!v[k]} onChange={(e) => set(k, e.target.checked)} />
             ) : (
               <input className="input-inline" type={isNum(t) ? 'number' : 'text'} step={isNum(t) ? '0.01' : undefined}
-                value={v[k] ?? ''} onChange={(e) => set(k, isNum(t) ? e.target.value : e.target.value)} />
+                value={v[k] ?? ''} onChange={(e) => set(k, e.target.value)} />
             )}
           </div>
         ))}
@@ -110,6 +110,272 @@ function FModal({ title, cols, values, onSave, onClose }) {
         </div>
       </div>
     </div>
+  )
+}
+
+/* ---------- planilha anual (persistida em fin_settings via API) ---------- */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+
+function plPadrao() {
+  const sec = (nome, receita, linhas) => ({
+    id: uid(), nome, receita,
+    rows: linhas.map((n) => ({ id: uid(), nome: n, v: Array(12).fill(0) })),
+  })
+  return {
+    params: { salario: 1600, invest: 530, cartoes: 200, lazer: 100 },
+    secoes: [
+      sec('RECEITA', true, ['Salário 5º dia útil', 'Salário dia 20']),
+      sec('GASTOS FIXOS', false, ['Wi-Fi', 'Dentista / Saúde', 'Luz', 'Faculdade', 'Internet', 'Carro / CNH']),
+      sec('CARTÕES DE CRÉDITO', false, ['Cartão Bradesco', 'Cartão Inter', 'Cartão Amazon', 'Cartão Pai']),
+      sec('GASTOS VARIÁVEIS', false, ['Esportes', 'Cabelo', 'Alimentação / Lazer', 'Compras / Shopping', 'Viagens', 'Família / Outros']),
+      sec('INVESTIMENTOS', false, ['Investimentos']),
+    ],
+  }
+}
+
+/* ---------- componente da planilha ---------- */
+function Planilha({ onToast }) {
+  const [PL, setPL] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [modal, setModal] = useState(null)
+  const timer = useRef(null)
+  const latest = useRef(null) // guarda o estado mais recente pra enviar no debounce
+
+  // carrega do backend uma única vez
+  useEffect(() => {
+    let alive = true
+    api.get('/finance/planilha')
+      .then((r) => {
+        if (!alive) return
+        const p = r?.planilha
+        setPL(p && Array.isArray(p.secoes) ? Object.assign(plPadrao(), p) : plPadrao())
+      })
+      .catch(() => alive && setPL(plPadrao()))
+      .finally(() => alive && setLoading(false))
+    return () => { alive = false }
+  }, [])
+
+  // mantém o ref atualizado pra o debounce enviar o estado final
+  useEffect(() => { latest.current = PL }, [PL])
+
+  const persist = (snapshot, msg) => {
+    if (!snapshot) return
+    api.put('/finance/planilha', { planilha: snapshot })
+      .then(() => msg && onToast?.('Planilha salva!'))
+      .catch((e) => onToast?.(e.message || 'Erro ao salvar planilha!', true))
+  }
+  const persistDebounced = () => {
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => persist(latest.current, false), 700)
+  }
+
+  const setParam = (k, v) => setPL((p) => ({ ...p, params: { ...p.params, [k]: parseFloat(v) || 0 } }))
+
+  const setCell = (secId, rowId, m, value) => {
+    setPL((p) => ({
+      ...p,
+      secoes: p.secoes.map((s) => s.id !== secId ? s : {
+        ...s,
+        rows: s.rows.map((r) => r.id !== rowId ? r : {
+          ...r, v: r.v.map((old, i) => (i === m ? (parseFloat(value) || 0) : old)),
+        }),
+      }),
+    }))
+    persistDebounced()
+  }
+
+  const addRow = (secId) => setModal({
+    title: 'Nova linha', cols: [['nome', 'Nome']], values: { nome: '' },
+    onSave: (d) => {
+      if (!d.nome.trim()) return
+      setPL((p) => {
+        const next = { ...p, secoes: p.secoes.map((s) => s.id !== secId ? s : { ...s, rows: [...s.rows, { id: uid(), nome: d.nome.trim(), v: Array(12).fill(0) }] }) }
+        persist(next, true); return next
+      })
+      setModal(null)
+    },
+  })
+
+  const editRow = (secId, row) => setModal({
+    title: 'Renomear linha', cols: [['nome', 'Nome']], values: row,
+    onSave: (d) => {
+      setPL((p) => {
+        const next = { ...p, secoes: p.secoes.map((s) => s.id !== secId ? s : { ...s, rows: s.rows.map((r) => r.id !== row.id ? r : { ...r, nome: d.nome.trim() || r.nome }) }) }
+        persist(next, true); return next
+      })
+      setModal(null)
+    },
+  })
+
+  const delRow = (secId, row) => {
+    if (!confirm(`Excluir a linha "${row.nome}"?`)) return
+    setPL((p) => {
+      const next = { ...p, secoes: p.secoes.map((s) => s.id !== secId ? s : { ...s, rows: s.rows.filter((r) => r.id !== row.id) }) }
+      persist(next, true); return next
+    })
+  }
+
+  const editSec = (sec) => setModal({
+    title: 'Editar categoria', cols: [['nome', 'Nome'], ['receita', 'É receita? (senão, conta como gasto)', 'bool']], values: sec,
+    onSave: (d) => {
+      setPL((p) => {
+        const next = { ...p, secoes: p.secoes.map((s) => s.id !== sec.id ? s : { ...s, nome: d.nome.trim() || s.nome, receita: !!d.receita }) }
+        persist(next, true); return next
+      })
+      setModal(null)
+    },
+  })
+
+  const delSec = (sec) => {
+    if (!confirm(`Excluir a categoria "${sec.nome}" e todas as suas linhas?`)) return
+    setPL((p) => {
+      const next = { ...p, secoes: p.secoes.filter((s) => s.id !== sec.id) }
+      persist(next, true); return next
+    })
+  }
+
+  const addSec = () => setModal({
+    title: 'Nova categoria', cols: [['nome', 'Nome da categoria'], ['receita', 'É receita? (senão, conta como gasto)', 'bool']],
+    values: { nome: '', receita: false },
+    onSave: (d) => {
+      if (!d.nome.trim()) return
+      setPL((p) => {
+        const next = { ...p, secoes: [...p.secoes, { id: uid(), nome: d.nome.trim().toUpperCase(), receita: !!d.receita, rows: [] }] }
+        persist(next, true); return next
+      })
+      setModal(null)
+    },
+  })
+
+  const resetPL = () => {
+    if (!confirm('Resetar a planilha? Todos os valores serão apagados e ela voltará zerada.')) return
+    const fresh = plPadrao()
+    setPL(fresh)
+    persist(fresh, 'Planilha resetada.')
+  }
+
+  // carregando
+  if (loading || !PL) {
+    return (
+      <div className="card" id="sec-planilha">
+        <div className="card-header">
+          <h2><i className="fas fa-table" /> Controle Financeiro 2026 (Planilha)</h2>
+        </div>
+        <p className="text-muted">Carregando planilha…</p>
+      </div>
+    )
+  }
+
+  // cálculos
+  const rec = Array(12).fill(0)
+  const gas = Array(12).fill(0)
+  const secTot = PL.secoes.map((s) => {
+    const ms = Array(12).fill(0)
+    s.rows.forEach((r) => r.v.forEach((v, m) => { ms[m] += v || 0 }))
+    ms.forEach((v, m) => { (s.receita ? rec : gas)[m] += v })
+    return { id: s.id, ms, total: ms.reduce((a, b) => a + b, 0) }
+  })
+  const saldo = rec.map((r, m) => r - gas[m])
+  const R = rec.reduce((a, b) => a + b, 0)
+  const G = gas.reduce((a, b) => a + b, 0)
+  const rowTotal = (r) => r.v.reduce((a, b) => a + (b || 0), 0)
+
+  return (
+    <div className="card" id="sec-planilha">
+      <div className="card-header">
+        <h2><i className="fas fa-table" /> Controle Financeiro 2026 (Planilha)</h2>
+        <div className="input-group">
+          <button className="btn btn-success btn-sm" onClick={addSec}><i className="fas fa-plus" /> Nova categoria</button>
+          <button className="btn btn-danger btn-sm" onClick={resetPL} title="Zerar a planilha"><i className="fas fa-undo" /> Resetar planilha</button>
+        </div>
+      </div>
+
+      <div className="pl-params">
+        {[['salario', 'Salário base'], ['invest', 'Meta investimentos/mês'], ['cartoes', 'Limite cartões/mês'], ['lazer', 'Lazer máx/mês']].map(([k, l]) => (
+          <label key={k}>{l}
+            <input type="number" step="0.01" className="input-inline" value={PL.params[k]}
+              onChange={(e) => { setParam(k, e.target.value); persistDebounced() }} />
+          </label>
+        ))}
+      </div>
+      <p className="text-muted" style={{ marginBottom: 10 }}>
+        Clique em qualquer valor para editar. Use ➕ para adicionar linha, ✏️ para renomear e 🗑️ para excluir. Tudo é salvo automaticamente.
+      </p>
+
+      <div className="pl-wrap">
+        <table id="tblPlanilha">
+          <thead>
+            <tr>
+              <th className="c1">Categoria</th>
+              {MESES_LABEL.map((m) => <th key={m}>{m}</th>)}
+              <th>TOTAL</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PL.secoes.map((s) => (
+              <SecRows key={s.id} sec={s} secTot={secTot.find((x) => x.id === s.id)}
+                onAddRow={() => addRow(s.id)} onEditSec={() => editSec(s)} onDelSec={() => delSec(s)}
+                onEditRow={(r) => editRow(s.id, r)} onDelRow={(r) => delRow(s.id, r)}
+                onCell={(rowId, m, v) => setCell(s.id, rowId, m, v)} rowTotal={rowTotal} />
+            ))}
+            <tr className="pl-grand">
+              <td className="c1">TOTAL RECEITA</td>
+              {rec.map((v, m) => <td key={m} className="pl-num">{brl(v)}</td>)}
+              <td className="pl-num">{brl(R)}</td><td />
+            </tr>
+            <tr className="pl-grand">
+              <td className="c1">TOTAL GASTOS</td>
+              {gas.map((v, m) => <td key={m} className="pl-num">{brl(v)}</td>)}
+              <td className="pl-num">{brl(G)}</td><td />
+            </tr>
+            <tr className="pl-saldo">
+              <td className="c1">SALDO (Receita − Gastos)</td>
+              {saldo.map((v, m) => <td key={m} className={`pl-num ${v < 0 ? 'neg' : v > 0 ? 'pos' : ''}`}>{brl(v)}</td>)}
+              <td className={`pl-num ${(R - G) < 0 ? 'neg' : (R - G) > 0 ? 'pos' : ''}`}>{brl(R - G)}</td><td />
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {modal && <FModal {...modal} onClose={() => setModal(null)} />}
+    </div>
+  )
+}
+
+function SecRows({ sec, secTot, onAddRow, onEditSec, onDelSec, onEditRow, onDelRow, onCell, rowTotal }) {
+  return (
+    <>
+      <tr className="pl-sec">
+        <td className="c1" colSpan={15}>
+          ▸ {sec.nome}
+          <button className="btn-icon" title="Adicionar linha" onClick={onAddRow}><i className="fas fa-plus" /></button>
+          <button className="btn-icon" title="Editar categoria" onClick={onEditSec}><i className="fas fa-pen" /></button>
+          <button className="btn-icon" title="Excluir categoria" onClick={onDelSec}><i className="fas fa-trash" /></button>
+        </td>
+      </tr>
+      {sec.rows.map((r) => (
+        <tr key={r.id}>
+          <td className="c1">{r.nome}</td>
+          {r.v.map((v, m) => (
+            <td key={m}>
+              <input className="pl-cell" type="number" step="0.01" placeholder="0"
+                value={v || ''} onChange={(e) => onCell(r.id, m, e.target.value)} />
+            </td>
+          ))}
+          <td className="pl-num">{brl(rowTotal(r))}</td>
+          <td style={{ whiteSpace: 'nowrap' }}>
+            <button className="btn-icon" title="Renomear" onClick={() => onEditRow(r)}><i className="fas fa-pen" /></button>
+            <button className="btn-icon danger" title="Excluir" onClick={() => onDelRow(r)}><i className="fas fa-trash" /></button>
+          </td>
+        </tr>
+      ))}
+      <tr className="pl-tot">
+        <td className="c1">TOTAL {sec.nome}</td>
+        {secTot.ms.map((v, m) => <td key={m} className="pl-num">{brl(v)}</td>)}
+        <td className="pl-num">{brl(secTot.total)}</td><td />
+      </tr>
+    </>
   )
 }
 
@@ -127,8 +393,10 @@ function FinanceView({ initial }) {
     return () => clearTimeout(t)
   }, [toast])
 
+  const showToast = (msg, error = false) => setToast({ msg, error })
+
   const run = async (fn, ok = 'Salvo!') => {
-    try { await fn(); setToast({ msg: ok }) } catch (e) { setToast({ msg: e.message || 'Erro ao salvar', error: true }) }
+    try { await fn(); showToast(ok) } catch (e) { showToast(e.message || 'Erro ao salvar', true) }
   }
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
@@ -162,7 +430,7 @@ function FinanceView({ initial }) {
 
   const saveSalario = () => {
     const n = parseFloat(salInput)
-    if (isNaN(n) || n < 0) return setToast({ msg: 'Salário inválido!', error: true })
+    if (isNaN(n) || n < 0) return showToast('Salário inválido!', true)
     run(async () => { await api.put('/finance/salario', { salario: n }); setSalario(n) })
   }
   const reset = () => {
@@ -226,8 +494,8 @@ function FinanceView({ initial }) {
           </div>
           <nav className="header-nav">
             <Link to="/"><i className="fas fa-home" /> Home</Link>
-            {[['sec-controle', 'fa-wallet', 'Controle'], ['sec-fixos', 'fa-bullseye', 'Fixos'], ['sec-cartoes', 'fa-credit-card', 'Cartões'],
-              ['sec-investimentos', 'fa-chart-pie', 'Investimentos'], ['sec-desejos', 'fa-gift', 'Desejos']].map(([id, ic, l]) => (
+            {[['sec-controle', 'fa-wallet', 'Controle'], ['sec-planilha', 'fa-table', 'Planilha 2026'], ['sec-fixos', 'fa-bullseye', 'Fixos'],
+              ['sec-cartoes', 'fa-credit-card', 'Cartões'], ['sec-investimentos', 'fa-chart-pie', 'Investimentos'], ['sec-desejos', 'fa-gift', 'Desejos']].map(([id, ic, l]) => (
               <a key={id} onClick={() => go(id)}><i className={`fas ${ic}`} /> {l}</a>
             ))}
           </nav>
@@ -259,6 +527,9 @@ function FinanceView({ initial }) {
           </div>
         </div>
       </div>
+
+      {/* ====== PLANILHA ANUAL 2026 ====== */}
+      <Planilha onToast={showToast} />
 
       <div className="grid-2" id="sec-fixos">{entity("fixos-meta")}{entity("fixos-atual")}</div>
       <div className="grid-2" id="sec-cartoes">{entity("cartoes-limite")}{entity("parcelas-futuras")}</div>

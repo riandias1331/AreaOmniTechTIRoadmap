@@ -109,3 +109,20 @@ export const importAll = async (payload: { salario?: unknown; data?: Record<stri
   }
   return getBootstrap();
 };
+
+
+/* ---------- planilha anual ---------- */
+const PL_KEY = 'planilha';
+
+export const getPlanilha = async () => {
+  const v = await getSetting<unknown>(PL_KEY, null);
+  return v; // null = ainda não existe, front cai no padrão
+};
+
+export const setPlanilha = async (payload: unknown) => {
+  if (payload === null || typeof payload !== 'object') {
+    throw new HttpError(400, 'Payload inválido: esperado objeto da planilha');
+  }
+  await setSetting(q, PL_KEY, payload);
+  return payload;
+};

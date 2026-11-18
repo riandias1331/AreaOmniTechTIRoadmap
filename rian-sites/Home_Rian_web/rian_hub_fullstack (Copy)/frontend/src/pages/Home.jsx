@@ -6,7 +6,7 @@ import usePageMeta from '../hooks/usePageMeta.js'
 
 export default function Home() {
   useScopedCss(css)
-  usePageMeta('🏠 Rian · Hub', '🏠')
+  usePageMeta('Hub · Rian', '🏠')
   return (
     <div className="wrap">
       <header className="hero">

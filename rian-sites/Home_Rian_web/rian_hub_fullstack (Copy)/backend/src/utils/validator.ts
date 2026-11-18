@@ -54,6 +54,15 @@ function coerce(t: ColType, v: unknown): unknown {
   return v == null ? '' : String(v).slice(0, 500);
 }
 
+
+/** ---------- Hobbies (MongoDB) ---------- */
+export const validateHobbiesBody = (body: unknown) => {
+  if (!body || typeof body !== 'object' || !Array.isArray((body as any).hobbies)) {
+    throw new HttpError(400, 'Payload inválido: esperado { hobbies: [] }')
+  }
+  return (body as any).hobbies
+}
+
 /** Só aceita colunas da whitelist do model. partial=true (UPDATE) ignora campos ausentes. */
 export function pickColumns(e: Entity, body: unknown, partial: boolean): Row {
   const src = (body && typeof body === 'object' ? body : {}) as Row;

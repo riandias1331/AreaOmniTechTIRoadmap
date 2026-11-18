@@ -1,31 +1,76 @@
 // Cada página do hub. Para adicionar uma nova, basta incluir um item aqui.
-// `href` aponta para os HTMLs antigos em /public (migre para componentes React quando quiser).
+// `href` aponta para os HTMLs em /public.
 export const pages = [
+  {
+    id: 'rian',
+    title: 'Rian',
+    description: 'Objetivos, sonhos, metas e progresso atual — quem você é e para onde está indo.',
+    icon: '🎯',
+    href: './Rian.html',
+    color: 'rian',
+  },
+  {
+    id: 'desenvolvimento',
+    title: 'Desenvolvimento Pessoal',
+    description: 'Mentalidade, leitura, autoconhecimento e evolução contínua em todas as áreas da vida.',
+    icon: '🌱',
+    href: './Desenvolvimento pessoal.html',
+    color: 'desenvolvimento',
+  },
+  {
+    id: 'work',
+    title: 'Work',
+    description: 'Trabalho, projetos, tarefas profissionais e acompanhamento da carreira.',
+    icon: '💼',
+    href: './Work.html',
+    color: 'work',
+  },
   {
     id: 'rotina',
     title: 'Rotina',
-    description:
-      'Hábitos, tarefas do dia, treinos, estudos, lazer e revisões — seu painel de alta performance.',
-    icon: 'fa-shield-alt',
+    description: 'Hábitos, tarefas do dia, treinos, estudos, lazer e revisões — seu painel de alta performance.',
+    icon: '🛡️',
     href: './Routine_habits.html',
-    color: 'green',
+    color: 'rotina',
   },
   {
     id: 'roadmap',
     title: 'Roadmap TI',
-    description:
-      'AreaTIOmnitech — mapa de domínios, fases de estudo e progresso da jornada em TI.',
-    icon: 'fa-code',
+    description: 'AreaTIOmnitech — mapa de domínios, fases de estudo e progresso da jornada em TI.',
+    icon: '💻',
     href: './Areatiomnitech.html',
-    color: 'accent',
+    color: 'roadmap',
   },
   {
     id: 'financas',
     title: 'Finanças',
-    description:
-      'Controle de gastos, orçamento, receitas e a evolução do seu patrimônio mês a mês.',
-    icon: 'fa-coins',
+    description: 'Controle de gastos, orçamento, receitas e a evolução do seu patrimônio mês a mês.',
+    icon: '💰',
     href: './Finance.html',
-    color: 'gold',
+    color: 'financas',
+  },
+  {
+    id: 'escola',
+    title: 'Escola',
+    description: 'Inglês, português, matemática, geografia, ciências, história, física e química.',
+    icon: '🎓',
+    href: './School.html',
+    color: 'escola',
+  },
+  {
+    id: 'concursos',
+    title: 'Concursos',
+    description: 'Editais, cronograma de estudos, matérias e acompanhamento da preparação.',
+    icon: '📝',
+    href: './Concursos.html',
+    color: 'concursos',
+  },
+  {
+    id: 'hobbies',
+    title: 'Hobbies',
+    description: 'Seus passatempos, projetos criativos e tudo que você faz por prazer.',
+    icon: '🎨',
+    href: './Hobbies.html',
+    color: 'hobbies',
   },
 ]

@@ -9,15 +9,23 @@
   --text-dim: #9bb8da;
   --text-faint: #6f7e8f;
   --accent: #7fa9d0;
-  --gold: #e8b86b;
+  --accent-2: #e8b86b;
   --green: #4f9e7a;
+  --purple: #a78bda;
+  --rose: #d97b8f;
+  --orange: #e08a5a;
+  --teal: #5bbcc4;
+  --yellow: #d6c25a;
+}
+
+html, body, #root {
+  min-height: 100vh;
 }
 
 body {
   background: var(--bg);
   font-family: 'Inter', sans-serif;
   color: var(--text);
-  min-height: 100vh;
   padding: 48px 24px;
   display: flex;
   flex-direction: column;
@@ -29,10 +37,17 @@ body {
     radial-gradient(circle at 80% 90%, rgba(232, 184, 107, 0.06), transparent 40%);
 }
 
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .wrap { width: 100%; max-width: 1200px; }
 
 /* Header */
 .hero { text-align: center; margin-bottom: 56px; }
+
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
   background: #1a2129; border: 1px solid #2d3640;
@@ -41,7 +56,8 @@ body {
   font-weight: 500; letter-spacing: .02em;
   margin-bottom: 20px;
 }
-.hero-badge i { color: var(--gold); }
+.hero-badge i { color: var(--accent-2); }
+
 .hero h1 {
   font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 800; letter-spacing: -.03em;
@@ -53,16 +69,17 @@ body {
 .hero h1 i { -webkit-text-fill-color: var(--accent); margin-right: 12px; }
 .hero p { color: var(--text-dim); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
 
-/* Cards */
+/* Grid de cards */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 22px;
   margin-bottom: 48px;
 }
+
 .card {
   --c: var(--accent);
-  --c-soft: rgba(127, 169, 208, 0.12);
+  --c-bg: rgba(127, 169, 208, 0.12);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -77,9 +94,6 @@ body {
   min-height: 220px;
   cursor: pointer;
 }
-.card--green { --c: var(--green); --c-soft: rgba(79, 158, 122, 0.12); }
-.card--gold  { --c: var(--gold);  --c-soft: rgba(232, 184, 107, 0.12); }
-
 .card::before {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(135deg, transparent 60%, rgba(127, 169, 208, 0.06));
@@ -92,19 +106,28 @@ body {
   background: var(--card-hover);
 }
 .card:hover::before { opacity: 1; }
-.card:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
 
 .card-icon {
   width: 52px; height: 52px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.5rem; margin-bottom: 22px;
-  background: var(--c-soft); color: var(--c);
+  background: var(--c-bg); color: var(--c);
   transition: all .25s;
 }
-.card:hover .card-icon { background: var(--c); color: #0b0d10; transform: scale(1.08) rotate(-3deg); }
+.card:hover .card-icon {
+  background: var(--c); color: #0b0d10;
+  transform: scale(1.08) rotate(-3deg);
+}
 
-.card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -.01em; }
-.card p { font-size: .9rem; color: var(--text-faint); flex: 1; }
+.card h2 {
+  font-size: 1.25rem; font-weight: 700;
+  margin-bottom: 8px; color: var(--text);
+  letter-spacing: -.01em;
+}
+.card p {
+  font-size: .9rem; color: var(--text-faint);
+  flex: 1;
+}
 .card-arrow {
   margin-top: 20px; font-size: .85rem; font-weight: 600;
   color: var(--c); display: flex; align-items: center; gap: 8px;
@@ -112,8 +135,19 @@ body {
 }
 .card:hover .card-arrow { gap: 14px; }
 
-.card--wip { opacity: .55; cursor: not-allowed; pointer-events: none; }
-.card--wip .card-arrow { color: var(--text-faint); }
+/* Cores por card */
+.card.rian           { --c: var(--accent);   --c-bg: rgba(127, 169, 208, 0.12); }
+.card.desenvolvimento{ --c: var(--purple);   --c-bg: rgba(167, 139, 218, 0.12); }
+.card.work           { --c: var(--orange);   --c-bg: rgba(224, 138, 90, 0.12); }
+.card.rotina         { --c: var(--green);    --c-bg: rgba(79, 158, 122, 0.12); }
+.card.roadmap        { --c: var(--accent);   --c-bg: rgba(127, 169, 208, 0.12); }
+.card.financas       { --c: var(--accent-2); --c-bg: rgba(232, 184, 107, 0.12); }
+.card.escola         { --c: var(--teal);     --c-bg: rgba(91, 188, 196, 0.12); }
+.card.concursos      { --c: var(--rose);     --c-bg: rgba(217, 123, 143, 0.12); }
+.card.hobbies        { --c: var(--yellow);   --c-bg: rgba(214, 194, 90, 0.12); }
+
+.card.wip { opacity: .55; cursor: not-allowed; pointer-events: none; }
+.card.wip .card-arrow { color: var(--text-faint); }
 
 /* Footer */
 .foot {

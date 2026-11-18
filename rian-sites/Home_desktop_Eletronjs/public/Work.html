@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work · Rian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%2312171d%22/><text x=%2250%22 y=%2278%22 font-size=%2280%22 text-anchor=%22middle%22>💼</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0d10;--card:#12171d;--hover:#181f27;--line:#232b34;--text:#e8edf2;--dim:#9bb8da;--faint:#6f7e8f;--accent:#7fa9d0;--gold:#e8b86b;--green:#4f9e7a;--rose:#d97b8f;--purple:#a78bda}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;
+background-image:radial-gradient(circle at 15% 5%,rgba(127,169,208,.09),transparent 40%),radial-gradient(circle at 85% 60%,rgba(232,184,107,.06),transparent 40%);background-attachment:fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;height:56px;white-space:nowrap}
+nav a{color:var(--dim);text-decoration:none;font-size:.85rem;font-weight:500;padding:6px 12px;border-radius:20px;transition:.2s}
+nav a:hover{background:#1a2129;color:var(--text)}
+nav .back{margin-right:auto;color:var(--gold);font-weight:600}
+.hero{text-align:center;padding:80px 0 56px}
+.badge{display:inline-flex;gap:8px;background:#1a2129;border:1px solid #2d3640;padding:6px 16px;border-radius:40px;font-size:.78rem;color:var(--dim);margin-bottom:22px}
+.hero h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:18px;background:linear-gradient(135deg,#fff,#7fa9d0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--dim);font-size:1.1rem;max-width:620px;margin:0 auto 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:rgba(127,169,208,.1);border:1px solid rgba(127,169,208,.25);color:var(--accent);padding:5px 14px;border-radius:30px;font-size:.82rem;font-weight:500}
+.chip.g{background:rgba(232,184,107,.1);border-color:rgba(232,184,107,.3);color:var(--gold)}
+.chip.p{background:rgba(167,139,218,.1);border-color:rgba(167,139,218,.3);color:var(--purple)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:72px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.stat b{display:block;font-size:2rem;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+.stat span{font-size:.8rem;color:var(--faint)}
+section{margin-bottom:72px}
+h2{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--faint);margin-bottom:26px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.25s}
+.card:hover{border-color:var(--accent);background:var(--hover);transform:translateY(-3px)}
+.card .e{font-size:1.8rem;margin-bottom:12px}
+.card h3{font-size:1.05rem;margin-bottom:8px}
+.card p,.card li{color:var(--dim);font-size:.9rem}
+.card ul{list-style:none;display:grid;gap:4px}
+.card li::before{content:"›";color:var(--accent);margin-right:8px}
+.quote{background:linear-gradient(135deg,rgba(127,169,208,.12),rgba(232,184,107,.08));border:1px solid var(--line);border-radius:24px;padding:40px 28px;text-align:center;font-size:clamp(1.2rem,3vw,1.7rem);font-weight:700;letter-spacing:-.01em;margin-bottom:72px}
+.quote small{display:block;color:var(--faint);font-weight:500;font-size:.85rem;margin-top:10px}
+.bar{height:10px;background:#1a2129;border-radius:10px;overflow:hidden;margin-bottom:28px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--accent));transition:width .5s}
+.tl{border-left:2px solid var(--line);margin-left:8px;display:grid;gap:22px}
+.yr{position:relative;padding-left:28px}
+.yr::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.yr.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(232,184,107,.2)}
+.yr h3{font-size:1rem;margin-bottom:8px}.yr h3 span{color:var(--faint);font-weight:500;margin-left:8px;font-size:.85rem}
+.yr .now-tag{background:var(--gold);color:#0b0d10;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;cursor:pointer;font-size:.9rem;color:var(--dim);transition:.2s;user-select:none}
+.task:hover{background:var(--card)}
+.task .box{flex:none;width:18px;height:18px;margin-top:3px;border:2px solid #3a4652;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#0b0d10}
+.task.done{color:var(--faint);text-decoration:line-through}
+.task.done .box{background:var(--green);border-color:var(--green)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.pri h3{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%}
+.garage .card h3{color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;text-align:center;color:var(--faint);font-size:.85rem}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){.hero{padding:56px 0 40px}}
+
+.ctl{display:inline-flex;gap:4px;margin-left:auto;flex:none}
+.card>.ctl{position:absolute;top:10px;right:10px}
+.ctl button,.mini{background:#1a2129;border:1px solid #2d3640;color:var(--dim);border-radius:8px;padding:2px 8px;font-size:.75rem;cursor:pointer;font-family:inherit}
+.ctl button:hover,.mini:hover{background:var(--accent);color:#0b0d10}
+.ctl button:last-child:hover{background:var(--rose)}
+.mini{margin-left:10px;vertical-align:middle}
+.add{display:block;margin:14px 0 0;background:transparent;border:1px dashed #3a4652;color:var(--faint);border-radius:12px;padding:10px 16px;font-family:inherit;font-size:.85rem;cursor:pointer;transition:.2s}
+.add:hover{border-color:var(--accent);color:var(--accent)}
+.add.sm{padding:5px 12px;margin-top:8px;font-size:.78rem}
+.chips.l{justify-content:flex-start;margin-top:12px}
+.stat{position:relative}.stat .ctl{margin:8px 0 0}
+.yr h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.tool{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tool button{background:var(--card);border:1px solid #2d3640;color:var(--text);border-radius:30px;padding:10px 18px;font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer;box-shadow:0 8px 24px -8px #000}
+.tool button:hover{border-color:var(--accent)}.tool .on{background:var(--gold);color:#0b0d10;border-color:var(--gold)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.md{background:var(--card);border:1px solid #2d3640;border-radius:20px;padding:26px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.md h3{margin-bottom:16px}.md label{display:block;font-size:.78rem;color:var(--faint);margin:12px 0 4px}
+.md input,.md textarea,.md select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:.9rem}
+.md textarea{min-height:90px;resize:vertical}
+.md .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.md .row button{border-radius:10px;padding:9px 18px;border:1px solid #2d3640;background:#1a2129;color:var(--text);cursor:pointer;font-family:inherit;font-weight:600}
+.md .row .ok{background:var(--accent);color:#0b0d10;border-color:var(--accent)}
+
+.card h3 a{color:var(--accent);text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.ctl{display:inline-flex;gap:4px;margin-left:auto;flex:none}
+.card>.ctl{position:absolute;top:10px;right:10px}
+.ctl button,.mini{background:#1a2129;border:1px solid #2d3640;color:var(--dim);border-radius:8px;padding:2px 8px;font-size:.75rem;cursor:pointer;font-family:inherit}
+.ctl button:hover,.mini:hover{background:var(--accent);color:#0b0d10}
+.ctl button:last-child:hover{background:var(--rose)}
+.mini{margin-left:10px;vertical-align:middle}
+.add{display:block;margin:14px 0 0;background:transparent;border:1px dashed #3a4652;color:var(--faint);border-radius:12px;padding:10px 16px;font-family:inherit;font-size:.85rem;cursor:pointer;transition:.2s}
+.add:hover{border-color:var(--accent);color:var(--accent)}
+.add.sm{padding:5px 12px;margin-top:8px;font-size:.78rem}
+.chips.l{justify-content:flex-start;margin-top:12px}
+.stat{position:relative}.stat .ctl{margin:8px 0 0}
+.yr h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.tool{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tool button{background:var(--card);border:1px solid #2d3640;color:var(--text);border-radius:30px;padding:10px 18px;font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer;box-shadow:0 8px 24px -8px #000}
+.tool button:hover{border-color:var(--accent)}.tool .on{background:var(--gold);color:#0b0d10;border-color:var(--gold)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.md{background:var(--card);border:1px solid #2d3640;border-radius:20px;padding:26px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.md h3{margin-bottom:16px}.md label{display:block;font-size:.78rem;color:var(--faint);margin:12px 0 4px}
+.md input,.md textarea,.md select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:.9rem}
+.md textarea{min-height:90px;resize:vertical}
+.md .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.md .row button{border-radius:10px;padding:9px 18px;border:1px solid #2d3640;background:#1a2129;color:var(--text);cursor:pointer;font-family:inherit;font-weight:600}
+.md .row .ok{background:var(--accent);color:#0b0d10;border-color:var(--accent)}
+.rw{cursor:default}.rw .box{display:none}.rw .am{margin-left:auto;font-weight:700;color:var(--gold);white-space:nowrap}.rw .ctl{margin-left:10px}
+.rw small{color:var(--faint);margin-left:8px}
+.st{margin-left:auto;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px;color:#0b0d10;white-space:nowrap}
+.lead{cursor:pointer}.lead .ctl{margin-left:8px}
+.meta{color:var(--dim);font-size:.88rem;margin:6px 0 10px}
+section{margin-bottom:64px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="back" href="./Hub.html">← Hub</a>
+<a href="#renda">Renda</a><a href="#areas">Áreas</a><a href="#plano">Plano</a><a href="#prospect">Prospecção</a><a href="#sites">Sites</a><a href="#ideias">Ideias</a><a href="#recursos">Recursos</a>
+</div></nav>
+<div class="wrap">
+<header class="hero" id="hero"></header>
+<div class="stats" id="stats"></div>
+<section id="renda"></section><section id="areas"></section><section id="carreira"></section>
+<section id="hoje"></section><section id="plano"></section><section id="d90"></section>
+<section id="prospect"></section><section id="leads"></section><section id="sites"></section>
+<section id="ideias"></section><section id="canais"></section><section id="ia"></section>
+<section id="recursos"></section><section id="dicas"></section>
+</div>
+<footer><div class="wrap">💼 1% todo dia · disciplina &amp; constância<br><a href="./Home.html">← Voltar ao Hub</a></div></footer>
+<div class="tool" id="tool"></div>
+<input type="file" id="imp" accept=".json" hidden>
+<script>
+const KEY="work-data-v1";
+const L=(e,t,p,l,c,u,cc)=>({e,t,p,l,c,u,cc});
+const DEF={
+hero:{badge:"💼 AreaTIOmnitech · Dólar e Real",name:"Work",tag:"Freelas, produtos digitais e carreira em TI. Do primeiro real ao primeiro dólar, com plano, prospecção e constância.",chips:["Web","Data","IA","Games","Cloud","Cybersecurity","Desktop","Mobile"]},
+stats:[{auto:1,l:"do plano concluído"},{v:"US$ 10k+",l:"meta mensal em 2036"},{v:"2–4h/dia",l:"constância mínima"},{v:"8",l:"áreas AreaTIOmnitech"}],
+inc:{t:"Renda: Real e Dólar",s:"Registre ganhos em R$ e US$. A cotação e a meta são editáveis.",rate:5.5,goal:3000,items:[]},
+cs:{
+areas:{t:"AreaTIOmnitech",s:"Como ganhar dinheiro em cada área.",cards:[
+L("🌐","Web",null,["Sites e landing pages para negócios locais","SaaS simples: agenda, CRM, relatórios","Manutenção mensal de sites","Freelas internacionais"]),
+L("📊","Data",null,["Dashboards: Power BI, Tableau, Looker","Templates no Gumroad e Etsy","Automação Excel → Python","Freelas de análise de dados"]),
+L("🤖","IA",null,["Chatbots e atendimento automático","APIs de IA e bots para negócios","IA para vendas e marketing","Apps de IA: Hugging Face Spaces, Gumroad"]),
+L("🎮","Games",null,["Jogos indie: Steam, Epic, Itch.io","Assets e plugins: Unity, Unreal, Godot","Modelos 3D, texturas e animações (Blender)","Mobile: jogos simples com anúncios"]),
+L("☁️","Cloud",null,["Deploy e setup de servidores (AWS, GCP, Azure)","Migração para a nuvem","Hospedagem gerenciada","Templates de infra no GitHub/Gumroad"]),
+L("🔐","Cybersecurity",null,["Pentest e testes básicos","Hardening e auditoria inicial","Consultoria LGPD simples","Ferramentas open source, cursos e e-books"]),
+L("🖥️","Desktop",null,["Sistemas internos para empresas","Automações e scripts","Programas nichados"]),
+L("📱","Mobile",null,["Apps no Google Play e Apple Store","Apps sob demanda: delivery, agendamento","MVPs e white-label","AdMob e compras in-app"])]},
+carreira:{t:"Carreira e negócios",s:"Espaço para seus planos. Edite à vontade.",cards:[
+L("🚪","Plano para largar a CLT","Defina a renda mínima, a reserva financeira e a data-alvo."),
+L("🆕","New Job","Vagas, candidaturas e entrevistas."),
+L("🦂","BlackScorpion","Ideias, estrutura e próximos passos."),
+L("📄","Contratos","Modelos de contrato, propostas e termos para freelas.")]},
+prospect:{t:"Freelancer + Maps + IA",s:"Achar clientes no Google Maps e usar IA para abordar e entregar mais rápido.",cards:[
+L("🗺️","1. Google Maps","Busque “tipo de negócio + cidade”.",["Filtre por nota boa e site ruim ou inexistente","Sem WhatsApp, sem catálogo, fotos fracas","Anote cada lead no CRM abaixo"]),
+L("🤖","2. IA","Use IA para ganhar velocidade.",["Diagnosticar o site e o perfil do lead","Escrever mensagem e proposta personalizadas","Gerar a primeira versão do site ou chatbot"]),
+L("💬","3. Abordagem","Mensagem curta no WhatsApp ou Instagram:",["“Vi seu site, posso melhorar X e Y. Faço rápido e barato.”"]),
+L("📦","4. Ofertas rápidas",null,["Landing page","Site simples","Chatbot de atendimento","Manutenção mensal","Dashboard ou automação"]),
+L("🔁","5. Recorrência","Depois de fechar: transforme em mensalidade (manutenção, hospedagem, suporte) e peça indicação.")]},
+sites:{t:"Sites freelancer e lojas",s:"Onde vender serviços e produtos, por nível.",cards:[
+L("🟢","Workana","Iniciante: projetos em português.",null,["Iniciante"],"https://www.workana.com"),
+L("🟢","99Freelas","Iniciante: mercado brasileiro.",null,["Iniciante"],"https://www.99freelas.com.br"),
+L("🟢","Freelancer.com","Iniciante: projetos internacionais.",null,["Iniciante"],"https://www.freelancer.com"),
+L("🟡","Fiverr","Intermediário: serviços por pacote, pagamento em dólar.",null,["Intermediário"],"https://www.fiverr.com","g"),
+L("🟡","Upwork","Intermediário: contratos por hora ou projeto.",null,["Intermediário"],"https://www.upwork.com","g"),
+L("🔴","Toptal","Avançado: rede de freelancers seniores.",null,["Avançado"],"https://www.toptal.com","p"),
+L("🔴","Gumroad","Produtos digitais, templates e assets.",null,["Avançado"],"https://gumroad.com","p"),
+L("🔴","Itch.io","Jogos indie e ferramentas para devs.",null,["Avançado"],"https://itch.io","p"),
+L("🔴","Unity Asset Store","Assets e plugins para Unity.",null,["Avançado"],"https://assetstore.unity.com","p"),
+L("🔴","Google Play Console","Publicar apps Android (taxa única de US$ 25).",null,["Avançado"],"https://play.google.com/console","p"),
+L("💳","Payoneer","Receber pagamentos internacionais.",null,["Pagamentos"],"https://www.payoneer.com"),
+L("📘","Hotmart","Cursos, e-books e infoprodutos.",null,["Avançado"],"https://hotmart.com","p")]},
+ideias:{t:"50 formas de ganhar em TI",s:"Sem estoque. Ideias por categoria.",cards:[
+L("🧠","Serviços",null,["Front-end, back-end e fullstack","Landing pages e sites para negócios locais","Manutenção de sites e ajustes em WordPress","Automação com scripts","Bots de Telegram e WhatsApp","Dashboards simples","Caçador de bugs"]),
+L("💻","Produtos digitais",null,["Templates de sites e dashboards","Temas e plugins WordPress","Scripts e APIs prontas","SaaS simples (mensalidade)","Extensão de navegador","Microprodutos e boilerplates"]),
+L("📊","Dados e automação",null,["Análise de dados para pequenas empresas","Automação com Python","Web scraping","Relatórios automatizados","Integração: Zapier e Make"]),
+L("🤖","IA",null,["Chatbots com IA","Integração OpenAI em sistemas","Prompts premium","Ferramentas no-code com IA","IA para atendimento ao cliente"]),
+L("☁️","Cloud e infra",null,["Hospedagem gerenciada","Setup e monitoramento de servidores","Migração para cloud","Deploy de apps"]),
+L("🔐","Cybersecurity",null,["Testes básicos de segurança","Hardening","Consultoria LGPD simples","Monitoramento de vulnerabilidades","Auditoria básica"]),
+L("🎮","Games",null,["Jogos simples mobile","Assets, mods e plugins de engines","Ferramentas para devs"]),
+L("📱","Mobile e desktop",null,["Apps simples de utilidade","Apps white-label","Programas desktop nichados","Sistemas internos para empresas","Revenda e customização de software"])]},
+canais:{t:"Canais sem estoque",s:"TikTok Shop, Shopee, Amazon e ideias fora do óbvio.",cards:[
+L("🎵","TikTok Shop",null,["Landing pages para produtos","Automatizar pedidos e bots de resposta","Dashboards de vendas","Afiliado: produto viral + vídeo simples + link"]),
+L("🛒","Shopee",null,["Afiliado Shopee","Dropshipping nacional","Scripts de precificação","Bots de atendimento"]),
+L("📦","Amazon",null,["Afiliado Amazon","Kindle: livros curtos","Ferramentas de análise para vendedores","Scripts para otimizar anúncios"]),
+L("💡","Fora do óbvio",null,["Newsletter tech paga","Comunidade fechada e mentoria","Cursos curtos e templates Notion","MicroSaaS e API nichada","Revenda de serviços e white-label SaaS"])]},
+ia:{t:"Hype: IA e computação quântica",s:"Como aproveitar cada onda.",cards:[
+L("🚀","IA (agora)","Mercado consolidado e ainda em expansão.",["Carreira: IA aplicada, TensorFlow, PyTorch, LangChain, OpenAI API","Empreender: SaaS com IA em saúde, educação, finanças","Participar de hackathons e comunidades","Investir: NVIDIA, Microsoft, Google, ETFs de tecnologia"]),
+L("⚛️","Quântica (no radar)","Mais futuro que presente, mas com hype enorme.",["Aprender qubits, superposição e entrelaçamento","Praticar com IBM Quantum, Qiskit e Cirq","Criar conteúdo simples no LinkedIn, GitHub e YouTube","Investir: IBM, Rigetti, IonQ, D-Wave, ETFs de quantum"]),
+L("🔑","Estratégia",null,["IA agora: projetos e freelas","Quântica no radar: base e conteúdo","União: Quantum Machine Learning"])]},
+recursos:{t:"Recursos de aprendizado",s:"Gratuitos e recomendados.",cards:[
+L("🌐","Web e freelance",null,["freeCodeCamp (Web Responsivo, JavaScript, React)","Alura, DIO e Rocketseat (cursos grátis)","Tutoriais de Chrome Extension no YouTube"]),
+L("🤖","SaaS + IA",null,["Next.js + Supabase + OpenAI API (free tier)"]),
+L("📱","Mobile",null,["Flutter (Google) ou React Native"]),
+L("🎮","Unity e 3D",null,["Unity Learn","Curso de Unity do freeCodeCamp","Canal Code Monkey","Blender (gratuito)"]),
+L("☁️","Cloud, IA, Data e Cyber",null,["AWS Skill Builder","CS50 AI (Harvard)","TryHackMe"]),
+L("🛠️","Ferramentas",null,["VS Code, Node.js, Git, Unity Hub","Cursor ou GitHub Copilot","Claude e ChatGPT para tirar dúvidas"])]},
+dicas:{t:"Estratégia e dicas",s:"Brasil → dólar, impostos e consistência.",cards:[
+L("💵","Como ganhar por meta",null,["Freelance: landing page em React (US$ 100–300)","Templates: Gumroad ou ThemeForest","Extensions: grátis + versão premium","SaaS com IA cobrando em dólar (Stripe)","Assets Unity: US$ 10–50 cada","Cloud: AWS Cloud Practitioner → deploy (US$ 50/h)"]),
+L("⚖️","Legal no Brasil",null,["Quando abrir MEI ou CNPJ","Custos, impostos e nota fiscal","Declarar renda do exterior","Payoneer + contador após o 1º US$ 1k"]),
+L("🏆","Dicas de ouro",null,["Inglês técnico é essencial para Upwork","Documentar tudo no GitHub e LinkedIn","IA como aliada: peça sempre boas práticas","Consistência > perfeição"]),
+L("📝","Prompt de plano","Peça à IA: plano em 3 níveis (básico, intermediário, avançado) por semana até dezembro, com plataformas, MEI, ferramentas e marketing pessoal. Informe horas por dia e meta em R$.")]}},
+ck:{
+hoje:{t:"Fazer hoje",s:"Setup, primeira aula e rotina.",groups:[
+{n:"Setup do ambiente",c:"#7fa9d0",tasks:[["Instalar VS Code, Node.js, Git e Unity Hub"],["Criar contas: GitHub, Upwork, Fiverr, Unity ID"],["Google Play Console (US$ 25, única vez)"],["AWS Free Tier"],["Apple Developer (US$ 99/ano, depois)"]]},
+{n:"Primeira aula e portfólio",c:"#4f9e7a",tasks:[["freeCodeCamp: Design Responsivo (2–3h)"],["Repositório rian-dias-portfolio no GitHub"],["Colocar o primeiro projeto no portfólio"]]},
+{n:"Rotina diária",c:"#e8b86b",tasks:[["2–4 horas por dia (19h–23h)"],["50% estudo e 50% projeto real"],["Codar com Cursor ou Copilot"]]}]},
+d90:{t:"Plano de 90 dias",s:"Base, primeiros reais e escala.",groups:[
+{n:"Fase 1: Base (0–30 dias)",c:"#7fa9d0",tasks:[["Escolher UMA área"],["Estudar todos os dias"],["Fazer 3 projetos simples"],["Criar GitHub, LinkedIn e portfólio"]]},
+{n:"Fase 2: Primeiros R$ (30–60)",c:"#e8b86b",tasks:[["Ofertar serviços no Fiverr, Workana e Upwork"],["Prospectar: Instagram, Google Maps, WhatsApp"],["Fechar o primeiro cliente"]]},
+{n:"Fase 3: Escala (60–90)",c:"#4f9e7a",tasks:[["Criar produto digital"],["Criar serviço recorrente ou assinatura"],["Automatizar a entrega"],["Repetir o que vendeu"]]}]}},
+tl:{t:"Plano TI de 10 anos (2026–2036)",s:"Fases, metas de renda e entregas.",years:[
+{a:"2026",y:"Fundamentos + primeira renda: R$ 1–3 mil/mês → US$ 500–1k",now:1,tasks:[["Meses 1–3: Web do zero + primeiros freelas"],["Meses 4–6: templates, Chrome Extensions e SaaS simples"],["Meses 7–12: mobile básico + Unity intro"]]},
+{a:"2027–2028",y:"Produtos passivos + escala: US$ 2–4k/mês",tasks:[["Lançar 5+ assets 3D na Unity Store"],["Primeiro jogo simples (Steam + Google Play)"],["SaaS v1 com IA"],["Cloud + certificações AWS"]]},
+{a:"2029–2031",y:"Diversificação: US$ 5–8k/mês",tasks:[["IA + Data Science em todos os produtos"],["Cybersecurity: pentest freelance"],["Desktop apps + primeiros dApps blockchain"],["Jogos Unreal + mobile avançado"]]},
+{a:"2032–2036",y:"Império + prosperidade: US$ 10k+/mês + patrimônio",tasks:[["Criar agência ou empresa própria"],["Portfólio com 50+ produtos"],["IoT e cloud avançado"],["Venda de apps e SaaS"]]}]},
+ld:{t:"CRM de leads",s:"Clientes que você encontrou no Maps, Instagram ou WhatsApp. Clique na linha para avançar o status.",items:[]}};
+const ST=["Novo","Contatado","Respondeu","Proposta","Fechado","Perdido"],SC=["#7fa9d0","#e8b86b","#a78bda","#e08a5a","#4f9e7a","#6f7e8f"];
+const TK=t=>Array.isArray(t)?{t:t[0],d:!!t[1]}:t;
+function norm(d){Object.values(d.ck).forEach(s=>s.groups.forEach(g=>g.tasks=g.tasks.map(TK)));d.tl.years.forEach(y=>y.tasks=y.tasks.map(TK));return d}
+for(const k in DEF.cs)DEF.cs[k].cards.forEach(c=>{for(const f in c)if(c[f]==null||c[f]===undefined)delete c[f]});
+let D,edit=false;
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return norm(structuredClone(DEF))}
+D=load();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const btn=(x,c,f)=>{const b=el("button",c,x);b.onclick=e=>{e.stopPropagation();f()};return b};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function commit(){save();render()}
+function mv(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit()}
+function ctl(a,i,ed){const w=el("span","ctl");w.append(btn("↑","",()=>mv(a,i,-1)),btn("↓","",()=>mv(a,i,1)),btn("✎","",ed),btn("✕","",()=>{if(confirm("Excluir este item?")){a.splice(i,1);commit()}}));return w}
+function modal(title,fields,ok){
+const ov=el("div","ov"),m=el("div","md");m.append(el("h3","",esc(title)));
+const inp={};
+fields.forEach(f=>{m.append(el("label","",esc(f.l)));let i;
+if(f.t==="area")i=el("textarea");else if(f.t==="sel"){i=el("select");f.o.forEach(o=>{const op=el("option","",esc(o[1]));op.value=o[0];i.append(op)})}else i=el("input");
+i.value=f.v==null?"":f.v;inp[f.k]=i;m.append(i)});
+const r=el("div","row"),close=()=>ov.remove();
+r.append(btn("Cancelar","",close),btn("Salvar","ok",()=>{const v={};for(const k in inp)v[k]=inp[k].value;close();ok(v)}));
+m.append(r);ov.append(m);ov.onclick=e=>{if(e.target===ov)close()};document.body.append(ov);const f=m.querySelector("input,textarea");if(f)f.focus()}
+function secHead(sec){const d=el("div","sh",`<h2>${esc(sec.t)}</h2><p class="sub">${esc(sec.s)}</p>`);
+if(edit)d.querySelector("h2").append(btn("✎","mini",()=>modal("Editar título",[{k:"t",l:"Título",v:sec.t},{k:"s",l:"Subtítulo",v:sec.s}],v=>{Object.assign(sec,v);commit()})));return d}
+const lines=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),csv=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
+function cardModal(c,arr){const o=c||{};modal(c?"Editar card":"Novo card",[
+{k:"e",l:"Emoji",v:o.e||"⭐"},{k:"t",l:"Título",v:o.t},{k:"p",l:"Texto",t:"area",v:o.p},{k:"u",l:"Link (opcional, https://...)",v:o.u},
+{k:"l",l:"Lista (um item por linha)",t:"area",v:(o.l||[]).join("\n")},{k:"c",l:"Etiquetas (separadas por vírgula)",v:(o.c||[]).join(", ")},
+{k:"cc",l:"Cor das etiquetas",t:"sel",v:o.cc||"",o:[["","Azul"],["g","Dourado"],["p","Roxo"]]}],
+v=>{const n={e:v.e,t:v.t,p:v.p,u:v.u.trim(),l:lines(v.l),c:csv(v.c),cc:v.cc};if(c)Object.assign(c,n);else arr.push(n);commit()})}
+function cardSection(id){const sec=D.cs[id],box=$("#"+id);box.innerHTML="";box.append(secHead(sec));const g=el("div","grid");
+sec.cards.forEach((c,i)=>{const d=el("div","card",`<div class="e">${esc(c.e)}</div><h3>${c.u&&/^https?:/.test(c.u)?`<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)} ↗</a>`:esc(c.t)}</h3>`+(c.p?`<p>${esc(c.p)}</p>`:"")+(c.l&&c.l.length?`<ul>${c.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(c.c&&c.c.length?`<div class="chips l">${c.c.map(x=>`<span class="chip ${c.cc||""}">${esc(x)}</span>`).join("")}</div>`:""));
+if(edit)d.prepend(ctl(sec.cards,i,()=>cardModal(c)));g.append(d)});
+box.append(g);if(edit)box.append(btn("+ Adicionar card","add",()=>cardModal(null,sec.cards)))}
+function taskModal(t,arr){modal(t?"Editar tarefa":"Nova tarefa",[{k:"t",l:"Texto",v:t&&t.t},{k:"d",l:"Status",t:"sel",v:t&&t.d?"1":"0",o:[["0","Pendente"],["1","Concluída"]]}],v=>{if(!v.t.trim())return;const n={t:v.t.trim(),d:v.d==="1"};if(t)Object.assign(t,n);else arr.push(n);commit()})}
+function taskList(arr,box){arr.forEach((t,i)=>{const r=el("div","task"+(t.d?" done":""),`<span class="box">${t.d?"✓":""}</span><span class="tx">${esc(t.t)}</span>`);
+r.onclick=()=>{t.d=!t.d;commit()};if(edit)r.append(ctl(arr,i,()=>taskModal(t,arr)));box.append(r)});
+if(edit)box.append(btn("+ tarefa","add sm",()=>taskModal(null,arr)))}
+const COL=[["#d97b8f","Rosa"],["#e8b86b","Dourado"],["#4f9e7a","Verde"],["#7fa9d0","Azul"],["#a78bda","Roxo"]];
+const fmt=(v,c)=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:c}).format(v||0);
+const num=s=>parseFloat(String(s).replace(",","."))||0;
+function grpModal(arr,g){modal(g?"Editar grupo":"Novo grupo",[{k:"n",l:"Nome",v:g&&g.n},{k:"c",l:"Cor",t:"sel",v:g?g.c:"#7fa9d0",o:COL}],v=>{if(g)Object.assign(g,v);else arr.push({n:v.n,c:v.c,tasks:[]});commit()})}
+function checkSection(id){const S=D.ck[id],b=$("#"+id);b.innerHTML="";b.append(secHead(S));const two=el("div","two");
+S.groups.forEach((g,i)=>{const c=el("div","card pri",`<h3><i class="dot" style="background:${g.c}"></i>${esc(g.n)}</h3>`);if(edit)c.prepend(ctl(S.groups,i,()=>grpModal(S.groups,g)));taskList(g.tasks,c);two.append(c)});
+b.append(two);if(edit)b.append(btn("+ Adicionar grupo","add",()=>grpModal(S.groups,null)))}
+function yrModal(y){const T=D.tl;modal(y?"Editar fase":"Nova fase",[{k:"a",l:"Período (ex: 2026)",v:y&&y.a},{k:"y",l:"Meta ou renda esperada",v:y&&y.y},{k:"now",l:"Marcar como AGORA?",t:"sel",v:y&&y.now?"1":"0",o:[["0","Não"],["1","Sim"]]}],v=>{
+if(v.now==="1")T.years.forEach(x=>x.now=0);const n={a:v.a,y:v.y,now:v.now==="1"?1:0};if(y)Object.assign(y,n);else T.years.push(Object.assign(n,{tasks:[]}));commit()})}
+function incModal(x){modal(x?"Editar ganho":"Registrar ganho",[{k:"d",l:"Descrição",v:x&&x.d},{k:"v",l:"Valor",v:x&&x.v},{k:"c",l:"Moeda",t:"sel",v:x?x.c:"BRL",o:[["BRL","Real (R$)"],["USD","Dólar (US$)"]]},{k:"m",l:"Data ou mês",v:x&&x.m}],v=>{const n={d:v.d,v:num(v.v),c:v.c,m:v.m};if(x)Object.assign(x,n);else D.inc.items.push(n);commit()})}
+function leadModal(x){modal(x?"Editar lead":"Novo lead",[{k:"n",l:"Nome do negócio",v:x&&x.n},{k:"x",l:"Observação (nicho, contato, oferta)",t:"area",v:x&&x.x},{k:"s",l:"Status",t:"sel",v:x?x.s:"Novo",o:ST.map(t=>[t,t])}],v=>{if(x)Object.assign(x,v);else D.ld.items.push(v);commit()})}
+function renda(){const I=D.inc,b=$("#renda");b.innerHTML="";b.append(secHead(I));
+let br=0,us=0;I.items.forEach(x=>x.c==="USD"?us+=+x.v:br+=+x.v);
+const eqB=br+us*I.rate,eqU=us+br/I.rate,pc=I.goal?Math.min(100,Math.round(eqB/I.goal*100)):0;
+b.append(el("div","stats",[["Total em reais",fmt(br,"BRL")],["Total em dólar",fmt(us,"USD")],["Equivalente em R$",fmt(eqB,"BRL")],["Equivalente em US$",fmt(eqU,"USD")]].map(x=>`<div class="stat"><b style="font-size:1.4rem">${x[1]}</b><span>${x[0]}</span></div>`).join("")));
+b.append(el("p","meta",`Cotação: US$ 1 = ${fmt(I.rate,"BRL")} · Meta: ${fmt(I.goal,"BRL")} (${pc}% atingido)`),el("div","bar",`<i style="width:${pc}%"></i>`));
+const rows=el("div");I.items.forEach((x,i)=>{const r=el("div","task rw",`<span>${esc(x.d)}<small>${esc(x.m)}</small></span><span class="am">${fmt(x.v,x.c)}</span>`);if(edit)r.append(ctl(I.items,i,()=>incModal(x)));rows.append(r)});b.append(rows);
+const bar=el("div","chips");bar.style.justifyContent="flex-start";bar.append(btn("+ Registrar ganho","add",()=>incModal(null)),btn("✎ Cotação e meta","add",()=>modal("Cotação e meta",[{k:"rate",l:"Cotação: quantos reais vale US$ 1",v:I.rate},{k:"goal",l:"Meta mensal em R$",v:I.goal}],v=>{I.rate=num(v.rate)||I.rate;I.goal=num(v.goal);commit()})));b.append(bar)}
+function leads(){const S=D.ld,b=$("#leads");b.innerHTML="";b.append(secHead(S));
+const cnt=el("div","chips");cnt.style.cssText="justify-content:flex-start;margin-bottom:14px";ST.forEach((t,i)=>cnt.append(el("span","chip",`${t}: ${S.items.filter(x=>x.s===t).length}`)));b.append(cnt);
+S.items.forEach((x,i)=>{const r=el("div","task lead",`<span class="box" style="display:none"></span><span><b>${esc(x.n)}</b>${x.x?`<small style="color:var(--faint);margin-left:8px">${esc(x.x)}</small>`:""}</span><span class="st" style="background:${SC[Math.max(0,ST.indexOf(x.s))]}">${esc(x.s)}</span>`);
+r.onclick=()=>{x.s=ST[(ST.indexOf(x.s)+1)%ST.length];commit()};if(edit)r.append(ctl(S.items,i,()=>leadModal(x)));b.append(r)});
+b.append(btn("+ Novo lead","add",()=>leadModal(null)))}
+function render(){
+const H=D.hero,hb=$("#hero");hb.innerHTML=`<div class="badge">${esc(H.badge)}</div><h1>${esc(H.name)}</h1><p>${esc(H.tag)}</p><div class="chips">${H.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>`;
+if(edit)hb.append(btn("✎ Editar topo","add",()=>modal("Editar topo",[{k:"badge",l:"Selo",v:H.badge},{k:"name",l:"Nome",v:H.name},{k:"tag",l:"Frase",t:"area",v:H.tag},{k:"chips",l:"Etiquetas (vírgula)",v:H.chips.join(", ")}],v=>{H.badge=v.badge;H.name=v.name;H.tag=v.tag;H.chips=csv(v.chips);commit()})));
+let n=0,d=0;const cnt=t=>{n++;if(t.d)d++};Object.values(D.ck).forEach(s=>s.groups.forEach(g=>g.tasks.forEach(cnt)));D.tl.years.forEach(y=>y.tasks.forEach(cnt));const p=n?Math.round(d/n*100):0;
+const sb=$("#stats");sb.innerHTML="";
+D.stats.forEach((s,i)=>{const b=el("div","stat",`<b>${s.auto?p+"%":esc(s.v)}</b><span>${esc(s.l)}</span>`);
+if(edit)b.append(ctl(D.stats,i,()=>modal("Editar número",(s.auto?[]:[{k:"v",l:"Valor",v:s.v}]).concat([{k:"l",l:"Descrição",v:s.l}]),v=>{Object.assign(s,v);commit()})));sb.append(b)});
+if(edit)sb.append(btn("+ número","add",()=>modal("Novo número",[{k:"v",l:"Valor"},{k:"l",l:"Descrição"}],v=>{D.stats.push(v);commit()})));
+renda();["areas","carreira"].forEach(cardSection);checkSection("hoje");
+const T=D.tl,tb=$("#plano");tb.innerHTML="";tb.append(secHead(T));tb.append(el("div","bar",`<i style="width:${p}%"></i>`));
+const tl=el("div","tl");T.years.forEach((y,i)=>{const w=el("div","yr"+(y.now?" now":""),`<h3>${esc(y.a)}${y.y?`<span>${esc(y.y)}</span>`:""}${y.now?'<b class="now-tag">AGORA</b>':""}</h3>`);
+if(edit)w.querySelector("h3").append(ctl(T.years,i,()=>yrModal(y)));taskList(y.tasks,w);tl.append(w)});
+tb.append(tl);if(edit)tb.append(btn("+ Adicionar fase","add",()=>yrModal(null)));
+checkSection("d90");["prospect"].forEach(cardSection);leads();["sites","ideias","canais","ia","recursos","dicas"].forEach(cardSection);
+const tool=$("#tool");tool.innerHTML="";
+if(edit){tool.append(btn("⬇ Exportar","",()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download="work-dados.json";a.click()}),
+btn("⬆ Importar","",()=>$("#imp").click()),
+btn("↺ Restaurar","",()=>{if(confirm("Voltar ao conteúdo original? Suas edições serão perdidas.")){D=norm(structuredClone(DEF));commit()}}))}
+tool.append(btn(edit?"✓ Concluir edição":"✏️ Editar",edit?"on":"",()=>{edit=!edit;render()}));
+}
+$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.cs||!x.tl||!x.ck||!x.inc||!x.ld)throw 0;D=x;commit()}catch(_){alert("Arquivo inválido.")}};r.readAsText(f);e.target.value=""};
+render();
+</script>
+</body>
+</html>

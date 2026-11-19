@@ -4,9 +4,9 @@ import * as roadmap from '../controllers/roadmap.Controller';
 import * as routine from '../controllers/routine.Controller';
 import * as hobbies from '../controllers/hobbies.Controller';
 import * as rian from '../controllers/rian.Controller'
-
-
-
+import * as school from '../controllers/school.Controller'
+import * as desenvolv from '../controllers/desenvolvimento.Controller'
+import * as work from '../controllers/work.Controller'
 
 
 const router = Router();
@@ -31,12 +31,26 @@ router.put('/finance/:entity/:id', finance.update);
 router.delete('/finance/:entity/:id', finance.remove);
 
 
+
 // Rian (MongoDB)
 router.get('/rian', rian.getRian)
 router.put('/rian', rian.saveRian)
 
-// routes.ts
+// Hobbies (MongoDB)
 router.get('/hobbies', hobbies.getHobbies)
 router.put('/hobbies', hobbies.saveHobbies)
+
+
+// Escola (MongoDB)
+router.get('/school', school.getSchool)
+router.put('/school', school.saveSchool)
+
+// Desenvolvimento Pessoal (MongoDB)
+router.get('/desenvolvimento', desenvolv.getDesenvolvimento)
+router.put('/desenvolvimento', desenvolv.saveDesenvolvimento)
+
+// Work (MongoDB)
+router.get('/work', work.getWork)
+router.put('/work', work.saveWork)
 
 export default router;

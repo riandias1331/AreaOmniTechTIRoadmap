@@ -1,3 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0d10;--card:#12171d;--hover:#181f27;--line:#232b34;--text:#e8edf2;--dim:#9bb8da;--faint:#6f7e8f;--accent:#7fa9d0;--gold:#e8b86b;--green:#4f9e7a;--rose:#d97b8f;--purple:#a78bda}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;
+background-image:radial-gradient(circle at 15% 5%,rgba(127,169,208,.09),transparent 40%),radial-gradient(circle at 85% 60%,rgba(232,184,107,.06),transparent 40%);background-attachment:fixed}
+
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 
 nav{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -18,7 +26,7 @@ nav .back{margin-right:auto;color:var(--gold);font-weight:600}
 .chips.l{justify-content:flex-start;margin-top:12px}
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:72px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;position:relative}
+.stat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
 .stat b{display:block;font-size:2rem;font-weight:800;color:var(--gold);letter-spacing:-.02em}
 .stat span{font-size:.8rem;color:var(--faint)}
 .stat .ctl{margin:8px 0 0}
@@ -66,6 +74,7 @@ h2{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;text-align:center;color:var(--faint);font-size:.85rem}
 footer a{color:var(--accent);text-decoration:none}
 
+/* ---------- edição ---------- */
 .ctl{display:inline-flex;gap:4px;margin-left:auto;flex:none}
 .card>.ctl{position:absolute;top:10px;right:10px}
 .ctl button,.mini{background:#1a2129;border:1px solid #2d3640;color:var(--dim);border-radius:8px;padding:2px 8px;font-size:.75rem;cursor:pointer;font-family:inherit}
@@ -91,5 +100,10 @@ footer a{color:var(--accent);text-decoration:none}
 .md .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .md .row button{border-radius:10px;padding:9px 18px;border:1px solid #2d3640;background:#1a2129;color:var(--text);cursor:pointer;font-family:inherit;font-weight:600}
 .md .row .ok{background:var(--accent);color:#0b0d10;border-color:var(--accent)}
+
+/* ---------- avisos (extras do React) ---------- */
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;background:var(--card);border:1px solid #2d3640;color:var(--text);padding:10px 18px;border-radius:30px;font-size:.85rem;font-weight:600;box-shadow:0 8px 24px -8px #000}
+.toast.error{border-color:var(--rose);color:var(--rose)}
+.saving{position:fixed;left:18px;bottom:18px;z-index:20;background:var(--card);border:1px solid #2d3640;color:var(--faint);padding:6px 14px;border-radius:30px;font-size:.78rem}
 
 @media(max-width:600px){.hero{padding:56px 0 40px}}

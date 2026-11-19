@@ -9,7 +9,26 @@ import { defaultHobbies } from '../data/hobbiesDefaults.js'
 const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean)
 const csv = (s) => s.split(',').map((x) => x.trim()).filter(Boolean)
 
-/* injeta o CSS uma vez, remove ao desmontar */
+// normaliza tarefas [texto,feito] -> {t,d} e remove campos nulos dos cards
+const normTask = (t) => (Array.isArray(t) ? { t: t[0], d: !!t[1] } : t)
+const norm = (d) => {
+  Object.values(d.cs).forEach((s) => s.cards.forEach((c) => {
+    for (const f in c) if (c[f] == null) delete c[f]
+  }))
+  Object.values(d.ck).forEach((s) => s.groups.forEach((g) => { g.tasks = g.tasks.map(normTask) }))
+  d.tl.years.forEach((y) => { y.tasks = y.tasks.map(normTask) })
+  return d
+}
+
+const COL = [['#d97b8f', 'Rosa'], ['#e8b86b', 'Dourado'], ['#4f9e7a', 'Verde'], ['#7fa9d0', 'Azul'], ['#a78bda', 'Roxo']]
+const NAV = [
+  ['Games', 'games'], ['Carros', 'carros'], ['Esportes', 'esportes'],
+  ['Tecnologia', 'tecnologia'], ['Xadrez & Poker', 'mesa'],
+]
+const SECTION_IDS = NAV.map(([, id]) => id)
+const STATUS_OPTS = [['0', 'Pendente'], ['1', 'Concluída']]
+
+/* injeta o CSS enquanto a página está montada */
 function useHobbiesCss() {
   useEffect(() => {
     if (document.getElementById('hobbies-css')) return
@@ -18,17 +37,17 @@ function useHobbiesCss() {
     style.textContent = css
     document.head.appendChild(style)
     return () => {
-      // só remove se a página sair; se voltar, reinjeta
       const el = document.getElementById('hobbies-css')
       if (el) el.remove()
     }
   }, [])
 }
 
-function FModal({ title, fields, values, onSave, onClose }) {
-  const [v, setV] = useState(values || {})
+function FModal({ title, fields, onSave, onClose }) {
+  const [v, setV] = useState(() =>
+    Object.fromEntries(fields.map((f) => [f.k, f.v ?? (f.t === 'sel' ? f.o?.[0]?.[0] : '') ?? ''])))
   const ref = useRef(null)
-  useEffect(() => { ref.current?.querySelector('input,textarea,select')?.focus() }, [])
+  useEffect(() => { ref.current?.querySelector('input,textarea')?.focus() }, [])
   const set = (k, val) => setV((o) => ({ ...o, [k]: val }))
   return (
     <div className="ov" onClick={(e) => e.target === e.currentTarget && onClose()}
@@ -39,13 +58,13 @@ function FModal({ title, fields, values, onSave, onClose }) {
           <div key={f.k}>
             <label>{f.l}</label>
             {f.t === 'area' ? (
-              <textarea value={v[f.k] ?? ''} onChange={(e) => set(f.k, e.target.value)} />
+              <textarea value={v[f.k]} onChange={(e) => set(f.k, e.target.value)} />
             ) : f.t === 'sel' ? (
-              <select value={v[f.k] ?? f.o?.[0]?.[0] ?? ''} onChange={(e) => set(f.k, e.target.value)}>
-                {(f.o || []).map(([val, lab]) => <option key={val} value={val}>{lab}</option>)}
+              <select value={v[f.k]} onChange={(e) => set(f.k, e.target.value)}>
+                {f.o.map(([val, lab]) => <option key={val} value={val}>{lab}</option>)}
               </select>
             ) : (
-              <input value={v[f.k] ?? ''} onChange={(e) => set(f.k, e.target.value)} />
+              <input value={v[f.k]} onChange={(e) => set(f.k, e.target.value)} />
             )}
           </div>
         ))}
@@ -59,11 +78,12 @@ function FModal({ title, fields, values, onSave, onClose }) {
 }
 
 function HobbiesView({ initial }) {
-  const [data, setData] = useState(initial?.data || defaultHobbies())
+  const [data, setData] = useState(() => norm(structuredClone(initial?.data || defaultHobbies())))
   const [edit, setEdit] = useState(false)
   const [modal, setModal] = useState(null)
   const [toast, setToast] = useState(null)
   const [saving, setSaving] = useState(false)
+  const fileRef = useRef(null)
 
   const showToast = (msg, error = false) => setToast({ msg, error })
   useEffect(() => {
@@ -72,21 +92,74 @@ function HobbiesView({ initial }) {
     return () => clearTimeout(t)
   }, [toast])
 
-  const save = async (next) => {
+  // salva de forma otimista; volta ao estado anterior se a API falhar
+  const commit = async (next) => {
+    const prev = data
+    setData(next)
     setSaving(true)
     try {
       await api.put('/hobbies', { data: next })
-      setData(next)
     } catch (e) {
+      setData(prev)
       showToast(e.message || 'Erro ao salvar', true)
     } finally {
       setSaving(false)
     }
   }
-  const commit = (next) => save(next)
+  // clona, aplica a mutação e salva
+  const mutate = (fn) => {
+    const next = structuredClone(data)
+    fn(next)
+    commit(next)
+  }
 
-  const cardModal = (c, secId) => {
+  /* ---------- progresso (checklists + marcos) ---------- */
+  const allTasks = []
+  Object.values(data.ck).forEach((s) => s.groups.forEach((g) => g.tasks.forEach((t) => allTasks.push(t))))
+  data.tl.years.forEach((y) => y.tasks.forEach((t) => allTasks.push(t)))
+  const total = allTasks.length
+  const done = allTasks.filter((t) => t.d).length
+  const pct = total ? Math.round((done / total) * 100) : 0
+
+  /* ---------- helpers genéricos ---------- */
+  const mv = (get, i, dir) => {
+    const j = i + dir
+    if (j < 0 || j >= get(data).length) return
+    mutate((d) => { const a = get(d);[a[i], a[j]] = [a[j], a[i]] })
+  }
+  const del = (get, i) => {
+    if (!confirm('Excluir este item?')) return
+    mutate((d) => { get(d).splice(i, 1) })
+  }
+  const ctl = (get, i, onEdit) => (
+    <span className="ctl">
+      <button onClick={(e) => { e.stopPropagation(); mv(get, i, -1) }}>↑</button>
+      <button onClick={(e) => { e.stopPropagation(); mv(get, i, 1) }}>↓</button>
+      <button onClick={(e) => { e.stopPropagation(); onEdit() }}>✎</button>
+      <button onClick={(e) => { e.stopPropagation(); del(get, i) }}>✕</button>
+    </span>
+  )
+
+  const secHead = (get) => {
+    const sec = get(data)
+    return (
+      <div className="sh">
+        <h2>{sec.t}{edit && (
+          <button className="mini" onClick={() => setModal({
+            title: 'Editar título',
+            fields: [{ k: 't', l: 'Título', v: sec.t }, { k: 's', l: 'Subtítulo', v: sec.s }],
+            onSave: (v) => { setModal(null); mutate((d) => Object.assign(get(d), { t: v.t, s: v.s })) },
+          })}>✎</button>
+        )}</h2>
+        <p className="sub">{sec.s}</p>
+      </div>
+    )
+  }
+
+  /* ---------- cards ---------- */
+  const cardModal = (c, id, i) => {
     const o = c || {}
+    const get = (d) => d.cs[id].cards
     setModal({
       title: c ? 'Editar card' : 'Novo card',
       fields: [
@@ -98,90 +171,164 @@ function HobbiesView({ initial }) {
         { k: 'c', l: 'Etiquetas (separadas por vírgula)', v: (o.c || []).join(', ') },
         { k: 'cc', l: 'Cor das etiquetas', t: 'sel', v: o.cc || '', o: [['', 'Azul'], ['g', 'Dourado'], ['p', 'Roxo']] },
       ],
-      values: o,
       onSave: (v) => {
-        const n = { e: v.e, t: v.t, p: v.p, l: lines(v.l), c: csv(v.c) }
-        if (v.u && v.u.trim()) n.u = v.u.trim()
-        if (v.cc) n.cc = v.cc
-        const cards = c
-          ? data.cs[secId].cards.map((x) => x === c ? n : x)
-          : [...data.cs[secId].cards, n]
+        const n = { e: v.e, t: v.t, p: v.p, u: v.u.trim(), l: lines(v.l), c: csv(v.c), cc: v.cc }
         setModal(null)
-        commit({ ...data, cs: { ...data.cs, [secId]: { ...data.cs[secId], cards } } })
+        mutate((d) => {
+          const a = get(d)
+          if (c) a[i] = n // substitui, para não sobrar campos antigos
+          else a.push(n)
+        })
       },
     })
   }
 
-  const delCard = (secId, i) => {
-    if (!confirm('Excluir este card?')) return
-    const cards = data.cs[secId].cards.filter((_, j) => j !== i)
-    commit({ ...data, cs: { ...data.cs, [secId]: { ...data.cs[secId], cards } } })
+  const cardSection = (id) => {
+    const sec = data.cs[id]
+    const get = (d) => d.cs[id].cards
+    return (
+      <section id={id} key={id}>
+        {secHead((d) => d.cs[id])}
+        <div className="grid">
+          {sec.cards.map((c, i) => (
+            <div className="card" key={i}>
+              {edit && ctl(get, i, () => cardModal(c, id, i))}
+              <div className="e">{c.e}</div>
+              <h3>
+                {c.u && /^https?:/.test(c.u)
+                  ? <a href={c.u} target="_blank" rel="noopener">{c.t} ↗</a>
+                  : c.t}
+              </h3>
+              {c.p && <p>{c.p}</p>}
+              {c.l && c.l.length > 0 && <ul>{c.l.map((x, j) => <li key={j}>{x}</li>)}</ul>}
+              {c.c && c.c.length > 0 && (
+                <div className="chips l">
+                  {c.c.map((x, j) => <span className={`chip ${c.cc || ''}`} key={j}>{x}</span>)}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+        {edit && <button className="add" onClick={() => cardModal(null, id)}>+ Adicionar card</button>}
+      </section>
+    )
   }
 
-  const taskModal = (t, ckId, gi) => setModal({
+  /* ---------- tarefas ---------- */
+  const taskModal = (t, get, i) => setModal({
     title: t ? 'Editar tarefa' : 'Nova tarefa',
     fields: [
       { k: 't', l: 'Texto', v: t?.t },
-      { k: 'd', l: 'Status', t: 'sel', v: t?.d ? '1' : '0', o: [['0', 'Pendente'], ['1', 'Concluída']] },
+      { k: 'd', l: 'Status', t: 'sel', v: t?.d ? '1' : '0', o: STATUS_OPTS },
     ],
-    values: { t: t?.t || '', d: t?.d ? '1' : '0' },
     onSave: (v) => {
-      if (!v.t.trim()) return
-      const n = { t: v.t.trim(), d: v.d === '1' ? 1 : 0 }
-      const groups = data.ck[ckId].groups.map((g, j) => j !== gi ? g : {
-        ...g, tasks: t ? g.tasks.map((x) => x === t ? n : x) : [...g.tasks, n],
-      })
       setModal(null)
-      commit({ ...data, ck: { ...data.ck, [ckId]: { ...data.ck[ckId], groups } } })
+      if (!v.t.trim()) return
+      const n = { t: v.t.trim(), d: v.d === '1' }
+      mutate((d) => { const a = get(d); if (t) Object.assign(a[i], n); else a.push(n) })
     },
   })
 
-  const toggleTask = (ckId, gi, ti) => {
-    const groups = data.ck[ckId].groups.map((g, j) => j !== gi ? g : {
-      ...g, tasks: g.tasks.map((x, k) => k !== ti ? x : { ...x, d: x.d ? 0 : 1 }),
-    })
-    commit({ ...data, ck: { ...data.ck, [ckId]: { ...data.ck[ckId], groups } } })
+  const taskList = (get, arr) => (
+    <>
+      {arr.map((t, i) => (
+        <div key={i} className={`task${t.d ? ' done' : ''}`}
+          onClick={() => mutate((d) => { const x = get(d)[i]; x.d = !x.d })}>
+          <span className="box">{t.d ? '✓' : ''}</span>
+          <span className="tx">{t.t}</span>
+          {edit && ctl(get, i, () => taskModal(t, get, i))}
+        </div>
+      ))}
+      {edit && <button className="add sm" onClick={() => taskModal(null, get)}>+ tarefa</button>}
+    </>
+  )
+
+  /* ---------- grupos ---------- */
+  const grpModal = (id, g, i) => setModal({
+    title: g ? 'Editar grupo' : 'Novo grupo',
+    fields: [
+      { k: 'n', l: 'Nome', v: g?.n },
+      { k: 'c', l: 'Cor', t: 'sel', v: g ? g.c : '#7fa9d0', o: COL },
+    ],
+    onSave: (v) => {
+      setModal(null)
+      mutate((d) => {
+        const a = d.ck[id].groups
+        if (g) Object.assign(a[i], { n: v.n, c: v.c })
+        else a.push({ n: v.n, c: v.c, tasks: [] })
+      })
+    },
+  })
+
+  const checkSection = (id) => {
+    const S = data.ck[id]
+    if (!S) return null
+    const groupsGet = (d) => d.ck[id].groups
+    return (
+      <section id={id}>
+        {secHead((d) => d.ck[id])}
+        <div className="two">
+          {S.groups.map((g, gi) => (
+            <div className="card pri" key={gi}>
+              {edit && ctl(groupsGet, gi, () => grpModal(id, g, gi))}
+              <h3><i className="dot" style={{ background: g.c }} />{g.n}</h3>
+              {taskList((d) => d.ck[id].groups[gi].tasks, g.tasks)}
+            </div>
+          ))}
+        </div>
+        {edit && <button className="add" onClick={() => grpModal(id, null)}>+ Adicionar grupo</button>}
+      </section>
+    )
   }
 
-  const delTask = (ckId, gi, ti) => {
-    if (!confirm('Excluir esta tarefa?')) return
-    const groups = data.ck[ckId].groups.map((g, j) => j !== gi ? g : {
-      ...g, tasks: g.tasks.filter((_, k) => k !== ti),
-    })
-    commit({ ...data, ck: { ...data.ck, [ckId]: { ...data.ck[ckId], groups } } })
+  /* ---------- ferramentas ---------- */
+  const exportJson = () => {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }))
+    a.download = 'hobbies-dados.json'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
   }
-
+  const importJson = (e) => {
+    const f = e.target.files[0]
+    e.target.value = ''
+    if (!f) return
+    const r = new FileReader()
+    r.onload = () => {
+      try {
+        const x = JSON.parse(r.result)
+        if (!x.cs || !x.tl || !x.ck) throw new Error('invalid')
+        commit(norm(x))
+      } catch {
+        alert('Arquivo inválido.')
+      }
+    }
+    r.readAsText(f)
+  }
   const restore = () => {
-    if (!confirm('Restaurar conteúdo original? Suas edições serão perdidas.')) return
-    commit(defaultHobbies())
+    if (!confirm('Voltar ao conteúdo original? Suas edições serão perdidas.')) return
+    commit(norm(structuredClone(defaultHobbies())))
   }
 
-  const allTasks = []
-  Object.values(data.ck).forEach((s) => s.groups.forEach((g) => g.tasks.forEach((t) => allTasks.push(t))))
-  data.tl.years.forEach((y) => y.tasks.forEach((t) => allTasks.push(t)))
-  const total = allTasks.length
-  const done = allTasks.filter((t) => t.d).length
-  const pct = total ? Math.round((done / total) * 100) : 0
-
-  const SECTION_IDS = ['games', 'carros', 'esportes', 'tecnologia', 'mesa']
+  const statsGet = (d) => d.stats
 
   return (
     <div className="hb-page">
       <nav>
         <div className="wrap">
           <Link to="/" className="back">← Hub</Link>
-          {SECTION_IDS.map((id) => (
+          {NAV.map(([label, id]) => (
             <a key={id} href={`#${id}`}
               onClick={(e) => {
                 e.preventDefault()
                 document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              }}>{data.cs[id].t}</a>
+              }}>{label}</a>
           ))}
         </div>
       </nav>
 
       <div className="wrap">
-        <header className="hero">
+        <header className="hero" id="hero">
           <div className="badge">{data.hero.badge}</div>
           <h1>{data.hero.name}</h1>
           <p>{data.hero.tag}</p>
@@ -197,118 +344,59 @@ function HobbiesView({ initial }) {
                 { k: 'tag', l: 'Frase', t: 'area', v: data.hero.tag },
                 { k: 'chips', l: 'Etiquetas (vírgula)', v: data.hero.chips.join(', ') },
               ],
-              values: data.hero,
-              onSave: (v) => { setModal(null); commit({ ...data, hero: { ...v, chips: csv(v.chips) } }) },
+              onSave: (v) => {
+                setModal(null)
+                mutate((d) => Object.assign(d.hero, { badge: v.badge, name: v.name, tag: v.tag, chips: csv(v.chips) }))
+              },
             })}>✎ Editar topo</button>
           )}
         </header>
 
-        <div className="stats">
+        <div className="stats" id="stats">
           {data.stats.map((s, i) => (
             <div className="stat" key={i}>
               <b>{s.auto ? `${pct}%` : s.v}</b>
               <span>{s.l}</span>
-              {edit && (
-                <span className="ctl">
-                  <button onClick={() => setModal({
-                    title: 'Editar número',
-                    fields: [
-                      ...(s.auto ? [] : [{ k: 'v', l: 'Valor', v: s.v }]),
-                      { k: 'l', l: 'Descrição', v: s.l },
-                    ],
-                    values: s,
-                    onSave: (v) => {
-                      const stats = data.stats.map((x, j) => j !== i ? x : { ...x, ...v })
-                      setModal(null); commit({ ...data, stats })
-                    },
-                  })}>✎</button>
-                </span>
-              )}
+              {edit && ctl(statsGet, i, () => setModal({
+                title: 'Editar número',
+                fields: [
+                  ...(s.auto ? [] : [{ k: 'v', l: 'Valor', v: s.v }]),
+                  { k: 'l', l: 'Descrição', v: s.l },
+                ],
+                onSave: (v) => { setModal(null); mutate((d) => Object.assign(d.stats[i], v)) },
+              }))}
             </div>
           ))}
+          {edit && (
+            <button className="add" onClick={() => setModal({
+              title: 'Novo número',
+              fields: [{ k: 'v', l: 'Valor' }, { k: 'l', l: 'Descrição' }],
+              onSave: (v) => { setModal(null); mutate((d) => { d.stats.push({ v: v.v, l: v.l }) }) },
+            })}>+ número</button>
+          )}
         </div>
 
-        {SECTION_IDS.map((id) => {
-          const sec = data.cs[id]
-          return (
-            <section id={id} key={id}>
-              <h2>{sec.t}{edit && <button className="mini" onClick={() => setModal({
-                title: 'Editar título',
-                fields: [{ k: 't', l: 'Título', v: sec.t }, { k: 's', l: 'Subtítulo', v: sec.s }],
-                values: { t: sec.t, s: sec.s },
-                onSave: (v) => { setModal(null); commit({ ...data, cs: { ...data.cs, [id]: { ...sec, t: v.t, s: v.s } } }) },
-              })}>✎</button>}</h2>
-              <p className="sub">{sec.s}</p>
-              <div className="grid">
-                {sec.cards.map((c, i) => (
-                  <div className="card" key={i}>
-                    <div className="e">{c.e}</div>
-                    <h3>
-                      {c.u && /^https?:/.test(c.u)
-                        ? <a href={c.u} target="_blank" rel="noopener">{c.t} ↗</a>
-                        : c.t}
-                    </h3>
-                    {c.p && <p>{c.p}</p>}
-                    {c.l && c.l.length > 0 && (
-                      <ul>{c.l.map((x, j) => <li key={j}>{x}</li>)}</ul>
-                    )}
-                    {c.c && c.c.length > 0 && (
-                      <div className="chips l">
-                        {c.c.map((x, j) => <span className={`chip ${c.cc || ''}`} key={j}>{x}</span>)}
-                      </div>
-                    )}
-                    {edit && (
-                      <span className="ctl">
-                        <button onClick={() => cardModal(c, id)}>✎</button>
-                        <button onClick={() => delCard(id, i)}>✕</button>
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-              {edit && <button className="add" onClick={() => cardModal(null, id)}>+ Adicionar card</button>}
-            </section>
-          )
-        })}
+        {SECTION_IDS.map(cardSection)}
+        {checkSection('hoje')}
+      </div>
 
-        <section id="hoje">
-          <h2>{data.ck.hoje.t}</h2>
-          <p className="sub">{data.ck.hoje.s}</p>
-          <div className="two">
-            {data.ck.hoje.groups.map((g, gi) => (
-              <div className="card pri" key={gi}>
-                <h3><i className="dot" style={{ background: g.c }} />{g.n}</h3>
-                {g.tasks.map((t, ti) => (
-                  <div key={ti} className={`task${t.d ? ' done' : ''}`} onClick={() => !edit && toggleTask('hoje', gi, ti)}>
-                    <span className="box">{t.d ? '✓' : ''}</span>
-                    <span className="tx">{t.t}</span>
-                    {edit && (
-                      <span className="ctl">
-                        <button onClick={(e) => { e.stopPropagation(); taskModal(t, 'hoje', gi) }}>✎</button>
-                        <button onClick={(e) => { e.stopPropagation(); delTask('hoje', gi, ti) }}>✕</button>
-                      </span>
-                    )}
-                  </div>
-                ))}
-                {edit && <button className="add sm" onClick={() => taskModal(null, 'hoje', gi)}>+ tarefa</button>}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <footer>
+      <footer>
+        <div className="wrap">
           🎨 Hobbies · 1% todo dia · disciplina &amp; constância
           <br />
           <Link to="/">← Voltar ao Hub</Link>
-        </footer>
-      </div>
+        </div>
+      </footer>
 
-      <div className="tool">
+      <div className="tool" id="tool">
+        {edit && <button onClick={exportJson}>⬇ Exportar</button>}
+        {edit && <button onClick={() => fileRef.current?.click()}>⬆ Importar</button>}
         {edit && <button onClick={restore}>↺ Restaurar</button>}
         <button className={edit ? 'on' : ''} onClick={() => setEdit((v) => !v)}>
           {edit ? '✓ Concluir edição' : '✏️ Editar'}
         </button>
       </div>
+      <input ref={fileRef} type="file" accept=".json" hidden onChange={importJson} />
 
       {modal && <FModal {...modal} onClose={() => setModal(null)} />}
       {toast && <div className={`toast show${toast.error ? ' error' : ''}`}><span>{toast.msg}</span></div>}
@@ -319,7 +407,7 @@ function HobbiesView({ initial }) {
 
 async function loadHobbies() {
   const b = await api.get('/hobbies')
-  if (!b || !b.data || !b.data.cs) {
+  if (!b || !b.data || !b.data.cs || !b.data.ck || !b.data.tl) {
     return api.put('/hobbies', { data: defaultHobbies() })
   }
   return b

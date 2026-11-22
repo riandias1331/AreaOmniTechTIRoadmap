@@ -140,11 +140,48 @@ Master networking for web, cloud, and cybersecurity.
 
 Master programming basics across languages.
 
+- [x]  Learn variables and data types (int, string, boolean, etc.).
+- [x]  Understand main operators (arithmetic, logical, comparison).
+- [x]  Master control structures (if, loops, switch).
+- [x]  Study OOP concepts (classes, objects, inheritance, polymorphism).
+- [x]  Learn async/await for asynchronous programming.
+- [x]  Understand HTTP status codes (e.g., 404, 500) and error handling.
+- [x]  Explore basic data structures (arrays, linked lists, stacks, queues).
+- [x]  Project: Build a simple CLI to-do list app in Python or JavaScript.
+- [x]  Resource: Complete “CS50’s Introduction to Computer Science” on edX.
+- [x]  Learn variables, data types (int, string, boolean).
+- [x]  Master control structures (if, loops).
+- [x]  Learn async/await and error handling with `try/catch`.
+- [x]  Explore arrays and basic data structures.
+- [ ]  Project: Build a CLI to-do list app in Python.
+- [ ]  Community: Share your app on a Python Discord server.
+- [ ]  Resource: **Primary**: “CS50’s Introduction to Computer Science” on edX (free); *Optional*: “Python for Everybody” on Coursera.
+- Build a CLI to-do list app in Python or JavaScript
+- **Project**: Share app on a Python or JavaScript Discord server
+
 
 ### **1.6 Hardware and Embedded Systems - Optional**
 
 > Objetivo: Dominar hardware, eletrônica básica e programação próxima ao metal
 > 
+
+- [x]  Learn computer components in depth (CPU architecture, RAM types, GPU, SSD/HDD, motherboard, power supply, cooling)
+- [x]  Master binary, hexadecimal, and bitwise operations (conversions, masks, shifts)
+- [ ]  Understand basic electronics (voltage, current, resistance, Ohm’s law, breadboards)
+- [ ]  Set up and blink an LED with Arduino / ESP32 / Raspberry Pi Pico
+- [ ]  Read data from sensors (DHT22, LDR, HC-SR04, soil moisture, etc.)
+- [ ]  Control actuators (servo, relay, DC motor with driver)
+- [ ]  Write programs in C/C++ (Arduino) or MicroPython/CircuitPython
+- [ ]  Use interrupts and timers on microcontrollers
+- [ ]  Communicate via UART, I2C and SPI protocols
+- [ ]  Simulate circuits → Tinkercad ou Wokwi (faça antes de comprar peças!)
+- [ ]  Build at least one small IoT project (escolha 1 ou mais)
+    - [ ]  Weather station (temp + humidity + OLED display)
+    - [ ]  Smart plant monitor (soil moisture + auto-watering)
+    - [ ]  Wi-Fi LED controller (ESP32 + web dashboard)
+    - [ ]  Motion-activated light with PIR sensor
+- [ ]  Solder at least one permanent project (sair do protoboard!)
+- [ ]  Learn basic hardware troubleshooting with multimeter
 
 
 **Recursos principais**
@@ -163,17 +200,60 @@ Master algorithms for technical interviews and efficient coding.
 Data Structures and Algorithms
 Master algorithms and data structures for technical interviews and efficient coding, applicable to languages like Python, C#, JavaScript, C++, and more in 2025.
 
-
+- [ ]  Master Big-O analysis in < 30 seconds (any code)
+- [ ]  Arrays & Strings + Two Pointers / Sliding Window
+- [ ]  Linked List mastery (reverse, cycle, fast-slow, merge)
+- [ ]  Stack + Queue + Deque + Priority Queue
+- [ ]  Hash Map all tricks (including custom hash)
+- [ ]  Binary Tree – 4 traversals (in/pre/post/level-order)
+- [ ]  BST full operations (insert, delete, validate)
+- [ ]  Heaps + Priority Queue real usage
+- [ ]  Build LRU Cache from scratch (hash + doubly linked list) ← cai em 40%+ das entrevistas
+- [ ]  Graphs – DFS + BFS (recursive & iterative) + adjacency list
+- [ ]  Binary Search + all variations (rotated, 2D matrix, peaks)
+- [ ]  Merge Sort & Quick Sort – implement both cleanly
+- [ ]  Topological Sort + Union-Find (path compression + rank)
+- [ ]  Complete Blind 75
+- [ ]  Sunday review: re-solve 5 old problems (no peeking)
+- [ ]  **Recursos (só os que realmente importam)**
+- [ ]  NeetCode.io (principal – faça tudo)
+- [ ]  LeetCode + Grokking the Coding Interview (patterns)
 
 ### 2.1.1 **LeetCode Execution Layer (Interview Performance Focus)**
 
-
+- [ ]  Complete NeetCode 150
+- [ ]  50+ LeetCode Medium solved under interview conditions
+- [ ]  1 LeetCode contest per week (Weekly or Biweekly)
+- [ ]  Complete **Blind 75** *(strictly timed – interview conditions)*
+- [ ]  Complete **NeetCode 150** *(pattern-based thinking, no brute force)*
+- [ ]  Solve **50+ LeetCode Medium** problems under real interview constraints
+- [ ]  Solve problems **out loud** *(simulate real interview communication)*
+- [ ]  Participate in **1 LeetCode contest per week** *(Weekly or Biweekly)*
+- [ ]  **Sunday review**: re-solve **5 previously solved problems** *(no peeking)*
+- [ ]  Refactor every solution to:
+    - reduce **lines of code**
+    - improve **variable and function naming**
+    - optimize **space complexity**
 
 ### 2.2 Version Control with Git & GitHub
 
 Master version control for collaboration.
 
-
+- [x]  Initialize a repository (`git init`).
+- [x]  Stage, commit, and push changes (`git add`, `git commit`, `git push`).
+- [x]  Create and merge branches (git checkout -b, git merge).
+- [ ]  Contribute to an open-source project.
+- [x]  Clone a repository with `git clone`.
+- [x]  Stage and commit changes (`git add`, `git commit`).
+- [x]  Push and pull code (`git push`, `git pull`).
+- [x]  Create and switch branches (`git checkout -b`, `git merge`).
+- [x]  Set up a `.gitignore` file  and write a README.md.
+- [x]  Create a GitHub repository and write a `README.md`.
+- [x]  Project: Create a GitHub repository for your to-do list app with a `README.md`.
+- [ ]  Contribute to an open-source project (e.g., small PR)
+- [ ]  Community: Perform a code review for a peer’s GitHub repository.
+- [ ]  Share repository on a coding subreddit (e.g., r/learnprogramming)
+- [ ]  Resource: **Primary**: GitHub Learning Lab (free); *Optional*: “Introduction to Git and GitHub” on Coursera, *Pro Git* (free online).
 
 ## Phase 3: Front-End Web Development (6-8 weeks)
 
@@ -181,17 +261,69 @@ Master version control for collaboration.
 
 Build the foundation for front-end development.
 
+- [x]  Write semantic HTML with proper tags (e.g., `<header>`, `<main>`, <footer>).
+- [x]  Create a form with inputs and ensure accessibility (e.g., ARIA labels).
+- [x]  Style a page using Flexbox and Grid.
+- [x]  Build a responsive layout with media queries.
+- [x]  Write JavaScript to manipulate the DOM (e.g., add/remove elements).
+- [x]  Handle events (e.g., clicks, form submissions).
+- [x]  Fetch data from an API using `fetch` and `async/await`.
+- [x]  Implement error handling with `try/catch`.
+- [x]  Resource: Complete “Web” on Angela udemy.
+- [x]  Resource: freeCodeCamp (HTML/CSS/JS).
+- [x]  Write JavaScript for DOM manipulation and API calls (`fetch`).
+- [ ]  Project: Build a responsive portfolio site with an accessible contact form.
 
 ### 3.2 React and Next.js
 
 Build scalable SPAs with modern frameworks.
 
-
+- [x]  Build React components with JSX and props.
+- [x]  Manage state (`useState`, `useEffect`).
+- [x]  Build React components with JSX, props, useState, useEffect
+- [x]  Create a multi-page SPA with React Router DOM
+- [ ]  Build a static site with Next.js
+- [ ]  Style with TailwindCSS or styled-components
+- [ ]  Manage forms with react-hook-form and validate with Zod
+- [ ]  Extend portfolio site with React and Next.js, adding a blog section
+- [ ]  Deploy to Vercel or Firebase
+- [ ]  **Project**: Share project on X for feedback
+- [ ]  Create a multi-page SPA with React Router DOM.
+- [ ]  Build a static site with Next.js.
+- [x]  Handle forms with `react-hook-form` and validate with `Zod`.
+- [x]  Fetch data using `Axios` or `fetch`.
+- [ ]  Style a component with TailwindCSS or styled-components.
+- [ ]  Manage global state with Context API or Zustand.
+- [ ]  Deploy a React app to Vercel or Firebase.
+- [ ]  Project: Extend your portfolio site with React and Next.js, adding a blog section.
+- [ ]  Community: Share your project on X for feedback.
+- [ ]  Resource: **Primary**: “React - The Complete Guide” on Udemy; *Optional*: Next.js documentation (free).
 
 ## Phase 4: Back-End Development (6-8 weeks)
 
 ### 4.1 Node.js and Express
 
+- [ ]  Set up an Express server with routes, controllers, and services using MVC architecture
+- [x]  Add middlewares (cors, helmet, morgan)
+- [x]  Core modules: fs, path, http, events, stream
+- [x]  NPM e package.json (scripts, dependências)
+- [x]  Set up an Express server with routes, controllers, services
+- [x]  Validate inputs with zod or joi
+- [x]  Implement JWT-based authentication
+- [x]  Hash passwords with bcryptjs
+- [x]  Handle file uploads with multer
+- [x]  cors
+- [x]  sessions
+- [x]  middlwares
+- [x]  Write API tests with jest and supertest
+- [x]  Structure a project using MVC architecture.
+- [x]  Resource: Complete “Node.js, Express, MongoDB & More” on Udemy(Angela).
+- [x]  Resource: freeCodeCamp (Node.js/Express).
+- [ ]  Resource: Node.js Design Patterns (Packt).
+- [ ]  Community: Join a Node.js Discord to discuss your API design.
+- [ ]  Resource: Primary: freeCodeCamp Node.js/Express (free); Optional: “Node.js, Express, MongoDB & More” on Udemy.
+- [ ]  Build a REST API  app using MVC architecture
+- [ ]  **Community:** Join a Node.js Discord and share API design
 
 **Resources:**
 
@@ -203,7 +335,15 @@ Build scalable SPAs with modern frameworks.
 
 ### 4.2 TypeScript for Back-End
 
-
+- [x]  Set up a Node.js project with TypeScript
+- [x]  Define interfaces and types for API data
+- [x]  Create typed Express routes and middleware
+- [x]  Integrate TypeScript with Prisma or Mongoose
+- [x]  Implement typed middleware for authentication
+- [x]  Handle errors with TypeScript types
+- [x]  TypeScript no Node (tsconfig, tipos, interfaces)
+- [ ]  **Project:** Convert to-do list API to TypeScript
+- [ ]  **Community:** Share TypeScript code on a TypeScript forum
 
 **Resources:**
 
@@ -215,7 +355,17 @@ Build scalable SPAs with modern frameworks.
 
 ### 4.3 Java with Spring Boot
 
-
+- [ ]  Set up a Spring Boot project with REST controllers and services
+- [ ]  Configure CORS via annotations
+- [ ]  Add security with Spring Security
+- [ ]  Validate inputs with Jakarta Validation
+- [ ]  Implement JWT authentication
+- [ ]  Hash passwords with BCrypt
+- [ ]  Handle file uploads with MultipartFile
+- [ ]  Write API tests with JUnit and MockMvc
+- [ ]  Structure using MVC with repositories
+- [ ]  **Project:** Rebuild to-do list API in Spring Boot
+- [ ]  **Community:** Discuss design on Spring Boot subreddit/Discord
 
 **Resources:**
 
@@ -227,7 +377,16 @@ Build scalable SPAs with modern frameworks.
 
 ### 4.4 C# with .NET ([ASP.NET](http://asp.net/) Core)
 
-
+- [ ]  Set up an [ASP.NET](http://asp.net/) Core project with controllers and services
+- [ ]  Add middleware (CORS, HTTPS, logging)
+- [ ]  Validate inputs with Data Annotations or FluentValidation
+- [ ]  Implement JWT authentication
+- [ ]  Hash passwords with Identity or [BCrypt.Net](http://bcrypt.net/)
+- [ ]  Handle file uploads with IFormFile
+- [ ]  Write API tests with xUnit and WebApplicationFactory
+- [ ]  Structure using MVC + Entity Framework
+- [ ]  **Project:** Rebuild to-do list API in [ASP.NET](http://asp.net/) Core
+- [ ]  **Community:** Share code on .NET forum / Stack Overflow
 
 **Resources:**
 

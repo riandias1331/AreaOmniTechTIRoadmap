@@ -93,6 +93,11 @@ footer a{color:var(--accent);text-decoration:none}
 .md .row button{border-radius:10px;padding:9px 18px;border:1px solid #2d3640;background:#1a2129;color:var(--text);cursor:pointer;font-family:inherit;font-weight:600}
 .md .row .ok{background:var(--accent);color:#0b0d10;border-color:var(--accent)}
 @media(max-width:600px){.hero{padding:44px 0 32px}.phase-banner h2{font-size:1.35rem}.phase-banner .ptime{margin-left:0}}
+/* Reorder (drag & drop) */
+.task[draggable=true]{cursor:grab}
+.task.drag{opacity:.4}
+.task.over-top{box-shadow:0 -2px 0 var(--accent)}
+.task.over-bot{box-shadow:0 2px 0 var(--accent)}
 </style>
 </head>
 <body>
@@ -537,10 +542,24 @@ const r=el("div","row"),close=()=>ov.remove();
 r.append(btn("Cancel","",close),btn("Save","ok",()=>{const v={};for(const k in inp)v[k]=inp[k].value;close();ok(v)}));
 m.append(r);ov.append(m);ov.onclick=e=>{if(e.target===ov)close()};document.body.append(ov);const f=m.querySelector("input,textarea");if(f)f.focus()}
 function taskModal(t,arr){modal(t?"Edit task":"New task",[{k:"t",l:"Text",v:t&&t.t},{k:"d",l:"Status",t:"sel",v:t&&t.d?"1":"0",o:[["0","Pending"],["1","Done"]]}],v=>{if(!v.t.trim())return;const n={t:v.t.trim(),d:v.d==="1"};if(t)Object.assign(t,n);else arr.push(n);commit()})}
+
+/* ===== Reorder: drag & drop + arrows ===== */
+let dragSrc=null;
 function taskList(arr,box){arr.forEach((t,i)=>{const r=el("div","task"+(t.d?" done":""),`<span class="box">${t.d?"✓":""}</span><span>${esc(t.t)}</span>`);
-r.onclick=()=>{t.d=!t.d;commit()};if(edit)r.append(ctl(arr,i,()=>taskModal(t,arr)));box.append(r)});
+r.onclick=()=>{t.d=!t.d;commit()};
+if(edit){
+r.append(ctl(arr,i,()=>taskModal(t,arr)));
+r.draggable=true;
+r.ondragstart=e=>{dragSrc={arr,i};e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain","");r.classList.add("drag")};
+r.ondragend=()=>{dragSrc=null;r.classList.remove("drag")};
+r.ondragover=e=>{if(!dragSrc)return;e.preventDefault();const b=r.getBoundingClientRect(),bot=e.clientY>b.top+b.height/2;r.classList.toggle("over-bot",bot);r.classList.toggle("over-top",!bot)};
+r.ondragleave=()=>r.classList.remove("over-top","over-bot");
+r.ondrop=e=>{e.preventDefault();if(!dragSrc)return;const bot=r.classList.contains("over-bot");const item=dragSrc.arr[dragSrc.i];dragSrc.arr.splice(dragSrc.i,1);dragSrc=null;if(item===t){commit();return}const ti=arr.indexOf(t)+(bot?1:0);arr.splice(ti,0,item);commit()};
+}
+box.append(r)});
 if(edit)box.append(btn("+ task","add sm",()=>taskModal(null,arr)))}
-function ctl(a,i,ed){const w=el("span","ctl");w.append(btn("✎","",ed),btn("✕","",()=>{if(confirm("Delete this item?")){a.splice(i,1);commit()}}));return w}
+function move(a,i,dir){const j=i+dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit()}
+function ctl(a,i,ed){const w=el("span","ctl");w.append(btn("↑","",()=>move(a,i,-1)),btn("↓","",()=>move(a,i,1)),btn("✎","",ed),btn("✕","",()=>{if(confirm("Delete this item?")){a.splice(i,1);commit()}}));return w}
 
 /* ===== Cabeçalho grande da fase (usado em Phases e Checklist) ===== */
 function phaseBanner(p){
@@ -575,7 +594,9 @@ D.phases.forEach((p,i)=>{
   const card=el("div","phase-card");
   if(p.tasks){const box=el("div");taskList(p.tasks,box);card.append(box)}
   if(p.subs){p.subs.forEach((s,j)=>{
-    card.append(el("div","subphase",`${esc(s.name)}`));
+    const sh=el("div","subphase",`${esc(s.name)}`);
+    if(edit)sh.append(ctl(p.subs,j,()=>modal("Edit sub-phase",[{k:"name",l:"Name",v:s.name}],v=>{if(v.name.trim()){s.name=v.name.trim();commit()}})));
+    card.append(sh);
     const box=el("div");taskList(s.tasks,box);card.append(box);
   })}
   block.append(card);

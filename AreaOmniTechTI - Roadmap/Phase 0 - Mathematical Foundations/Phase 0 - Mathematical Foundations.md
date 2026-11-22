@@ -1,0 +1,12 @@
+- [x]  Learn linear algebra basics (vectors, matrices, eigenvalues).
+- [x]  Learn linear algebra basics (vectors, matrices, eigenvalues).
+- [x]  Study statistics (mean, variance, probability distributions).
+- [x]  bits
+- [x]  Explore discrete math (sets, logic, basic graph theory)
+- [ ]  Solve 5 linear algebra problems on Khan Academy.
+- [ ]  Create a Jupyter notebook visualizing matrix operations with NumPy
+- [ ]  Project: Create a Jupyter notebook visualizing matrix operations with NumPy.
+- [ ]  **Project**: Build a notebook demonstrating statistical analysis on a dataset
+- [ ]  Community: Share your notebook on a data science Discord.
+- [ ]  Portfolio: Add your notebook to a GitHub portfolio repository.
+- [ ]  Resource: **Primary**: Khan Academy Linear Algebra (free); *Optional*: “Mathematics for Machine Learning” on Coursera.

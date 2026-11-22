@@ -1,3 +1,164 @@
+# IT Learning Roadmap 2026 Simplificado
+
+Phase 0: Mathematical Foundations (4 weeks)
+Pistas / Níveis: Beginner, Intermediate, Advanced
+Phase 1: IT Foundations (4-6 weeks)
+1.1 Hardware and Computer Science
+1.2 Operating Systems & Virtualization
+1.3 Terminal and Linux Basics
+1.4 Internet and Networking
+1.5 Programming and Logic
+1.6 Hardware and Embedded Systems (Optional)
+Phase 2: Core Programming Skills (8-10 weeks)
+2.1 Data Structures and Algorithms - Big Tech Ready
+2.1.1 LeetCode Execution Layer (Interview Performance Focus)
+2.2 Version Control with Git & GitHub
+Phase 3: Front-End Web Development (6-8 weeks)
+3.1 HTML, CSS, and JavaScript
+3.2 React and Next.js
+Phase 4: Back-End Development (6-8 weeks)
+4.1 Node.js and Express
+4.2 TypeScript for Back-End
+4.3 Java with Spring Boot
+4.4 C# with .NET (ASP.NET Core)
+4.5 Python with Django
+Phase 5: Data (Science - Analyst - Engineer)
+5.1 Databases: MongoDB and Mongoose
+5.2 Databases: PostgreSQL and Prisma (Tratado como ponto 5.2/Visão Relacional no texto)
+Phase 6: Data Science and AI (8-10 weeks)
+6.1 Data Science and Analysis
+6.2 Artificial Intelligence
+Phase 7: Platform-Specific Development (8-10 weeks, choose one)
+7.0 Desktop Development (Electron)
+7.1 Mobile Development (Flutter)
+7.2 Game Development (Unity)
+7.3 Hardware (Arduino)
+Phase 8: DevOps and Cloud Infrastructure (6-8 weeks)
+8.1 Docker and Kubernetes
+8.2 Cloud (AWS - GCP - Azure)
+Pistas / Módulos: 1. Cloud Computing Fundamentals, 2. Amazon Web Services (AWS), 3. Google Cloud Platform (GCP), 4. Microsoft Azure, 5. Advanced Cross-Platform Topics
+Phase 9: Security (6-8 weeks)
+9.1 Security Fundamentals
+9.2 Security Implementation
+9.3 Security III: Advanced
+Phase 10: Testing and Software Architecture (6-8 weeks)
+10.1 Automated Testing
+10.2 Clean Architecture and Design Patterns
+Phase 11: Advanced DevOps and Automation (4-6 weeks)
+11.1 CI/CD with GitHub Actions
+11.2 Advanced DevOps
+Phase 12: Emerging Technologies (8-10 weeks)
+12.1 Blockchain
+12.2 Quantum Computing
+12.3 Virtual Reality
+Phase 13: Freelancing and International Career / Integration Projects (4-6 weeks / 6 weeks)
+13.1 Career Skills
+13.2 Integration Projects (Portfolio)
+13.3 Freelancing Skills
+13.4 Certifications and Interviews
+13.5 Integration Projects (Global Clients)
+14.1 IT Careers (Superficial Overview) (Mapeamento Geral de Carreiras)****]
+
+
+
+
+
+
+
+
+
+
+# IT Learning Roadmap 2026 Simplificado 2
+
+**Phase 0: Mathematical Foundations** (4 semanas)
+Fundamentos Matemáticos (Álgebra Linear Básica: vetores, matrizes, autovalores; Estatística: média, variância, distribuições de probabilidade; Matemática Discreta: conjuntos, lógica, grafos básicos)
+
+**Phase 1: IT Foundations** (4-6 semanas)
+
+- Hardware e Arquitetura de Computadores (Componentes: CPU, RAM, GPU, armazenamento; Arquitetura von Neumann; Binário/Hexadecimal; Troubleshooting básico)
+- Sistemas Operacionais e Virtualização (Funcionamento do SO: kernel, processos, memória, arquivos; Linux CLI: navegação, arquivos, permissões, processos, pipes, grep/sed/awk; Comparação Windows/Linux/macOS; VMs: VirtualBox, VMware, Proxmox; Dual-boot Linux; Administração básica: apt/snap/flatpak, systemd, logs, usuários)
+- Terminal e Linux Basics (Comandos essenciais; Scripts Bash para automação; Troubleshooting avançado)
+- Internet e Networking (Modelos OSI/TCP-IP; Endereçamento IP e subnetting; Protocolos: HTTP/HTTPS, DNS, TCP; Dispositivos de rede: routers, switches, firewalls; Análise com Wireshark; Segurança básica: VPNs, proxies)
+- Programming and Logic (Variáveis, tipos, operadores; Estruturas de controle: if, loops; OOP: classes, herança, polimorfismo; Estruturas de dados básicas: arrays, listas encadeadas, stacks, queues; Async/await e error handling)
+- Hardware e Embedded Systems (Opcional) (Componentes em profundidade; Eletrônica básica: Ohm’s law, breadboards; Microcontroladores: Arduino/ESP32/Raspberry Pi Pico; Programação C/C++/MicroPython; Sensores e atuadores; Comunicação: UART, I2C, SPI; Projetos IoT: estação meteorológica, monitor de plantas)
+
+**Phase 2: Core Programming Skills** (8-10 semanas)
+
+- Data Structures and Algorithms (Análise Big-O; Arrays, Strings, Two Pointers; Linked Lists; Stacks, Queues, Deques, Priority Queues; Hash Maps; Árvores Binárias e BST; Heaps; Graphs: DFS/BFS; Binary Search variações; Sorting: Merge/Quick; Topological Sort, Union-Find; Blind 75 + NeetCode 150 + LeetCode contests)
+- Version Control with Git & GitHub (Init, commit, branch, merge, push/pull; .gitignore, README; Contribuição open-source)
+
+**Phase 3: Front-End Web Development** (6-8 semanas)
+
+- HTML, CSS e JavaScript (HTML semântico e acessível; Flexbox/Grid; Media queries responsivas; DOM manipulation; Events; Fetch API async/await)
+- React e Next.js (Componentes JSX, props, state: useState/useEffect; React Router; Next.js static sites; TailwindCSS/styled-components; Forms: react-hook-form + Zod; Deploy: Vercel/Firebase)
+
+**Phase 4: Back-End Development** (6-8 semanas)
+
+- Node.js e Express (Rotas MVC; Middlewares: cors, helmet, morgan; Validação: zod/joi; JWT auth; Bcrypt passwords; File uploads: multer; Testes: Jest/Supertest)
+- TypeScript for Back-End (Tipos, interfaces; Typed routes/middleware; Integração Prisma/Mongoose)
+- Java with Spring Boot (REST controllers; Spring Security JWT; Validação Jakarta; Testes JUnit/MockMvc)
+- C# with .NET (ASP.NET Core controllers; Middleware CORS/HTTPS; Validação; JWT auth; Testes xUnit)
+- Python with Django (DRF views/models/serializers; CORS; JWT simplejwt; Testes Django TestCase)
+
+**Phase 5: Databases** (6-8 semanas)
+
+- MongoDB e Mongoose (Schemas, models, CRUD; Indexes; Integração com API)
+- PostgreSQL e Prisma (SQL queries: SELECT/JOIN/GROUP BY; Schema.prisma migrations; CRUD com Prisma Client; Prisma Studio)
+
+**Phase 6: Data Science and AI** (8-10 semanas)
+
+- Data Science e Analysis (Python: Pandas, NumPy, Matplotlib/Seaborn; SQL queries; Estatística: média, mediana, hypothesis testing; Limpeza de dados; Visualizações e dashboards)
+- Artificial Intelligence (ML basics: regression/classification/clustering com scikit-learn; Neural networks: TensorFlow/PyTorch; NLP: Hugging Face Transformers, LangChain; Ética AI)
+
+**Phase 7: Platform-Specific Development** (8-10 semanas, escolha uma)
+
+- Desktop Development (Electron para apps cross-platform)
+- Mobile Development (Flutter/Dart: widgets, navigation, state management, API integration)
+- Game Development (Unity C#: movimento, física, animações, níveis 2D/3D)
+- Hardware (Arduino: controle LED/sensores, projetos IoT)
+
+**Phase 8: DevOps and Cloud Infrastructure** (6-8 semanas)
+
+- Docker e Kubernetes (Dockerfile, docker-compose; Volumes; Deploy com Minikube/Kubernetes)
+- Cloud (AWS/GCP/Azure: Fundamentos IaaS/PaaS/SaaS; Compute: EC2/Lambda/Cloud Run; Storage: S3/Cloud Storage; Databases: RDS/DynamoDB/Cloud SQL; Networking VPC; CI/CD pipelines; IaC Terraform)
+
+**Phase 9: Security** (6-8 semanas)
+
+- Security Fundamentals (CIA triad; Threat models; Encryption TLS; Vulnerabilidades: XSS/CSRF/SQL injection)
+- Security Implementation (JWT auth; Security headers/helmet; Rate limiting; Testes OWASP ZAP)
+- Security Advanced (Pentesting Metasploit; Secure Docker; Security audit)
+
+**Phase 10: Testing and Software Architecture** (6-8 semanas)
+
+- Automated Testing (Unit/Integration: Jest/Supertest; Mocks; Coverage; TDD; CI GitHub Actions)
+- Clean Architecture and Design Patterns (MVC/Clean Architecture; DTOs; Patterns: Singleton, Factory, Strategy, Repository; Swagger docs)
+
+**Phase 11: Advanced DevOps and Automation** (4-6 semanas)
+
+- CI/CD with GitHub Actions (Pipelines lint/test/build/deploy)
+- Advanced DevOps (Kubernetes Helm; Monitoring Prometheus/Grafana; Terraform IaC)
+
+**Phase 12: Emerging Technologies** (8-10 semanas)
+
+- Blockchain (Smart contracts Solidity; Deploy Ethereum testnet; DApps)
+- Quantum Computing (Gates/circuits; Qiskit programs; Algoritmos quantum)
+
+**Phase 13: Career Preparation and Integration Projects** (6-8 semanas)
+
+- Career Skills (Portfolio GitHub 3-5 projetos; Resume tech; Mock interviews Pramp)
+- Freelancing Skills (Perfis Upwork/Fiverr; Propostas; Pitch projetos)
+- Integration Projects (E-commerce full-stack; AI recommendation system; 3D game Unity; Blockchain to-do app; Deploy e apresentação hackathon)
+- Certifications and Interviews (AWS Developer Associate; CompTIA Security+; Compartilhar jornada)
+
+---
+
+
+
+
+
+
+
+
 # IT Learning Roadmap 2026 - checklist
 
 ## Phase 0: Mathematical Foundations (4 weeks)
@@ -8,6 +169,7 @@
 
 *Track*: Core for all learners.
 
+- [x]  Learn linear algebra basics (vectors, matrices, eigenvalues).
 - [x]  Learn linear algebra basics (vectors, matrices, eigenvalues).
 - [x]  Study statistics (mean, variance, probability distributions).
 - [x]  bits

@@ -11,32 +11,34 @@
 
 *Track*: Core for all learners.
 
-- [x]  Learn linear algebra basics (vectors, matrices, eigenvalues).
-- [x]  Learn linear algebra basics (vectors, matrices, eigenvalues).
-- [x]  Study statistics (mean, variance, probability distributions).
-- [x]  bits
-- [x]  Explore discrete math (sets, logic, basic graph theory)
+- [ ] 0.1 — Basic Mathematics (Arithmetic, algebra, functions and graphs, number systems)
+- [ ] 0.1.1 — Basic Mathematics TI (Bits & Binary (Bits, bytes, binary, hexadecimal, number representation)
+- [ ] 0.2 — Probability and Statistics (Descriptive statistics, probability, distributions, inference, mean, variance)
+- [ ] 0.3 — Linear Algebra (Vectors, matrices, eigenvalues/eigenvectors, systems of equations)
+- [ ] 0.4 — Discrete Mathematics (Sets, logic, relations, basic graph theory, combinatorics)
+- [ ] 0.5 — Mathematics for Algorithms (Asymptotic notation, recurrence relations, basic counting)
+- [ ] 0.6 — Mathematics for Artificial Intelligence (Key concepts used in ML/AI)
+- [ ] 0.7 — Python Mathematical Tools (NumPy, SciPy, Matplotlib, SymPy basics)
+- [ ] 0.8 — Calculus (Limits, derivatives, integrals, basic multivariable)
+- [ ] 0.9 — Trigonometry and Analytic Geometry (Trigonometric functions, coordinate geometry)
+- [ ] 0.10 — Numerical Methods (Root finding, interpolation, numerical integration)
+- [ ] 0.11 — Advanced Mathematics for Computing (Selected advanced topics for computing)
 
-0.1 — Basic Mathematics (Arithmetic, algebra, functions and graphs, number systems)
-0.2 — Probability and Statistics (Descriptive statistics, probability, distributions, inference)
-0.3 — Linear Algebra (Vectors, matrices, eigenvalues/eigenvectors, systems of equations)
-0.4 — Discrete Mathematics (Sets, logic, relations, basic graph theory, combinatorics)
-0.5 — Mathematics for Algorithms (Asymptotic notation, recurrence relations, basic counting)
-0.6 — Mathematics for Artificial Intelligence (Key concepts used in ML/AI)
-0.7 — Python Mathematical Tools (NumPy, SciPy, Matplotlib, SymPy basics)
-0.8 — Calculus (Limits, derivatives, integrals, basic multivariable)
-0.9 — Trigonometry and Analytic Geometry (Trigonometric functions, coordinate geometry)
-0.10 — Numerical Methods (Root finding, interpolation, numerical integration)
-0.11 — Advanced Mathematics for Computing (Selected advanced topics for computing)
+Recursos principais
 
+ Solve 5 linear algebra problems on Khan Academy.
 
-- [ ]  Solve 5 linear algebra problems on Khan Academy.
-- [ ]  Create a Jupyter notebook visualizing matrix operations with NumPy
-- [ ]  Project: Create a Jupyter notebook visualizing matrix operations with NumPy.
-- [ ]  **Project**: Build a notebook demonstrating statistical analysis on a dataset
-- [ ]  Community: Share your notebook on a data science Discord.
-- [ ]  Portfolio: Add your notebook to a GitHub portfolio repository.
-- [ ]  Resource: **Primary**: Khan Academy Linear Algebra (free); *Optional*: “Mathematics for Machine Learning” on Coursera.
+ Create a Jupyter notebook visualizing matrix operations with NumPy
+
+ Project: Create a Jupyter notebook visualizing matrix operations with NumPy.
+
+ Project: Build a notebook demonstrating statistical analysis on a dataset
+
+ Community: Share your notebook on a data science Discord.
+
+ Portfolio: Add your notebook to a GitHub portfolio repository.
+
+ Resource: Primary: Khan Academy Linear Algebra (free); Optional: “Mathematics for Machine Learning” on Coursera.
 
 
 
@@ -48,6 +50,22 @@
 > Understanding core computing concepts and hardware basics provides the foundation for all IT domains, enabling you to grasp how software interacts with physical systems in 2025’s tech landscape.
 > 
 
+- [x]  Learn basic computer components (CPU, RAM, GPU, storage).
+- [x]  Understand operating systems (Windows, Linux, macOS) and their roles.
+- [x]  Explore virtualization concepts (e.g., VMs, hypervisors  like VirtualBox).
+- [x]  Study binary and hexadecimal systems for low-level computing.
+- [x]  Learn about computer architecture (von Neumann, registers, memory hierarchy).
+- [x]  Understand basic troubleshooting (e.g., diagnosing hardware issues).
+
+
+Understand how software interacts with hardware in 2025’s tech landscape.
+
+- [ ]  Study binary and hexadecimal systems.
+- [ ]  Project: Set up a virtual machine using VirtualBox or VMware.
+- [ ]  Resource: Complete “Computer Science Basics” on freeCodeCamp.
+- [ ]  Project: Set up a virtual machine with Ubuntu using VirtualBox.
+- [ ]  Community: Share your VM setup experience in a Linux Discord community.
+- [ ]  Resource: **Primary**: freeCodeCamp “Computer Science Basics” (free); *Optional*: “Introduction to Computer Hardware” on Coursera.
 
 ### 1.2 Operating Systems & Virtualization
 
@@ -75,11 +93,46 @@
 
 Navigate and manage systems for servers and deployment.
 
+- [x]  Navigate directories (`cd`, `ls`, `mkdir`).
+- [x]  Create and delete files (`touch`, `rm`).
+- [x]  Modify permissions with `chmod` and use `sudo`.
+- [x]  Monitor processes with `ps`, `kill`, and `top`.
+- [x]  Write and execute a Bash script (e.g., automate file cleanup)
+- [x]  Write a simple Bash script (e.g., automate a task).
+- [ ]  Write a Bash script to automate file cleanup.
+- [x]  Set up environment variables in a `.env` file.
+- [x]  Resource: Complete “Linux Basics: The Command Line Interface” on Coursera.
+- [x]  Resource: OverTheWire Bandit (terminal practice).
+- [x]  Resource: *The Linux Command Line* by William Shotts.
+- [ ]  Project: Create a script to back up a folder to a `.tar` archive.
+- [ ]  Resource: **Primary**: OverTheWire Bandit (free); *Optional*: “Linux Basics: The Command Line Interface” on Coursera, *The Linux Command Line* by William Shotts (free PDF).
+- [ ]  Learn to navigate and manage systems efficiently for Docker, servers, and deployment, a critical skill for 2025’s development workflows.
+- [ ]  Community: Solve a challenge on OverTheWire Bandit and discuss in a forum.
+- Create a script to back up a folder to a .tar archive
+- Solve a challenge on OverTheWire Bandit
+- **Project**: Share script on a Linux Discord community
+
 
 
 ### 1.4 Internet and Networking
 
 Master networking for web, cloud, and cybersecurity.
+
+- [x]  Learn OSI and TCP/IP models.
+- [x]  Understand IP addressing (IPv4, IPv6) and subnetting.
+- [x]  Study core protocols (HTTP/HTTPS, DNS, FTP, SMTP).
+- [x]  Study protocols (HTTP/HTTPS, DNS, TCP).
+- [x]  Learn about network security (e.g., VPNs, proxies).
+- [x]  Explore network devices (routers, switches, firewalls)
+- [ ]  Use Wireshark to analyze HTTP traffic.
+- [ ]  Project: Configure a home network and test connectivity with `ping`.
+- [ ]  Community: Join a networking subreddit and ask for feedback on your project.
+- [ ]  Resource: **Primary**: Cisco Networking Academy “Networking Fundamentals” (free); *Optional*: “Introduction to Networking” on edX.
+- [ ]  Explore network devices (routers, switches, firewalls).
+- [ ]  Project: Configure a home network with a router and test connectivity.
+- [ ]  Resource: Complete “Networking Fundamentals” on Cisco Networking Academy.
+- **Project**: Document network setup in a GitHub repository
+- Share project on a networking subreddit (e.g., r/networking)
 
 
 

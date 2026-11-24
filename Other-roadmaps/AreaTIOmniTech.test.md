@@ -158,7 +158,6 @@ Fundamentos Matemáticos (Álgebra Linear Básica: vetores, matrizes, autovalore
 
 
 
-
 # IT Learning Roadmap 2026 - checklist
 
 ## Phase 0: Mathematical Foundations (4 weeks)
@@ -169,18 +168,37 @@ Fundamentos Matemáticos (Álgebra Linear Básica: vetores, matrizes, autovalore
 
 *Track*: Core for all learners.
 
-- [x]  Learn linear algebra basics (vectors, matrices, eigenvalues).
-- [x]  Learn linear algebra basics (vectors, matrices, eigenvalues).
-- [x]  Study statistics (mean, variance, probability distributions).
-- [x]  bits
-- [x]  Explore discrete math (sets, logic, basic graph theory)
-- [ ]  Solve 5 linear algebra problems on Khan Academy.
-- [ ]  Create a Jupyter notebook visualizing matrix operations with NumPy
-- [ ]  Project: Create a Jupyter notebook visualizing matrix operations with NumPy.
-- [ ]  **Project**: Build a notebook demonstrating statistical analysis on a dataset
-- [ ]  Community: Share your notebook on a data science Discord.
-- [ ]  Portfolio: Add your notebook to a GitHub portfolio repository.
-- [ ]  Resource: **Primary**: Khan Academy Linear Algebra (free); *Optional*: “Mathematics for Machine Learning” on Coursera.
+- [ ] 0.1 — Basic Mathematics (Arithmetic, algebra, functions and graphs, number systems)
+- [ ] 0.1.1 — Basic Mathematics TI (Bits & Binary (Bits, bytes, binary, hexadecimal, number representation)
+- [ ] 0.2 — Probability and Statistics (Descriptive statistics, probability, distributions, inference, mean, variance)
+- [ ] 0.3 — Linear Algebra (Vectors, matrices, eigenvalues/eigenvectors, systems of equations)
+- [ ] 0.4 — Discrete Mathematics (Sets, logic, relations, basic graph theory, combinatorics)
+- [ ] 0.5 — Mathematics for Algorithms (Asymptotic notation, recurrence relations, basic counting)
+- [ ] 0.6 — Mathematics for Artificial Intelligence (Key concepts used in ML/AI)
+- [ ] 0.7 — Python Mathematical Tools (NumPy, SciPy, Matplotlib, SymPy basics)
+- [ ] 0.8 — Calculus (Limits, derivatives, integrals, basic multivariable)
+- [ ] 0.9 — Trigonometry and Analytic Geometry (Trigonometric functions, coordinate geometry)
+- [ ] 0.10 — Numerical Methods (Root finding, interpolation, numerical integration)
+- [ ] 0.11 — Advanced Mathematics for Computing (Selected advanced topics for computing)
+
+Recursos principais
+
+ Solve 5 linear algebra problems on Khan Academy.
+
+ Create a Jupyter notebook visualizing matrix operations with NumPy
+
+ Project: Create a Jupyter notebook visualizing matrix operations with NumPy.
+
+ Project: Build a notebook demonstrating statistical analysis on a dataset
+
+ Community: Share your notebook on a data science Discord.
+
+ Portfolio: Add your notebook to a GitHub portfolio repository.
+
+ Resource: Primary: Khan Academy Linear Algebra (free); Optional: “Mathematics for Machine Learning” on Coursera.
+
+
+
 
 ## Phase 1: IT Foundations (4-6 weeks)
 
@@ -188,18 +206,20 @@ Fundamentos Matemáticos (Álgebra Linear Básica: vetores, matrizes, autovalore
 
 > Understanding core computing concepts and hardware basics provides the foundation for all IT domains, enabling you to grasp how software interacts with physical systems in 2025’s tech landscape.
 > 
+
 - [x]  Learn basic computer components (CPU, RAM, GPU, storage).
 - [x]  Understand operating systems (Windows, Linux, macOS) and their roles.
 - [x]  Explore virtualization concepts (e.g., VMs, hypervisors  like VirtualBox).
 - [x]  Study binary and hexadecimal systems for low-level computing.
 - [x]  Learn about computer architecture (von Neumann, registers, memory hierarchy).
 - [x]  Understand basic troubleshooting (e.g., diagnosing hardware issues).
-- [ ]  Project: Set up a virtual machine using VirtualBox or VMware.
-- [ ]  Resource: Complete “Computer Science Basics” on freeCodeCamp.
+
 
 Understand how software interacts with hardware in 2025’s tech landscape.
 
 - [ ]  Study binary and hexadecimal systems.
+- [ ]  Project: Set up a virtual machine using VirtualBox or VMware.
+- [ ]  Resource: Complete “Computer Science Basics” on freeCodeCamp.
 - [ ]  Project: Set up a virtual machine with Ubuntu using VirtualBox.
 - [ ]  Community: Share your VM setup experience in a Linux Discord community.
 - [ ]  Resource: **Primary**: freeCodeCamp “Computer Science Basics” (free); *Optional*: “Introduction to Computer Hardware” on Coursera.
@@ -208,23 +228,24 @@ Understand how software interacts with hardware in 2025’s tech landscape.
 
 > Objetivo: Dominar SOs, linha de comando e virtualização como um pro
 > 
-- [x]  Deep dive: How operating systems work (kernel, processes, memory, file systems, scheduler)
-- [x]  Master Linux command line (bash/zsh) – 100+ comandos essenciais
+
+- [x] Deep dive: How operating systems work (kernel, processes, memory, file systems, scheduler)
+- [x] Master Linux command line (bash/zsh) – 100+ comandos essenciais
     - navigation, file ops, permissions, processes, pipes, grep/sed/awk
-- [x]  Compare Windows × Linux × macOS (arquitetura, segurança, ecossistema)
-- [x]  Set up Ubuntu VM with VirtualBox (base para tudo)
-- [ ]  Test other hypervisors (VMware, Proxmox VE, UTM, Hyper-V)
-- [ ]  Master VM management (snapshots, cloning, shared folders, port forwarding)
-- [ ]  Install and configure dual-boot Linux (Pop!_OS ou Linux Mint recomendado)
-- [ ]  Linux system administration basics
+- [x] Compare Windows × Linux × macOS (arquitetura, segurança, ecossistema)
+- [x] Set up Ubuntu VM with VirtualBox (base para tudo)
+- [ ] Test other hypervisors (VMware, Proxmox VE, UTM, Hyper-V)
+- [ ] Master VM management (snapshots, cloning, shared folders, port forwarding)
+- [ ] Install and configure dual-boot Linux (Pop!_OS ou Linux Mint recomendado)
+- [ ] Linux system administration basics
     - apt / snap / flatpak
     - systemd services
     - logs (journalctl) + monitoring
     - users & groups
-- [ ]  Practice troubleshooting real problems
+- [ ] Practice troubleshooting real problems
     - boot failures, network down, disk full, driver issues
     - tools: dmesg, lsblk, ss, top/htop, strace, lsof
-- [ ]  Document all VM setups and scripts in GitHub repo (Vagrant + shell scripts)
+- [ ] Document all VM setups and scripts in GitHub repo (Vagrant + shell scripts)
 
 **Recursos principais**
 
@@ -265,6 +286,8 @@ Navigate and manage systems for servers and deployment.
 - Solve a challenge on OverTheWire Bandit
 - **Project**: Share script on a Linux Discord community
 
+
+
 ### 1.4 Internet and Networking
 
 Master networking for web, cloud, and cybersecurity.
@@ -284,6 +307,8 @@ Master networking for web, cloud, and cybersecurity.
 - [ ]  Resource: Complete “Networking Fundamentals” on Cisco Networking Academy.
 - **Project**: Document network setup in a GitHub repository
 - Share project on a networking subreddit (e.g., r/networking)
+
+
 
 ### 1.5 Programming and Logic
 
@@ -308,10 +333,12 @@ Master programming basics across languages.
 - Build a CLI to-do list app in Python or JavaScript
 - **Project**: Share app on a Python or JavaScript Discord server
 
+
 ### **1.6 Hardware and Embedded Systems - Optional**
 
 > Objetivo: Dominar hardware, eletrônica básica e programação próxima ao metal
 > 
+
 - [x]  Learn computer components in depth (CPU architecture, RAM types, GPU, SSD/HDD, motherboard, power supply, cooling)
 - [x]  Master binary, hexadecimal, and bitwise operations (conversions, masks, shifts)
 - [ ]  Understand basic electronics (voltage, current, resistance, Ohm’s law, breadboards)
@@ -330,6 +357,7 @@ Master programming basics across languages.
 - [ ]  Solder at least one permanent project (sair do protoboard!)
 - [ ]  Learn basic hardware troubleshooting with multimeter
 
+
 **Recursos principais**
 
 - Arduino for Beginners (Udemy – curso bem avaliado 2024-2025)
@@ -337,6 +365,7 @@ Master programming basics across languages.
 - Make: Electronics – Charles Platt
 - Wokwi (melhor simulador 2025) + Tinkercad
 - YouTube: GreatScott!, DroneBot Workshop, ExplainingComputers
+
 
 ## Phase 2: Core Programming Skills (8-10 weeks)
 

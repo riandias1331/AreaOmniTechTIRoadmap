@@ -140,16 +140,30 @@ nodes:[
 {id:"F2",status:"explore",icon:"★",title:"Career",desc:"Portfolio, resume, LinkedIn, mock interviews and freelancing.",tags:["GitHub","LinkedIn","Portfolio"]}
 ],
 phases:[
-{num:"Phase 0",time:"4 weeks",title:"Mathematical Foundations",tasks:[
-["Learn linear algebra basics (vectors, matrices, eigenvalues)"],
-["Study statistics (mean, variance, probability distributions)"],
-["Explore discrete math (sets, logic, basic graph theory)"],
+{num:"Phase 0",time:"4 weeks",title:"Mathematical Foundations",subs:[
+{name:"Core Topics",tasks:[
+["Basic Mathematics (Arithmetic, algebra, functions and graphs, number systems)"],
+["Basic Mathematics TI (Bits & Binary: bits, bytes, binary, hexadecimal, number representation)"],
+["Probability and Statistics (Descriptive statistics, probability, distributions, inference, mean, variance)"],
+["Linear Algebra (Vectors, matrices, eigenvalues/eigenvectors, systems of equations)"],
+["Discrete Mathematics (Sets, logic, relations, basic graph theory, combinatorics)"],
+["Mathematics for Algorithms (Asymptotic notation, recurrence relations, basic counting)"],
+["Mathematics for Artificial Intelligence (Key concepts used in ML/AI)"],
+["Python Mathematical Tools (NumPy, SciPy, Matplotlib, SymPy basics)"],
+["Calculus (Limits, derivatives, integrals, basic multivariable)"],
+["Trigonometry and Analytic Geometry (Trigonometric functions, coordinate geometry)"],
+["Numerical Methods (Root finding, interpolation, numerical integration)"],
+["Advanced Mathematics for Computing (Selected advanced topics for computing)"]
+]},
+{name:"Recursos principais",tasks:[
 ["Solve 5 linear algebra problems on Khan Academy"],
 ["Create a Jupyter notebook visualizing matrix operations with NumPy"],
+["Project: Create a Jupyter notebook visualizing matrix operations with NumPy"],
 ["Project: Build a notebook demonstrating statistical analysis on a dataset"],
 ["Community: Share your notebook on a data science Discord"],
 ["Portfolio: Add your notebook to a GitHub portfolio repository"],
-["Resource: Khan Academy Linear Algebra (free); Optional: Mathematics for Machine Learning on Coursera"]
+["Resource: Primary: Khan Academy Linear Algebra (free); Optional: Mathematics for Machine Learning on Coursera"]
+]}
 ]},
 {num:"Phase 1",time:"4–6 weeks",title:"IT Foundations",subs:[
 {name:"1.1 Hardware and Computer Science",tasks:[
@@ -524,14 +538,28 @@ phases:[
 };
 function norm(d){d.phases.forEach(p=>{if(p.tasks)p.tasks=p.tasks.map(t=>Array.isArray(t)?{t:t[0],d:!!t[1]}:t);if(p.subs)p.subs.forEach(s=>s.tasks=s.tasks.map(t=>Array.isArray(t)?{t:t[0],d:!!t[1]}:t))});return d}
 let D,edit=false;
-function load(){try{const r=localStorage.getItem(KEY);if(r)return norm(JSON.parse(r))}catch(e){}return norm(structuredClone(DEF))}
+const PH0_VERSION=2; // aumente este número sempre que mudar a Phase 0 no DEF
+function load(){
+  try{
+    const r=localStorage.getItem(KEY);
+    if(r){
+      const d=norm(JSON.parse(r));
+      if((d.ph0v||1)<PH0_VERSION){            // dados salvos têm a Phase 0 antiga
+        d.phases[0]=norm(structuredClone(DEF)).phases[0];
+        d.ph0v=PH0_VERSION;
+        localStorage.setItem(KEY,JSON.stringify(d));
+      }
+      return d;
+    }
+  }catch(e){}
+  return norm(structuredClone(DEF));
+}
 D=load();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const btn=(x,c,f)=>{const b=el("button",c,x);b.onclick=e=>{e.stopPropagation();f()};return b};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
-function commit(){save();render()}
+function save(){try{D.ph0v=PH0_VERSION;localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}function commit(){save();render()}
 function modal(title,fields,ok){
 const ov=el("div","ov"),m=el("div","md");m.append(el("h3","",esc(title)));
 const inp={};

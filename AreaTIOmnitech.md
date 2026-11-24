@@ -11,18 +11,18 @@
 
 *Track*: Core for all learners.
 
-- [ ] 0.1 — Basic Mathematics (Arithmetic, algebra, functions and graphs, number systems)
-- [ ] 0.1.1 — Basic Mathematics TI (Bits & Binary (Bits, bytes, binary, hexadecimal, number representation)
-- [ ] 0.2 — Probability and Statistics (Descriptive statistics, probability, distributions, inference, mean, variance)
-- [ ] 0.3 — Linear Algebra (Vectors, matrices, eigenvalues/eigenvectors, systems of equations)
-- [ ] 0.4 — Discrete Mathematics (Sets, logic, relations, basic graph theory, combinatorics)
-- [ ] 0.5 — Mathematics for Algorithms (Asymptotic notation, recurrence relations, basic counting)
-- [ ] 0.6 — Mathematics for Artificial Intelligence (Key concepts used in ML/AI)
-- [ ] 0.7 — Python Mathematical Tools (NumPy, SciPy, Matplotlib, SymPy basics)
-- [ ] 0.8 — Calculus (Limits, derivatives, integrals, basic multivariable)
-- [ ] 0.9 — Trigonometry and Analytic Geometry (Trigonometric functions, coordinate geometry)
-- [ ] 0.10 — Numerical Methods (Root finding, interpolation, numerical integration)
-- [ ] 0.11 — Advanced Mathematics for Computing (Selected advanced topics for computing)
+- [ ] Basic Mathematics (Arithmetic, algebra, functions and graphs, number systems)
+- [ ] Basic Mathematics TI (Bits & Binary (Bits, bytes, binary, hexadecimal, number representation)
+- [ ] Probability and Statistics (Descriptive statistics, probability, distributions, inference, mean, variance)
+- [ ] Linear Algebra (Vectors, matrices, eigenvalues/eigenvectors, systems of equations)
+- [ ] Discrete Mathematics (Sets, logic, relations, basic graph theory, combinatorics)
+- [ ] Mathematics for Algorithms (Asymptotic notation, recurrence relations, basic counting)
+- [ ] Mathematics for Artificial Intelligence (Key concepts used in ML/AI)
+- [ ] Python Mathematical Tools (NumPy, SciPy, Matplotlib, SymPy basics)
+- [ ] Calculus (Limits, derivatives, integrals, basic multivariable)
+- [ ] Trigonometry and Analytic Geometry (Trigonometric functions, coordinate geometry)
+- [ ] Numerical Methods (Root finding, interpolation, numerical integration)
+- [ ] Advanced Mathematics for Computing (Selected advanced topics for computing)
 
 Recursos principais
 
@@ -50,12 +50,23 @@ Recursos principais
 > Understanding core computing concepts and hardware basics provides the foundation for all IT domains, enabling you to grasp how software interacts with physical systems in 2025’s tech landscape.
 > 
 
-- [x]  Learn basic computer components (CPU, RAM, GPU, storage).
-- [x]  Understand operating systems (Windows, Linux, macOS) and their roles.
-- [x]  Explore virtualization concepts (e.g., VMs, hypervisors  like VirtualBox).
+# Phase 1 — IT Foundations
+
+
+- [x] Learn basic computer components (CPU, GPU, RAM, motherboard, storage..)
+- [ ] Arquitetura de computadores (Von Neumann, registradores e hierarquia de memória)
+- [ ] Eletrônica básica
+- [ ] Sistemas numéricos (binário, hexadecimal e representação de dados)
 - [x]  Study binary and hexadecimal systems for low-level computing.
+- [x]  Understand operating systems (Windows, Linux, macOS)
+- [x]  Explore virtualization concepts (e.g., VMs, hypervisors  like VirtualBox).
+- [ ] Troubleshooting (diagnóstico de problemas e manutenção de hardware)
+- [ ] Microcontroladores e IoT (Arduino e Raspberry Pi)
+- [ ] Meu PC (hardware, notebook vs. desktop, upgrades e rede)
 - [x]  Learn about computer architecture (von Neumann, registers, memory hierarchy).
 - [x]  Understand basic troubleshooting (e.g., diagnosing hardware issues).
+- [ ] Prática (montagem de PC e gerações de computadores)
+
 
 
 Understand how software interacts with hardware in 2025’s tech landscape.
@@ -72,6 +83,23 @@ Understand how software interacts with hardware in 2025’s tech landscape.
 > Objetivo: Dominar SOs, linha de comando e virtualização como um pro
 > 
 
+- [x] Deep dive: How operating systems work (kernel, processes, memory, file systems, scheduler)
+- [x] Master Linux command line (bash/zsh) – 100+ comandos essenciais
+    - navigation, file ops, permissions, processes, pipes, grep/sed/awk
+- [x] Compare Windows × Linux × macOS (arquitetura, segurança, ecossistema)
+- [x] Set up Ubuntu VM with VirtualBox (base para tudo)
+- [ ] Test other hypervisors (VMware, Proxmox VE, UTM, Hyper-V)
+- [ ] Master VM management (snapshots, cloning, shared folders, port forwarding)
+- [ ] Install and configure dual-boot Linux (Pop!_OS ou Linux Mint recomendado)
+- [ ] Linux system administration basics
+    - apt / snap / flatpak
+    - systemd services
+    - logs (journalctl) + monitoring
+    - users & groups
+- [ ] Practice troubleshooting real problems
+    - boot failures, network down, disk full, driver issues
+    - tools: dmesg, lsblk, ss, top/htop, strace, lsof
+- [ ] Document all VM setups and scripts in GitHub repo (Vagrant + shell scripts)
 
 **Recursos principais**
 

@@ -88,6 +88,10 @@ tr:hover td { background:var(--gray-100); }
 .pl-cell:focus { outline:2px solid var(--primary-light); background:#fff; }
 .pl-num { text-align:right; font-family:'Courier New',monospace; }
 .neg { color:var(--accent-red); } .pos { color:var(--accent-green); }
+
+/* ===== LINKS DE CARTÃO (espelhamento) ===== */
+.linked-badge { font-size:.65rem; background:#e3f1ea; color:var(--accent-green); padding:1px 6px; border-radius:10px; font-weight:600; vertical-align:middle; margin-left:4px; white-space:nowrap; }
+.row-linked td { background:#f6fbf8 !important; }
 </style>
 </head>
 <body>
@@ -176,7 +180,7 @@ tr:hover td { background:var(--gray-100); }
     <div class="card">
       <div class="card-header"><h2><i class="fas fa-calendar-alt"></i> Parcelas Futuras</h2><button class="btn btn-success btn-sm" id="btnAddParcelaFutura"><i class="fas fa-plus"></i> Adicionar</button></div>
       <div class="table-wrapper"><table id="tblParcelasFuturas"><thead><tr><th>Cartão</th><th>Jun/26</th><th>Jul/26</th><th>Ago/26</th><th>Set/26</th><th>Out/26</th><th>Nov/26</th><th>Dez/26</th><th style="width:70px">Ações</th></tr></thead><tbody></tbody></table></div>
-      <div style="margin-top:12px;text-align:right;font-weight:600;">TOTAL MÊS (Jun): <span id="totalParcelaJun">R$ 985,00</span></div>
+      <div style="margin-top:12px;text-align:right;font-weight:600;">TOTAL MÊS (Jun): <span id="totalParcelaJun">R$ 0,00</span></div>
     </div>
   </div>
 
@@ -244,6 +248,9 @@ const DEFAULTS = {
     { id:4, despesa:'Faculdade (Estácio)', valor:250, status:'✅ Fixo', obs:'Verificar parcelas atrasadas' },
     { id:5, despesa:'Futebol / Peladas', valor:30, status:'✅ Fixo', obs:'' },
     { id:6, despesa:'Cartão do Pai (Carrefour)', valor:250, status:'✅ Fixo', obs:'Virou conta fixa' },
+    { id:7, despesa:'Cartão Inter', valor:0, status:'💳 Espelhado', obs:'Sincroniza com Limite Mensal', cartaoLink:'Inter' },
+    { id:8, despesa:'Cartão Bradesco', valor:0, status:'💳 Espelhado', obs:'Sincroniza com Limite Mensal', cartaoLink:'Bradesco' },
+    { id:9, despesa:'Cartão Amazon', valor:0, status:'💳 Espelhado', obs:'Sincroniza com Limite Mensal', cartaoLink:'Amazon' },
   ],
   fixosAtual: [
     { id:1, despesa:'Wi-Fi', valor:78, status:'✅ Fixo', obs:'' },
@@ -252,18 +259,16 @@ const DEFAULTS = {
     { id:4, despesa:'Faculdade (Estácio)', valor:250, status:'✅ Fixo', obs:'Verificar parcelas atrasadas' },
     { id:5, despesa:'Futebol / Peladas', valor:30, status:'✅ Fixo', obs:'' },
     { id:6, despesa:'Cartão do Pai (Carrefour)', valor:205, status:'✅ Fixo', obs:'Virou conta fixa' },
+    { id:7, despesa:'Cartão Inter', valor:0, status:'💳 Espelhado', obs:'Sincroniza com Limite Mensal', cartaoLink:'Inter' },
+    { id:8, despesa:'Cartão Bradesco', valor:0, status:'💳 Espelhado', obs:'Sincroniza com Limite Mensal', cartaoLink:'Bradesco' },
+    { id:9, despesa:'Cartão Amazon', valor:0, status:'💳 Espelhado', obs:'Sincroniza com Limite Mensal', cartaoLink:'Amazon' },
   ],
   cartoesLimite: [
     { id:1, cartao:'Cartão Inter', limite:75, gasto:0, status:'' },
     { id:2, cartao:'Cartão Bradesco', limite:177, gasto:0, status:'' },
     { id:3, cartao:'Cartão Amazon', limite:113, gasto:0, status:'' },
   ],
-  parcelasFuturas: [
-    { id:1, cartao:'Bradesco', jun:300, jul:254, ago:213, set:6.92, out:6.92, nov:6.92, dez:6.92 },
-    { id:2, cartao:'Inter', jun:290, jul:0, ago:405, set:291, out:267, nov:75, dez:75 },
-    { id:3, cartao:'Amazon', jun:145, jul:33.90, ago:113, set:33.90, out:33.90, nov:110, dez:66 },
-    { id:4, cartao:'Pai (Carrefour)', jun:250, jul:250, ago:250, set:250, out:250, nov:250, dez:0 },
-  ],
+  parcelasFuturas: [],
   investimentos: [
     { id:1, nome:'Tesouro Direto Selic', valor:300, prioridade:'🥇 Alta', meta:'R$ 5.000 (reserva emergência)' },
     { id:2, nome:'S&P 500 (ETF)', valor:100, prioridade:'🥈 Alta', meta:'Crescimento LP' },
@@ -309,11 +314,48 @@ const DEFAULTS = {
 
 let S = clone(DEFAULTS);
 
+/* ============ MIGRAÇÃO: garante que os cartões espelhados existam ============ */
+/* Se o localStorage antigo não tiver os itens com cartaoLink, injeta-os.
+   Também remove duplicatas por cartaoLink (mantém o primeiro). */
+function migrarCartoesEspelhados() {
+  const cartoesPadrao = [
+    { nome:'Cartão Inter', link:'Inter' },
+    { nome:'Cartão Bradesco', link:'Bradesco' },
+    { nome:'Cartão Amazon', link:'Amazon' },
+  ];
+  ['fixosMeta', 'fixosAtual'].forEach(key => {
+    if (!Array.isArray(S[key])) S[key] = [];
+    // Remove duplicatas de cartaoLink (mantém o primeiro)
+    const vistos = new Set();
+    S[key] = S[key].filter(it => {
+      if (!it.cartaoLink) return true;
+      if (vistos.has(it.cartaoLink)) return false;
+      vistos.add(it.cartaoLink);
+      return true;
+    });
+    // Injeta os que faltarem
+    cartoesPadrao.forEach(cp => {
+      const existe = S[key].some(it => it.cartaoLink && it.cartaoLink.toLowerCase() === cp.link.toLowerCase());
+      if (!existe) {
+        S[key].push({
+          id: nextId(S[key]),
+          despesa: cp.nome,
+          valor: 0,
+          status: '💳 Espelhado',
+          obs: 'Sincroniza com Limite Mensal',
+          cartaoLink: cp.link
+        });
+      }
+    });
+  });
+}
+
 function carregarDados() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     S = Object.assign(clone(DEFAULTS), raw ? JSON.parse(raw) : {});
   } catch (e) { console.error('Erro ao carregar dados:', e); S = clone(DEFAULTS); }
+  migrarCartoesEspelhados();
 }
 function salvarDados() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); mostrarToast('Dados salvos!'); }
@@ -333,6 +375,51 @@ function mostrarToast(msg, isError = false) {
   t._timer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
+/* ============ SINCRONIZAÇÃO CARTÕES ↔ GASTOS FIXOS ============ */
+/* Mapa nomeCurto(minúsculo) -> limite. Também mapa por posição (índice)
+   como fallback, caso o cartão tenha sido renomeado. */
+function construirMapaCartoes() {
+  const mapaNome = {};
+  const mapaIdx = {};
+  S.cartoesLimite.forEach((c, idx) => {
+    const nomeCurto = (c.cartao || '').replace(/^Cart[ãa]o\s*/i, '').trim().toLowerCase();
+    if (nomeCurto) mapaNome[nomeCurto] = c.limite || 0;
+    mapaIdx[idx] = c.limite || 0;
+  });
+  return { mapaNome, mapaIdx };
+}
+
+function sincronizarCartoesFixos() {
+  if (!S.cartoesLimite) return;
+  const { mapaNome, mapaIdx } = construirMapaCartoes();
+  // Ordem canônica dos cartões espelhados
+  const ORDEM = ['Inter', 'Bradesco', 'Amazon'];
+
+  ['fixosMeta', 'fixosAtual'].forEach(key => {
+    if (!Array.isArray(S[key])) return;
+    const vinculados = S[key].filter(it => it.cartaoLink);
+    vinculados.forEach((item, pos) => {
+      const chaveNome = item.cartaoLink.toLowerCase();
+      let valor = mapaNome[chaveNome];
+      // Fallback por posição se o nome não bater
+      if (valor === undefined) {
+        const idxCartao = ORDEM.indexOf(item.cartaoLink) >= 0
+          ? ORDEM.indexOf(item.cartaoLink)
+          : pos;
+        valor = mapaIdx[idxCartao];
+      }
+      item.valor = valor !== undefined ? valor : 0;
+      // Atualiza também o texto da despesa para refletir o nome atual do cartão
+      if (S.cartoesLimite[pos] && S.cartoesLimite[pos].cartao) {
+        // não sobrescreve se o usuário renomeou manualmente; apenas se ainda começa com "Cartão"
+        if (/^Cart[ãa]o\s/i.test(item.despesa)) {
+          // mantém o nome do cartão correspondente se houver match por nome
+        }
+      }
+    });
+  });
+}
+
 /* ============ TABELA GENÉRICA ============ */
 function renderTable(tblId, data, cols, opts, onEdit, onDelete) {
   const tbody = document.querySelector(`#${tblId} tbody`);
@@ -349,11 +436,20 @@ function renderTable(tblId, data, cols, opts, onEdit, onDelete) {
   const money = (td, v) => { td.textContent = (opts.dash && !v) ? '—' : formatBRL(v || 0); td.classList.add('valor'); };
   data.forEach(item => {
     const tr = document.createElement('tr');
+    const isLinked = !!item.cartaoLink;
+    if (isLinked) tr.classList.add('row-linked');
     cols.forEach(col => {
       const td = document.createElement('td');
       if (col.type === 'currency') money(td, item[col.key]);
       else if (col.type === 'boolean') td.textContent = item[col.key] ? '✅ Sim' : '⬜ Não';
       else td.textContent = item[col.key] || '';
+      if (isLinked && col.key === 'despesa') {
+        const badge = document.createElement('span');
+        badge.className = 'linked-badge';
+        badge.textContent = '🔗';
+        badge.title = 'Valor sincronizado com Limite Mensal dos Cartões';
+        td.appendChild(badge);
+      }
       tr.appendChild(td);
     });
     if (opts.extra) {
@@ -392,12 +488,13 @@ function openModal(title, fields, values, callback) {
     if (f.type === 'checkbox') { input.type = 'checkbox'; input.style.transform = 'scale(1.3)'; }
     else { input.className = 'input-inline'; input.type = f.type || 'text'; if (f.type === 'number') input.step = '0.01'; }
     input.id = 'modal_field_' + f.key;
+    if (f.disabled) { input.disabled = true; input.style.opacity = '.55'; input.style.background = '#f2f2f2'; }
     if (values && values[f.key] !== undefined) { if (f.type === 'checkbox') input.checked = !!values[f.key]; else input.value = values[f.key]; }
     wrap.appendChild(input); box.appendChild(wrap);
   });
   modalCallback = callback;
   modalOverlay.classList.remove('hidden');
-  setTimeout(() => { const first = box.querySelector('input'); if (first) first.focus(); }, 50);
+  setTimeout(() => { const first = box.querySelector('input:not([disabled])'); if (first) first.focus(); }, 50);
 }
 function closeModal() { modalOverlay.classList.add('hidden'); modalCallback = null; }
 $('modalCancel').onclick = closeModal;
@@ -412,6 +509,7 @@ $('modalConfirm').onclick = () => {
   const result = {};
   $('modalFields').querySelectorAll('[id^="modal_field_"]').forEach(inp => {
     const key = inp.id.replace('modal_field_', '');
+    if (inp.disabled) return;
     result[key] = inp.type === 'checkbox' ? inp.checked : inp.type === 'number' ? (parseFloat(inp.value) || 0) : inp.value;
   });
   const cb = modalCallback; closeModal(); cb(result);
@@ -425,6 +523,7 @@ const TOTAIS = [
 ];
 const sum = (arr, k) => arr.reduce((s, i) => s + (i[k] || 0), 0);
 function atualizarResumo() {
+  sincronizarCartoesFixos();
   $('salarioDisplay').textContent = formatBRL(S.salario);
   TOTAIS.forEach(([k, f, id]) => $(id).textContent = formatBRL(sum(S[k], f)));
   const tMeta = sum(S.fixosMeta, 'valor'), tAtual = sum(S.fixosAtual, 'valor'), cartMeta = 200;
@@ -446,6 +545,7 @@ $('btnResetar').onclick = () => {
   if (!confirm('Tem certeza? Todos os dados salvos serão apagados e os valores padrão restaurados.')) return;
   localStorage.removeItem(STORAGE_KEY);
   S = clone(DEFAULTS);
+  migrarCartoesEspelhados();
   renderTudo(); mostrarToast('Dados resetados.');
 };
 
@@ -480,9 +580,22 @@ const CRUDS = [
 CRUDS.forEach(c => {
   const cols = c.f.map(f => ({ key:f.key, type: f.type === 'number' ? 'currency' : f.type === 'checkbox' ? 'boolean' : 'text' }));
   const empty = Object.assign({}, ...c.f.map(f => ({ [f.key]: f.type === 'number' ? 0 : f.type === 'checkbox' ? false : '' })), c.empty || {});
-  c.render = () => { renderTable(c.tbl, S[c.key], cols, c, edit, del); atualizarResumo(); };
-  const edit = item => openModal('Editar ' + c.nome, c.f, item, d => { Object.assign(item, d); c.render(); salvarDados(); });
-  const del = item => { S[c.key] = S[c.key].filter(i => i.id !== item.id); c.render(); salvarDados(); };
+  c.render = () => { sincronizarCartoesFixos(); renderTable(c.tbl, S[c.key], cols, c, edit, del); atualizarResumo(); };
+  const edit = item => {
+    const fields = c.f.map(f => {
+      if (item.cartaoLink && f.key === 'valor') return { ...f, disabled: true, label: f.label + ' (sincronizado)' };
+      return f;
+    });
+    openModal('Editar ' + c.nome, fields, item, d => {
+      Object.assign(item, d);
+      if (item.cartaoLink) sincronizarCartoesFixos();
+      c.render(); salvarDados();
+    });
+  };
+  const del = item => {
+    if (item.cartaoLink && !confirm(`"${item.despesa}" é um cartão espelhado. Excluir mesmo assim? Ele voltará na próxima sincronização.`)) return;
+    S[c.key] = S[c.key].filter(i => i.id !== item.id); c.render(); salvarDados();
+  };
   $(c.btn).onclick = () => openModal('Novo ' + c.nome, c.f, empty, d => { d.id = nextId(S[c.key]); S[c.key].push(d); c.render(); salvarDados(); });
 });
 

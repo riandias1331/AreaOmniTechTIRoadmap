@@ -9,10 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%2312171d%22/><text x=%2250%22 y=%2278%22 font-size=%2280%22 text-anchor=%22middle%22>🎓</text></svg>">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0b0d10;--card:#12171d;--hover:#181f27;--line:#232b34;--text:#e8edf2;--dim:#9bb8da;--faint:#6f7e8f;--accent:#7fa9d0;--gold:#e8b86b;--green:#4f9e7a;--rose:#d97b8f;--purple:#a78bda;--orange:#e08a5a;--teal:#5bbcc4}
+:root{--bg:#0b0d10;--card:#12171d;--hover:#181f27;--line:#232b34;--text:#e8edf2;--dim:#9bb8da;--faint:#6f7e8f;--accent:#7fa9d0;--gold:#e8b86b;--green:#4f9e7a;--rose:#d97b8f}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;
-background-image:radial-gradient(circle at 15% 5%,rgba(127,169,208,.09),transparent 40%),radial-gradient(circle at 85% 60%,rgba(232,184,107,.06),transparent 40%);background-attachment:fixed}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;background-image:radial-gradient(circle at 15% 5%,rgba(127,169,208,.09),transparent 40%),radial-gradient(circle at 85% 60%,rgba(232,184,107,.06),transparent 40%);background-attachment:fixed}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;height:56px;white-space:nowrap}
@@ -46,7 +45,6 @@ h2{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
 .node p{font-size:.8rem;color:var(--dim);margin-bottom:10px;flex:1}
 .node .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
 .tag{font-size:.68rem;background:rgba(127,169,208,.1);border:1px solid rgba(127,169,208,.2);color:var(--accent);padding:1px 8px;border-radius:20px}
-/* ===== SEPARAÇÃO FORTE ENTRE DISCIPLINAS ===== */
 .disc-block{margin-bottom:56px;padding-bottom:48px;border-bottom:2px solid var(--line)}
 .disc-block:last-child{border-bottom:none}
 .disc-header{display:flex;align-items:center;gap:16px;margin-bottom:8px;flex-wrap:wrap}
@@ -56,10 +54,6 @@ h2{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
 .disc-sub{color:var(--faint);font-size:.9rem;margin-bottom:24px;padding-left:2px}
 .phase-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .phase-card:last-child{margin-bottom:0}
-.phase-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.phase-head h3{font-size:1.05rem;font-weight:700}
-.phase-head .pnum{background:var(--accent);color:#0b0d10;font-weight:800;font-size:.72rem;padding:3px 10px;border-radius:12px;letter-spacing:.03em}
-.phase-head .ptime{font-size:.75rem;color:var(--faint);margin-left:auto}
 .subphase{margin:16px 0 6px;font-size:.9rem;font-weight:700;color:var(--accent);padding:8px 12px;background:rgba(127,169,208,.08);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;display:flex;align-items:center;gap:8px}
 .subphase .lvl{font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.04em}
 .lvl.b{background:rgba(79,158,122,.18);color:var(--green)}
@@ -71,15 +65,12 @@ h2{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
 .task .box{flex:none;width:16px;height:16px;margin-top:4px;border:2px solid #3a4652;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#0b0d10}
 .task.done{color:var(--faint);text-decoration:line-through}
 .task.done .box{background:var(--green);border-color:var(--green)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 footer{border-top:1px solid var(--line);padding:28px 0 42px;text-align:center;color:var(--faint);font-size:.85rem}
 footer a{color:var(--accent);text-decoration:none}
 .ctl{display:inline-flex;gap:3px;margin-left:auto;flex:none}
 .ctl button{background:#1a2129;border:1px solid #2d3640;color:var(--dim);border-radius:6px;padding:1px 6px;font-size:.7rem;cursor:pointer;font-family:inherit}
 .ctl button:hover{background:var(--accent);color:#0b0d10}
 .ctl button:last-child:hover{background:var(--rose)}
-.mini{background:#1a2129;border:1px solid #2d3640;color:var(--dim);border-radius:6px;padding:1px 8px;font-size:.72rem;cursor:pointer;font-family:inherit;margin-left:8px;vertical-align:middle}
-.mini:hover{background:var(--accent);color:#0b0d10}
 .add{display:block;margin:12px 0 0;background:transparent;border:1px dashed #3a4652;color:var(--faint);border-radius:10px;padding:7px 14px;font-family:inherit;font-size:.8rem;cursor:pointer;transition:.2s}
 .add:hover{border-color:var(--accent);color:var(--accent)}
 .add.sm{padding:4px 10px;margin-top:6px;font-size:.75rem}
@@ -91,7 +82,6 @@ footer a{color:var(--accent);text-decoration:none}
 .md h3{margin-bottom:16px}
 .md label{display:block;font-size:.78rem;color:var(--faint);margin:12px 0 4px}
 .md input,.md textarea,.md select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:.9rem}
-.md textarea{min-height:80px;resize:vertical}
 .md .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .md .row button{border-radius:10px;padding:9px 18px;border:1px solid #2d3640;background:#1a2129;color:var(--text);cursor:pointer;font-family:inherit;font-weight:600}
 .md .row .ok{background:var(--accent);color:#0b0d10;border-color:var(--accent)}
@@ -101,73 +91,20 @@ footer a{color:var(--accent);text-decoration:none}
 <body>
 <nav><div class="wrap">
 <a class="back" href="./Hub.html">← Hub</a>
-<a href="#map">Mapa</a><a href="#phases">Disciplinas</a><a href="#checklist">Checklists</a>
+<a href="#map">Mapa</a><a href="#phases">Roadmap</a>
 </div></nav>
 <div class="wrap">
 <header class="hero" id="hero"></header>
 <div class="stats" id="stats"></div>
 <section id="map"><h2>🗺️ Mapa</h2><p class="sub">Visão geral das matérias e níveis.</p><div class="grid" id="mapGrid"></div></section>
-<section id="phases"><h2>📚 Disciplinas</h2><p class="sub">Roadmap de cada matéria: básico, intermediário e avançado.</p><div id="phasesBox"></div></section>
-<section id="checklist"><h2>✅ Checklists</h2><p class="sub">Tarefas detalhadas por nível. Clique para marcar.</p><div id="checklistBox"></div></section>
+<section id="phases"><h2>📚 Disciplinas</h2><p class="sub">Roadmap de cada matéria por nível. Clique em uma tarefa para marcar.</p><div id="phasesBox"></div></section>
 </div>
 <footer><div class="wrap">🎓 Escola · 1% todo dia · disciplina &amp; constância<br><a href="./Hub.html">← Voltar ao Hub</a></div></footer>
 <div class="tool" id="tool"></div>
 <input type="file" id="imp" accept=".json" hidden>
 <script>
 const KEY="escola-roadmap-v2";
-const DEF={
-hero:{badge:"🎓 Escola · Roadmaps de Estudo",name:"Escola",tag:"Roadmaps de Matemática, Inglês, Português, Ciências, História, Geografia, Física, Biologia e Química — com níveis básico, intermediário e avançado.",chips:["Matemática","Inglês","Português","Ciências","História","Geografia","Física","Biologia","Química"]},
-stats:[{auto:1,l:"checklist concluído"},{v:"9",l:"disciplinas"},{v:"3",l:"níveis cada"},{v:"2026",l:"meta"}],
-nodes:[
-{id:"MAT",status:"basico",icon:"∑",title:"Matemática",desc:"Aritmética, álgebra, funções, geometria e cálculo.",tags:["Álgebra","Geometria","Cálculo"]},
-{id:"ING",status:"basico",icon:"🌐",title:"Inglês",desc:"Vocabulário, gramática, leitura, escuta e conversação.",tags:["Grammar","Listening","Speaking"]},
-{id:"POR",status:"basico",icon:"📖",title:"Português",desc:"Gramática, literatura, interpretação e redação.",tags:["Gramática","Literatura","Redação"]},
-{id:"CIE",status:"basico",icon:"🔬",title:"Ciências",desc:"Introdução às ciências naturais e método científico.",tags:["Método","Natureza","Experimentos"]},
-{id:"HIS",status:"basico",icon:"🏛️",title:"História",desc:"Antiguidade, Idade Média, Moderna, Contemporânea e Brasil.",tags:["Antiga","Brasil","Mundo"]},
-{id:"GEO",status:"basico",icon:"🌍",title:"Geografia",desc:"Cartografia, clima, população, economia e geopolítica.",tags:["Mapas","Clima","Geopolítica"]},
-{id:"FIS",status:"basico",icon:"⚛️",title:"Física",desc:"Mecânica, termologia, óptica, eletricidade e ondas.",tags:["Mecânica","Energia","Ondas"]},
-{id:"BIO",status:"basico",icon:"🧬",title:"Biologia",desc:"Citologia, genética, ecologia, evolução e fisiologia.",tags:["Célula","Genética","Ecologia"]},
-{id:"QUI",status:"basico",icon:"⚗️",title:"Química",desc:"Átomo, tabela periódica, ligações, reações e orgânica.",tags:["Átomo","Reações","Orgânica"]}
-],
-phases:[
-{num:"Matemática",time:"Básico → Avançado",title:"Matemática",icon:"∑",subs:[
-{name:"Básico",tasks:["Operações com números inteiros, frações e decimais","Porcentagem, regra de três e proporção","Potenciação e radiciação","Expressões algébricas e equações do 1º grau","Geometria plana: perímetro e área","Interpretação de gráficos e tabelas"]},
-{name:"Intermediário",tasks:["Equações e inequações do 2º grau","Funções: afim, quadrática, exponencial e logarítmica","Progressões aritmética e geométrica","Trigonometria no triângulo retângulo","Geometria espacial: volume e área total","Análise combinatória e probabilidade básica"]},
-{name:"Avançado",tasks:["Trigonometria no ciclo trigonométrico","Geometria analítica: reta, circunferência e cônicas","Números complexos","Polinômios e equações polinomiais","Limites e derivadas (introdução ao cálculo)","Matrizes, determinantes e sistemas lineares"]}]},
-{num:"Inglês",time:"Básico → Avançado",title:"Inglês",icon:"🌐",subs:[
-{name:"Básico",tasks:["Alfabeto, pronúncia e números","Verbo to be e pronomes pessoais","Present simple e present continuous","Vocabulário do dia a dia (família, comida, cores)","Artigos, plural e preposições básicas","Frases afirmativas, negativas e interrogativas"]},
-{name:"Intermediário",tasks:["Past simple e past continuous","Present perfect e comparativos/superlativos","Futuro: will e going to","Modais: can, could, should, must","Leitura de textos curtos e listening de diálogos","Phrasal verbs e expressões comuns"]},
-{name:"Avançado",tasks:["Conditionals (0 a 3) e reported speech","Passive voice e relative clauses","Writing: e-mail, essay e relatório","Conversação fluente e debates","Listening de podcasts e filmes sem legenda","Vocabulário técnico e acadêmico (TOEFL/IELTS)"]}]},
-{num:"Português",time:"Básico → Avançado",title:"Português",icon:"📖",subs:[
-{name:"Básico",tasks:["Classes de palavras: substantivo, adjetivo, verbo","Ortografia e acentuação","Sujeito, predicado e tipos de frase","Leitura e interpretação de textos simples","Pontuação básica"]},
-{name:"Intermediário",tasks:["Análise sintática: período simples e composto","Concordância verbal e nominal","Regência e crase","Figuras de linguagem","Interpretação de textos argumentativos","Redação: estrutura dissertativa"]},
-{name:"Avançado",tasks:["Períodos compostos por subordinação","Literatura: movimentos e autores (Barroco ao Modernismo)","Redação nota 1000 (ENEM)","Análise literária e intertextualidade","Norma culta aplicada à escrita formal","Leitura crítica de textos filosóficos e jornalísticos"]}]},
-{num:"Ciências",time:"Básico → Avançado",title:"Ciências",icon:"🔬",subs:[
-{name:"Básico",tasks:["Método científico e observação","Estados físicos da matéria","Seres vivos e ecossistemas","Sistema solar e Terra","Corpo humano: sistemas básicos"]},
-{name:"Intermediário",tasks:["Célula e níveis de organização","Energia, calor e temperatura","Ciclos biogeoquímicos","Genética básica e hereditariedade","Fenômenos elétricos e magnéticos"]},
-{name:"Avançado",tasks:["Introdução à química e física aplicadas","Biotecnologia e DNA","Mudanças climáticas e sustentabilidade","Pesquisa científica e experimentos","Preparação para o ensino médio (Física, Química, Biologia)"]}]},
-{num:"História",time:"Básico → Avançado",title:"História",icon:"🏛️",subs:[
-{name:"Básico",tasks:["Pré-história e primeiras civilizações","Egito, Mesopotâmia, Grécia e Roma","Idade Média: feudalismo e Igreja","Grandes navegações","Brasil colonial"]},
-{name:"Intermediário",tasks:["Renascimento, Reforma e Iluminismo","Revolução Francesa e Industrial","Independências na América","Brasil Império e República Velha","Guerras Mundiais"]},
-{name:"Avançado",tasks:["Guerra Fria e mundo bipolar","Ditadura militar no Brasil","Globalização e conflitos atuais","Movimentos sociais e direitos humanos","Análise de fontes históricas e historiografia"]}]},
-{num:"Geografia",time:"Básico → Avançado",title:"Geografia",icon:"🌍",subs:[
-{name:"Básico",tasks:["Cartografia: mapas, escala e coordenadas","Relevo, clima e vegetação","Hidrografia e biomas brasileiros","População e migrações","Regiões do Brasil"]},
-{name:"Intermediário",tasks:["Geografia agrária e urbana","Industrialização e economia","Geopolítica e blocos econômicos","Questões ambientais","Globalização e redes"]},
-{name:"Avançado",tasks:["Geopolítica mundial contemporânea","Conflitos territoriais e recursos naturais","Sustentabilidade e desenvolvimento","Análise de mapas temáticos e dados","Geografia econômica e comércio internacional"]}]},
-{num:"Física",time:"Básico → Avançado",title:"Física",icon:"⚛️",subs:[
-{name:"Básico",tasks:["Grandezas, unidades e notação científica","Cinemática: MU e MUV","Leis de Newton","Trabalho, energia e potência","Hidrostática básica"]},
-{name:"Intermediário",tasks:["Termologia e calorimetria","Óptica geométrica: espelhos e lentes","Ondas e som","Eletrostática e corrente elétrica","Circuitos simples"]},
-{name:"Avançado",tasks:["Eletromagnetismo","Física moderna: relatividade e quântica","Termodinâmica","Ondulatória avançada","Resolução de problemas estilo vestibular/ENEM"]}]},
-{num:"Biologia",time:"Básico → Avançado",title:"Biologia",icon:"🧬",subs:[
-{name:"Básico",tasks:["Citologia: célula e organelas","Seres vivos e classificação","Ecologia: cadeias e relações","Corpo humano: sistemas","Reprodução e desenvolvimento"]},
-{name:"Intermediário",tasks:["Genética mendeliana e molecular","Evolução e seleção natural","Botânica e fisiologia vegetal","Zoologia: vertebrados e invertebrados","Bioquímica celular"]},
-{name:"Avançado",tasks:["Biotecnologia e engenharia genética","Ecologia avançada e sustentabilidade","Fisiologia humana detalhada","Genética de populações","Questões ambientais e saúde pública"]}]},
-{num:"Química",time:"Básico → Avançado",title:"Química",icon:"⚗️",subs:[
-{name:"Básico",tasks:["Matéria, substâncias e misturas","Estrutura atômica","Tabela periódica","Ligações químicas","Funções inorgânicas"]},
-{name:"Intermediário",tasks:["Reações químicas e balanceamento","Estequiometria","Soluções e concentração","Termoquímica","Cinética e equilíbrio"]},
-{name:"Avançado",tasks:["Eletroquímica","Química orgânica: funções e reações","Isomeria","Radioatividade","Resolução de problemas estilo vestibular/ENEM"]}]}
-]
-};
+const DEF={"hero":{"badge":"🎓 Escola · Roadmaps de Estudo","name":"Escola","tag":"Roadmaps de Matemática, Inglês, Português, Ciências, História, Geografia, Física, Biologia, Química, Zoologia e Economia — com níveis básico, intermediário e avançado.","chips":["Matemática","Inglês","Português","Ciências","História","Geografia","Física","Biologia","Química","Zoologia","Economia"]},"stats":[{"auto":1,"l":"checklist concluído"},{"v":"11","l":"disciplinas"},{"v":"3","l":"níveis cada"},{"v":"2026","l":"meta"}],"nodes":[{"id":"MAT","status":"basico","icon":"∑","title":"Matemática","desc":"Aritmética, álgebra, funções, geometria e cálculo.","tags":["Álgebra","Geometria","Cálculo"]},{"id":"ING","status":"basico","icon":"🌐","title":"Inglês","desc":"Vocabulário, gramática, leitura, escuta e conversação.","tags":["Grammar","Listening","Speaking"]},{"id":"POR","status":"basico","icon":"📖","title":"Português","desc":"Gramática, literatura, interpretação e redação.","tags":["Gramática","Literatura","Redação"]},{"id":"CIE","status":"basico","icon":"🔬","title":"Ciências","desc":"Introdução às ciências naturais e método científico.","tags":["Método","Natureza","Experimentos"]},{"id":"HIS","status":"basico","icon":"🏛️","title":"História","desc":"Antiguidade, Idade Média, Moderna, Contemporânea e Brasil.","tags":["Antiga","Brasil","Mundo"]},{"id":"GEO","status":"basico","icon":"🌍","title":"Geografia","desc":"Cartografia, clima, população, economia e geopolítica.","tags":["Mapas","Clima","Geopolítica"]},{"id":"FIS","status":"basico","icon":"⚛️","title":"Física","desc":"Mecânica, termologia, óptica, eletricidade e ondas.","tags":["Mecânica","Energia","Ondas"]},{"id":"BIO","status":"basico","icon":"🧬","title":"Biologia","desc":"Citologia, genética, ecologia, evolução e fisiologia.","tags":["Célula","Genética","Ecologia"]},{"id":"QUI","status":"basico","icon":"⚗️","title":"Química","desc":"Átomo, tabela periódica, ligações, reações e orgânica.","tags":["Átomo","Reações","Orgânica"]},{"id":"ZOO","status":"basico","icon":"🦁","title":"Zoologia","desc":"Classificação, anatomia, comportamento e ecologia dos animais.","tags":["Vertebrados","Invertebrados","Comportamento"]},{"id":"ECO","status":"basico","icon":"📈","title":"Economia","desc":"Micro, macro, mercado, finanças e economia brasileira.","tags":["Micro","Macro","Finanças"]}],"phases":[{"num":"Matemática","time":"Básico → Avançado","title":"Matemática","icon":"∑","subs":[{"name":"Básico","tasks":[["Operações: adição, subtração, multiplicação e divisão",false],["Frações",false],["MDC e MMC",false],["Porcentagem",false],["Expressões algébricas",false],["Equações do 2º grau",false],["Formas geométricas",false],["Perímetro e área",false],["Introdução à probabilidade",false],["Estatística descritiva (média, mediana, moda)",false],["Juros simples",false],["Juros compostos",false]]},{"name":"Intermediário","tasks":[["Sistemas de equações lineares",false],["Fatoração",false],["Operações com polinômios",false],["Raízes e Teorema do Resto",false],["Simplificação de expressões e inequações",false],["Teorema de Pitágoras",false],["Triângulos, círculos e polígonos",false],["Razões trigonométricas",false],["Funções trigonométricas",false],["Distribuições de probabilidade (binomial, normal)",false],["Análise combinatória",false],["Teoria dos grafos",false],["Relações e funções",false]]},{"name":"Avançado","tasks":[["Matrizes e determinantes",false],["Espaços vetoriais e autovalores",false],["Limites e continuidade",false],["Derivadas",false],["Integrais",false],["Equações diferenciais ordinárias",false],["Modelagem matemática",false]]},{"name":"Além do Avançado","tasks":[["Transformações lineares",false],["Diagonalização de matrizes",false],["Derivadas parciais",false],["Integrais múltiplas",false],["Divisibilidade e congruências",false],["Funções aritméticas",false],["Curvas e superfícies",false],["Conceitos básicos de topologia",false],["Topologia geral",false]]}]},{"num":"Inglês","time":"Básico → Avançado","title":"Inglês","icon":"🌐","subs":[{"name":"Básico","tasks":[["Cumprimentos e apresentações",true],["Números (1-100)",false],["Cores",false],["Dias da semana e meses",false],["Objetos comuns",false],["Partes do corpo",false],["Pronomes pessoais, possessivos e objetos",false],["Verbo to be",false],["Artigos (a/an/the)",false],["Frases simples: sujeito + verbo + complemento",false],["Perguntas e negativas (do/does, don't/doesn't)",false],["Perguntas: what, where, when, why, who, how",false],["Frases de uso diário e pedir informações",false],["Pronúncia: vogais, consoantes, ritmo e entonação",false],["Present simple e present continuous",false]]},{"name":"Intermediário","tasks":[["Verbos comuns, adjetivos e preposições (in, on, at, by, with)",false],["Expressões idiomáticas básicas",false],["Past simple (regulares e irregulares)",false],["Past continuous",false],["Future: will e going to",false],["Comparativos e superlativos",false],["Modal verbs (can, could, should, would, must, may, might)",false],["Present perfect",false],["Phrasal verbs básicos",false],["Condicionais (zero, first, second)",false],["Escuta: diálogos, podcasts lentos, vídeos com legenda",false],["Leitura de textos simples e ideia principal",false]]},{"name":"Avançado","tasks":[["Present perfect vs. past simple",false],["Present perfect continuous",false],["Passive voice",false],["Reported speech",false],["Relative clauses (who, which, that)",false],["Condicionais (third e mixed)",false],["Phrasal verbs avançados e collocations",false],["Vocabulário abstrato e técnico (TI, negócios)",false],["Escrita: e-mails, mensagens e redações",false],["Conversas, debates e apresentações orais",false]]},{"name":"Além do Avançado","tasks":[["Gírias e expressões regionais",false],["Livros, artigos acadêmicos e jornais",false],["Ensaios, relatórios e documentos formais",false],["Filmes e séries sem legenda",false],["Palestras e conferências",false],["Discussões complexas e conversação com nativos",false]]},{"name":"Rotina diária (90 min)","tasks":[["Manhã: 15-20 palavras novas + escuta (20-25 min)",false],["Tarde/noite: gramática + exercícios e speaking/shadowing (40-50 min)",false],["Antes de dormir: diário em inglês e correção com IA (15-20 min)",false]]}]},{"num":"Português","time":"Fonética → Semântica","title":"Português","icon":"📖","subs":[{"name":"Fonética e Fonologia","tasks":[["Letras e fonemas",false],["Divisão silábica",false],["Acentuação gráfica",false]]},{"name":"Ortografia","tasks":[["Emprego das letras L e U",false],["Uso do hífen",false]]},{"name":"Morfologia","tasks":[["Formação de palavras (derivação, composição, prefixação, sufixação)",false],["Substantivo",false],["Adjetivo",false],["Preposições",false],["Artigos",false],["Pronomes",false],["Verbos",false],["Conjunções",false],["Numerais",false],["Interjeições",false]]},{"name":"Sintaxe","tasks":[["Frases, orações e períodos",false],["Complemento verbal e nominal",false],["Concordância verbal e nominal",false],["Pontuação",false],["Regência verbal e nominal",false],["Sujeito e predicado",false]]},{"name":"Semântica","tasks":[["Conotação e denotação",false],["Figuras de linguagem",false],["Sinônimos e antônimos",false],["Hiperônimos e hipônimos",false]]},{"name":"Outros Tópicos Avançados","tasks":[["Crase",false],["Variação linguística",false],["Gêneros textuais",false],["Funções da linguagem",false],["Coesão textual",false],["Flexão verbal",false],["Vozes do verbo",false],["Colocação pronominal",false],["Uso dos porquês",false]]}]},{"num":"Ciências","time":"Básico → Avançado","title":"Ciências","icon":"🔬","subs":[{"name":"Básico","tasks":[["Método científico e observação",false],["Estados físicos da matéria",false],["Seres vivos e ecossistemas",false],["Sistema solar e Terra",false],["Corpo humano: sistemas básicos",false]]},{"name":"Intermediário","tasks":[["Célula e níveis de organização",false],["Energia, calor e temperatura",false],["Ciclos biogeoquímicos",false],["Genética básica e hereditariedade",false],["Fenômenos elétricos e magnéticos",false]]},{"name":"Avançado","tasks":[["Introdução à química e física aplicadas",false],["Biotecnologia e DNA",false],["Mudanças climáticas e sustentabilidade",false],["Pesquisa científica e experimentos",false],["Preparação para o ensino médio",false]]}]},{"num":"História","time":"Básico → Avançado","title":"História","icon":"🏛️","subs":[{"name":"Básico","tasks":[["Pré-história e primeiras civilizações",false],["Egito, Mesopotâmia, Grécia e Roma",false],["Idade Média: feudalismo e Igreja",false],["Grandes navegações",false],["Brasil colonial",false]]},{"name":"Intermediário","tasks":[["Renascimento, Reforma e Iluminismo",false],["Revolução Francesa e Industrial",false],["Independências na América",false],["Brasil Império e República Velha",false],["Guerras Mundiais",false]]},{"name":"Avançado","tasks":[["Guerra Fria e mundo bipolar",false],["Ditadura militar no Brasil",false],["Globalização e conflitos atuais",false],["Movimentos sociais e direitos humanos",false],["Análise de fontes históricas e historiografia",false]]}]},{"num":"Geografia","time":"Básico → Avançado","title":"Geografia","icon":"🌍","subs":[{"name":"Básico","tasks":[["Cartografia: mapas, escala e coordenadas",false],["Relevo, clima e vegetação",false],["Hidrografia e biomas brasileiros",false],["População e migrações",false],["Regiões do Brasil",false]]},{"name":"Intermediário","tasks":[["Geografia agrária e urbana",false],["Industrialização e economia",false],["Geopolítica e blocos econômicos",false],["Questões ambientais",false],["Globalização e redes",false]]},{"name":"Avançado","tasks":[["Geopolítica mundial contemporânea",false],["Conflitos territoriais e recursos naturais",false],["Sustentabilidade e desenvolvimento",false],["Análise de mapas temáticos e dados",false],["Geografia econômica e comércio internacional",false]]}]},{"num":"Física","time":"Básico → Avançado","title":"Física","icon":"⚛️","subs":[{"name":"Básico","tasks":[["Grandezas, unidades e notação científica",false],["Cinemática: MU e MUV",false],["Leis de Newton",false],["Trabalho, energia e potência",false],["Hidrostática básica",false]]},{"name":"Intermediário","tasks":[["Termologia e calorimetria",false],["Óptica geométrica: espelhos e lentes",false],["Ondas e som",false],["Eletrostática e corrente elétrica",false],["Circuitos simples",false]]},{"name":"Avançado","tasks":[["Eletromagnetismo",false],["Física moderna: relatividade e quântica",false],["Termodinâmica",false],["Ondulatória avançada",false],["Resolução de problemas estilo vestibular/ENEM",false]]}]},{"num":"Biologia","time":"Básico → Avançado","title":"Biologia","icon":"🧬","subs":[{"name":"Básico","tasks":[["Citologia: célula e organelas",false],["Seres vivos e classificação",false],["Ecologia: cadeias e relações",false],["Corpo humano: sistemas",false],["Reprodução e desenvolvimento",false]]},{"name":"Intermediário","tasks":[["Genética mendeliana e molecular",false],["Evolução e seleção natural",false],["Botânica e fisiologia vegetal",false],["Zoologia: vertebrados e invertebrados",false],["Bioquímica celular",false]]},{"name":"Avançado","tasks":[["Biotecnologia e engenharia genética",false],["Ecologia avançada e sustentabilidade",false],["Fisiologia humana detalhada",false],["Genética de populações",false],["Questões ambientais e saúde pública",false]]}]},{"num":"Química","time":"Básico → Avançado","title":"Química","icon":"⚗️","subs":[{"name":"Básico","tasks":[["Matéria, substâncias e misturas",false],["Estrutura atômica",false],["Tabela periódica",false],["Ligações químicas",false],["Funções inorgânicas",false]]},{"name":"Intermediário","tasks":[["Reações químicas e balanceamento",false],["Estequiometria",false],["Soluções e concentração",false],["Termoquímica",false],["Cinética e equilíbrio",false]]},{"name":"Avançado","tasks":[["Eletroquímica",false],["Química orgânica: funções e reações",false],["Isomeria",false],["Radioatividade",false],["Resolução de problemas estilo vestibular/ENEM",false]]}]},{"num":"Zoologia","time":"Básico → Avançado","title":"Zoologia","icon":"🦁","subs":[{"name":"Básico","tasks":[]},{"name":"Intermediário","tasks":[]},{"name":"Avançado","tasks":[]}]},{"num":"Economia","time":"Básico → Avançado","title":"Economia","icon":"📈","subs":[{"name":"Básico","tasks":[]},{"name":"Intermediário","tasks":[]},{"name":"Avançado","tasks":[]}]}]};
 function norm(d){d.phases.forEach(p=>{if(p.tasks)p.tasks=p.tasks.map(t=>Array.isArray(t)?{t:t[0],d:!!t[1]}:t);if(p.subs)p.subs.forEach(s=>s.tasks=s.tasks.map(t=>Array.isArray(t)?{t:t[0],d:!!t[1]}:t))});return d}
 let D,edit=false;
 function load(){try{const r=localStorage.getItem(KEY);if(r)return norm(JSON.parse(r))}catch(e){}return norm(structuredClone(DEF))}
@@ -182,34 +119,26 @@ function modal(title,fields,ok){
 const ov=el("div","ov"),m=el("div","md");m.append(el("h3","",esc(title)));
 const inp={};
 fields.forEach(f=>{m.append(el("label","",esc(f.l)));let i;
-if(f.t==="area")i=el("textarea");else if(f.t==="sel"){i=el("select");f.o.forEach(o=>{const op=el("option","",esc(o[1]));op.value=o[0];i.append(op)})}else i=el("input");
+if(f.t==="sel"){i=el("select");f.o.forEach(o=>{const op=el("option","",esc(o[1]));op.value=o[0];i.append(op)})}else i=el("input");
 i.value=f.v==null?"":f.v;inp[f.k]=i;m.append(i)});
 const r=el("div","row"),close=()=>ov.remove();
 r.append(btn("Cancelar","",close),btn("Salvar","ok",()=>{const v={};for(const k in inp)v[k]=inp[k].value;close();ok(v)}));
-m.append(r);ov.append(m);ov.onclick=e=>{if(e.target===ov)close()};document.body.append(ov);const f=m.querySelector("input,textarea");if(f)f.focus()}
+m.append(r);ov.append(m);ov.onclick=e=>{if(e.target===ov)close()};document.body.append(ov);const f=m.querySelector("input");if(f)f.focus()}
 function taskModal(t,arr){modal(t?"Editar tarefa":"Nova tarefa",[{k:"t",l:"Texto",v:t&&t.t},{k:"d",l:"Status",t:"sel",v:t&&t.d?"1":"0",o:[["0","Pendente"],["1","Concluída"]]}],v=>{if(!v.t.trim())return;const n={t:v.t.trim(),d:v.d==="1"};if(t)Object.assign(t,n);else arr.push(n);commit()})}
+function ctl(a,i,ed){const w=el("span","ctl");w.append(btn("✎","",ed),btn("✕","",()=>{if(confirm("Excluir este item?")){a.splice(i,1);commit()}}));return w}
 function taskList(arr,box){arr.forEach((t,i)=>{const r=el("div","task"+(t.d?" done":""),`<span class="box">${t.d?"✓":""}</span><span>${esc(t.t)}</span>`);
 r.onclick=()=>{t.d=!t.d;commit()};if(edit)r.append(ctl(arr,i,()=>taskModal(t,arr)));box.append(r)});
 if(edit)box.append(btn("+ tarefa","add sm",()=>taskModal(null,arr)))}
-function ctl(a,i,ed){const w=el("span","ctl");w.append(btn("✎","",ed),btn("✕","",()=>{if(confirm("Excluir este item?")){a.splice(i,1);commit()}}));return w}
 function subModal(s,arr){modal(s?"Editar nível":"Novo nível",[{k:"name",l:"Nome do nível",v:s&&s.name}],v=>{if(!v.name.trim())return;if(s)Object.assign(s,{name:v.name});else arr.push({name:v.name,tasks:[]});commit()})}
-function subCtl(arr,i,s){const w=el("span","ctl");w.append(
-btn("✎","",()=>subModal(s,arr)),
-btn("✕","",()=>{if(confirm("Excluir este nível e todas as tarefas?")){arr.splice(i,1);commit()}}));return w}
+function subCtl(arr,i,s){const w=el("span","ctl");w.append(btn("✎","",()=>subModal(s,arr)),btn("✕","",()=>{if(confirm("Excluir este nível e todas as tarefas?")){arr.splice(i,1);commit()}}));return w}
 function lvlClass(name){const n=name.toLowerCase();if(n.includes("básic")||n.includes("basic"))return "b";if(n.includes("intermed"))return "i";if(n.includes("avanç")||n.includes("avanc"))return "a";return ""}
 function render(){
-const H=D.hero,hb=$("#hero");hb.innerHTML=`<div class="badge">${esc(H.badge)}</div><h1>${esc(H.name)}</h1><p>${esc(H.tag)}</p><div class="chips">${H.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>`;
+const H=D.hero;$("#hero").innerHTML=`<div class="badge">${esc(H.badge)}</div><h1>${esc(H.name)}</h1><p>${esc(H.tag)}</p><div class="chips">${H.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>`;
 let n=0,d=0;D.phases.forEach(p=>{if(p.tasks)p.tasks.forEach(t=>{n++;if(t.d)d++});if(p.subs)p.subs.forEach(s=>s.tasks.forEach(t=>{n++;if(t.d)d++}))});const pc=n?Math.round(d/n*100):0;
 const sb=$("#stats");sb.innerHTML="";
-D.stats.forEach((s,i)=>{const b=el("div","stat",`<b>${s.auto?pc+"%":esc(s.v)}</b><span>${esc(s.l)}</span>`);sb.append(b)});
-// map
+D.stats.forEach(s=>sb.append(el("div","stat",`<b>${s.auto?pc+"%":esc(s.v)}</b><span>${esc(s.l)}</span>`)));
 const mg=$("#mapGrid");mg.innerHTML="";
-D.nodes.forEach((nd,i)=>{const c=el("div","node",`
-<div class="top"><span class="id">${esc(nd.id)}</span><span class="status ${nd.status}">${esc(nd.status)}</span></div>
-<div class="icon">${esc(nd.icon)}</div>
-<h3>${esc(nd.title)}</h3><p>${esc(nd.desc)}</p>
-<div class="tags">${nd.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`);mg.append(c)});
-// phases — cada disciplina em um bloco separado
+D.nodes.forEach(nd=>mg.append(el("div","node",`<div class="top"><span class="id">${esc(nd.id)}</span><span class="status ${nd.status}">${esc(nd.status)}</span></div><div class="icon">${esc(nd.icon)}</div><h3>${esc(nd.title)}</h3><p>${esc(nd.desc)}</p><div class="tags">${nd.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`)));
 const pb=$("#phasesBox");pb.innerHTML="";
 D.phases.forEach((p,i)=>{
 const block=el("div","disc-block");
@@ -220,34 +149,13 @@ block.append(el("p","disc-sub",`${esc(p.num)} · ${p.subs?p.subs.length:0} níve
 if(p.tasks){const box=el("div");taskList(p.tasks,box);block.append(box)}
 if(p.subs){p.subs.forEach((s,j)=>{
 const lc=lvlClass(s.name);
-const sh=el("div","subphase",`${lc?`<span class="lvl ${lc}">${esc(s.name)}</span>`:""}`);
+const sh=el("div","subphase",lc?`<span class="lvl ${lc}">${esc(s.name)}</span>`:"");
 if(!lc)sh.prepend(el("span","",esc(s.name)));
 if(edit)sh.append(subCtl(p.subs,j,s));
 block.append(sh);
-const box=el("div");taskList(s.tasks,box);block.append(box);
-})}
+const box=el("div");taskList(s.tasks,box);block.append(box)})}
 if(edit)block.append(btn("+ nível","add sm",()=>subModal(null,p.subs)));
 pb.append(block)});
-// checklist — cada disciplina em bloco separado
-const cb=$("#checklistBox");cb.innerHTML="";
-D.phases.forEach(p=>{
-const block=el("div","disc-block");
-const head=el("div","disc-header",`<span class="disc-icon">${esc(p.icon||"📘")}</span><h2>${esc(p.title)}</h2><span class="disc-time">${esc(p.time)}</span>`);
-block.append(head);
-block.append(el("p","disc-sub",`${esc(p.num)}`));
-if(p.tasks&&p.tasks.length){
-const card=el("div","phase-card");
-const box=el("div");taskList(p.tasks,box);card.append(box);
-block.append(card)}
-if(p.subs){p.subs.forEach(s=>{
-const lc=lvlClass(s.name);
-const card=el("div","phase-card");
-const head2=el("div","subphase",`${lc?`<span class="lvl ${lc}">${esc(s.name)}</span>`:esc(s.name)}`);
-card.append(head2);
-const box=el("div");taskList(s.tasks,box);card.append(box);
-block.append(card)})}
-cb.append(block)});
-// tool
 const tool=$("#tool");tool.innerHTML="";
 if(edit){tool.append(btn("⬇ Exportar","",()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download="escola-roadmap.json";a.click()}),
 btn("⬆ Importar","",()=>$("#imp").click()),

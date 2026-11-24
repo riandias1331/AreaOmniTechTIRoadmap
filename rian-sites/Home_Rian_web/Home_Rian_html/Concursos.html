@@ -11,8 +11,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0b0d10;--card:#12171d;--hover:#181f27;--line:#232b34;--text:#e8edf2;--dim:#9bb8da;--faint:#6f7e8f;--accent:#7fa9d0;--gold:#e8b86b;--green:#4f9e7a;--rose:#d97b8f;--purple:#a78bda}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;
-background-image:radial-gradient(circle at 15% 5%,rgba(127,169,208,.09),transparent 40%),radial-gradient(circle at 85% 60%,rgba(232,184,107,.06),transparent 40%);background-attachment:fixed}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;background-image:radial-gradient(circle at 15% 5%,rgba(127,169,208,.09),transparent 40%),radial-gradient(circle at 85% 60%,rgba(232,184,107,.06),transparent 40%);background-attachment:fixed}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;height:56px;white-space:nowrap}
@@ -29,7 +28,7 @@ nav .back{margin-right:auto;color:var(--gold);font-weight:600}
 .chip.p{background:rgba(167,139,218,.1);border-color:rgba(167,139,218,.3);color:var(--purple)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:72px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;position:relative}
-.stat b{display:block;font-size:2rem;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+.stat b{display:block;font-size:1.8rem;font-weight:800;color:var(--gold);letter-spacing:-.02em}
 .stat span{font-size:.8rem;color:var(--faint)}
 section{margin-bottom:72px}
 h2{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
@@ -40,31 +39,21 @@ h2{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
 .card .e{font-size:1.8rem;margin-bottom:12px}
 .card h3{font-size:1.05rem;margin-bottom:8px}
 .card p,.card li{color:var(--dim);font-size:.9rem}
+.card p{margin-bottom:8px}
 .card ul{list-style:none;display:grid;gap:4px}
 .card li::before{content:"›";color:var(--accent);margin-right:8px}
 .quote{background:linear-gradient(135deg,rgba(127,169,208,.12),rgba(232,184,107,.08));border:1px solid var(--line);border-radius:24px;padding:40px 28px;text-align:center;font-size:clamp(1.2rem,3vw,1.7rem);font-weight:700;letter-spacing:-.01em;margin-bottom:72px}
 .quote small{display:block;color:var(--faint);font-weight:500;font-size:.85rem;margin-top:10px}
-.bar{height:10px;background:#1a2129;border-radius:10px;overflow:hidden;margin-bottom:28px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--accent));transition:width .5s}
-.tl{border-left:2px solid var(--line);margin-left:8px;display:grid;gap:22px}
-.yr{position:relative;padding-left:28px}
-.yr::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.yr.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(232,184,107,.2)}
-.yr h3{font-size:1rem;margin-bottom:8px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-.yr h3 span{color:var(--faint);font-weight:500;margin-left:8px;font-size:.85rem}
-.yr .now-tag{background:var(--gold);color:#0b0d10;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.pri h3{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%}
 .task{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;cursor:pointer;font-size:.9rem;color:var(--dim);transition:.2s;user-select:none}
 .task:hover{background:var(--card)}
 .task .box{flex:none;width:18px;height:18px;margin-top:3px;border:2px solid #3a4652;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#0b0d10}
 .task.done{color:var(--faint);text-decoration:line-through}
 .task.done .box{background:var(--green);border-color:var(--green)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.pri h3{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.dot{width:10px;height:10px;border-radius:50%}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;text-align:center;color:var(--faint);font-size:.85rem}
 footer a{color:var(--accent);text-decoration:none}
-@media(max-width:600px){.hero{padding:56px 0 40px}}
-
 .ctl{display:inline-flex;gap:4px;margin-left:auto;flex:none}
 .card>.ctl{position:absolute;top:10px;right:10px}
 .ctl button,.mini{background:#1a2129;border:1px solid #2d3640;color:var(--dim);border-radius:8px;padding:2px 8px;font-size:.75rem;cursor:pointer;font-family:inherit}
@@ -88,84 +77,114 @@ footer a{color:var(--accent);text-decoration:none}
 .md .row button{border-radius:10px;padding:9px 18px;border:1px solid #2d3640;background:#1a2129;color:var(--text);cursor:pointer;font-family:inherit;font-weight:600}
 .md .row .ok{background:var(--accent);color:#0b0d10;border-color:var(--accent)}
 .card h3 a{color:var(--accent);text-decoration:none}.card h3 a:hover{text-decoration:underline}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-table th{text-align:left;color:var(--faint);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
-table td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--dim)}
-table tr:hover td{background:var(--hover)}
-.tbl-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 14px;overflow-x:auto}
+@media(max-width:600px){.hero{padding:56px 0 40px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="back" href="./Hub.html">← Hub</a>
-<a href="#bh">BH</a><a href="#ti">TI</a><a href="#policia">PF &amp; PRF</a><a href="#salarios">Salários</a><a href="#roadmap">Roadmap</a><a href="#taf">TAF</a><a href="#checklist">Checklist</a>
+<a href="#ti">TI</a><a href="#policia">PF &amp; PRF</a><a href="#bancos">Bancos</a><a href="#salarios">Salários</a><a href="#calendario">Calendário</a><a href="#provas">Provas</a><a href="#roadmap">Roadmap</a><a href="#semana">Semana</a><a href="#taf">TAF</a><a href="#checklist">Checklist</a><a href="#bh">BH</a>
 </div></nav>
 <div class="wrap">
 <header class="hero" id="hero"></header>
 <div class="stats" id="stats"></div>
-<section id="bh"></section>
 <section id="ti"></section>
 <section id="policia"></section>
+<section id="bancos"></section>
 <section id="salarios"></section>
+<section id="calendario"></section>
 <div class="quote" id="quote"></div>
+<section id="provas"></section>
 <section id="roadmap"></section>
+<section id="semana"></section>
 <section id="taf"></section>
 <section id="checklist"></section>
+<section id="bh"></section>
 </div>
-<footer><div class="wrap">📝 Concursos · 1% todo dia · disciplina &amp; constância<br><a href="./Hub.html">← Voltar ao Hub</a></div></footer>
+<footer><div class="wrap">📝 Concursos · 1% todo dia · disciplina &amp; constância<br>Dados pesquisados em 23/11/2026 — salários e datas mudam: confirme sempre no edital oficial.<br><a href="./Hub.html">← Voltar ao Hub</a></div></footer>
 <div class="tool" id="tool"></div>
 <input type="file" id="imp" accept=".json" hidden>
 <script>
-const KEY="concursos-data-v1";
+const KEY="concursos-data-v2";
 const L=(e,t,p,l,c,u,cc)=>({e,t,p,l,c,u,cc});
 const DEF={
-hero:{badge:"📝 Concursos · BH · TI · PF · PRF · SERPRO",name:"Concursos",tag:"Estratégia híbrida: TI como plano principal, concurso como plano B inteligente. Foco em SERPRO, PF e PRF — sem largar a carreira técnica.",chips:["Belo Horizonte","SERPRO","Polícia Federal","PRF","TI / Backend","Plano B"]},
-stats:[{auto:1,l:"do roadmap concluído"},{v:"SERPRO",l:"melhor encaixe TI"},{v:"PF",l:"maior salário"},{v:"PRF",l:"mais viável no curto prazo"}],
+hero:{badge:"📝 Concursos · TI · PF · PRF · SERPRO · Dataprev · Bancos",name:"Concursos",tag:"Estratégia híbrida: TI como plano principal, concurso como plano B inteligente. Foco em SERPRO, Dataprev, PF e PRF — sem largar a carreira técnica.",chips:["SERPRO","Dataprev","Polícia Federal","PRF","Banco do Brasil","TI / Backend","Belo Horizonte"]},
+stats:[{auto:1,l:"do roadmap concluído"},{v:"R$ 27,8 mil",l:"Delegado/Perito PF (2026)"},{v:"R$ 14,7 mil",l:"Agente/Escrivão PF"},{v:"R$ 12,3 mil",l:"PRF inicial"},{v:"R$ 10,7 mil",l:"Dataprev TI"}],
 quote:{t:"“Não troque uma vantagem construída por medo de mudança.”",s:"TI primeiro. Concurso como plano B inteligente."},
 cs:{
-bh:{t:"Concursos em Belo Horizonte",s:"O que dá para fazer morando em BH — provas costumam acontecer na própria cidade.",cards:[
-L("🏙️","BH não limita nada",null,["Provas de PF, PRF e SERPRO normalmente acontecem em BH","Trabalho pode ser em outro estado após a posse","Unidades da PF em BH (imigração e passaportes)","Superintendência Regional da PRF em Minas Gerais","SERPRO possui unidades e equipes em BH"]),
-L("🕵️","PF em BH",null,["Unidades da Polícia Federal na cidade","Posto de passaportes no Shopping Ponteio (atendimento ao público)","Agentes, escrivães e servidores administrativos no atendimento","Delegados e peritos atuam em investigações e perícia"]),
-L("🚔","PRF em BH",null,["Superintendência Regional em Minas Gerais","Postos operacionais espalhados pelo estado","Patrulhamento de rodovias federais"]),
-L("💻","SERPRO em BH",null,["Unidades e equipes do SERPRO na cidade","Vagas em concursos nacionais podem lotar em BH","Possibilidade de home office"])]},
-ti:{t:"Foco TI — SERPRO e carreiras tech",s:"O que combina com sua formação e prática.",cards:[
-L("💻","SERPRO — Analista de Sistemas","Desenvolvimento backend, cloud, banco de dados, APIs e arquitetura.",["Salário ~R$ 7k a R$ 9k + benefícios","Crescimento estável","Concurso válido até 2027 (verificar edital)","Melhor encaixe para quem é Java/Spring/Node/Cloud"]),
-L("☁️","SERPRO — Infraestrutura",null,["Redes","Cloud","Data Centers","Segurança"]),
-L("🔐","SERPRO — Segurança da Informação",null,["Cybersecurity","SOC","Monitoramento","Resposta a incidentes"]),
-L("🧪","PF — Perito Criminal Federal (TI)","Informática forense, segurança da informação, computação, engenharia de software e redes.",["Salário inicial ~R$ 27,8 mil","Carreira de elite técnica","Exige formação específica na especialidade"]),
-L("🕵️","PF — Agente / Escrivão","Qualquer curso superior. Salário inicial ~R$ 14,7 mil."),
-L("🚔","PRF — Policial Rodoviário","Qualquer curso superior + CNH B. Salário inicial ~R$ 12k a R$ 13k.")]},
+ti:{t:"Concursos de TI — o seu melhor encaixe",s:"Backend/Java combina com SERPRO, Dataprev, BB (Agente de Tecnologia) e Perito de TI da PF.",cards:[
+L("💻","SERPRO — Analista (Tecnologia)","Cargo único, banca Cebraspe. Último edital: 2023.",["Salário inicial R$ 9.025,73 (edital 2023) + benefícios e PLR","Concurso de 2023 prorrogado: vigente até ~nov/2027","Cadastro de reserva em convocação: +310 vagas (Edital 16, 21/07/2026)","Sem novo edital confirmado — o caminho agora é estudar para o próximo"]),
+L("🏛️","Dataprev — Analista de TI","Edital 2026 publicado em 03/07/2026, banca FGV, regime CLT.",["1.823 vagas: 212 imediatas + cadastro de reserva","Analista de TI R$ 10.685,44 (40h) · Processamento R$ 8.273,94 (30h)","Áreas: Desenvolvimento de Software, Arquitetura/Engenharia, Inteligência da Informação, Análise de Negócio","Prova 11/10/2026 · resultado previsto 14/01/2027","PLR média paga em jun/2026: ~R$ 18,9 mil"]),
+L("🏦","Banco do Brasil — Agente de Tecnologia","Escriturário com foco em TI (nível médio). Último edital: Cesgranrio 2022/23.",["2.000 vagas + 1.000 CR no último edital","BB informou que não publica edital em 2026 (período eleitoral) — expectativa 2027","Carreira técnica posterior: Analista de TI, Arquiteto, Segurança"]),
+L("🧪","PF — Perito Criminal Federal (TI)","Informática forense, segurança, computação, engenharia de software e redes.",["Salário inicial ~R$ 27,8 mil (2026)","Exige formação específica na especialidade","Carreira de elite técnica"]),
+L("🔐","SERPRO — Infra e Segurança",null,["Redes, cloud, data centers","Cybersecurity, SOC, resposta a incidentes"]),
+L("☕","Trilha técnica para as provas de TI",null,["Java, OOP, coleções, streams","SQL e modelagem","APIs REST, Spring Boot, JPA","Redes, segurança, design patterns","Prova de TI cobra teoria + prática: pratique código, não só leia"])]},
 policia:{t:"PF & PRF — comparativo direto",s:"Dificuldade, salário e perfil.",cards:[
-L("🕵️","Polícia Federal",null,["Prova mais ampla e profunda","Contabilidade, Estatística e Direito detalhado","Perfil investigativo","Salário inicial ~R$ 14,7 mil (agente/escrivão/papiloscopista)","Delegado e Perito: ~R$ 27,8 mil inicial"]),
-L("🚔","Polícia Rodoviária Federal",null,["Conteúdo mais enxuto","Foco operacional: trânsito, leis, fiscalização","Física básica cai um pouco","Salário inicial ~R$ 12,3 mil","Topo ~R$ 23 mil"]),
-L("⚖️","Qual escolher?",null,["Quer passar mais rápido → PRF","Quer algo mais técnico/prestígio → PF","Quer equilíbrio → começa PRF, depois tenta PF","Para TI: Perito PF e SERPRO são os mais fortes"]),
-L("⚠️","Dica que muda o jogo","Se ainda trabalha/estuda e não tem base forte, PRF é muito mais viável no curto prazo.")]},
-salarios:{t:"Concursos com maior salário",s:"Comparativo direto (valores de referência 2026 — sempre confira o edital vigente).",cards:[
-L("🥇","Delegado / Perito PF","~R$ 27,8 mil inicial · topo ~R$ 41 mil+",["Nível mais alto da PF","Exige Direito + experiência (Delegado) ou formação específica (Perito)"]),
-L("🥈","Agente / Escrivão / Papiloscopista PF","~R$ 14,7 mil inicial · topo ~R$ 25,2 mil",["Qualquer curso superior","Carreira investigativa"]),
-L("🥉","PRF","~R$ 12,3 mil inicial · topo ~R$ 23 mil",["Qualquer superior + CNH B","Carreira operacional"]),
-L("💻","SERPRO","~R$ 7k a R$ 9k + benefícios",["TI + estabilidade","Possível home office","Crescimento estável"])]},
+L("🕵️","Polícia Federal",null,["Banca Cebraspe (única historicamente)","Prova mais ampla: Contabilidade, Estatística e Direito detalhado","Agente/Escrivão/Papiloscopista: R$ 14.710,10 inicial","Delegado e Perito: R$ 27.831,70 inicial","Último edital: 2025 (1.000 vagas), resultado final homologado em 01/09/2026"]),
+L("🚔","Polícia Rodoviária Federal",null,["Conteúdo mais enxuto, foco operacional","CTB, fiscalização, Física básica","Salário inicial R$ 12.253,84 (a partir de maio/2026)","Qualquer superior + CNH B","Último edital: 2021 (1.500 vagas, Cebraspe)"]),
+L("⚖️","Qual escolher?",null,["Quer passar mais rápido → PRF","Quer algo mais técnico/prestígio → PF","Quer equilíbrio → começa PRF, depois tenta PF","Para TI: Perito PF, SERPRO e Dataprev são os mais fortes"]),
+L("⚠️","Dica que muda o jogo","Se ainda trabalha/estuda e não tem base forte, PRF é mais viável no curto prazo. Em ambas, o TAF elimina — treine desde o mês 1.")]},
+bancos:{t:"Bancos — BB e Caixa",s:"Nível médio, boa remuneração, concursos recorrentes (aguardando editais).",cards:[
+L("🏦","Banco do Brasil — Escriturário","Banca Cesgranrio no último ciclo. Agente Comercial ou Agente de Tecnologia.",["Salário-base R$ 4.414,34 (ACT) — total ~R$ 6k+ com benefícios após 90 dias","Cadastro de reserva do último concurso zerado","Déficit superior a 10 mil empregados","Sem edital: BB descartou 2026, expectativa fica para 2027"]),
+L("🏛️","Caixa — Técnico Bancário","Em avaliação, Cesgranrio provável. Geral e TI.",["Salário inicial divulgado varia entre fontes (R$ 3,7k a 5,2k + benefícios) — confira no edital","Sem edital publicado"]),
+L("🎯","Como encaixar bancos no plano","Cesgranrio cobra múltipla escolha, com Conhecimentos Bancários, Vendas, Matemática Financeira e Atualidades.",["Português, RLM e Informática já estudados servem","Adicione Conhecimentos Bancários só quando o edital sair"])]},
+salarios:{t:"Concursos com maior salário",s:"Valores iniciais de referência (2026) — sempre confira o edital vigente.",cards:[
+L("🥇","Delegado / Perito PF","R$ 27.831,70 inicial",["Lei 14.875/2024 — reajuste escalonado até maio/2026","Delegado exige Direito; Perito exige formação específica"]),
+L("🥈","Agente / Escrivão / Papiloscopista PF","R$ 14.710,10 inicial · classe Especial R$ 25.250",["Qualquer curso superior","Carreira investigativa"]),
+L("🥉","PRF","R$ 12.253,84 inicial (a partir de maio/2026)",["Qualquer superior + CNH B","Carreira operacional"]),
+L("🏛️","Dataprev","R$ 10.685,44 (TI) · R$ 8.273,94 (Processamento)",["CLT, FGTS, PLR alta (~R$ 18,9 mil média em 2026)","Topo do vencimento básico ~R$ 23,5 mil"]),
+L("💻","SERPRO","R$ 9.025,73 inicial (edital 2023)",["Nível superior em TI","PLR e benefícios; confira teletrabalho no ACT"]),
+L("🏦","Banco do Brasil","Base R$ 4.414,34 · total ~R$ 6k+",["Nível médio","PLR + PREVI"])]},
+calendario:{t:"Anos e próximos concursos",s:"Linha do tempo: o que já aconteceu e o que esperar (situação em 23/11/2026).",cards:[
+L("🕵️","PF — 2025 → próximo?","Último edital: maio/2025 (Cebraspe), prova 27/07/2025, 1.000 vagas.",["Resultado final homologado em 01/09/2026","Fontes divergem sobre novo edital em 2026/2027 — acompanhe o site da PF e do Cebraspe","Estudar agora é o timing certo: edital pode sair com poucos meses de aviso"]),
+L("🚔","PRF — 2021 → pedido em análise","Último edital: 2021 (1.500 vagas). Validade até 21/12/2026.",["Pedido de 511 vagas: 263 policial + 248 administrativo","Novo edital depende de autorização do governo","Previsão em bastidores: nomeações do novo só a partir de abril/2027"]),
+L("💻","SERPRO — 2023 → vigente","Edital 2023 (Cebraspe), prorrogado por mais 2 anos (até ~nov/2027).",["+310 vagas autorizadas em 21/07/2026 (convocação do CR)","Sem comissão ou banca para novo concurso"]),
+L("🏛️","Dataprev — 2026 em andamento","Edital 03/07/2026 (FGV), 1.823 vagas.",["Prova objetiva: 11/10/2026","Perícia médica e heteroidentificação: 06/12/2026","Resultado: 14/01/2027"]),
+L("🏦","BB — expectativa 2027","BB não pretende publicar edital em 2026.",["Banca anterior (Cesgranrio) com contrato encerrado em jan/2026","Nova banca ainda a definir"]),
+L("🎯","Leitura estratégica",null,["2027 deve concentrar: BB, PRF (se autorizado), possivelmente PF","Mantenha o ciclo contínuo: edital sai rápido, a preparação tem que estar pronta"])]},
+provas:{t:"Provas — bancas e treino",s:"Conheça o estilo de cada banca e treine com provas anteriores.",cards:[
+L("📋","Cebraspe (PF, PRF, SERPRO)","Itens Certo/Errado com penalização — chute consciente.",["Foco em interpretação e jurisprudência","SERPRO tem 2ª etapa de conhecimentos aplicados"],null,"https://www.cebraspe.org.br"),
+L("📋","FGV (Dataprev 2026)","Múltipla escolha, enunciados longos, bastante interpretação.",["70 questões na objetiva (edital 2026)"],null,"https://conhecimento.fgv.br/concursos"),
+L("📋","Cesgranrio (BB, Caixa)","Múltipla escolha, cálculo rápido, conhecimentos bancários.",["Gestão de tempo é o diferencial"],null,"https://www.cesgranrio.org.br"),
+L("🧪","Prova diagnóstica PF/PRF","23 itens Certo/Errado com correção por matéria. Refaça a cada 4–6 semanas.",null,null,"./prova-diagnostica-pf-prf.html"),
+L("📚","Provas anteriores","Baixe provas e gabaritos dos últimos concursos por banca e cargo.",["Faça 1 prova completa cronometrada por semana a partir do mês 7","Anote erros no caderno de erros"],null,"https://www.pciconcursos.com.br")]},
+bh:{t:"Concursos em Belo Horizonte",s:"O que dá para fazer morando em BH — provas costumam acontecer na própria cidade.",cards:[
+L("🏙️","BH não limita nada",null,["Provas de PF, PRF, SERPRO e Dataprev costumam ter local em BH","Lotação pode ser em outro estado após a posse","Dataprev tem unidades em DF, RJ, SP, PB, RN, CE e SC (não em BH)"]),
+L("🕵️","PF em BH",null,["Unidades da PF na cidade","Posto de passaportes no Shopping Ponteio"]),
+L("🚔","PRF em BH",null,["Superintendência Regional em Minas Gerais","Postos operacionais pelo estado"]),
+L("💻","SERPRO em BH",null,["Unidades e equipes na cidade","Possibilidade de home office"])]},
 },
 ck:{
-roadmap:{t:"Superroadmap 1 Ano — PF + PRF + SERPRO",s:"Núcleo comum → trilhas específicas → revisão e simulados. Para quem estuda part-time.",groups:[
+roadmap:{t:"Superroadmap 1 Ano — PF / PRF + trilha TI",s:"Núcleo comum → trilhas específicas → revisão e simulados. Passo 0: baixe o edital mais recente e anote pesos, penalização e índices do TAF.",groups:[
+{n:"Passo 0 — Antes de começar",c:"#d97b8f",tasks:[["Baixar o edital mais recente de PF/PRF"],["Anotar pesos por matéria e se há penalização por erro"],["Anotar índices do TAF por sexo/idade"],["Definir horas reais de estudo por dia"]]},
 {n:"Mês 1–3 — Fundação",c:"#7fa9d0",tasks:[["Português (interpretação, gramática, concordância)"],["Raciocínio Lógico (proposições, tabela verdade)"],["Informática (Windows, Linux, Office, redes básicas)"],["Constitucional (direitos fundamentais, art. 37)"],["Questões: 10–15/dia por matéria"],["TAF: base aeróbica e adaptação de força"]]},
-{n:"Mês 4–6 — Núcleo Jurídico",c:"#e8b86b",tasks:[["Administrativo (princípios, atos, licitações)"],["Penal (teoria do crime, excludentes, penas)"],["Processo Penal (inquérito, prisão, provas)"],["Legislação Especial (drogas, organização criminosa, lavagem)"],["Estatística (média, desvio padrão, probabilidade)"],["Questões: 20–30/dia + revisão semanal"]]},
-{n:"Mês 7–9 — Trilhas Específicas",c:"#a78bda",tasks:[["PF: Contabilidade + Direitos Humanos + Criminologia"],["PRF: CTB + Resoluções CONTRAN + Física"],["SERPRO: revisão do edital de TI + questões da banca"],["Questões: 30–40/dia + mini-simulado semanal"],["TAF: treino específico nos moldes do edital"]]},
+{n:"Mês 4–6 — Núcleo Jurídico",c:"#e8b86b",tasks:[["Administrativo (princípios, atos, licitações)"],["Penal (teoria do crime, excludentes, penas)"],["Processo Penal (inquérito, prisão, provas)"],["Legislação Especial (drogas, org. criminosa, lavagem)"],["Estatística (média, desvio padrão, probabilidade)"],["Questões: 20–30/dia + revisão semanal"]]},
+{n:"Mês 7–9 — Trilhas Específicas",c:"#a78bda",tasks:[["PF: Contabilidade + Direitos Humanos + Criminologia"],["PRF: CTB + Resoluções CONTRAN + Física"],["TI: revisão do edital SERPRO/Dataprev + questões da banca"],["Questões: 30–40/dia + mini-simulado semanal"],["TAF: treino específico nos moldes do edital"]]},
 {n:"Mês 10–12 — Integração e Reta Final",c:"#4f9e7a",tasks:[["Revisão cruzada do núcleo comum"],["Simulados completos semanais (cronometrados)"],["Leitura verticalizada do edital"],["TAF: pico (mês 10) e taper (mês 12)"],["Descanso estratégico antes da prova"],["Revisão de erros históricos"]]}]},
+semana:{t:"Rotina semanal modelo",s:"Exemplo de semana: marque ao longo da semana e zere no domingo.",groups:[
+{n:"Segunda",c:"#7fa9d0",tasks:[["Português"],["Contabilidade"],["Penal"],["Questões"]]},
+{n:"Terça",c:"#e8b86b",tasks:[["Estatística"],["Informática"],["Constitucional"],["Questões"]]},
+{n:"Quarta",c:"#a78bda",tasks:[["Português"],["RLM"],["Processo Penal"],["Questões"]]},
+{n:"Quinta",c:"#4f9e7a",tasks:[["Contabilidade"],["Administrativo"],["Legislação Penal"],["Questões"]]},
+{n:"Sexta",c:"#d97b8f",tasks:[["Português"],["Estatística"],["Informática"],["Questões"]]},
+{n:"Sábado",c:"#7fa9d0",tasks:[["Revisão"],["Simulado"],["Caderno de erros"]]},
+{n:"Domingo",c:"#e8b86b",tasks:[["Revisão leve"],["Planejamento da semana"],["TAF / descanso conforme programação"]]}]},
 taf:{t:"TAF — Prioridade 10/10",s:"Começa no Mês 1. Os índices exatos variam por edital, sexo e idade — sempre extraia do edital vigente.",groups:[
 {n:"Mês 1–2 — Base",c:"#7fa9d0",tasks:[["Corrida contínua leve, 3x/semana"],["Flexões, barra (ou assistida), abdominais"],["Mobilidade e alongamento"]]},
 {n:"Mês 3–5 — Desenvolvimento",c:"#e8b86b",tasks:[["Corrida com progressão de distância/tempo"],["Aumento progressivo de séries e repetições"],["Teste de Cooper periódico"],["Natação (se exigida): 1–2x/semana"]]},
 {n:"Mês 6–9 — Intensificação",c:"#a78bda",tasks:[["Treino específico nos moldes do teste oficial"],["Simulação do TAF completo 1x/mês"],["Ajuste fino conforme índice mínimo do edital"]]},
 {n:"Mês 10–12 — Pico e Taper",c:"#4f9e7a",tasks:[["Mês 10: alta intensidade, simulações semanais"],["Mês 11–12: reduzir volume, manter intensidade"],["Última semana: treino leve, sem overtraining"]]}]},
-checklist:{t:"Checklist do Superroadmap",s:"Núcleo comum, trilha TI e processo completo.",groups:[
-{n:"Núcleo Comum (PF + PRF + SERPRO)",c:"#7fa9d0",tasks:[["Português"],["Raciocínio Lógico-Matemático"],["Informática / TI"],["Direito Constitucional"],["Direito Administrativo"],["Ética no Serviço Público"]]},
+checklist:{t:"Checklist do Superroadmap",s:"Prioridades, núcleo comum, trilha TI e processo completo.",groups:[
+{n:"Prioridades por peso",c:"#e8b86b",tasks:[["🥇 Alta: Português, Contabilidade, Estatística, Informática, RLM, Lei seca"],["🥈 Média/alta: Penal, Processo Penal, Legislação Penal Especial, Constitucional, Administrativo"],["🥉 Conforme edital/cargo: Direitos Humanos, Criminologia, Arquivologia, legislação específica"]]},
+{n:"Hábitos fixos",c:"#a78bda",tasks:[["Questões desde o primeiro dia"],["Revisão espaçada semanal"],["Caderno de erros (3+ erros = alerta vermelho)"],["Lei seca recorrente"],["Critério de domínio: 80%+ por 2 semanas"]]},
+{n:"Núcleo Comum (PF + PRF + SERPRO + Dataprev)",c:"#7fa9d0",tasks:[["Português"],["Raciocínio Lógico-Matemático"],["Informática / TI"],["Direito Constitucional"],["Direito Administrativo"],["Ética no Serviço Público"]]},
 {n:"Núcleo Policial (PF + PRF)",c:"#d97b8f",tasks:[["Direito Penal"],["Processo Penal"],["Legislação Especial"],["Direitos Humanos"],["Contabilidade (PF)"],["CTB (PRF)"]]},
-{n:"Trilha TI / SERPRO (contínua)",c:"#4f9e7a",tasks:[["Java: sintaxe, OOP, coleções, streams"],["SQL / PostgreSQL / modelagem"],["APIs REST + HTTP"],["Spring / Spring Boot + JPA"],["Testes (JUnit)"],["Redes (OSI/TCP-IP)"],["Arquitetura e Design Patterns"],["Segurança aplicada a backend"],["Docker + noções de cloud"]]},
-{n:"Processo Completo",c:"#e8b86b",tasks:[["PF: Edital → Objetiva → Discursiva → Médicos → TAF → Psicológico → Investigação social → Curso de formação → Nomeação"],["PRF: Edital → Objetiva → Discursiva → TAF → Médicos → Psicológico → Curso → Nomeação"],["SERPRO: Edital → Objetiva → Convocação → Exames admissionais → Posse"]]},
-{n:"Rotina de Questões",c:"#a78bda",tasks:[["Mês 1–3: 10–15/dia, sem cronômetro"],["Mês 4–6: 20–30/dia + revisão semanal"],["Mês 7–9: 30–40/dia + mini-simulado"],["Mês 10: simulados completos quinzenais"],["Mês 11: simulados semanais"],["Mês 12: 1–2 simulados + revisão de erros"]]}]}
+{n:"Trilha TI (contínua)",c:"#4f9e7a",tasks:[["Java: sintaxe, OOP, coleções, streams"],["SQL / PostgreSQL / modelagem"],["APIs REST + HTTP"],["Spring / Spring Boot + JPA"],["Testes (JUnit)"],["Redes (OSI/TCP-IP)"],["Arquitetura e Design Patterns"],["Segurança aplicada a backend"],["Docker + noções de cloud"]]},
+{n:"Processo Completo",c:"#e8b86b",tasks:[["PF: Edital → Objetiva → Discursiva → Médicos → TAF → Psicológico → Investigação social → Curso (ANP) → Nomeação"],["PRF: Edital → Objetiva → Discursiva → TAF → Médicos → Psicológico → Curso → Nomeação"],["SERPRO/Dataprev: Edital → Objetiva → Convocação → Exames admissionais → Posse"]]}]}
+}
 };
 const TK=t=>Array.isArray(t)?{t:t[0],d:!!t[1]}:t;
-function norm(d){Object.values(d.ck).forEach(s=>s.groups.forEach(g=>g.tasks=g.tasks.map(TK)));return d}
+function norm(d){for(const k in DEF.cs)if(!d.cs[k])d.cs[k]=structuredClone(DEF.cs[k]);for(const k in DEF.ck)if(!d.ck[k])d.ck[k]=structuredClone(DEF.ck[k]);Object.values(d.ck).forEach(s=>s.groups.forEach(g=>g.tasks=g.tasks.map(TK)));return d}
 for(const k in DEF.cs)DEF.cs[k].cards.forEach(c=>{for(const f in c)if(c[f]==null)delete c[f]});
 let D,edit=false;
 function load(){try{const r=localStorage.getItem(KEY);if(r)return norm(JSON.parse(r))}catch(e){}return norm(structuredClone(DEF))}
@@ -191,12 +210,12 @@ function secHead(sec){const d=el("div","sh",`<h2>${esc(sec.t)}</h2><p class="sub
 if(edit)d.querySelector("h2").append(btn("✎","mini",()=>modal("Editar título",[{k:"t",l:"Título",v:sec.t},{k:"s",l:"Subtítulo",v:sec.s}],v=>{Object.assign(sec,v);commit()})));return d}
 const lines=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),csv=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
 function cardModal(c,arr){const o=c||{};modal(c?"Editar card":"Novo card",[
-{k:"e",l:"Emoji",v:o.e||"⭐"},{k:"t",l:"Título",v:o.t},{k:"p",l:"Texto",t:"area",v:o.p},{k:"u",l:"Link (opcional, https://...)",v:o.u},
+{k:"e",l:"Emoji",v:o.e||"⭐"},{k:"t",l:"Título",v:o.t},{k:"p",l:"Texto",t:"area",v:o.p},{k:"u",l:"Link (opcional, https://... ou ./arquivo.html)",v:o.u},
 {k:"l",l:"Lista (um item por linha)",t:"area",v:(o.l||[]).join("\n")},{k:"c",l:"Etiquetas (separadas por vírgula)",v:(o.c||[]).join(", ")},
 {k:"cc",l:"Cor das etiquetas",t:"sel",v:o.cc||"",o:[["","Azul"],["g","Dourado"],["p","Roxo"]]}],
 v=>{const n={e:v.e,t:v.t,p:v.p,u:v.u.trim(),l:lines(v.l),c:csv(v.c),cc:v.cc};if(c)Object.assign(c,n);else arr.push(n);commit()})}
 function cardSection(id){const sec=D.cs[id],box=$("#"+id);box.innerHTML="";box.append(secHead(sec));const g=el("div","grid");
-sec.cards.forEach((c,i)=>{const d=el("div","card",`<div class="e">${esc(c.e)}</div><h3>${c.u&&/^https?:/.test(c.u)?`<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)} ↗</a>`:esc(c.t)}</h3>`+(c.p?`<p>${esc(c.p)}</p>`:"")+(c.l&&c.l.length?`<ul>${c.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(c.c&&c.c.length?`<div class="chips l">${c.c.map(x=>`<span class="chip ${c.cc||""}">${esc(x)}</span>`).join("")}</div>`:""));
+sec.cards.forEach((c,i)=>{const ext=c.u&&/^(https?:|\.\/)/.test(c.u);const d=el("div","card",`<div class="e">${esc(c.e)}</div><h3>${ext?`<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)} ↗</a>`:esc(c.t)}</h3>`+(c.p?`<p>${esc(c.p)}</p>`:"")+(c.l&&c.l.length?`<ul>${c.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(c.c&&c.c.length?`<div class="chips l">${c.c.map(x=>`<span class="chip ${c.cc||""}">${esc(x)}</span>`).join("")}</div>`:""));
 if(edit)d.prepend(ctl(sec.cards,i,()=>cardModal(c)));g.append(d)});
 box.append(g);if(edit)box.append(btn("+ Adicionar card","add",()=>cardModal(null,sec.cards)))}
 function taskModal(t,arr){modal(t?"Editar tarefa":"Nova tarefa",[{k:"t",l:"Texto",v:t&&t.t},{k:"d",l:"Status",t:"sel",v:t&&t.d?"1":"0",o:[["0","Pendente"],["1","Concluída"]]}],v=>{if(!v.t.trim())return;const n={t:v.t.trim(),d:v.d==="1"};if(t)Object.assign(t,n);else arr.push(n);commit()})}
@@ -216,10 +235,10 @@ const sb=$("#stats");sb.innerHTML="";
 D.stats.forEach((s,i)=>{const b=el("div","stat",`<b>${s.auto?p+"%":esc(s.v)}</b><span>${esc(s.l)}</span>`);
 if(edit)b.append(ctl(D.stats,i,()=>modal("Editar número",(s.auto?[]:[{k:"v",l:"Valor",v:s.v}]).concat([{k:"l",l:"Descrição",v:s.l}]),v=>{Object.assign(s,v);commit()})));sb.append(b)});
 if(edit)sb.append(btn("+ número","add",()=>modal("Novo número",[{k:"v",l:"Valor"},{k:"l",l:"Descrição"}],v=>{D.stats.push(v);commit()})));
-["bh","ti","policia","salarios"].forEach(cardSection);
+["ti","policia","bancos","salarios","calendario","provas","bh"].forEach(cardSection);
 const Q=D.quote,qb=$("#quote");qb.innerHTML=`${esc(Q.t)}<small>${esc(Q.s)}</small>`;
 if(edit)qb.append(btn("✎ Editar frase","add",()=>modal("Editar frase",[{k:"t",l:"Frase",t:"area",v:Q.t},{k:"s",l:"Legenda",v:Q.s}],v=>{Object.assign(Q,v);commit()})));
-checkSection("roadmap");checkSection("taf");checkSection("checklist");
+["roadmap","semana","taf","checklist"].forEach(checkSection);
 const tool=$("#tool");tool.innerHTML="";
 if(edit){tool.append(btn("⬇ Exportar","",()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download="concursos-dados.json";a.click()}),
 btn("⬆ Importar","",()=>$("#imp").click()),

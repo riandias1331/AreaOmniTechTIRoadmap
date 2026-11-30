@@ -1052,3 +1052,119 @@ Resposta: A solução ótima consome apenas Leite (x
 ## Questão 10
 **Pergunta:** Análise da solução ótima para o problema da dieta nutricional infantil de custo mínimo ($6,46)[cite: 14].
 * **Resposta:** A solução ótima consome apenas **Leite ($x_1$) e Salada ($x_4$)**, sem necessidade de adquirir Carne ($x_2$) ou Peixe ($x_3$)[cite: 14].
+
+
+
+
+Um agricultor precisa determinar a quantidade ideal a ser ..
+A maximizar a area total 
+B maximozar o retorno 
+C minimizar o custo 
+D maximozar 
+E minumozar
+Alternativa correta: B
+B) Maximizar o retorno total das culturas.
+
+Encontrei a questão completa.
+
+Enunciado: Um agricultor precisa determinar a quantidade ideal de terra a ser utilizada para plantar diferentes culturas. Ele possui recursos limitados, como terra, água e fertilizantes, e cada cultura apresenta um retorno diferente por hectare.
+
+Objetivo: maximizar o retorno total das culturas, respeitando as limitações de recursos.
+
+Fontes:
+
+Questão completa no Passei Direto
+
+Questão e gabarito Estácio no Brainly
+
+User attachment
+Alternativa D — 20
+Resolução:
+
+A função objetivo é:
+
+Z
+=
+x
+1
++
+2
+x
+2
+Z=x 
+1
+​
+ +2x 
+2
+​
+ 
+Testando o ponto 
+x
+1
+=
+0
+x 
+1
+​
+ =0 e 
+x
+2
+=
+10
+x 
+2
+​
+ =10:
+
+Z
+=
+0
++
+2
+(
+10
+)
+=
+20
+Z=0+2(10)=20
+Esse ponto atende às restrições do problema e fornece o valor máximo.
+
+Resposta: D) 20.
+
+User attachment
+Alternativa A
+A) I e III, apenas.
+
+Análise das afirmativas:
+
+I — Verdadeira. Se o problema primal é ilimitado, o dual é inviável.
+
+II — Falsa. Se o primal é inviável, não significa necessariamente que o dual também seja inviável.
+
+III — Verdadeira. O número de restrições do dual é igual ao número de variáveis do primal.
+
+Gabarito: A — I e III, apenas.
+
+me mande todas as questoes e apenas as rspotas
+
+numeradas
+
+Worked for 10s
+A
+
+C
+
+B (Programação dinâmica)
+
+E
+
+B
+
+D — 20
+
+A — I e III, apenas.
+
+
+
+
+

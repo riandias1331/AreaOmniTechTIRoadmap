@@ -53,11 +53,10 @@ Recursos principais
 # Phase 1 — IT Foundations
 
 
-- [x] Learn basic computer components (CPU, GPU, RAM, motherboard, storage..)
+- [x] Learn computer components (CPU, GPU, RAM, motherboard, storage..)
 - [ ] Arquitetura de computadores (Von Neumann, registradores e hierarquia de memória)
 - [ ] Eletrônica básica
-- [ ] Sistemas numéricos (binário, hexadecimal e representação de dados)
-- [x]  Study binary and hexadecimal systems for low-level computing.
+- [x]  Sistemas numéricos (Study binary and hexadecimal systems for low-level computing).
 - [x]  Understand operating systems (Windows, Linux, macOS)
 - [x]  Explore virtualization concepts (e.g., VMs, hypervisors  like VirtualBox).
 - [ ] Troubleshooting (diagnóstico de problemas e manutenção de hardware)

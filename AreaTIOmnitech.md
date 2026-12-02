@@ -100,6 +100,17 @@ Understand how software interacts with hardware in 2025’s tech landscape.
     - tools: dmesg, lsblk, ss, top/htop, strace, lsof
 - [ ] Document all VM setups and scripts in GitHub repo (Vagrant + shell scripts)
 
+- [ ] **Operating Systems Fundamentals** (deep dive, OS architecture, kernel, system calls, processes, memory, file systems, scheduler, Windows vs Linux vs macOS).
+- [ ] **Process & Memory Management** (process lifecycle, scheduling, threads, concurrency, synchronization, RAM, virtual memory, cache, stack, heap, paging).
+- [ ] **File Systems & Storage** (directories, permissions, NTFS, FAT32, EXT4, partitions, disk management, backup and recovery).
+- [ ] **Linux Command Line** (master Bash/Zsh, 100+ essential commands, variables, loops, functions, pipes, redirection and shell scripting).
+- [ ] **Linux System Administration** (users and groups, apt, snap, flatpak, systemd, services, processes, logs and permissions).
+- [ ] **Virtualization Fundamentals** (hypervisors, virtual machines, VirtualBox, VMware, Hyper-V, Proxmox VE and UTM).
+- [ ] **Virtual Machine Management** (install Ubuntu VM, snapshots, cloning, shared folders, networking and port forwarding).
+- [ ] **Linux Installation & Dual Boot** (install and configure Linux alongside Windows using Linux Mint or Pop!_OS).
+- [ ] **Troubleshooting & Practical Labs** (boot failures, network issues, disk full, system errors, process and performance monitoring).
+- [ ] **Projects & Documentation** (document VM setups, Linux labs and automation scripts in GitHub using Vagrant and shell scripts).
+
 **Recursos principais**
 
 - How Linux Works – Brian Ward (melhor livro)

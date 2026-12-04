@@ -131,6 +131,20 @@ Understand how software interacts with hardware in 2025’s tech landscape.
 
 Navigate and manage systems for servers and deployment.
 
+
+- [ ] **Linux & Terminal Fundamentals** (Linux architecture, kernel, distributions, GNU/Linux, terminal, shell, CLI, filesystem hierarchy, boot process, systemd).
+- [ ] **Essential Linux Commands** (navigation, file management, text processing, search, pipes, redirection, command chaining, help, manual pages, disk and system information).
+- [ ] **Essential macOS Commands** (Terminal, Zsh, Homebrew, `pwd`, `ls`, `cd`, `open`, `mkdir`, `cp`, `mv`, `rm`, `find`, `grep`, `cat`, `less`, `chmod`, `chown`, `ps`, `top`, `kill`, `diskutil`, `networksetup`, `ifconfig`, `ping`, `ssh`, `scutil`).
+- [ ] **Essential Windows Commands** (Command Prompt, PowerShell, `dir`, `cd`, `tree`, `mkdir`, `copy`, `move`, `del`, `type`, `findstr`, `where`, `ipconfig`, `ping`, `tracert`, `netstat`, `tasklist`, `taskkill`, `systeminfo`, `Get-Process`, `Get-Service`, `Get-ChildItem`, `Get-Help`).
+- [ ] **Users, Groups & Permissions** (user and group management, ownership, chmod, chown, rwx, root, sudo, SUID, SGID, Sticky Bit).
+- [ ] **Process & System Management** (processes, PID, signals, foreground/background tasks, ps, top, htop, systemctl, journalctl, cron, resource monitoring).
+- [ ] **Package Management** (APT, DPKG, DNF, RPM, Pacman, repositories, dependencies, software installation, Flatpak, Snap, Homebrew, WinGet, Chocolatey).
+- [ ] **Bash & Shell Scripting** (Bash, Zsh, PowerShell, shell configuration, variables, parameters, conditions, loops, functions, input/output, error handling, automation).
+- [ ] **Linux Networking & SSH** (IP configuration, DNS, ports, ping, traceroute, network connections, SSH keys, remote access, SCP, rsync, firewalls, curl, wget).
+- [ ] **Terminal Productivity & Editors** (Nano, Vim, terminal customization, aliases, autocomplete, shell functions, tmux, persistent sessions).
+- [ ] **Linux Security & Administration** (least privilege, system hardening, SSH security, firewall, authentication logs, security auditing, updates, vulnerability patches, Lynis).
+- [ ] **Developer Environment, DevOps & Practical Labs** (Git, GitHub SSH, Java, Python, Node.js, WSL2, Docker, Nginx, Linux servers, deployment, troubleshooting, backups, monitoring and hands-on projects).
+
 - [x]  Navigate directories (`cd`, `ls`, `mkdir`).
 - [x]  Create and delete files (`touch`, `rm`).
 - [x]  Modify permissions with `chmod` and use `sudo`.
@@ -156,6 +170,19 @@ Navigate and manage systems for servers and deployment.
 
 Master networking for web, cloud, and cybersecurity.
 
+
+
+- [ ] **Networking Fundamentals & Models** (network concepts, LAN, WAN, MAN, PAN, WLAN, topologies, client-server, P2P, bandwidth, latency, jitter, packet loss, OSI and TCP/IP models, encapsulation).
+- [ ] **IP Addressing & Subnetting** (IPv4, IPv6, public and private IPs, static and dynamic addressing, subnet masks, CIDR, gateways, subnetting, supernetting, NAT, PAT).
+- [ ] **Network Devices & Infrastructure** (NIC, Ethernet, switches, routers, hubs, bridges, modems, ONTs, access points, firewalls, load balancers, cables, fiber optics, PoE).
+- [ ] **Core Network Protocols & Internet Fundamentals** (TCP, UDP, ICMP, ARP, DHCP, DNS, HTTP, HTTPS, TLS, SSH, FTP, SMTP, POP3, IMAP, NTP, SNMP, ports, sockets, how the Internet works, ISPs, CDNs, data centers).
+- [ ] **Routing, Switching & Wireless Networking** (routing tables, static and dynamic routing, RIP, OSPF, BGP, VLANs, trunk/access ports, STP, inter-VLAN routing, Wi-Fi standards, frequencies, channels, WPA2, WPA3, mesh networks).
+- [ ] **Network Services & Administration** (DHCP and DNS servers, DNS records, NAT, port forwarding, proxies, VPNs, Active Directory fundamentals, file sharing, network documentation, IP management, monitoring and configuration backups).
+- [ ] **Network Security** (CIA triad, authentication, authorization, firewalls, VPNs, IDS/IPS, segmentation, DoS/DDoS, ARP/DNS spoofing, packet sniffing, TLS certificates, Zero Trust, network hardening).
+- [ ] **Network Troubleshooting & Analysis Tools** (ping, traceroute, ipconfig, ifconfig, ip, nslookup, dig, netstat, ss, arp, curl, wget, Wireshark, Nmap, iPerf3, Cisco Packet Tracer, GNS3).
+- [ ] **Advanced Networking & Cloud** (IPv6 advanced configuration, MPLS, SDN, SD-WAN, network virtualization, VXLAN, cloud networking, AWS, Azure, GCP, Kubernetes networking, container networking, QoS, network automation with Python).
+- [ ] **Practical Labs, Projects & Certifications** (home network mapping, IP configuration, subnetting, Packet Tracer, DHCP, DNS, VLANs, routing, Wireshark, firewall, SSH, Nmap, network monitoring, complete company network project, CCNA and Network+).
+
 - [x]  Learn OSI and TCP/IP models.
 - [x]  Understand IP addressing (IPv4, IPv6) and subnetting.
 - [x]  Study core protocols (HTTP/HTTPS, DNS, FTP, SMTP).
@@ -177,6 +204,19 @@ Master networking for web, cloud, and cybersecurity.
 ### 1.5 Programming and Logic
 
 Master programming basics across languages.
+
+- [ ] **Programming Fundamentals & Computational Thinking** (how computers execute programs, source code, machine code, compilation, interpreted vs compiled languages, syntax, semantics, algorithms, abstraction, decomposition, pseudocode, flowcharts, debugging).
+- [ ] **Computational Logic & Mathematics** (propositions, Boolean logic, AND, OR, NOT, truth tables, comparison and logical operators, binary numbers, mathematical operations, sets, functions, sequences, basic discrete mathematics).
+- [ ] **Variables, Data Types & Input/Output** (variables, constants, primitive data types, strings, numbers, booleans, type conversion, user input, output, formatting, scope and initialization).
+- [ ] **Operators, Expressions & Control Flow** (arithmetic, relational, logical and assignment operators, expressions, precedence, conditionals, nested conditions, switch/case, loops, break, continue, async/await, try/catch, HTTP status codes and error handling).
+- [ ] **Functions & Modular Programming** (function declaration, parameters, arguments, return values, scope, recursion, modularization, code reuse, decomposition, clean code and error handling with try/catch).
+- [ ] **Data Structures & Algorithms** (arrays, matrices, lists, stacks, queues, linked lists, hash tables, sets, searching, sorting, recursion, algorithm complexity, Big O notation).
+- [ ] **Object-Oriented Programming & Software Engineering** (classes, objects, constructors, encapsulation, inheritance, polymorphism, abstraction, SOLID fundamentals, code organization, testing, debugging and exception handling).
+- [ ] **Programming Languages & Development Tools** (Java, Python, JavaScript, C, IDEs, code editors, compilers, interpreters, Git, GitHub, debugging tools, documentation, package managers and development environments).
+- [ ] **Problem Solving, Coding Challenges & Practical Projects** (Beecrowd, LeetCode, HackerRank, Codewars, Exercism, algorithm exercises, calculator, ATM, CRUD systems, inventory, student management, expense tracker, CLI to-do list app and other independent projects).
+- [ ] **Study Method & Continuous Practice** (theory, exercises, projects, code reviews, weekly challenges, independent problem solving, reviewing previous code, documenting learning, practicing without relying on AI-generated solutions, sharing projects on GitHub and developer communities; Resources: CS50 on edX, Python for Everybody on Coursera).
+
+
 
 - [x]  Learn variables and data types (int, string, boolean, etc.).
 - [x]  Understand main operators (arithmetic, logical, comparison).
@@ -220,6 +260,18 @@ Master programming basics across languages.
     - [ ]  Motion-activated light with PIR sensor
 - [ ]  Solder at least one permanent project (sair do protoboard!)
 - [ ]  Learn basic hardware troubleshooting with multimeter
+
+- [ ] **Computer Hardware Fundamentals** (hardware vs software, computer architecture, Von Neumann and Harvard architectures, CPU/ALU/Control Unit/Registers, cores/threads/clock speed, ISA, x86/x64/ARM, RAM/ROM, cache L1/L2/L3, HDD/SSD/NVMe, motherboard, chipsets/buses, GPU architecture, power supplies/cooling, BIOS/UEFI, POST and boot processes).
+- [ ] **Electronics Fundamentals** (electricity, voltage/current/resistance, Ohm's Law, power, AC/DC, series/parallel circuits, polarity, conductors/insulators/semiconductors, analog/digital signals, frequency/amplitude, capacitors/inductors, resistors/potentiometers, diodes/LEDs, transistors NPN/PNP/MOSFET, integrated circuits, logic gates AND/OR/NOT/NAND/NOR/XOR, binary logic and digital circuits, pull-up/pull-down resistors, debouncing).
+- [ ] **Computer Architecture & Low-Level Computing** (CPU instruction execution, Fetch-Decode-Execute cycle, registers and memory addressing, binary/decimal/hexadecimal, signed/unsigned numbers, two's complement, bitwise operators, memory hierarchy, stack and heap, pointers and memory addresses, interrupts and exceptions, DMA, machine instructions and assembly, basic Assembly programming, memory-mapped I/O).
+- [ ] **Microprocessors, Microcontrollers & Embedded Systems** (microprocessor vs microcontroller, microcontroller architecture, CPU/RAM/ROM/Flash, GPIO, digital input/output, ADC/DAC, PWM, timers/counters, hardware interrupts, watchdog timers, clock sources/oscillators, power management/sleep modes, bootloaders/firmware, embedded systems characteristics, hardware-software interaction, bare-metal programming, real-time systems, hard/soft real-time, deterministic execution, resource constraints, memory/power optimization, HAL, device drivers, embedded boot processes, embedded debugging, fault tolerance).
+- [ ] **Programming for Embedded Systems** (C fundamentals, pointers and memory management, structs/unions/enums, bit manipulation, bitwise operations for hardware registers, volatile/const, header files and compilation, linker and startup code, register-level programming, interrupt service routines ISR, embedded C coding practices, C++ for embedded, memory-safe programming, cross-compilation, debugging with GDB).
+- [ ] **Communication Protocols** (serial communication, UART, SPI, I²C, CAN Bus, USB fundamentals, RS-232/RS-485, Modbus, Ethernet in embedded devices, Bluetooth Low Energy BLE, Wi-Fi, MQTT for IoT, communication between microcontrollers and sensors).
+- [ ] **Sensors, Actuators & Development Boards** (temperature/humidity/ultrasonic/IR/LDR/PIR/pressure sensors, accelerometers/gyroscopes, GPS modules, microphones/sound sensors, relays/motor drivers, DC/servo/stepper motors, reading sensor data, calibration and noise filtering, Arduino Uno, ESP32, Raspberry Pi, STM32 Nucleo).
+- [ ] **RTOS, IoT & Embedded Security** (bare-metal vs RTOS, task scheduling, multitasking/concurrency, task priorities, context switching, semaphores/mutexes, queues/message passing, race conditions/deadlocks, interrupt management, FreeRTOS, real-time scheduling, task synchronization, multitasking application, IoT architecture, connected devices/gateways, device-to-device communication, MQTT, HTTP APIs, cloud integration, telemetry, remote monitoring, device provisioning, OTA updates, IoT security, AWS/Azure IoT, secure boot, firmware integrity, secure firmware updates, hardware-based security, encryption/authentication, device identity/certificates, physical attack surfaces, access control, secrets/key storage, HSM/TPM fundamentals).
+- [ ] **Advanced Hardware & Embedded Engineering** (PCB design fundamentals, schematics, PCB layout and routing, signal integrity, EMI, power management/battery design, low-power embedded systems, bootloader development, firmware architecture, HAL, FPGA fundamentals, HDL Verilog/VHDL, RISC-V architecture, hardware testing and validation, industrial automation and PLC fundamentals).
+- [ ] **Practical Projects, Home Lab & Portfolio** (LED Controller, Traffic Light, Digital Button, Temperature Monitor, Distance Sensor, Smart Lighting, Motion Detector, Mini Weather Station, Motor Controller, Wi-Fi Dashboard, IoT Monitoring, Smart Home Prototype, Embedded Data Logger, RTOS Project with FreeRTOS; home lab: Tinkercad Circuits, Wokwi, Falstad Circuit Simulator, Digital, Arduino Uno, ESP32, protoboard, jumpers, LEDs, resistors, buttons, potentiometer, DHT22, ultrasonic sensor, multimeter, USB cable; 12-week study plan, 60-min daily routine, Build a Modern Computer, Khan Academy, Arduino Docs, Espressif Docs, FreeRTOS, Nand2Tetris, SparkFun Learn, Adafruit Learning; final portfolio project: IoT weather station with ESP32 + Java/Spring Boot + PostgreSQL + Web dashboard).
+
 
 
 **Recursos principais**

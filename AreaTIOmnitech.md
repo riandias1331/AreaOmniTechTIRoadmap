@@ -309,6 +309,37 @@ Master algorithms and data structures for technical interviews and efficient cod
 - [ ]  NeetCode.io (principal – faça tudo)
 - [ ]  LeetCode + Grokking the Coding Interview (patterns)
 
+- [ ] **Complexity Analysis & Algorithm Fundamentals** (Big O, Big Omega, Big Theta, time and space complexity, best/average/worst cases, amortized analysis, recursion complexity, complexity classes and time-space trade-offs).
+- [ ] **Arrays, Strings & Hash Tables** (static and dynamic arrays, matrices, strings, two pointers, sliding window, prefix sums, difference arrays, hash maps, hash sets, hash functions, collisions, frequency counting and anagrams).
+- [ ] **Linked Lists, Stacks & Queues** (singly, doubly and circular linked lists, pointers, insertion, deletion, reversal, cycle detection, fast and slow pointers, LIFO, FIFO, deque, monotonic stack and LRU cache).
+- [ ] **Recursion, Backtracking & Sorting Algorithms** (base and recursive cases, call stack, recursion vs iteration, subsets, permutations, combinations, pruning, Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Counting Sort and Radix Sort).
+- [ ] **Searching, Binary Search & Trees** (linear and binary search, lower and upper bounds, binary search on answer, rotated arrays, binary trees, BST, tree traversals, BFS, DFS, balanced trees, AVL, Red-Black Trees, LCA, tries and N-ary trees).
+- [ ] **Heaps, Priority Queues & Graph Algorithms** (min-heaps, max-heaps, heapify, top-K, kth largest/smallest, merging K sorted lists, graph representations, BFS, DFS, connected components, cycle detection, topological sorting, Dijkstra, Bellman-Ford, Floyd-Warshall, Kruskal, Prim and Union-Find).
+- [ ] **Dynamic Programming, Greedy & Bit Manipulation** (memoization, tabulation, state transitions, 1D and 2D DP, knapsack, LCS, LIS, interval DP, tree DP, greedy strategies, interval scheduling, Huffman coding, binary representation, bitwise operators, XOR and bitmasks).
+- [ ] **Advanced Algorithms & Data Structures** (segment trees, Fenwick trees, monotonic queues, KMP, Rabin-Karp, tries, randomized algorithms, reservoir sampling, computational geometry, NP-completeness, P vs NP, approximation algorithms and concurrency-safe data structures).
+- [ ] **Big Tech Interview Patterns & Problem-Solving Practice** (UMPIRE, REACTO, brute force to optimization, two pointers, sliding window, fast and slow pointers, merge intervals, cyclic sort, tree BFS/DFS, backtracking, modified binary search, top-K, K-way merge, DP, graph traversal, LeetCode, NeetCode 150, Blind 75, Codeforces and mock interviews).
+- [ ] **Language Implementation, System Design & Practical Projects** (Java, Python, C++, Go, collections frameworks, built-in data structure complexity, implementing structures from scratch, clean code, debugging, caching, LRU, B-trees, hash indexes, rate limiting, consistent hashing, Bloom filters, data structure library, graph library, maze solver, mini search engine, benchmarks and GitHub portfolio).
+
+- [ ] **Complexity Analysis & Problem-Solving Fundamentals** (master Big O analysis in under 30 seconds, Big Omega, Big Theta, time and space complexity, best/average/worst cases, amortized analysis, recursion complexity, brute force to optimization, algorithm comparison and time-space trade-offs).
+
+- [ ] **Arrays, Strings, Hash Tables & Interview Patterns** (static and dynamic arrays, matrices, string manipulation, two pointers, sliding window, prefix sums, difference arrays, hash maps, hash sets, custom hash functions, collisions, frequency counting, anagrams, grouping keys and common LeetCode patterns).
+
+- [ ] **Linked Lists, Stacks, Queues & LRU Cache** (singly, doubly and circular linked lists, reverse, merge, cycle detection, fast and slow pointers, insertion, deletion, LIFO, FIFO, deque, monotonic stack, priority queue concepts and build an LRU Cache from scratch using a hash map and doubly linked list).
+
+- [ ] **Recursion, Backtracking & Sorting Algorithms** (base and recursive cases, call stack, recursion vs iteration, subsets, permutations, combinations, pruning, decision trees, Bubble Sort, Selection Sort, Insertion Sort, Merge Sort and Quick Sort implementation, Heap Sort, Counting Sort and Radix Sort).
+
+- [ ] **Searching, Binary Search & Tree Algorithms** (linear search, binary search and its variations, lower and upper bounds, rotated arrays, 2D matrices, peak elements, binary trees, preorder, inorder, postorder and level-order traversals, recursive and iterative BFS/DFS, BST insertion, deletion and validation, LCA, AVL, Red-Black Trees, tries and N-ary trees).
+
+- [ ] **Heaps, Priority Queues & Advanced Graph Algorithms** (min-heaps, max-heaps, heapify, top-K, kth largest/smallest, merging K sorted lists, graph representations, adjacency lists, recursive and iterative DFS/BFS, connected components, cycle detection, topological sorting, Dijkstra, Bellman-Ford, Floyd-Warshall, Kruskal, Prim and Union-Find with path compression and rank).
+
+- [ ] **Dynamic Programming, Greedy & Bit Manipulation** (memoization, tabulation, state transitions, 1D and 2D DP, knapsack, subset sum, LCS, LIS, interval DP, tree DP, greedy strategies, interval scheduling, Huffman coding, binary representation, bitwise operators, XOR, bitmasks and bit manipulation patterns).
+
+- [ ] **Advanced Data Structures & Algorithms** (segment trees, Fenwick trees, monotonic queues, KMP, Rabin-Karp, randomized algorithms, reservoir sampling, computational geometry, NP-completeness, P vs NP, approximation algorithms and concurrency-safe data structures).
+
+- [ ] **Big Tech Interview Preparation & Deliberate Practice** (UMPIRE, REACTO, Blind 75, NeetCode 150, LeetCode, NeetCode.io, Grokking the Coding Interview, Codeforces, HackerRank, mock interviews, problem-solving patterns, edge cases, complexity explanations, Sunday review, re-solve 5 previous problems without looking at solutions and spaced repetition).
+
+- [ ] **Language Implementation, System Design & Practical Projects** (Java, Python, C++ and Go, collections frameworks, built-in operation complexity, implementing data structures from scratch, clean code, debugging, caching, LRU, B-trees, hash indexes, rate limiting, consistent hashing, Bloom filters, Java DSA library, graph library, maze solver, autocomplete with Trie, mini search engine, unit tests, benchmarks, complexity documentation and GitHub portfolio).
+
 ### 2.1.1 **LeetCode Execution Layer (Interview Performance Focus)**
 
 - [ ]  Complete NeetCode 150

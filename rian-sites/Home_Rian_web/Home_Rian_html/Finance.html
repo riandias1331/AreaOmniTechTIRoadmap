@@ -86,6 +86,12 @@ tr:hover td{background:var(--gray-100)}
 .row-linked td{background:#f6fbf8!important}
 /* fixos com data */
 #tblFixosMeta,#tblFixosAtual{min-width:720px}
+.donut{width:210px;height:210px;border-radius:50%;margin:0 auto 10px;position:relative;background:#e9eef3}
+.donut::after{content:'';position:absolute;inset:36px;background:#fff;border-radius:50%}
+.donut span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;z-index:1;font-weight:700;font-size:.85rem;line-height:1.3}
+.bar{height:12px;background:var(--gray-200);border-radius:8px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent-green)}
+.aviso{color:var(--accent-red);font-weight:600;font-size:.85rem;margin:8px 0}
 </style>
 </head>
 <body>
@@ -96,11 +102,13 @@ tr:hover td{background:var(--gray-100)}
       <nav class="header-nav">
         <a href="./Hub.html"><i class="fas fa-home"></i> Home</a>
         <a href="#sec-controle"><i class="fas fa-wallet"></i> Controle</a>
-        <a href="#sec-planilha"><i class="fas fa-table"></i> Planilha</a>
+        <a href="#sec-planilha"><i class="fas fa-table"></i> Planilha 2026</a>
         <a href="#sec-fixos"><i class="fas fa-bullseye"></i> Fixos</a>
         <a href="#sec-cartoes"><i class="fas fa-credit-card"></i> Cartões</a>
         <a href="#sec-investimentos"><i class="fas fa-chart-pie"></i> Investimentos</a>
         <a href="#sec-desejos"><i class="fas fa-gift"></i> Desejos</a>
+        <a href="#sec-dist"><i class="fas fa-chart-pie"></i> Distribuição</a>
+        <a href="#sec-reserva"><i class="fas fa-life-ring"></i> Reserva</a>
       </nav>
     </div>
   </header>
@@ -129,7 +137,7 @@ tr:hover td{background:var(--gray-100)}
       </div>
     </div>
   </div>
-
+2026
   <div class="card" id="sec-planilha">
     <div class="card-header">
       <h2><i class="fas fa-table"></i> Controle Financeiro (Planilha)</h2>
@@ -213,9 +221,36 @@ tr:hover td{background:var(--gray-100)}
       <div class="table-wrapper"><table id="tblDesejos"><thead><tr><th>Item</th><th>Valor</th><th>Comprado?</th><th>Categoria</th><th>Obs</th><th>Prioridade</th><th style="width:70px">Ações</th></tr></thead><tbody></tbody></table></div>
     </div>
   </div>
+
+  <div class="card" id="sec-dist">
+    <div class="card-header">
+      <h2><i class="fas fa-chart-pie"></i> Distribuição do Salário: Ideal × Atual</h2>
+      <div class="input-group"><label>Renda mensal:</label><input type="number" id="distRenda" class="input-inline" style="width:130px" step="0.01"></div>
+    </div>
+    <p class="text-muted" style="margin-bottom:12px">Ideal: ajuste os % abaixo. Atual: vem de Gastos Fixos (Atual, sem os cartões espelhados), Limite dos Cartões, Lazer e Plano de Investimentos. O que não foi usado aparece como sobra.</p>
+    <div class="grid-2" style="margin-bottom:16px">
+      <div style="text-align:center"><h3 style="color:var(--primary-blue);margin-bottom:10px">🎯 Ideal</h3><div class="donut" id="donutIdeal"><span id="donutIdealC"></span></div></div>
+      <div style="text-align:center"><h3 style="color:var(--primary-blue);margin-bottom:10px">📍 Atual</h3><div class="donut" id="donutAtual"><span id="donutAtualC"></span></div></div>
+    </div>
+    <div class="aviso" id="distAviso"></div>
+    <div class="table-wrapper"><table id="tblDist"><thead><tr><th>Categoria</th><th>Ideal %</th><th>Ideal R$</th><th>Atual R$</th><th>Atual %</th><th>Atual − Ideal</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card" id="sec-reserva">
+    <div class="card-header"><h2><i class="fas fa-life-ring"></i> Reserva de Emergência (6 e 12 meses)</h2></div>
+    <div class="pl-params">
+      <label>Base do custo de vida<select id="rsBase" class="input-inline" style="width:290px"><option value="planilha">Média do Controle Financeiro</option><option value="atual">Gastos atuais (fixos + cartões + lazer)</option><option value="manual">Valor manual</option></select></label>
+      <label>Custo manual (R$)<input type="number" step="0.01" class="input-inline" id="rsManual"></label>
+      <label>Já guardado em Selic/CDB (R$)<input type="number" step="0.01" class="input-inline" id="rsGuardado"></label>
+      <label>Aporte mensal p/ reserva (R$)<input type="number" step="0.01" class="input-inline" id="rsAporte"></label>
+    </div>
+    <div class="mini-stat"><span>Custo de vida mensal usado</span><strong id="rsCusto"></strong></div>
+    <div class="mini-stat"><span>Fonte</span><span id="rsFonte" class="text-muted"></span></div>
+    <div class="mini-stat" style="margin-bottom:16px"><span>Hoje sua reserva cobre</span><strong id="rsCobre"></strong></div>
+    <div class="grid-2" id="rsCards"></div>
+  </div>
 </div>
 
-2026
 <div id="modalOverlay" class="modal-overlay hidden">
   <div class="modal-box">
     <h3 id="modalTitle">Editar</h3>
@@ -267,6 +302,8 @@ const DEFAULTS={
   parcelasFuturas:[],
   parcelasMeses:[],
   parcelasV2:true,
+  dist:{renda:1600,pct:{fixos:50,cartoes:10,lazer:10,invest:30}},
+  reserva:{base:"planilha",manual:1700,guardado:0,aporte:300},
   investimentos:[
     {id:1,nome:'Tesouro Direto Selic',valor:300,prioridade:'🥇 Alta',meta:'R$ 5.000 (reserva emergência)'},
     {id:2,nome:'S&P 500 (ETF)',valor:100,prioridade:'🥈 Alta',meta:'Crescimento LP'},
@@ -454,6 +491,7 @@ function atualizarResumo(){
   $('saldoPosFixos').textContent=formatBRL(Math.max(0,investir));
   const sf=$('saldoFinalDisplay');sf.textContent=formatBRL(investir);
   sf.style.color=investir>=0?'var(--accent-green)':'var(--accent-red)';
+  renderDist();renderReserva();
 }
 $('btnAtualizarSalario').onclick=()=>{
   const v=parseFloat($('salarioInput').value);
@@ -596,6 +634,7 @@ function plTotais(){
   for(let m=0;m<12;m++){set($('plR-'+m),rec[m]);set($('plG-'+m),gas[m]);const sd=rec[m]-gas[m];set($('plS-'+m),sd);colorir($('plS-'+m),sd)}
   const R=rec.reduce((a,b)=>a+b,0),G=gas.reduce((a,b)=>a+b,0);
   set($('plR-T'),R);set($('plG-T'),G);set($('plS-T'),R-G);colorir($('plS-T'),R-G);
+  renderReserva();
 }
 const achaSec=id=>PL.secoes.find(s=>s.id===id);
 $('tblPlanilha').addEventListener('input',e=>{
@@ -631,14 +670,71 @@ function plParams(){
   });
 }
 
+/* ============ DISTRIBUIÇÃO DO SALÁRIO + RESERVA ============ */
+const DIST=[['fixos','Gastos fixos','#1e4a6f'],['cartoes','Cartões','#c0392b'],['lazer','Lazer / variáveis','#f0b400'],['invest','Investimentos','#2b8c5e'],['sobra','Sobra livre','#9aa9b5']];
+let _salvaT;const salvarSuave=()=>{clearTimeout(_salvaT);_salvaT=setTimeout(salvarDados,600)};
+function initDist(){
+  $('tblDist').querySelector('tbody').innerHTML=DIST.map(([k,n,c])=>`<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-right:6px"></i>${n}</td><td>${k==='sobra'?'<span id="dIdP-sobra"></span>':`<input type="number" step="1" min="0" class="input-inline" style="width:80px" id="dIdP-${k}"> %`}</td><td class="valor" id="dIdR-${k}"></td><td class="valor" id="dAtR-${k}"></td><td id="dAtP-${k}"></td><td class="valor" id="dDif-${k}"></td></tr>`).join('');
+  $('distRenda').oninput=e=>{S.dist.renda=parseFloat(e.target.value)||0;renderDist();salvarSuave()};
+  DIST.filter(d=>d[0]!=='sobra').forEach(([k])=>$('dIdP-'+k).oninput=e=>{S.dist.pct[k]=parseFloat(e.target.value)||0;renderDist();salvarSuave()});
+  Object.entries({rsBase:'base',rsManual:'manual',rsGuardado:'guardado',rsAporte:'aporte'}).forEach(([id,k])=>$(id).oninput=e=>{S.reserva[k]=k==='base'?e.target.value:(parseFloat(e.target.value)||0);renderReserva();salvarSuave()});
+}
+function setDistInputs(){
+  $('distRenda').value=S.dist.renda;
+  DIST.filter(d=>d[0]!=='sobra').forEach(([k])=>$('dIdP-'+k).value=S.dist.pct[k]);
+  $('rsBase').value=S.reserva.base;$('rsManual').value=S.reserva.manual;$('rsGuardado').value=S.reserva.guardado;$('rsAporte').value=S.reserva.aporte;
+}
+function conic(vals,tot){let a=0;return tot>0?'conic-gradient('+vals.map((v,i)=>{const st=a;a+=v/tot*100;return `${DIST[i][2]} ${st}% ${a}%`}).join(',')+')':'#e9eef3'}
+function renderDist(){
+  if(!$('dIdR-fixos'))return;
+  const renda=S.dist.renda||0,p=S.dist.pct,ks=DIST.map(d=>d[0]);
+  const at={fixos:sum(S.fixosAtual.filter(i=>!i.cartaoLink),'valor'),cartoes:sum(S.cartoesLimite,'gasto'),lazer:sum(S.lazer,'valor'),invest:sum(S.investimentos,'valor')};
+  const gasto=at.fixos+at.cartoes+at.lazer+at.invest;at.sobra=Math.max(0,renda-gasto);
+  const pSoma=p.fixos+p.cartoes+p.lazer+p.invest,idP={...p,sobra:Math.max(0,100-pSoma)},id={};
+  ks.forEach(k=>id[k]=renda*idP[k]/100);
+  const baseA=Math.max(renda,gasto);
+  ks.forEach(k=>{
+    if(k==='sobra')$('dIdP-sobra').textContent=idP.sobra.toFixed(0)+' %';
+    $('dIdR-'+k).textContent=formatBRL(id[k]);$('dAtR-'+k).textContent=formatBRL(at[k]);
+    $('dAtP-'+k).textContent=(baseA?at[k]/baseA*100:0).toFixed(1)+' %';
+    const df=at[k]-id[k],el=$('dDif-'+k),bom=(k==='invest'||k==='sobra')?df>=0:df<=0;
+    el.textContent=(df>0?'+':'')+formatBRL(df);el.className='valor '+(bom?'pos':'neg');
+  });
+  $('donutIdeal').style.background=conic(ks.map(k=>id[k]),renda);
+  $('donutAtual').style.background=conic(ks.map(k=>at[k]),baseA);
+  $('donutIdealC').innerHTML='Ideal<br>'+formatBRL(renda);
+  $('donutAtualC').innerHTML='Atual<br>'+formatBRL(baseA);
+  $('distAviso').textContent=gasto>renda?`⚠️ Seus gastos atuais (${formatBRL(gasto)}) passam da renda em ${formatBRL(gasto-renda)}.`:pSoma>100?'⚠️ Os percentuais ideais somam mais de 100%.':'';
+}
+function plCustoMedio(){
+  const tot=Array(12).fill(0);
+  PL.secoes.filter(s=>!s.receita&&!/INVEST/i.test(s.nome)).forEach(s=>s.rows.forEach(r=>r.v.forEach((v,m)=>tot[m]+=v||0)));
+  const ms=tot.filter(v=>v>0);return{media:ms.length?ms.reduce((a,b)=>a+b,0)/ms.length:0,meses:ms.length};
+}
+function renderReserva(){
+  if(!$('rsCards'))return;
+  const r=S.reserva,pm=plCustoMedio();
+  const atual=sum(S.fixosAtual.filter(i=>!i.cartaoLink),'valor')+sum(S.cartoesLimite,'gasto')+sum(S.lazer,'valor');
+  const custo=r.base==='manual'?r.manual:r.base==='atual'?atual:pm.media;
+  $('rsCusto').textContent=formatBRL(custo);
+  $('rsFonte').textContent=r.base==='manual'?'valor digitado':r.base==='atual'?'Gastos Fixos (Atual) + cartões + lazer':`média de ${pm.meses} mês(es) com gastos na planilha 2026 (sem investimentos)`;
+  $('rsCobre').textContent=custo?(r.guardado/custo).toFixed(1)+' meses':'—';
+  $('rsCards').innerHTML=[6,12].map(m=>{
+    const meta=custo*m,falta=Math.max(0,meta-r.guardado),pct=meta?Math.min(100,r.guardado/meta*100):0;
+    const prazo=falta===0?'✅ Meta atingida':r.aporte>0?`~${Math.ceil(falta/r.aporte)} meses (${formatBRL(r.aporte)}/mês)`:'Informe um aporte';
+    return `<div class="card" style="box-shadow:none"><h3 style="color:var(--primary-blue);margin-bottom:8px">🛟 Reserva de ${m} meses</h3><div class="valor" style="font-size:1.6rem">${formatBRL(meta)}</div><div class="bar" style="margin:10px 0"><i style="width:${pct}%"></i></div><div class="mini-stat"><span>Progresso</span><strong>${pct.toFixed(0)}%</strong></div><div class="mini-stat"><span>Falta</span><strong>${formatBRL(falta)}</strong></div><div class="mini-stat"><span>Prazo</span><strong>${prazo}</strong></div></div>`;
+  }).join('');
+}
+
 /* ============ INIT ============ */
 function renderTudo(){
-  $('salarioInput').value=S.salario;
+  $('salarioInput').value=S.salario;setDistInputs();
   CRUDS.forEach(c=>c.render());
   renderParcelas();
   atualizarResumo();
 }
 carregarDados();
+initDist();
 renderTudo();
 plCarregar();
 plParams();

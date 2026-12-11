@@ -25,3 +25,15 @@ Connect to AI Company Data (11:30): Implement RAG (Retrieval-Augmented Generatio
 Build AI Agents on AWS (13:03): Move beyond simple chatbots to autonomous agents that can use tools and make decisions (using MCP and Amazon Bedrock Agent Core).
 Run AI in Production (14:14): Prove system reliability with evals, monitor logs, and manage trade-offs regarding cost and performance.
 Build Proof That Gets You Hired (15:22): Create a portfolio with real-world project briefs, document your decision-making process, and build an online presence to attract recruiters.
+
+The AI Engineer Roadmap for 2027 is a structured, six-branch learning path designed for developers to transition into AI engineering. It was created by analyzing over 100 job postings to prioritize industry-relevant skills (0:00-0:40).
+
+The roadmap consists of the following key branches:
+
+LLM Fundamentals (01:46-02:51): Focuses on how LLMs work, including tokens, embeddings, transformer architecture, and prompt engineering.
+Building AI Applications (02:52-04:17): Covers choosing a model, using AI SDKs, utilizing model gateways, and implementing core application features like streaming text, structured output, and chat interfaces.
+Agents (04:18-05:42): Highlights tool calling, agent loops, workflow patterns, and multi-agent systems, which are essential as 9 out of 10 job postings specifically required these skills.
+Context and Retrieval (05:43-06:53): Teaches how to provide models with external data using embeddings, vector databases, RAG (Retrieval-Augmented Generation), and memory management.
+Production (06:54-08:18): Focuses on turning demos into real products by learning evaluation (evals), observability, security (prompt injection), cost and latency management, and deployment.
+Next Steps (08:19-08:35): Lists advanced topics for later study, such as voice/real-time applications, fine-tuning, and Python.
+The creator suggests building a single project and growing it one branch at a time, rather than trying to study all topics before starting (08:36-09:22).

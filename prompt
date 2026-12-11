@@ -15,3 +15,57 @@ Regras:
 Checklist original:
 
 [cole a checklist aqui]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Preciso que você reorganize a estrutura de pastas/arquivos de um projeto de estudo
+para que fique alinhada a um roadmap em checklist. Siga estas regras:
+
+ENTRADA:
+- Vou colar (a) o conteúdo do roadmap em markdown (itens "[ ]" e "[x]")
+  e (b) a saída de "tree /f" da pasta atual.
+- O idioma final das pastas E dos arquivos .md deve ser INGLÊS (traduza nomes
+  em português). Conteúdo dos .md pode permanecer como está.
+
+REGRAS:
+1. Use pastas numeradas com 2 dígitos (01-, 02-, ... 10-) na MESMA ordem
+   dos itens do roadmap. Uma pasta por item do roadmap.
+2. Nomes de pasta em kebab-case, curtos e descritivos, em inglês.
+3. Nomes de arquivo em kebab-case, em inglês. Renomeie arquivos PT->EN.
+4. Se um item do roadmap não tiver pasta, CRIE a pasta e stubs .md vazios
+   para os subtemas citados entre parênteses no item.
+5. Se houver pastas/arquivos que não mapeiam para nenhum item, coloque em
+   "_archive/" (não apague sem avisar).
+6. README.md e resources.md (se existirem) ficam na RAIZ.
+7. Preserve subpastas de projeto (ex.: cli-todo-list/javascript).
+8. Ao final, entregue:
+   a) árvore final proposta (em bloco de código);
+   b) tabela "item do roadmap -> pasta -> status (existe/criar/renomear)";
+   c) UM ÚNICO script PowerShell "copiar e colar" que faça tudo de uma vez:
+      - backup rápido em ..\_backup_<pasta>_<data>
+      - New-Item para pastas novas
+      - Move-Item + Rename-Item (traduzindo PT->EN)
+      - Remove-Item apenas de pastas antigas já esvaziadas
+      - criação de stubs .md vazios para subtemas faltantes
+      - "tree /f" no final
+      - usar $ErrorActionPreference = "Continue"
+   d) checklist final roadmap <-> pasta.
+
+OBSERVAÇÕES:
+- Não peça confirmação intermediária; entregue tudo de uma vez.
+- Comente cada bloco do script com "# --- N) descrição ---".
+- Se houver ambiguidade (ex.: item do roadmap que cobre 2 pastas antigas),
+  escolha a divisão mais natural e explique em 1 linha na tabela.
+- Responda em português, mas mantenha nomes de pastas/arquivos em inglês.

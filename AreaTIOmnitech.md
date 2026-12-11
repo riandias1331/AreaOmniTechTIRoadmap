@@ -82,23 +82,6 @@ Understand how software interacts with hardware in 2025’s tech landscape.
 > Objetivo: Dominar SOs, linha de comando e virtualização como um pro
 > 
 
-- [x] Deep dive: How operating systems work (kernel, processes, memory, file systems, scheduler)
-- [x] Master Linux command line (bash/zsh) – 100+ comandos essenciais
-    - navigation, file ops, permissions, processes, pipes, grep/sed/awk
-- [x] Compare Windows × Linux × macOS (arquitetura, segurança, ecossistema)
-- [x] Set up Ubuntu VM with VirtualBox (base para tudo)
-- [ ] Test other hypervisors (VMware, Proxmox VE, UTM, Hyper-V)
-- [ ] Master VM management (snapshots, cloning, shared folders, port forwarding)
-- [ ] Install and configure dual-boot Linux (Pop!_OS ou Linux Mint recomendado)
-- [ ] Linux system administration basics
-    - apt / snap / flatpak
-    - systemd services
-    - logs (journalctl) + monitoring
-    - users & groups
-- [ ] Practice troubleshooting real problems
-    - boot failures, network down, disk full, driver issues
-    - tools: dmesg, lsblk, ss, top/htop, strace, lsof
-- [ ] Document all VM setups and scripts in GitHub repo (Vagrant + shell scripts)
 
 - [ ] **Operating Systems Fundamentals** (deep dive, OS architecture, kernel, system calls, processes, memory, file systems, scheduler, Windows vs Linux vs macOS).
 - [ ] **Process & Memory Management** (process lifecycle, scheduling, threads, concurrency, synchronization, RAM, virtual memory, cache, stack, heap, paging).
@@ -144,21 +127,6 @@ Navigate and manage systems for servers and deployment.
 - [ ] **Terminal Productivity & Editors** (Nano, Vim, terminal customization, aliases, autocomplete, shell functions, tmux, persistent sessions).
 - [ ] **Linux Security & Administration** (least privilege, system hardening, SSH security, firewall, authentication logs, security auditing, updates, vulnerability patches, Lynis).
 - [ ] **Developer Environment, DevOps & Practical Labs** (Git, GitHub SSH, Java, Python, Node.js, WSL2, Docker, Nginx, Linux servers, deployment, troubleshooting, backups, monitoring and hands-on projects).
-
-- [x]  Navigate directories (`cd`, `ls`, `mkdir`).
-- [x]  Create and delete files (`touch`, `rm`).
-- [x]  Modify permissions with `chmod` and use `sudo`.
-- [x]  Monitor processes with `ps`, `kill`, and `top`.
-- [x]  Write and execute a Bash script (e.g., automate file cleanup)
-- [x]  Write a simple Bash script (e.g., automate a task).
-- [ ]  Write a Bash script to automate file cleanup.
-- [x]  Set up environment variables in a `.env` file.
-- [x]  Resource: Complete “Linux Basics: The Command Line Interface” on Coursera.
-- [x]  Resource: OverTheWire Bandit (terminal practice).
-- [x]  Resource: *The Linux Command Line* by William Shotts.
-- [ ]  Project: Create a script to back up a folder to a `.tar` archive.
-- [ ]  Resource: **Primary**: OverTheWire Bandit (free); *Optional*: “Linux Basics: The Command Line Interface” on Coursera, *The Linux Command Line* by William Shotts (free PDF).
-- [ ]  Learn to navigate and manage systems efficiently for Docker, servers, and deployment, a critical skill for 2025’s development workflows.
 - [ ]  Community: Solve a challenge on OverTheWire Bandit and discuss in a forum.
 - Create a script to back up a folder to a .tar archive
 - Solve a challenge on OverTheWire Bandit
@@ -182,17 +150,6 @@ Master networking for web, cloud, and cybersecurity.
 - [ ] **Network Troubleshooting & Analysis Tools** (ping, traceroute, ipconfig, ifconfig, ip, nslookup, dig, netstat, ss, arp, curl, wget, Wireshark, Nmap, iPerf3, Cisco Packet Tracer, GNS3).
 - [ ] **Advanced Networking & Cloud** (IPv6 advanced configuration, MPLS, SDN, SD-WAN, network virtualization, VXLAN, cloud networking, AWS, Azure, GCP, Kubernetes networking, container networking, QoS, network automation with Python).
 - [ ] **Practical Labs, Projects & Certifications** (home network mapping, IP configuration, subnetting, Packet Tracer, DHCP, DNS, VLANs, routing, Wireshark, firewall, SSH, Nmap, network monitoring, complete company network project, CCNA and Network+).
-
-- [x]  Learn OSI and TCP/IP models.
-- [x]  Understand IP addressing (IPv4, IPv6) and subnetting.
-- [x]  Study core protocols (HTTP/HTTPS, DNS, FTP, SMTP).
-- [x]  Study protocols (HTTP/HTTPS, DNS, TCP).
-- [x]  Learn about network security (e.g., VPNs, proxies).
-- [x]  Explore network devices (routers, switches, firewalls)
-- [ ]  Use Wireshark to analyze HTTP traffic.
-- [ ]  Project: Configure a home network and test connectivity with `ping`.
-- [ ]  Community: Join a networking subreddit and ask for feedback on your project.
-- [ ]  Resource: **Primary**: Cisco Networking Academy “Networking Fundamentals” (free); *Optional*: “Introduction to Networking” on edX.
 - [ ]  Explore network devices (routers, switches, firewalls).
 - [ ]  Project: Configure a home network with a router and test connectivity.
 - [ ]  Resource: Complete “Networking Fundamentals” on Cisco Networking Academy.
@@ -217,50 +174,10 @@ Master programming basics across languages.
 - [ ] **Study Method & Continuous Practice** (theory, exercises, projects, code reviews, weekly challenges, independent problem solving, reviewing previous code, documenting learning, practicing without relying on AI-generated solutions, sharing projects on GitHub and developer communities; Resources: CS50 on edX, Python for Everybody on Coursera).
 
 
-
-- [x]  Learn variables and data types (int, string, boolean, etc.).
-- [x]  Understand main operators (arithmetic, logical, comparison).
-- [x]  Master control structures (if, loops, switch).
-- [x]  Study OOP concepts (classes, objects, inheritance, polymorphism).
-- [x]  Learn async/await for asynchronous programming.
-- [x]  Understand HTTP status codes (e.g., 404, 500) and error handling.
-- [x]  Explore basic data structures (arrays, linked lists, stacks, queues).
-- [x]  Project: Build a simple CLI to-do list app in Python or JavaScript.
-- [x]  Resource: Complete “CS50’s Introduction to Computer Science” on edX.
-- [x]  Learn variables, data types (int, string, boolean).
-- [x]  Master control structures (if, loops).
-- [x]  Learn async/await and error handling with `try/catch`.
-- [x]  Explore arrays and basic data structures.
-- [ ]  Project: Build a CLI to-do list app in Python.
-- [ ]  Community: Share your app on a Python Discord server.
-- [ ]  Resource: **Primary**: “CS50’s Introduction to Computer Science” on edX (free); *Optional*: “Python for Everybody” on Coursera.
-- Build a CLI to-do list app in Python or JavaScript
-- **Project**: Share app on a Python or JavaScript Discord server
-
-
 ### **1.6 Hardware and Embedded Systems - Optional**
 
 > Objetivo: Dominar hardware, eletrônica básica e programação próxima ao metal
 > 
-
-- [x]  Learn computer components in depth (CPU architecture, RAM types, GPU, SSD/HDD, motherboard, power supply, cooling)
-- [x]  Master binary, hexadecimal, and bitwise operations (conversions, masks, shifts)
-- [ ]  Understand basic electronics (voltage, current, resistance, Ohm’s law, breadboards)
-- [ ]  Set up and blink an LED with Arduino / ESP32 / Raspberry Pi Pico
-- [ ]  Read data from sensors (DHT22, LDR, HC-SR04, soil moisture, etc.)
-- [ ]  Control actuators (servo, relay, DC motor with driver)
-- [ ]  Write programs in C/C++ (Arduino) or MicroPython/CircuitPython
-- [ ]  Use interrupts and timers on microcontrollers
-- [ ]  Communicate via UART, I2C and SPI protocols
-- [ ]  Simulate circuits → Tinkercad ou Wokwi (faça antes de comprar peças!)
-- [ ]  Build at least one small IoT project (escolha 1 ou mais)
-    - [ ]  Weather station (temp + humidity + OLED display)
-    - [ ]  Smart plant monitor (soil moisture + auto-watering)
-    - [ ]  Wi-Fi LED controller (ESP32 + web dashboard)
-    - [ ]  Motion-activated light with PIR sensor
-- [ ]  Solder at least one permanent project (sair do protoboard!)
-- [ ]  Learn basic hardware troubleshooting with multimeter
-
 - [ ] **Computer Hardware Fundamentals** (hardware vs software, computer architecture, Von Neumann and Harvard architectures, CPU/ALU/Control Unit/Registers, cores/threads/clock speed, ISA, x86/x64/ARM, RAM/ROM, cache L1/L2/L3, HDD/SSD/NVMe, motherboard, chipsets/buses, GPU architecture, power supplies/cooling, BIOS/UEFI, POST and boot processes).
 - [ ] **Electronics Fundamentals** (electricity, voltage/current/resistance, Ohm's Law, power, AC/DC, series/parallel circuits, polarity, conductors/insulators/semiconductors, analog/digital signals, frequency/amplitude, capacitors/inductors, resistors/potentiometers, diodes/LEDs, transistors NPN/PNP/MOSFET, integrated circuits, logic gates AND/OR/NOT/NAND/NOR/XOR, binary logic and digital circuits, pull-up/pull-down resistors, debouncing).
 - [ ] **Computer Architecture & Low-Level Computing** (CPU instruction execution, Fetch-Decode-Execute cycle, registers and memory addressing, binary/decimal/hexadecimal, signed/unsigned numbers, two's complement, bitwise operators, memory hierarchy, stack and heap, pointers and memory addresses, interrupts and exceptions, DMA, machine instructions and assembly, basic Assembly programming, memory-mapped I/O).
@@ -286,89 +203,45 @@ Master programming basics across languages.
 
 ### 2.1 Data Structures and Algorithms - Big Tech Ready
 
-Master algorithms for technical interviews and efficient coding.
-Data Structures and Algorithms
-Master algorithms and data structures for technical interviews and efficient coding, applicable to languages like Python, C#, JavaScript, C++, and more in 2025.
+Master algorithms and data structures for technical interviews and efficient coding (Python, C#, JavaScript, C++, Java, Go...).
 
-- [ ]  Master Big-O analysis in < 30 seconds (any code)
-- [ ]  Arrays & Strings + Two Pointers / Sliding Window
-- [ ]  Linked List mastery (reverse, cycle, fast-slow, merge)
-- [ ]  Stack + Queue + Deque + Priority Queue
-- [ ]  Hash Map all tricks (including custom hash)
-- [ ]  Binary Tree – 4 traversals (in/pre/post/level-order)
-- [ ]  BST full operations (insert, delete, validate)
-- [ ]  Heaps + Priority Queue real usage
-- [ ]  Build LRU Cache from scratch (hash + doubly linked list) ← cai em 40%+ das entrevistas
-- [ ]  Graphs – DFS + BFS (recursive & iterative) + adjacency list
-- [ ]  Binary Search + all variations (rotated, 2D matrix, peaks)
-- [ ]  Merge Sort & Quick Sort – implement both cleanly
-- [ ]  Topological Sort + Union-Find (path compression + rank)
-- [ ]  Complete Blind 75
-- [ ]  Sunday review: re-solve 5 old problems (no peeking)
-- [ ]  **Recursos (só os que realmente importam)**
-- [ ]  NeetCode.io (principal – faça tudo)
-- [ ]  LeetCode + Grokking the Coding Interview (patterns)
+- [ ] **Complexity Analysis & Algorithm Fundamentals** (Big O, Big Omega, Big Theta, time and space complexity, best/average/worst cases, amortized analysis, recursion complexity, complexity classes and time-space trade-offs)
+- [ ] **Arrays, Strings & Hash Tables** (static and dynamic arrays, matrices, string manipulation, two pointers, sliding window, prefix sums, difference arrays, hash maps, hash sets, custom hash functions, collisions, frequency counting, anagrams and grouping keys)
+- [ ] **Linked Lists, Stacks, Queues & LRU Cache** (singly, doubly and circular linked lists, reverse, merge, cycle detection, fast and slow pointers, insertion, deletion, LIFO, FIFO, deque, monotonic stack and build LRU Cache from scratch using hash map + doubly linked list)
+- [ ] **Recursion, Backtracking & Sorting Algorithms** (base and recursive cases, call stack, recursion vs iteration, subsets, permutations, combinations, pruning, Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Counting Sort and Radix Sort)
+- [ ] **Searching, Binary Search & Trees** (linear and binary search + all variations, lower/upper bounds, rotated arrays, 2D matrices, peak elements, binary trees, 4 traversals, BST insert/delete/validate, LCA, AVL, Red-Black Trees, Tries and N-ary trees)
+- [ ] **Heaps, Priority Queues & Graph Algorithms** (min/max-heaps, heapify, top-K, kth largest/smallest, merging K sorted lists, graph representations, adjacency lists, recursive & iterative DFS/BFS, connected components, cycle detection, topological sort, Dijkstra, Bellman-Ford, Floyd-Warshall, Kruskal, Prim and Union-Find with path compression + rank)
+- [ ] **Dynamic Programming, Greedy & Bit Manipulation** (memoization, tabulation, state transitions, 1D/2D DP, knapsack, subset sum, LCS, LIS, interval DP, tree DP, greedy strategies, interval scheduling, Huffman coding, binary representation, bitwise operators, XOR and bitmasks)
+- [ ] **Advanced Data Structures & Algorithms** (segment trees, Fenwick trees, monotonic queues, KMP, Rabin-Karp, randomized algorithms, reservoir sampling, computational geometry, NP-completeness, P vs NP, approximation algorithms and concurrency-safe data structures)
+- [ ] **Language Implementation & Practical Projects** (implement structures from scratch in Python/Java/C++/Go, clean code, debugging, caching, B-trees, hash indexes, rate limiting, consistent hashing, Bloom filters, DSA library, graph library, maze solver, autocomplete with Trie, mini search engine, unit tests, benchmarks and GitHub portfolio)
 
-- [ ] **Complexity Analysis & Algorithm Fundamentals** (Big O, Big Omega, Big Theta, time and space complexity, best/average/worst cases, amortized analysis, recursion complexity, complexity classes and time-space trade-offs).
-- [ ] **Arrays, Strings & Hash Tables** (static and dynamic arrays, matrices, strings, two pointers, sliding window, prefix sums, difference arrays, hash maps, hash sets, hash functions, collisions, frequency counting and anagrams).
-- [ ] **Linked Lists, Stacks & Queues** (singly, doubly and circular linked lists, pointers, insertion, deletion, reversal, cycle detection, fast and slow pointers, LIFO, FIFO, deque, monotonic stack and LRU cache).
-- [ ] **Recursion, Backtracking & Sorting Algorithms** (base and recursive cases, call stack, recursion vs iteration, subsets, permutations, combinations, pruning, Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Counting Sort and Radix Sort).
-- [ ] **Searching, Binary Search & Trees** (linear and binary search, lower and upper bounds, binary search on answer, rotated arrays, binary trees, BST, tree traversals, BFS, DFS, balanced trees, AVL, Red-Black Trees, LCA, tries and N-ary trees).
-- [ ] **Heaps, Priority Queues & Graph Algorithms** (min-heaps, max-heaps, heapify, top-K, kth largest/smallest, merging K sorted lists, graph representations, BFS, DFS, connected components, cycle detection, topological sorting, Dijkstra, Bellman-Ford, Floyd-Warshall, Kruskal, Prim and Union-Find).
-- [ ] **Dynamic Programming, Greedy & Bit Manipulation** (memoization, tabulation, state transitions, 1D and 2D DP, knapsack, LCS, LIS, interval DP, tree DP, greedy strategies, interval scheduling, Huffman coding, binary representation, bitwise operators, XOR and bitmasks).
-- [ ] **Advanced Algorithms & Data Structures** (segment trees, Fenwick trees, monotonic queues, KMP, Rabin-Karp, tries, randomized algorithms, reservoir sampling, computational geometry, NP-completeness, P vs NP, approximation algorithms and concurrency-safe data structures).
-- [ ] **Big Tech Interview Patterns & Problem-Solving Practice** (UMPIRE, REACTO, brute force to optimization, two pointers, sliding window, fast and slow pointers, merge intervals, cyclic sort, tree BFS/DFS, backtracking, modified binary search, top-K, K-way merge, DP, graph traversal, LeetCode, NeetCode 150, Blind 75, Codeforces and mock interviews).
-- [ ] **Language Implementation, System Design & Practical Projects** (Java, Python, C++, Go, collections frameworks, built-in data structure complexity, implementing structures from scratch, clean code, debugging, caching, LRU, B-trees, hash indexes, rate limiting, consistent hashing, Bloom filters, data structure library, graph library, maze solver, mini search engine, benchmarks and GitHub portfolio).
+### 2.1.1 LeetCode Execution Layer (Interview Performance Focus)
 
-- [ ] **Complexity Analysis & Problem-Solving Fundamentals** (master Big O analysis in under 30 seconds, Big Omega, Big Theta, time and space complexity, best/average/worst cases, amortized analysis, recursion complexity, brute force to optimization, algorithm comparison and time-space trade-offs).
-
-- [ ] **Arrays, Strings, Hash Tables & Interview Patterns** (static and dynamic arrays, matrices, string manipulation, two pointers, sliding window, prefix sums, difference arrays, hash maps, hash sets, custom hash functions, collisions, frequency counting, anagrams, grouping keys and common LeetCode patterns).
-
-- [ ] **Linked Lists, Stacks, Queues & LRU Cache** (singly, doubly and circular linked lists, reverse, merge, cycle detection, fast and slow pointers, insertion, deletion, LIFO, FIFO, deque, monotonic stack, priority queue concepts and build an LRU Cache from scratch using a hash map and doubly linked list).
-
-- [ ] **Recursion, Backtracking & Sorting Algorithms** (base and recursive cases, call stack, recursion vs iteration, subsets, permutations, combinations, pruning, decision trees, Bubble Sort, Selection Sort, Insertion Sort, Merge Sort and Quick Sort implementation, Heap Sort, Counting Sort and Radix Sort).
-
-- [ ] **Searching, Binary Search & Tree Algorithms** (linear search, binary search and its variations, lower and upper bounds, rotated arrays, 2D matrices, peak elements, binary trees, preorder, inorder, postorder and level-order traversals, recursive and iterative BFS/DFS, BST insertion, deletion and validation, LCA, AVL, Red-Black Trees, tries and N-ary trees).
-
-- [ ] **Heaps, Priority Queues & Advanced Graph Algorithms** (min-heaps, max-heaps, heapify, top-K, kth largest/smallest, merging K sorted lists, graph representations, adjacency lists, recursive and iterative DFS/BFS, connected components, cycle detection, topological sorting, Dijkstra, Bellman-Ford, Floyd-Warshall, Kruskal, Prim and Union-Find with path compression and rank).
-
-- [ ] **Dynamic Programming, Greedy & Bit Manipulation** (memoization, tabulation, state transitions, 1D and 2D DP, knapsack, subset sum, LCS, LIS, interval DP, tree DP, greedy strategies, interval scheduling, Huffman coding, binary representation, bitwise operators, XOR, bitmasks and bit manipulation patterns).
-
-- [ ] **Advanced Data Structures & Algorithms** (segment trees, Fenwick trees, monotonic queues, KMP, Rabin-Karp, randomized algorithms, reservoir sampling, computational geometry, NP-completeness, P vs NP, approximation algorithms and concurrency-safe data structures).
-
-- [ ] **Big Tech Interview Preparation & Deliberate Practice** (UMPIRE, REACTO, Blind 75, NeetCode 150, LeetCode, NeetCode.io, Grokking the Coding Interview, Codeforces, HackerRank, mock interviews, problem-solving patterns, edge cases, complexity explanations, Sunday review, re-solve 5 previous problems without looking at solutions and spaced repetition).
-
-- [ ] **Language Implementation, System Design & Practical Projects** (Java, Python, C++ and Go, collections frameworks, built-in operation complexity, implementing data structures from scratch, clean code, debugging, caching, LRU, B-trees, hash indexes, rate limiting, consistent hashing, Bloom filters, Java DSA library, graph library, maze solver, autocomplete with Trie, mini search engine, unit tests, benchmarks, complexity documentation and GitHub portfolio).
-
-### 2.1.1 **LeetCode Execution Layer (Interview Performance Focus)**
-
-- [ ]  Complete NeetCode 150
-- [ ]  50+ LeetCode Medium solved under interview conditions
-- [ ]  1 LeetCode contest per week (Weekly or Biweekly)
-- [ ]  Complete **Blind 75** *(strictly timed – interview conditions)*
-- [ ]  Complete **NeetCode 150** *(pattern-based thinking, no brute force)*
-- [ ]  Solve **50+ LeetCode Medium** problems under real interview constraints
-- [ ]  Solve problems **out loud** *(simulate real interview communication)*
-- [ ]  Participate in **1 LeetCode contest per week** *(Weekly or Biweekly)*
-- [ ]  **Sunday review**: re-solve **5 previously solved problems** *(no peeking)*
-- [ ]  Refactor every solution to:
-    - reduce **lines of code**
-    - improve **variable and function naming**
-    - optimize **space complexity**
+- [ ] Complete **Blind 75** (strictly timed – interview conditions)
+- [ ] Complete **NeetCode 150** (pattern-based thinking, no brute force)
+- [ ] Solve **50+ LeetCode Medium** problems under real interview constraints
+- [ ] Solve problems **out loud** (simulate real interview communication)
+- [ ] Participate in **1 LeetCode contest per week** (Weekly or Biweekly)
+- [ ] **Sunday review**: re-solve 5 previously solved problems (no peeking)
+- [ ] Refactor every solution to:
+  - reduce lines of code
+  - improve variable and function naming
+  - optimize space complexity
+- [ ] Master interview frameworks (**UMPIRE / REACTO**) + edge cases + complexity explanation under pressure
 
 ### 2.2 Version Control with Git & GitHub
 
 Master version control for collaboration.
 
-- [x]  Initialize a repository (`git init`).
-- [x]  Stage, commit, and push changes (`git add`, `git commit`, `git push`).
-- [x]  Create and merge branches (git checkout -b, git merge).
-- [ ]  Contribute to an open-source project.
-- [x]  Clone a repository with `git clone`.
-- [x]  Stage and commit changes (`git add`, `git commit`).
-- [x]  Push and pull code (`git push`, `git pull`).
-- [x]  Create and switch branches (`git checkout -b`, `git merge`).
-- [x]  Set up a `.gitignore` file  and write a README.md.
+- [ ] **Git Fundamentals** (repository initialization with `git init`, cloning with `git clone`, understanding the working directory, staging area and repository, staging changes with `git add`, committing with `git commit`, and writing good commit messages)
+- [ ] **Remote Repositories & GitHub Basics** (creating a GitHub repository, connecting local repo to remote with `git remote`, pushing and pulling with `git push` / `git pull`, setting up `.gitignore`, and writing a proper `README.md`)
+- [ ] **Branching & Merging** (creating and switching branches with `git branch`, `git checkout -b` / `git switch -c`, merging with `git merge`, understanding fast-forward vs three-way merge, and resolving simple merge conflicts)
+- [ ] **Inspecting History & Undoing Changes** (`git status`, `git log`, `git diff`, `git show`, undoing changes with `git restore`, `git reset`, `git revert`, and amending the last commit)
+- [ ] **Advanced Branching & Collaboration Workflows** (rebase vs merge, interactive rebase `git rebase -i`, stashing changes with `git stash`, cherry-picking, and understanding Git workflows like Git Flow and Trunk-Based Development)
+- [ ] **Pull Requests & Code Review** (opening Pull Requests on GitHub, writing good PR descriptions, reviewing code, requesting changes, and merging PRs)
+- [ ] **Open Source Contribution** (finding beginner-friendly issues, forking a repository, creating a feature branch, submitting a small Pull Request, and following contribution guidelines)
+- [ ] **Git Best Practices & Professional Workflow** (conventional commits, meaningful branch names, keeping history clean, using aliases, and protecting main/master branch)
+- [ ] **Projects & Community** (create a complete GitHub repository for a real project with proper README, .gitignore and commit history; perform a code review on a peer’s repository; share the project on a community like r/learnprogramming)
 - [x]  Create a GitHub repository and write a `README.md`.
 - [x]  Project: Create a GitHub repository for your to-do list app with a `README.md`.
 - [ ]  Contribute to an open-source project (e.g., small PR)

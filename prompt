@@ -1,0 +1,17 @@
+Transforme a checklist abaixo no formato detalhado e organizado que eu uso nos roadmaps.
+
+Regras:
+- Agrupe itens relacionados em categorias claras e profissionais
+- Cada item deve ficar no formato:
+  - [ ] **Nome da Categoria** (descrição detalhada e técnica dos tópicos que ela cobre)
+- Use o máximo de detalhes técnicos relevantes e melhore o roadmap, deixando do básico ao avançado
+- Mantenha a ordem lógica de aprendizado (do mais básico ao mais avançado)
+- Não deixe itens soltos. Tudo deve estar dentro de uma categoria
+- Se houver itens de prática/projetos, coloque no final
+- Use inglês técnico quando for o padrão (ex: "Process & Memory Management")
+- Não invente tópicos demais, apenas expanda e organize o que já existe
+- Mantenha o formato markdown com checkbox `- [ ]`
+
+Checklist original:
+
+[cole a checklist aqui]

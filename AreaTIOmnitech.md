@@ -54,17 +54,17 @@ Recursos principais
 
 
 - [x] Learn computer components (CPU, GPU, RAM, motherboard, storage..)
-- [ ] Arquitetura de computadores (Von Neumann, registradores e hierarquia de memória)
-- [ ] Eletrônica básica
-- [x]  Sistemas numéricos (Study binary and hexadecimal systems for low-level computing).
-- [x]  Understand operating systems (Windows, Linux, macOS)
-- [x]  Explore virtualization concepts (e.g., VMs, hypervisors  like VirtualBox).
+- [ ] Computer architecture (Von Neumann, registers, and memory hierarchy)
+- [ ] Eletrônica básicaBasic electronics
+- [x] Number systems (Study binary and hexadecimal systems for low-level computing) 
+- [x] Understand operating systems (Windows, Linux, macOS)
+- [x] Explore virtualization concepts (e.g., VMs, hypervisors  like VirtualBox).
 - [ ] Troubleshooting (diagnóstico de problemas e manutenção de hardware)
 - [ ] Microcontroladores e IoT (Arduino e Raspberry Pi)
-- [ ] Meu PC (hardware, notebook vs. desktop, upgrades e rede)
-- [x]  Learn about computer architecture (von Neumann, registers, memory hierarchy).
-- [x]  Understand basic troubleshooting (e.g., diagnosing hardware issues).
-- [ ] Prática (montagem de PC e gerações de computadores)
+- [ ] My PC (hardware, laptop vs. desktop, upgrades, and networking)Meu PC (hardware, notebook vs. desktop, upgrades e rede)
+- [x] Learn about computer architecture (von Neumann, registers, memory hierarchy).
+- [x] Understand basic troubleshooting (e.g., diagnosing hardware issues).
+- [ ] Prática (montagem de PC e gerações de computadores)/Hands-on practice (PC building and computer generations)
 
 
 

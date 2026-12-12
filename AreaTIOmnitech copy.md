@@ -420,6 +420,17 @@ Build the foundation for front-end development.
 
 Build scalable SPAs with modern frameworks.
 
+
+- [ ] React Fundamentals & JSX (React architecture, component-based development, JSX syntax, functional components, props, component composition, reusable components, conditional rendering, list rendering, keys and component lifecycle fundamentals).
+- [ ] React State & Lifecycle Management (state management with useState, side effects with useEffect, dependency arrays, component mounting and unmounting, state updates, derived state, event-driven updates and cleanup functions).
+- [ ] React Routing & Single Page Applications (SPA) (React Router DOM, BrowserRouter, Routes, Route, Link, NavLink, useNavigate, dynamic routes, URL parameters, nested routes, navigation, route organization and multi-page application architecture).
+- [ ] Next.js Fundamentals & Architecture (Next.js framework architecture, project structure, file-based routing, pages and layouts, App Router fundamentals, static site generation, server-side rendering, static rendering and client-side rendering).
+- [ ] Styling & UI Development (Tailwind CSS, utility-first styling, responsive design, reusable design patterns, component styling, styled-components, CSS-in-JS, theme configuration and consistent UI development).
+- [ ] Forms & Schema Validation (form management with React Hook Form, registration and control of inputs, form state, validation rules, submission handling, error messages, schema validation with Zod, type-safe validation and integration between React Hook Form and Zod).
+- [ ] Deployment & Production Hosting (production builds, environment variables, build configuration, deployment with Vercel and Firebase Hosting, GitHub integration, continuous deployment, production environments and basic deployment troubleshooting).
+- [ ] Projects & Practical Development (extend the existing responsive portfolio using React and Next.js, migrate reusable components, implement routing and application state, integrate Tailwind CSS or styled-components, create validated forms using React Hook Form and Zod, add a blog section with dynamic content and deploy the application to Vercel or Firebase).
+
+
 - [x]  Build React components with JSX and props.
 - [x]  Manage state (`useState`, `useEffect`).
 - [x]  Build React components with JSX, props, useState, useEffect
@@ -443,7 +454,65 @@ Build scalable SPAs with modern frameworks.
 
 ## Phase 4: Back-End Development (6-8 weeks)
 
+### 4.0 Backend Fundamentals & Architecture
+
+- [ ] Backend Fundamentals & Client-Server Architecture (backend concepts, frontend vs backend, client-server architecture, request-response lifecycle, application layers, server-side execution, business logic, APIs and backend responsibilities).
+- [ ] Networking & Internet Fundamentals (IP addresses, DNS, TCP/IP, UDP, ports, sockets, client-server communication, localhost, loopback, proxies, reverse proxies, firewalls and network troubleshooting).
+- [ ] HTTP & HTTPS Protocols (HTTP request/response structure, methods GET/POST/PUT/PATCH/DELETE, status codes, headers, body, cookies, caching, HTTPS, TLS/SSL, certificates, HTTP/1.1, HTTP/2 and HTTP/3 fundamentals).
+- [ ] API Fundamentals & REST Architecture (API concepts, REST principles, resources, endpoints, routing, URI design, JSON, XML, serialization, deserialization, CRUD operations, stateless communication and API conventions).
+- [ ] API Design & Documentation (REST API design principles, resource naming, nested resources, pagination, filtering, sorting, versioning, response standards, error formats, OpenAPI, Swagger and API documentation).
+- [ ] Databases & Data Modeling (relational and non-relational databases, SQL fundamentals, tables, records, relationships, primary keys, foreign keys, normalization, indexes, transactions, ACID properties and database schema design).
+- [ ] SQL & Database Operations (SELECT, INSERT, UPDATE, DELETE, JOINs, GROUP BY, subqueries, constraints, aggregate functions, views, stored procedures and query optimization fundamentals).
+- [ ] NoSQL & Data Storage (document databases, key-value stores, collections, documents, MongoDB fundamentals, data modeling, embedded documents, references, indexing and SQL vs NoSQL trade-offs).
+- [ ] ORM & Database Integration (Object-Relational Mapping, entities, models, repositories, migrations, relationships, CRUD abstractions, query builders, Prisma, Sequelize, TypeORM, Hibernate and Entity Framework fundamentals).
+- [ ] Authentication & Authorization (authentication vs authorization, identity management, password hashing, sessions, cookies, JWT, access tokens, refresh tokens, OAuth 2.0, OpenID Connect, RBAC and permissions).
+- [ ] Backend Security & OWASP (OWASP Top 10, SQL injection, XSS, CSRF, SSRF, broken access control, insecure authentication, input validation, output encoding, rate limiting, CORS, security headers, secrets management and HTTPS).
+- [ ] Validation, Error Handling & Logging (request validation, data sanitization, schema validation, exception handling, centralized error handling, structured logging, log levels, debugging, tracing and application monitoring).
+- [ ] Backend Architecture & Design Patterns (MVC, layered architecture, controllers, services, repositories, DTOs, dependency injection, separation of concerns, modular architecture, SOLID principles, DRY, KISS and clean code).
+- [ ] Asynchronous Processing & Concurrency (synchronous vs asynchronous execution, concurrency, parallelism, event-driven architecture, background jobs, task queues, workers, scheduling, message brokers and RabbitMQ fundamentals).
+- [ ] Caching & Performance Optimization (caching strategies, in-memory caching, Redis fundamentals, cache invalidation, database indexing, query optimization, connection pooling, pagination, response compression and performance profiling).
+- [ ] Real-Time Communication & Messaging (WebSockets, Server-Sent Events (SSE), real-time APIs, publish-subscribe patterns, message queues, event-driven communication and asynchronous messaging).
+- [ ] File Handling & External Integrations (file uploads, multipart/form-data, file validation, storage management, cloud storage fundamentals, third-party APIs, webhooks, API keys, external service integration and error handling).
+- [ ] Testing & Quality Assurance (unit testing, integration testing, end-to-end testing, API testing, test coverage, mocking, stubbing, test automation, regression testing and test-driven development fundamentals).
+- [ ] Git, Environment & Configuration Management (Git workflows, branching, environment variables, .env files, development/staging/production environments, dependency management, configuration files and secrets protection).
+- [ ] Deployment & DevOps Fundamentals (Linux server basics, application builds, hosting, cloud deployment, reverse proxies, Nginx, Docker, containers, CI/CD pipelines, environment configuration, process management and production deployment).
+- [ ] Scalability, Reliability & Distributed Systems (horizontal and vertical scaling, load balancing, stateless services, high availability, fault tolerance, microservices fundamentals, service communication, distributed systems and database replication).
+- [ ] Backend Observability & Production Monitoring (application logs, metrics, distributed tracing, health checks, uptime monitoring, error tracking, performance monitoring, alerts and production troubleshooting).
+- [ ] Backend Learning Resources & Technical Documentation (study official documentation for HTTP, REST, SQL, PostgreSQL, MongoDB, OWASP, OpenAPI and Docker. Practice technical reading, API documentation and architecture analysis).
+- [ ] Projects & Practical Development (design and build a complete backend system from scratch: REST API, relational database, data modeling, authentication, authorization, validation, CRUD operations, error handling, automated tests, API documentation, caching, Docker containerization and cloud deployment).
+
 ### 4.1 Node.js and Express
+
+
+- Node.js Fundamentals & Runtime Environment (Node.js architecture, V8 engine, event-driven architecture, non-blocking I/O, asynchronous execution, event loop, callbacks, Promises, async/await and server-side JavaScript execution).
+- [x] NPM & Project Configuration (Node Package Manager, package.json, package-lock.json, dependency management, installing and removing packages, production and development dependencies, NPM scripts, semantic versioning and project configuration).
+- [x] Node.js Core Modules & APIs (built-in modules including fs, path, http, events and stream; file system operations, path manipulation, HTTP server creation, event emitters, readable and writable streams and asynchronous file handling).
+- [ ] Express.js Fundamentals & Server Architecture (Express installation and configuration, HTTP server setup, application instances, request and response objects, routing, route parameters, query strings, HTTP methods, status codes and RESTful endpoint organization).
+- [x] Middleware & Request Processing (middleware architecture, custom middleware, application-level and router-level middleware, request lifecycle, error-handling middleware, CORS configuration, Helmet security headers, Morgan HTTP logging and request processing pipelines).
+- [x] MVC Architecture & Project Structure (Model-View-Controller architecture, separation of concerns, routes, controllers, services, models, configuration files, reusable modules, centralized business logic and maintainable backend project organization).
+- [x] Input Validation & Data Sanitization (request body validation, query and route parameter validation, schema-based validation using Zod or Joi, required fields, data types, constraints, validation errors and safe input handling).
+- [x] Authentication & Authorization (JWT-based authentication, token generation and verification, access tokens, protected routes, authentication middleware, authorization fundamentals, session-based authentication, session management and secure cookie configuration).
+- [x] Password Security & Cryptography (password hashing with bcryptjs, salts, hash comparison, secure password storage, authentication credential protection and basic password security practices).
+- [x] File Uploads & Multipart Handling (file uploads using Multer, multipart/form-data, upload middleware, file size restrictions, file type validation, storage configuration, file handling and upload security fundamentals).
+- [x] CORS & HTTP Security (Cross-Origin Resource Sharing, allowed origins, HTTP methods, request headers, preflight requests, credentials configuration, Helmet security headers and basic API security practices).
+- [x] Sessions & Session Management (session creation, session storage, session identifiers, cookies, session expiration, session persistence, session middleware and session-based authentication).
+- [ ] API Testing & Quality Assurance (automated backend testing with Jest and Supertest, unit tests, integration tests, HTTP request simulation, endpoint validation, authentication testing, middleware testing, response assertions and test coverage).
+- [x] Node.js & Express Learning Resources (complete Angela's Node.js, Express, MongoDB & More course on Udemy and the relevant freeCodeCamp Node.js/Express curriculum. Reinforce backend fundamentals through guided exercises and practical implementations).
+- [ ] Advanced Node.js Resources & Design Patterns (study Node.js Design Patterns by Packt, focusing on modular architecture, reusable design patterns, asynchronous programming patterns, event-driven systems, scalability and maintainable backend applications).
+- [ ] Node.js Community & Technical Collaboration (join a Node.js Discord community, participate in backend discussions, share API architecture decisions, review other developers' implementations and exchange feedback on REST API design).
+- [ ] Projects & Practical Development (build and deploy a complete REST API using Node.js and Express with MVC architecture, routes, controllers, services, input validation, JWT authentication, bcrypt password hashing, sessions, middleware, file uploads, centralized error handling and automated tests with Jest and Supertest).
+
+- [ ] Node.js Fundamentals & Core Modules (Node.js architecture, V8 engine, event loop, asynchronous programming, non-blocking I/O, callbacks, Promises, async/await and core modules: fs, path, http, events, `stream).
+- [x] NPM & Project Configuration (package.json, package-lock.json, dependency management, NPM scripts, semantic versioning and environment configuration).
+- [x] Express.js & REST API Development (Express server setup, routing, HTTP methods, request/response handling, route parameters, query strings, status codes, RESTful endpoints and API architecture).
+- [x] MVC Architecture & Backend Organization (Model-View-Controller, routes, controllers, services, models, separation of concerns, modular architecture and reusable code).
+- [x] Middleware & HTTP Security (built-in and custom middleware, request lifecycle, error handling, CORS, Helmet, Morgan, HTTP headers, preflight requests and secure configuration).
+- [x] Validation, Authentication & Authorization (input validation with Zod or Joi, JWT authentication, token verification, protected routes, sessions, cookies and access control).
+- [x] Password Security & File Uploads (password hashing with bcryptjs, salts, secure credential storage, Multer, multipart/form-data, file validation, storage and upload restrictions).
+- [x] API Testing & Quality Assurance (Jest, Supertest, unit testing, integration testing, HTTP request simulation, endpoint validation, authentication tests and test coverage).
+- [x] Node.js & Express Learning Resources (Angela's Node.js, Express, MongoDB & More on Udemy and freeCodeCamp Node.js/Express curriculum).
+- [ ] Advanced Resources & Community (study Node.js Design Patterns by Packt, join Node.js Discord communities, discuss API architecture, share implementations and participate in technical reviews).
+- [ ] Projects & Practical Development (build a complete REST API using Node.js, Express and MVC architecture, implementing authentication, validation, middleware, file uploads, error handling and automated tests).
 
 - [ ]  Set up an Express server with routes, controllers, and services using MVC architecture
 - [x]  Add middlewares (cors, helmet, morgan)
@@ -477,6 +546,15 @@ Build scalable SPAs with modern frameworks.
 
 ### 4.2 TypeScript for Back-End
 
+- [x] TypeScript Fundamentals & Node.js Configuration (TypeScript setup with Node.js, TypeScript compiler, tsconfig.json, compiler options, strict mode, type inference, annotations, primitive types, functions, modules and compilation).
+- [x] Interfaces, Types & Data Modeling (interfaces, type aliases, unions, intersections, enums, generics, optional properties, utility types, type narrowing and strongly typed API request/response data).
+- [x] Express.js with TypeScript (typed Express applications, routes, controllers, services, Request, Response, NextFunction, route parameters, query strings, request bodies and custom middleware).
+- [x] Database Integration & Type Safety (TypeScript integration with Prisma or Mongoose, typed models, schemas, CRUD operations, database queries, relationships, generated types and type-safe data access).
+- [x] Authentication & Typed Middleware (JWT authentication, typed authentication middleware, custom request interfaces, user payload types, token verification, protected routes and authorization).
+- [x] Error Handling & Exception Management (typed custom errors, error interfaces, centralized Express error middleware, exception handling, Promise rejections, validation errors and standardized API error responses).
+- [ ] Projects & Practical Development (convert an existing To-Do List REST API from JavaScript to TypeScript, implementing typed routes, controllers, services, middleware, authentication, database integration, validation and error handling).
+- [ ] TypeScript Community & Collaboration (join TypeScript communities and forums, share code implementations, discuss typing strategies, receive code reviews and explore backend development best practices).
+
 - [x]  Set up a Node.js project with TypeScript
 - [x]  Define interfaces and types for API data
 - [x]  Create typed Express routes and middleware
@@ -497,17 +575,16 @@ Build scalable SPAs with modern frameworks.
 
 ### 4.3 Java with Spring Boot
 
-- [ ]  Set up a Spring Boot project with REST controllers and services
-- [ ]  Configure CORS via annotations
-- [ ]  Add security with Spring Security
-- [ ]  Validate inputs with Jakarta Validation
-- [ ]  Implement JWT authentication
-- [ ]  Hash passwords with BCrypt
-- [ ]  Handle file uploads with MultipartFile
-- [ ]  Write API tests with JUnit and MockMvc
-- [ ]  Structure using MVC with repositories
-- [ ]  **Project:** Rebuild to-do list API in Spring Boot
-- [ ]  **Community:** Discuss design on Spring Boot subreddit/Discord
+- [ ] Java Fundamentals & Modern Java (Java syntax, primitive and reference types, variables, operators, control flow, methods, classes, objects, constructors, encapsulation, inheritance, polymorphism, abstraction, interfaces, generics, collections, Streams API, Lambda expressions, Optional, exception handling and modern Java features).
+- [ ] Spring Boot Fundamentals & Project Configuration (Spring ecosystem, Spring Boot architecture, project initialization with Spring Initializr, Maven or Gradle, dependency management, starters, auto-configuration, IoC container, Dependency Injection, annotations, application.properties, application.yml, profiles and environment configuration).
+- [ ] REST API Development & MVC Architecture (Spring Web, REST controllers, @RestController, @RequestMapping, @GetMapping, @PostMapping, @PutMapping, @PatchMapping, @DeleteMapping, request/response handling, DTOs, HTTP status codes, route parameters, query parameters, MVC architecture, services, repositories and separation of concerns).
+- [ ] Database Integration & Persistence with Spring Data JPA (relational databases, PostgreSQL or MySQL integration, Hibernate, JPA, entities, @Entity, @Id, repositories, JpaRepository, CRUD operations, entity relationships, lazy and eager loading, JPQL, derived queries, pagination, sorting, database migrations with Flyway or Liquibase and transaction management with @Transactional).
+- [ ] Data Validation & Exception Handling (Jakarta Bean Validation, @Valid, @NotNull, @NotBlank, @Size, @Email, custom validators, DTO validation, centralized exception handling with @ControllerAdvice and @ExceptionHandler, custom exceptions, standardized API error responses and validation error messages).
+- [ ] Spring Security & Authentication (Spring Security architecture, security filters, authentication, authorization, password hashing with BCrypt, PasswordEncoder, JWT generation and verification, access and refresh tokens, stateless authentication, protected endpoints, role-based access control, authorities, method-level security, CORS configuration and secure HTTP communication).
+- [ ] File Handling & HTTP Integrations (file uploads using MultipartFile, multipart/form-data, file validation, file size restrictions, file storage, file downloads, external API consumption with RestClient or WebClient, HTTP clients, request headers, timeouts, response handling and integration with third-party services).
+- [ ] Testing, Code Quality & API Documentation (JUnit 5, Mockito, Spring Boot Test, MockMvc, unit testing, integration testing, controller and service testing, repository testing, security testing, test profiles, test coverage, debugging, code quality, OpenAPI, Swagger UI and automated API documentation).
+- [ ] Production, Deployment & Spring Boot Best Practices (Spring Boot Actuator, health checks, application logging, monitoring, environment variables, production profiles, Maven/Gradle builds, Docker, Docker Compose, database configuration, CI/CD fundamentals, deployment, configuration management and production troubleshooting).
+- [ ] Projects & Community & Practical Development (rebuild the To-Do List REST API using Java and Spring Boot with layered MVC architecture, controllers, services, repositories, PostgreSQL, Spring Data JPA, DTOs, validation, centralized exception handling, Spring Security, JWT, BCrypt, role-based authorization, file uploads, automated tests with JUnit/Mockito/MockMvc, Swagger documentation and Docker deployment. Share the architecture on Spring Boot communities, participate in technical discussions and request code reviews).
 
 **Resources:**
 
@@ -518,6 +595,17 @@ Build scalable SPAs with modern frameworks.
 ---
 
 ### 4.4 C# with .NET ([ASP.NET](http://asp.net/) Core)
+
+- [ ] C# Fundamentals & Modern C# (C# syntax, variables, primitive and reference types, operators, control flow, methods, classes, objects, constructors, encapsulation, inheritance, polymorphism, abstraction, interfaces, generics, collections, LINQ, delegates, events, Lambda expressions, extension methods, nullable reference types, exception handling, asynchronous programming with async/await and modern C# features).
+- [ ] .NET Fundamentals & Project Configuration (.NET ecosystem, .NET SDK, CLR, runtime architecture, project structure, CLI commands, project creation, NuGet package management, .csproj, dependency management, configuration files, appsettings.json, environment variables, development and production environments, build and publish processes).
+- [ ] ASP.NET Core & REST API Development (ASP.NET Core architecture, Web API, project setup, controllers, ControllerBase, routing, attribute routing, HTTP methods, model binding, request/response handling, DTOs, dependency injection, service registration, configuration, RESTful conventions, HTTP status codes and layered architecture).
+- [ ] Database Integration & Entity Framework Core (relational databases, PostgreSQL or SQL Server integration, Entity Framework Core, DbContext, entities, DbSet, migrations, relationships, CRUD operations, LINQ queries, eager/lazy/explicit loading, tracking and no-tracking queries, repository pattern, transactions, pagination, filtering and database optimization).
+- [ ] Data Validation & Exception Handling (Data Annotations, FluentValidation, model validation, custom validators, DTO validation, required fields, input constraints, centralized exception handling, custom exceptions, exception middleware, Problem Details, standardized HTTP error responses and validation feedback).
+- [ ] ASP.NET Core Security & Authentication (ASP.NET Core Identity, authentication, authorization, JWT generation and validation, access and refresh tokens, password hashing, claims, roles, policies, role-based access control, authorization attributes, authentication middleware, CORS policies, HTTPS enforcement, secure cookies and protection against common web vulnerabilities).
+- [ ] Middleware, File Handling & External Integrations (middleware pipeline, custom middleware, request/response processing, CORS, HTTPS redirection, logging, file uploads with IFormFile, multipart/form-data, file validation, storage management, file downloads, HTTP clients with HttpClient and IHttpClientFactory, external REST APIs, dependency injection and third-party service integration).
+- [ ] Testing, Code Quality & API Documentation (xUnit, unit testing, integration testing, WebApplicationFactory, TestServer, Moq, service and controller testing, HTTP request simulation, authentication and authorization testing, database testing, test fixtures, code coverage, debugging, logging, OpenAPI, Swagger and automated API documentation).
+- [ ] Production, Deployment & .NET Best Practices (ASP.NET Core configuration, environment-specific settings, structured logging with ILogger, health checks, monitoring, diagnostics, performance optimization, caching, asynchronous request processing, Docker, Docker Compose, CI/CD pipelines, application publishing, Linux hosting, cloud deployment and production troubleshooting).
+- [ ] Projects & Community & Practical Development (rebuild the To-Do List REST API using C# and ASP.NET Core with layered architecture, controllers, services, repositories, Entity Framework Core, PostgreSQL or SQL Server, DTOs, validation, centralized exception handling, JWT authentication, ASP.NET Core Identity, role-based authorization, file uploads, automated tests with xUnit and WebApplicationFactory, Swagger documentation and Docker deployment. Share projects with .NET communities, participate in technical discussions and request code reviews).
 
 - [ ]  Set up an [ASP.NET](http://asp.net/) Core project with controllers and services
 - [ ]  Add middleware (CORS, HTTPS, logging)
@@ -539,6 +627,17 @@ Build scalable SPAs with modern frameworks.
 ---
 
 ### 4.5 Python with Django
+
+- [ ] Python Fundamentals (syntax, data types, functions, OOP, modules, exceptions, type hints, async/await).
+- [ ] Django Fundamentals (project structure, settings, apps, URLs, views, templates, middleware).
+- [ ] Django REST Framework (serializers, APIView, ViewSets, routers, REST APIs, JSON).
+- [ ] Database & Django ORM (models, migrations, QuerySets, CRUD, relationships, PostgreSQL).
+- [ ] Validation & Error Handling (serializer validation, custom exceptions, standardized API responses).
+- [ ] Authentication & Security (Django Auth, permissions, JWT, CSRF, CORS, password hashing).
+- [ ] Integrations & Middleware (file uploads, external APIs, HTTPX, webhooks, storage).
+- [ ] Testing & Documentation (Django TestCase, APIClient, pytest, Ruff, OpenAPI, Swagger).
+- [ ] Deployment & Production (Gunicorn, Uvicorn, Redis, Celery, Docker, CI/CD, cloud hosting).
+- [ ] Projects & Community (build a complete REST API with authentication, PostgreSQL, tests and deployment; participate in communities and code reviews).
 
 - [ ]  Set up a Django project with DRF (views, models, serializers)
 - [ ]  Add CORS with django-cors-headers

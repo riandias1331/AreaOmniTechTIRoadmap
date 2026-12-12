@@ -1,2 +1,0 @@
-﻿// playground
-console.log('ok');

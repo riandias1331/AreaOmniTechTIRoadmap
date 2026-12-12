@@ -404,6 +404,18 @@ Build the foundation for front-end development.
 - [x]  Write JavaScript for DOM manipulation and API calls (`fetch`).
 - [ ]  Project: Build a responsive portfolio site with an accessible contact form.
 
+- [x] HTML & Semantic HTML (HTML5, document structure, semantic elements, headings, paragraphs, links, images, lists, attributes, <header>, <nav>, <main>, <section>, <article>, <aside>, <footer>).
+- [x] HTML Forms & Accessibility (forms, input types, labels, buttons, textarea, select, form validation, required fields, ARIA attributes, accessible names, keyboard navigation, screen reader fundamentals).
+- [x] CSS Fundamentals & Styling (CSS syntax, selectors, specificity, cascade, inheritance, box model, margin, padding, borders, colors, typography, backgrounds, positioning, pseudo-classes and pseudo-elements).
+- [x] CSS Layout & Positioning (Flexbox, CSS Grid, alignment, justification, rows, columns, gaps, responsive containers, positioning, layout composition and element distribution).
+- [x] Responsive Web Design (mobile-first design, media queries, breakpoints, relative units, fluid layouts, responsive images, flexible typography, adaptive layouts and mobile/tablet/desktop compatibility).
+- [x] JavaScript Fundamentals & DOM Manipulation (variables, data types, operators, functions, arrays, objects, ES6+, DOM structure, element selection, traversal, creation, modification, insertion and removal).
+- [x] DOM Events & Event Handling (addEventListener, click, input, change, submit, event objects, event propagation, bubbling, capturing, event delegation, preventDefault and interactive interfaces).
+- [x] Asynchronous JavaScript & API Integration (callbacks, Promises, async/await, asynchronous execution, Fetch API, HTTP requests, REST APIs, endpoints, JSON, response handling and external data integration).
+- [x] Error Handling & Exception Management (try/catch/finally, Promise rejection, response.ok, HTTP status codes, network failures, invalid JSON, API errors and fallback states).
+- [x] Web Development Learning Resources (complete Angela's Complete Web Development Course on Udemy and freeCodeCamp HTML, CSS and JavaScript curricula, exercises and coding challenges).
+- [ ] Projects & Practical Development (build and deploy a responsive personal portfolio website with semantic HTML, accessible contact form, CSS Flexbox/Grid, JavaScript DOM manipulation, event handling, form validation, Fetch API integration and error handling).
+
 ### 3.2 React and Next.js
 
 Build scalable SPAs with modern frameworks.

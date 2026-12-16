@@ -11,28 +11,13 @@
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%2312171d%22/><text x=%2250%22 y=%2278%22 font-size=%2280%22 text-anchor=%22middle%22>🏠</text></svg>">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #0b0d10;
-      --card: #12171d;
-      --card-hover: #181f27;
-      --line: #232b34;
-      --text: #e8edf2;
-      --text-dim: #9bb8da;
-      --text-faint: #6f7e8f;
-      --accent: #7fa9d0;
-      --accent-2: #e8b86b;
-      --green: #4f9e7a;
-      --purple: #a78bda;
-      --rose: #d97b8f;
-      --orange: #e08a5a;
-      --teal: #5bbcc4;
-      --yellow: #d6c25a;
+      --bg: #0b0d10; --card: #12171d; --card-hover: #181f27; --line: #232b34;
+      --text: #e8edf2; --text-dim: #9bb8da; --text-faint: #6f7e8f;
+      --accent: #7fa9d0; --accent-2: #e8b86b; --green: #4f9e7a; --purple: #a78bda;
+      --rose: #d97b8f; --orange: #e08a5a; --teal: #5bbcc4; --yellow: #d6c25a; --lime: #9bc75c;
     }
 
     body {
@@ -51,59 +36,26 @@
         radial-gradient(circle at 80% 90%, rgba(232, 184, 107, 0.06), transparent 40%);
     }
 
-    .wrap {
-      width: 100%;
-      max-width: 1200px;
-    }
+    .wrap { width: 100%; max-width: 1200px; }
 
     /* Header */
-    .hero {
-      text-align: center;
-      margin-bottom: 56px;
-    }
-
+    .hero { text-align: center; margin-bottom: 56px; }
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1a2129;
-      border: 1px solid #2d3640;
-      padding: 6px 16px;
-      border-radius: 40px;
-      font-size: .78rem;
-      color: var(--text-dim);
-      font-weight: 500;
-      letter-spacing: .02em;
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #1a2129; border: 1px solid #2d3640;
+      padding: 6px 16px; border-radius: 40px;
+      font-size: .78rem; color: var(--text-dim); font-weight: 500;
+      letter-spacing: .02em; margin-bottom: 20px;
     }
-
-    .hero-badge i {
-      color: var(--accent-2);
-    }
-
+    .hero-badge i { color: var(--accent-2); }
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      font-weight: 800;
-      letter-spacing: -.03em;
-      line-height: 1.05;
-      margin-bottom: 16px;
+      font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800;
+      letter-spacing: -.03em; line-height: 1.05; margin-bottom: 16px;
       background: linear-gradient(135deg, #fff 0%, #9bb8da 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-
-    .hero h1 i {
-      -webkit-text-fill-color: var(--accent);
-      margin-right: 12px;
-    }
-
-    .hero p {
-      color: var(--text-dim);
-      font-size: 1.05rem;
-      max-width: 560px;
-      margin: 0 auto;
-    }
+    .hero h1 i { -webkit-text-fill-color: var(--accent); margin-right: 12px; }
+    .hero p { color: var(--text-dim); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
 
     /* Grid de cards */
     .cards {
@@ -130,276 +82,130 @@
       min-height: 220px;
       cursor: pointer;
     }
-
     .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
+      content: ''; position: absolute; inset: 0;
       background: linear-gradient(135deg, transparent 60%, rgba(127, 169, 208, 0.06));
-      opacity: 0;
-      transition: opacity .25s;
-      pointer-events: none;
+      opacity: 0; transition: opacity .25s; pointer-events: none;
     }
-
     .card:hover {
       border-color: var(--c);
       transform: translateY(-4px);
       box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.8);
       background: var(--card-hover);
     }
-
-    .card:hover::before {
-      opacity: 1;
-    }
+    .card:hover::before { opacity: 1; }
 
     .card-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 22px;
-      background: var(--c-bg);
-      color: var(--c);
-      transition: all .25s;
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 22px;
+      background: var(--c-bg); color: var(--c); transition: all .25s;
     }
-
-    .card:hover .card-icon {
-      background: var(--c);
-      color: #0b0d10;
-      transform: scale(1.08) rotate(-3deg);
-    }
-
-    .card h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-      letter-spacing: -.01em;
-    }
-
-    .card p {
-      font-size: .9rem;
-      color: var(--text-faint);
-      flex: 1;
-    }
-
+    .card:hover .card-icon { background: var(--c); color: #0b0d10; transform: scale(1.08) rotate(-3deg); }
+    .card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: var(--text); letter-spacing: -.01em; }
+    .card p { font-size: .9rem; color: var(--text-faint); flex: 1; }
     .card-arrow {
-      margin-top: 20px;
-      font-size: .85rem;
-      font-weight: 600;
-      color: var(--c);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: gap .2s;
+      margin-top: 20px; font-size: .85rem; font-weight: 600; color: var(--c);
+      display: flex; align-items: center; gap: 8px; transition: gap .2s;
     }
-
-    .card:hover .card-arrow {
-      gap: 14px;
-    }
+    .card:hover .card-arrow { gap: 14px; }
 
     /* Cores por card */
-    .card.rian {
-      --c: var(--accent);
-      --c-bg: rgba(127, 169, 208, 0.12);
-    }
-
-    .card.desenvolvimento {
-      --c: var(--purple);
-      --c-bg: rgba(167, 139, 218, 0.12);
-    }
-
-    .card.work {
-      --c: var(--orange);
-      --c-bg: rgba(224, 138, 90, 0.12);
-    }
-
-    .card.rotina {
-      --c: var(--green);
-      --c-bg: rgba(79, 158, 122, 0.12);
-    }
-
-    .card.roadmap {
-      --c: var(--accent);
-      --c-bg: rgba(127, 169, 208, 0.12);
-    }
-
-    .card.financas {
-      --c: var(--accent-2);
-      --c-bg: rgba(232, 184, 107, 0.12);
-    }
-
-    .card.escola {
-      --c: var(--teal);
-      --c-bg: rgba(91, 188, 196, 0.12);
-    }
-
-    .card.concursos {
-      --c: var(--rose);
-      --c-bg: rgba(217, 123, 143, 0.12);
-    }
-
-    .card.hobbies {
-      --c: var(--yellow);
-      --c-bg: rgba(214, 194, 90, 0.12);
-    }
+    .card.rian { --c: var(--accent); --c-bg: rgba(127, 169, 208, 0.12); }
+    .card.desenvolvimento { --c: var(--purple); --c-bg: rgba(167, 139, 218, 0.12); }
+    .card.work { --c: var(--orange); --c-bg: rgba(224, 138, 90, 0.12); }
+    .card.newjob { --c: var(--lime); --c-bg: rgba(155, 199, 92, 0.12); }
+    .card.rotina { --c: var(--green); --c-bg: rgba(79, 158, 122, 0.12); }
+    .card.roadmap { --c: var(--accent); --c-bg: rgba(127, 169, 208, 0.12); }
+    .card.financas { --c: var(--accent-2); --c-bg: rgba(232, 184, 107, 0.12); }
+    .card.escola { --c: var(--teal); --c-bg: rgba(91, 188, 196, 0.12); }
+    .card.concursos { --c: var(--rose); --c-bg: rgba(217, 123, 143, 0.12); }
+    .card.hobbies { --c: var(--yellow); --c-bg: rgba(214, 194, 90, 0.12); }
 
     /* Card "em breve" */
-    .card.wip {
-      opacity: .55;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    .card.wip .card-arrow {
-      color: var(--text-faint);
-    }
+    .card.wip { opacity: .55; cursor: not-allowed; pointer-events: none; }
+    .card.wip .card-arrow { color: var(--text-faint); }
 
     /* Footer */
     .foot {
-      text-align: center;
-      color: var(--text-faint);
-      font-size: .82rem;
-      border-top: 1px solid var(--line);
-      padding-top: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      text-align: center; color: var(--text-faint); font-size: .82rem;
+      border-top: 1px solid var(--line); padding-top: 28px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
     }
-
-    .foot i {
-      color: var(--accent);
-    }
+    .foot i { color: var(--accent); }
 
     /* Responsivo */
     @media (max-width:600px) {
-      body {
-        padding: 32px 16px;
-      }
-
-      .hero {
-        margin-bottom: 40px;
-      }
-
-      .cards {
-        gap: 16px;
-      }
-
-      .card {
-        padding: 26px 22px;
-        min-height: 200px;
-      }
+      body { padding: 32px 16px; }
+      .hero { margin-bottom: 40px; }
+      .cards { gap: 16px; }
+      .card { padding: 26px 22px; min-height: 200px; }
     }
 
-    /* Botão reorganizador */
+    /* Barra de botões */
+    .toolbar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
     .reorg-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1a2129;
-      border: 1px solid #2d3640;
-      color: var(--text-dim);
-      padding: 9px 18px;
-      border-radius: 12px;
-      font-family: 'Inter', sans-serif;
-      font-size: .85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all .2s;
-      margin: 0 auto 28px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #1a2129; border: 1px solid #2d3640; color: var(--text-dim);
+      padding: 9px 18px; border-radius: 12px;
+      font-family: 'Inter', sans-serif; font-size: .85rem; font-weight: 600;
+      cursor: pointer; transition: all .2s;
     }
-
-    .reorg-btn:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .reorg-btn.active {
-      background: var(--accent);
-      color: #0b0d10;
-      border-color: var(--accent);
-    }
+    .reorg-btn:hover { border-color: var(--accent); color: var(--text); }
+    .reorg-btn.active { background: var(--accent); color: #0b0d10; border-color: var(--accent); }
 
     /* Estado de reorganização */
-    .cards.reorganizing .card {
-      cursor: grab;
-      border-style: dashed;
-    }
-
-    .cards.reorganizing .card:active {
-      cursor: grabbing;
-    }
-
-    .card.dragging {
-      opacity: .4;
-      transform: scale(.97);
-    }
-
-    .card.drag-over {
-      border-color: var(--accent-2) !important;
-      box-shadow: 0 0 0 2px var(--accent-2) inset;
-    }
-
-    /* Alça de arrastar (opcional) */
+    .cards.reorganizing .card { cursor: grab; border-style: dashed; }
+    .cards.reorganizing .card:active { cursor: grabbing; }
+    .card.dragging { opacity: .4; transform: scale(.97); }
+    .card.drag-over { border-color: var(--accent-2) !important; box-shadow: 0 0 0 2px var(--accent-2) inset; }
     .cards.reorganizing .card::after {
-      content: '⠿';
-      position: absolute;
-      top: 10px;
-      right: 14px;
-      font-size: 1.1rem;
-      color: var(--text-faint);
+      content: '⠿'; position: absolute; top: 10px; right: 14px;
+      font-size: 1.1rem; color: var(--text-faint);
     }
+
+    /* Remover seção criada por você (só aparece ao reorganizar) */
+    .card .del {
+      display: none; position: absolute; top: 8px; left: 10px; z-index: 2;
+      width: 26px; height: 26px; border-radius: 8px;
+      align-items: center; justify-content: center;
+      background: #1a2129; border: 1px solid #2d3640; color: var(--text-dim);
+      font-size: .8rem; cursor: pointer;
+    }
+    .card .del:hover { background: var(--rose); color: #0b0d10; border-color: var(--rose); }
+    .cards.reorganizing .card .del { display: flex; }
 
     /* Salvar / Resetar */
-    .reorg-actions {
-      display: none;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
-
-    .reorg-actions.show {
-      display: flex;
-    }
-
+    .reorg-actions { display: none; gap: 10px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+    .reorg-actions.show { display: flex; }
     .reorg-actions button {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: .82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all .2s;
+      padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--card); color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 600;
+      cursor: pointer; transition: all .2s;
     }
+    .reorg-actions button.save { border-color: var(--green); color: var(--green); }
+    .reorg-actions button.save:hover { background: var(--green); color: #0b0d10; }
+    .reorg-actions button.reset { border-color: var(--rose); color: var(--rose); }
+    .reorg-actions button.reset:hover { background: var(--rose); color: #0b0d10; }
 
-    .reorg-actions button.save {
-      border-color: var(--green);
-      color: var(--green);
+    /* Janela de adicionar seção */
+    .ov { position: fixed; inset: 0; background: rgba(0, 0, 0, .7); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .md { background: var(--card); border: 1px solid #2d3640; border-radius: 20px; padding: 26px; width: 100%; max-width: 440px; max-height: 90vh; overflow: auto; }
+    .md h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .md label { display: block; font-size: .78rem; color: var(--text-faint); margin: 14px 0 4px; }
+    .md input, .md select {
+      width: 100%; background: var(--bg); border: 1px solid var(--line); color: var(--text);
+      border-radius: 10px; padding: 9px 12px; font-family: inherit; font-size: .9rem;
     }
-
-    .reorg-actions button.save:hover {
-      background: var(--green);
-      color: #0b0d10;
+    .md input:focus, .md select:focus { outline: none; border-color: var(--accent); }
+    .md .hint { font-size: .75rem; color: var(--text-faint); margin-top: 4px; }
+    .md .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; }
+    .md .row button {
+      border-radius: 10px; padding: 9px 18px; border: 1px solid #2d3640;
+      background: #1a2129; color: var(--text); cursor: pointer; font-family: inherit; font-weight: 600;
     }
-
-    .reorg-actions button.reset {
-      border-color: var(--rose);
-      color: var(--rose);
-    }
-
-    .reorg-actions button.reset:hover {
-      background: var(--rose);
-      color: #0b0d10;
-    }
+    .md .row .ok { background: var(--accent); color: #0b0d10; border-color: var(--accent); }
   </style>
 </head>
 
@@ -415,7 +221,11 @@
       <p>Escolha onde quer entrar. Cada página é um sistema separado, mas todos moram aqui.</p>
     </header>
 
-    <div style="text-align:center">
+    <div class="toolbar">
+      <button class="reorg-btn" id="addBtn">
+        <i class="fas fa-plus"></i>
+        Adicionar seção
+      </button>
       <button class="reorg-btn" id="reorgBtn">
         <i class="fas fa-grip"></i>
         Reorganizar
@@ -452,6 +262,7 @@
         <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
       </a>
 
+      
       <!-- ROTINA -->
       <a href="./Routine_habits.html" class="card rotina">
         <div class="card-icon"><span>🛡️</span></div>
@@ -491,7 +302,15 @@
         <p>Editais, cronograma de estudos, matérias e acompanhamento da preparação.</p>
         <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
       </a>
-
+      
+      <!-- NEW JOB -->
+      <a href="./NewJob.html" class="card newjob">
+        <div class="card-icon"><span>🚀</span></div>
+        <h2>New Job</h2>
+        <p>Currículos, vagas, candidaturas e empresas — a busca por estágio ou emprego em TI.</p>
+        <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
+      </a>
+      
       <!-- HOBBIES -->
       <a href="./Hobbies.html" class="card hobbies">
         <div class="card-icon"><span>🎨</span></div>
@@ -500,7 +319,7 @@
         <span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>
       </a>
     </main>
-
+    
     <footer class="foot">
       <i class="fas fa-shield-alt"></i>
       <span>1% todo dia · disciplina & constância</span>
@@ -512,12 +331,51 @@
     (function () {
       const cards = document.querySelector('.cards');
       const reorgBtn = document.getElementById('reorgBtn');
+      const addBtn = document.getElementById('addBtn');
       const actions = document.getElementById('reorgActions');
       const saveBtn = document.getElementById('saveOrder');
       const resetBtn = document.getElementById('resetOrder');
       const STORAGE_KEY = 'rian_hub_card_order';
+      const CUSTOM_KEY = 'rian_hub_custom_cards';
 
       let dragging = null;
+      let reorganizing = false;
+
+      // ---- Seções criadas por você ----
+      const COLORS = {
+        'Azul': ['#7fa9d0', '127,169,208'], 'Roxo': ['#a78bda', '167,139,218'],
+        'Laranja': ['#e08a5a', '224,138,90'], 'Verde': ['#4f9e7a', '79,158,122'],
+        'Dourado': ['#e8b86b', '232,184,107'], 'Turquesa': ['#5bbcc4', '91,188,196'],
+        'Rosa': ['#d97b8f', '217,123,143'], 'Amarelo': ['#d6c25a', '214,194,90'],
+        'Limão': ['#9bc75c', '155,199,92']
+      };
+      function getCustom() {
+        try { return JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); } catch (e) { return []; }
+      }
+      function setCustom(list) {
+        try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(list)); } catch (e) { }
+      }
+      function safeHref(href, title) {
+        href = (href || '').trim();
+        if (!href || /^(javascript|data|vbscript):/i.test(href)) return './' + title.trim() + '.html';
+        return href;
+      }
+      function makeCard(c) {
+        const a = document.createElement('a');
+        a.className = 'card custom';
+        a.setAttribute('href', c.href);
+        a.dataset.id = c.id;
+        const col = COLORS[c.color] || COLORS['Azul'];
+        a.style.setProperty('--c', col[0]);
+        a.style.setProperty('--c-bg', 'rgba(' + col[1] + ',.12)');
+        a.innerHTML = '<span class="del" title="Remover seção">✕</span>' +
+          '<div class="card-icon"><span></span></div><h2></h2><p></p>' +
+          '<span class="card-arrow">Entrar <i class="fas fa-arrow-right"></i></span>';
+        a.querySelector('.card-icon span').textContent = c.icon || '⭐';
+        a.querySelector('h2').textContent = c.title;
+        a.querySelector('p').textContent = c.desc || '';
+        return a;
+      }
 
       // ---- Salvar/Carregar ordem ----
       function saveOrder() {
@@ -530,6 +388,10 @@
         order.forEach(href => {
           if (map[href]) cards.appendChild(map[href]);
         });
+        // cards novos (fora da ordem salva) vão para o fim
+        [...cards.children].forEach(c => {
+          if (!order.includes(c.getAttribute('href'))) cards.appendChild(c);
+        });
       }
       function loadOrder() {
         try {
@@ -541,31 +403,85 @@
         localStorage.removeItem(STORAGE_KEY);
         location.reload();
       }
+      getCustom().forEach(c => cards.appendChild(makeCard(c)));
       loadOrder();
 
       // ---- Alternar modo reorganizar ----
-      let reorganizing = false;
+      function preventNav(e) {
+        if (reorganizing) e.preventDefault();
+      }
+      function arm(card) {
+        card.setAttribute('draggable', reorganizing ? 'true' : 'false');
+        if (reorganizing) card.addEventListener('click', preventNav);
+        else card.removeEventListener('click', preventNav);
+      }
       function toggleReorg() {
         reorganizing = !reorganizing;
         reorgBtn.classList.toggle('active', reorganizing);
         cards.classList.toggle('reorganizing', reorganizing);
         actions.classList.toggle('show', reorganizing);
-
-        [...cards.children].forEach(card => {
-          card.setAttribute('draggable', reorganizing ? 'true' : 'false');
-          if (reorganizing) {
-            // evita navegação ao clicar/arrastar
-            card.addEventListener('click', preventNav);
-          } else {
-            card.removeEventListener('click', preventNav);
-          }
-        });
+        [...cards.children].forEach(arm);
       }
-      function preventNav(e) {
-        if (reorganizing) e.preventDefault();
-      }
-
       reorgBtn.addEventListener('click', toggleReorg);
+
+      // ---- Remover seção criada por você (modo reorganizar) ----
+      cards.addEventListener('click', e => {
+        const del = e.target.closest('.del');
+        if (!del) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const card = del.closest('.card');
+        const name = card.querySelector('h2').textContent;
+        if (confirm('Remover a seção “' + name + '”?')) {
+          setCustom(getCustom().filter(x => x.id !== card.dataset.id));
+          card.remove();
+        }
+      });
+
+      // ---- Adicionar seção ----
+      function openAdd() {
+        const ov = document.createElement('div');
+        ov.className = 'ov';
+        ov.innerHTML =
+          '<div class="md"><h3>Nova seção</h3>' +
+          '<label>Título</label><input id="nTitle" placeholder="Ex.: Saúde">' +
+          '<label>Descrição</label><input id="nDesc" placeholder="Uma linha sobre o que tem lá">' +
+          '<label>Ícone (emoji)</label><input id="nIcon" value="⭐" maxlength="4">' +
+          '<label>Link ou arquivo</label><input id="nHref" placeholder="./Saude.html ou https://...">' +
+          '<div class="hint">Em branco, usa ./Título.html na mesma pasta do Hub.</div>' +
+          '<label>Cor</label><select id="nColor">' +
+          Object.keys(COLORS).map(k => '<option>' + k + '</option>').join('') + '</select>' +
+          '<div class="row"><button id="nCancel">Cancelar</button><button class="ok" id="nSave">Adicionar</button></div></div>';
+        document.body.appendChild(ov);
+        const $ = id => ov.querySelector(id);
+        const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+        const onKey = e => { if (e.key === 'Escape') close(); };
+        document.addEventListener('keydown', onKey);
+        ov.addEventListener('click', e => { if (e.target === ov) close(); });
+        $('#nCancel').addEventListener('click', close);
+        $('#nSave').addEventListener('click', () => {
+          const title = $('#nTitle').value.trim();
+          if (!title) { $('#nTitle').focus(); return; }
+          const item = {
+            id: Date.now().toString(36),
+            title: title,
+            desc: $('#nDesc').value.trim(),
+            icon: $('#nIcon').value.trim() || '⭐',
+            href: safeHref($('#nHref').value, title),
+            color: $('#nColor').value
+          };
+          const list = getCustom();
+          list.push(item);
+          setCustom(list);
+          const card = makeCard(item);
+          cards.appendChild(card);
+          arm(card);
+          close();
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        $('#nTitle').focus();
+      }
+      addBtn.addEventListener('click', openAdd);
 
       // ---- Drag & Drop ----
       cards.addEventListener('dragstart', e => {
@@ -615,10 +531,6 @@
       resetBtn.addEventListener('click', () => {
         if (confirm('Restaurar a ordem padrão dos cards?')) resetOrder();
       });
-
-      // Salvar automaticamente ao sair do modo reorganizar (opcional)
-      // descomente a linha abaixo se quiser salvar sozinho:
-      // reorgBtn.addEventListener('click', () => { if (!reorganizing) saveOrder(); });
     })();
   </script>
 </body>

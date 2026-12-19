@@ -69,3 +69,34 @@ OBSERVAÇÕES:
 - Se houver ambiguidade (ex.: item do roadmap que cobre 2 pastas antigas),
   escolha a divisão mais natural e explique em 1 linha na tabela.
 - Responda em português, mas mantenha nomes de pastas/arquivos em inglês.
+
+
+
+
+
+---
+
+## 💡 Dicas para Funcionar Melhor
+
+| Situação | Estratégia |
+|---|---|
+| **Arquivo > 1000 linhas** | Peça para a IA trabalhar por **seções numeradas** e enviar só os diffs |
+| **Múltiplas alterações** | Numere e peça para fazer **uma por vez**, confirmando antes de seguir |
+| **Risco de truncamento** | Peça: *"Se a resposta for longa, divida em partes: Parte 1/3, 2/3, 3/3"* |
+| **HTML minificado** | Peça para **não reformatar** e localizar por `grep` de string única |
+| **Muitos arquivos** | Liste cada arquivo com suas alterações separadamente |
+| **IA "esquecendo" regras** | Reforce: *"Antes de responder, liste as linhas que você irá remover — deve ser zero"* |
+
+---
+
+## ⚠️ Frases-Chave para Reforçar
+
+Cole estas frases no prompt quando a IA tender a "limpar" o código:
+
+- 🚫 *"Trate o código existente como imutável, exceto pelos pontos que eu listar."*
+- 🚫 *"Se algo parecer redundante ou feio, NÃO mexa — não faz parte do escopo."*
+- 🚫 *"Prefira adicionar código novo a modificar código existente."*
+- 🚫 *"Se precisar substituir uma linha, comente a antiga em vez de apagá-la."*
+- ✅ *"Entregue um `git diff` mental: só `+` e `-` no escopo pedido."*
+
+Quer que eu adapte esse prompt para um caso específico seu (ex: WordPress, React, Bootstrap, site com vários arquivos)?

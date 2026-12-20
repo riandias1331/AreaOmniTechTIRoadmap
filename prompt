@@ -100,3 +100,98 @@ Cole estas frases no prompt quando a IA tender a "limpar" o código:
 - ✅ *"Entregue um `git diff` mental: só `+` e `-` no escopo pedido."*
 
 Quer que eu adapte esse prompt para um caso específico seu (ex: WordPress, React, Bootstrap, site com vários arquivos)?
+
+
+
+
+
+
+
+
+
+
+
+Crie o terceiro card do meu dashboard financeiro(Gastos Fixos (Meta)), na parte de Gastos Fixos utilizando HTML, CSS e JavaScript puro.
+
+Gastos Fixos (Ideal)
+Gastos fixos (Atual)
+
+### Layout
+- Já existem dois cards na parte superior, posicionados lado a lado. Gasto ideal e o atual
+- Crie um terceiro card maior, posicionado abaixo dos dois.
+- O terceiro card deve ocupar toda a largura disponível dos dois cards superiores.
+- Manter alinhamento, espaçamentos, bordas, cores, tipografia, sombras e identidade visual dos cards existentes.
+- O layout deve ser responsivo para desktop, tablet e celular.
+
+### Requisitos
+- Não modificar os dois cards existentes.
+- Não recriar o dashboard inteiro.
+- Criar somente o terceiro card e seus elementos internos.
+- Integrar o novo componente ao HTML, CSS e JavaScript existentes.
+- Evitar bibliotecas e frameworks externos.
+
+### Resultado esperado
+Um dashboard com três cards:
+- Card 1: superior esquerdo (já existente).
+- Card 2: superior direito (já existente).
+- Card 3: inferior, maior e ocupando toda a largura (novo).
+
+Antes de implementar, analise o código existente para reproduzir fielmente o padrão visual e estrutural dos dois primeiros cards.
+
+Separe
+
+na aba cartão, já tem: Gastos Fixos (ideal) e (Atual). Quero que Crie o (metas), que vai ser um "Eu " do futuro
+
+coloca em cima(dentro de metas): Salário ideal que vcai ter a soma de tudo
+*   
+ cartao
+investimentos, 
+Aluguel
+Internet
+Plano de celular internet móvel
+Wifi casa
+Plano de saúde
+Academia
+Parcela do carro
+Parcela moto
+Assinatura de streaming
+Mercado
+Energia
+Gás
+Gasolina
+Cabelo e higiene pessoal
+Seguro do carro
+Manutenção do carro
+IPVA e licenciamento
+Lazer(shopping, bar, restaurante)
+
+Novo salário mínimo do homem solteiro: R$ 5.000
+Total de despesas mensais com carro: R$ 4.130
+Renda líquida necessária para guardar R$ 1.000 por mês: R$ 5.130
+Sugestão de investimento mensal: 10% a 15% (cerca de R$ 400 a R$ 500 para quem ganha R$ 5.000)
+Reserva de emergência: 6 meses de ganhos (cerca de R$ 30.000 para quem ganha R$ 5.000)
+Despesas fixas
+
+Aluguel: R$ 1.000
+Internet: R$ 100
+Plano de celular: R$ 60
+Plano de saúde: R$ 300
+Academia: R$ 120
+Parcela do carro: R$ 350
+Assinatura de streaming: R$ 50
+Despesas variáveis
+
+Mercado: R$ 1.000
+Energia elétrica: R$ 140
+Gás: R$ 90
+Gasolina: R$ 450
+Cabelo e higiene pessoal: R$ 100
+Seguro do carro: R$ 180
+Manutenção do carro: R$ 120 por mês
+IPVA e licenciamento: R$ 60 por mês
+
+tudo ajustavel: reorganizar, adcionar, alterar, excluir
+e queria um esquema assim: um checklist, que quando estiver marcada, altera o valor da soma. Assim não fica uma soma bagunçada
+
+e não mude as informações que já estão no site
+vc gsta de mudar

@@ -719,6 +719,22 @@
         .q-hidden button:hover {
             filter: brightness(1.1)
         }
+
+        #calendario2 .card .e {
+            font-size: 1.4rem;
+        }
+
+        #calendario2 .card h3 {
+            font-size: 1rem;
+        }
+
+        #calendario2 .card ul {
+            gap: 5px;
+        }
+
+        #calendario2 .card li {
+            font-size: .85rem;
+        }
     </style>
 </head>
 
@@ -727,10 +743,10 @@
         <div class="wrap">
             <a class="back" href="./Hub.html">← Hub</a>
             <a href="#ti">TI</a><a href="#policia">PF &amp; PRF</a><a href="#bancos">Bancos</a><a
-                href="#salarios">Salários</a><a href="#calendario">Calendário</a><a href="#provas">Provas</a><a
-                href="#rmpol">Matérias PF/PRF</a><a href="#rmti">Roadmap TI</a><a href="#roadmap">SuperRoadmap</a><a
-                href="#semana">Semana</a><a href="#taf">TAF</a><a href="#checklist">Checklist</a><a href="#bh">BH</a><a
-                href="#questoes">Questões</a>
+                href="#salarios">Salários</a><a href="#calendario">Calendário</a><a href="#calendario2">Calendário
+                2</a> <a href="#sites">Sites</a>  <a href="#provas">Provas</a><a href="#rmpol">Matérias PF/PRF</a><a href="#rmti">Roadmap TI</a><a
+                href="#roadmap">SuperRoadmap</a><a href="#semana">Semana</a><a href="#taf">TAF</a><a
+                href="#checklist">Checklist</a><a href="#bh">BH</a><a href="#questoes">Questões</a>
         </div>
     </nav>
     <div class="wrap">
@@ -741,6 +757,8 @@
         <section id="bancos"></section>
         <section id="salarios"></section>
         <section id="calendario"></section>
+        <section id="calendario2"></section>
+        <section id="sites"></section>
         <div class="quote" id="quote"></div>
         <section id="provas"></section>
         <section id="rmpol"></section>
@@ -774,6 +792,42 @@
             stats: [{ auto: 1, l: "do roadmap concluído" }, { v: "R$ 27,8 mil", l: "Delegado/Perito PF (2026)" }, { v: "R$ 14,7 mil", l: "Agente/Escrivão PF" }, { v: "R$ 12,3 mil", l: "PRF inicial" }, { v: "R$ 10,7 mil", l: "Dataprev TI" }],
             quote: { t: "“Não troque uma vantagem construída por medo de mudança.”", s: "TI primeiro. Concurso como plano B inteligente." },
             cs: {
+                sites: {
+                    t: "Sites para monitorar vários concursos",
+                    s: "Fontes de editais, provas, notícias e publicações oficiais. Verifique 1x/semana os portais dos concursos de maior prioridade.",
+                    cards: [
+                        L("📋", "PCI Concursos", "Editais, provas e notícias de concursos.", [
+                            "Agrega editais de todo o país",
+                            "Baixe provas anteriores e gabaritos",
+                            "Bom para descobrir concursos abertos"
+                        ], null, "https://www.pciconcursos.com.br"),
+                        L("📰", "Estratégia Concursos", "Notícias e análises de concursos.", [
+                            "Análises de editais e retificações",
+                            "Artigos sobre carreiras e salários",
+                            "Acompanhamento de autorizações"
+                        ], null, "https://www.estrategiaconcursos.com.br"),
+                        L("📚", "Gran Cursos", "Notícias e preparação.", [
+                            "Notícias de concursos",
+                            "Materiais e cursos preparatórios",
+                            "Cobertura de editais federais e estaduais"
+                        ], null, "https://www.grancursosonline.com.br"),
+                        L("🎯", "Qconcursos", "Previsões e acompanhamento.", [
+                            "Previsões de editais",
+                            "Acompanhamento de concursos",
+                            "Banco de questões para treino"
+                        ], null, "https://www.qconcursos.com"),
+                        L("📜", "Diário Oficial da União", "Publicações oficiais federais.", [
+                            "Autorizações de concursos federais",
+                            "Editais e nomeações",
+                            "Fonte primária para confirmar datas"
+                        ], null, "https://www.in.gov.br"),
+                        L("📜", "Diário Oficial de Minas Gerais", "Atos estaduais.", [
+                            "Editais e autorizações estaduais",
+                            "Concursos de MG (PCMG, TJMG, DER-MG etc.)",
+                            "Fonte primária para concursos mineiros"
+                        ], null, "https://www.jornalminasgerais.mg.gov.br")
+                    ]
+                },
                 ti: {
                     t: "Concursos de TI — o seu melhor encaixe", s: "Backend/Java combina com SERPRO, Dataprev, BB (Agente de Tecnologia) e Perito de TI da PF.", cards: [
                         L("💻", "SERPRO — Analista (Tecnologia)", "Cargo único, banca Cebraspe. Último edital: 2023.", ["Salário inicial R$ 9.025,73 (edital 2023) + benefícios e PLR", "Concurso de 2023 prorrogado: vigente até ~nov/2027", "Cadastro de reserva em convocação: +310 vagas (Edital 16, 21/07/2026)", "Sem novo edital confirmado — o caminho agora é estudar para o próximo"]),
@@ -807,13 +861,219 @@
                         L("🏦", "Banco do Brasil", "Base R$ 4.414,34 · total ~R$ 6k+", ["Nível médio", "PLR + PREVI"])]
                 },
                 calendario: {
-                    t: "Anos e próximos concursos", s: "Linha do tempo: o que já aconteceu e o que esperar (situação em 23/11/2026).", cards: [
-                        L("🕵️", "PF — 2025 → próximo?", "Último edital: maio/2025 (Cebraspe), prova 27/07/2025, 1.000 vagas.", ["Resultado final homologado em 01/09/2026", "Fontes divergem sobre novo edital em 2026/2027 — acompanhe o site da PF e do Cebraspe", "Estudar agora é o timing certo: edital pode sair com poucos meses de aviso"]),
-                        L("🚔", "PRF — 2021 → pedido em análise", "Último edital: 2021 (1.500 vagas). Validade até 21/12/2026.", ["Pedido de 511 vagas: 263 policial + 248 administrativo", "Novo edital depende de autorização do governo", "Previsão em bastidores: nomeações do novo só a partir de abril/2027"]),
-                        L("💻", "SERPRO — 2023 → vigente", "Edital 2023 (Cebraspe), prorrogado por mais 2 anos (até ~nov/2027).", ["+310 vagas autorizadas em 21/07/2026 (convocação do CR)", "Sem comissão ou banca para novo concurso"]),
-                        L("🏛️", "Dataprev — 2026 em andamento", "Edital 03/07/2026 (FGV), 1.823 vagas.", ["Prova objetiva: 11/10/2026", "Perícia médica e heteroidentificação: 06/12/2026", "Resultado: 14/01/2027"]),
-                        L("🏦", "BB — expectativa 2027", "BB não pretende publicar edital em 2026.", ["Banca anterior (Cesgranrio) com contrato encerrado em jan/2026", "Nova banca ainda a definir"]),
-                        L("🎯", "Leitura estratégica", null, ["2027 deve concentrar: BB, PRF (se autorizado), possivelmente PF", "Mantenha o ciclo contínuo: edital sai rápido, a preparação tem que estar pronta"])]
+                    t: "Calendário 1 — Concursos para acompanhar em BH e Minas Gerais",
+                    s: "Painel de acompanhamento: área, localidade, situação, prioridade, salário, taxa de inscrição e datas. Situação em 23/11/2026 — confirme sempre no edital.",
+                    cards: [
+                        L("🕵️", "PF — Polícia Federal", "Área: Policial · Localidade: Nacional · Situação: Acompanhar · Prioridade: Alta", [
+                            "💰 Salário: Agente/Escrivão/Papiloscopista R$ 14.710,10 · Delegado/Perito R$ 27.831,70",
+                            "🎟️ Taxa: a confirmar para novo edital",
+                            "📅 Último edital: maio/2025 (Cebraspe), 1.000 vagas — resultado homologado em 01/09/2026",
+                            "Novo edital: incerto para 2026/2027 — acompanhar site da PF e Cebraspe",
+                            "Lotação: possível em BH (unidades da PF na cidade)"
+                        ], null, "g"),
+                        L("🚔", "PRF — Polícia Rodoviária Federal", "Área: Policial · Localidade: Nacional · Situação: Acompanhar · Prioridade: Alta", [
+                            "💰 Salário inicial: R$ 12.253,84 (a partir de maio/2026)",
+                            "🎟️ Taxa: R$ 180 (valor do edital 2021 — referência)",
+                            "📅 Último edital: 2021 (1.500 vagas, Cebraspe) — validade até 21/12/2026",
+                            "Pedido de 511 vagas em análise (263 policial + 248 administrativo)",
+                            "Requisitos: qualquer superior + CNH B · Lotação: possibilidade em MG"
+                        ], null, "g"),
+                        L("🚔", "PCMG — Polícia Civil de Minas Gerais", "Área: Policial / Perícia · Localidade: MG · Situação: Autorizado · Prioridade: Alta", [
+                            "💰 Salário: depende do cargo (a confirmar)",
+                            "🎟️ Taxa: a confirmar (edital ainda não publicado)",
+                            "📅 Preparação de até 3.000 vagas; contratação de banca em andamento",
+                            "Carreiras: investigador/oficial investigador, delegado, perito e médico-legista",
+                            "Previsão de ingresso escalonado entre 2028 e 2030 · Lotação: MG"
+                        ], null, "g"),
+                        L("⚖️", "TRT-MG (TRT 3ª Região)", "Área: TI / Judiciário · Localidade: MG · Situação: Preparativos · Prioridade: Média", [
+                            "💰 Salário: até R$ 21 mil (referência de carreira, conforme cargo e progressão)",
+                            "🎟️ Taxa: não divulgada (estimativa de arrecadação de R$ 8 milhões no orçamento)",
+                            "📅 Movimentações para nova seleção — cargos e vagas a confirmar",
+                            "Cargos: Analista Judiciário e Técnico Judiciário (especialidades de TI a monitorar)",
+                            "Sede em Belo Horizonte — prioridade para BH"
+                        ], null, "p"),
+                        L("⚖️", "TJMG — Tribunal de Justiça de Minas Gerais", "Área: TI / Judiciário · Localidade: MG · Situação: Previsão de banca · Prioridade: Média", [
+                            "💰 Salário: a confirmar",
+                            "🎟️ Taxa: a confirmar (edital ainda não publicado)",
+                            "📅 Banca prevista para o 1º semestre de 2027",
+                            "Cargos ainda não definidos — acompanhar analista e especialidades de TI",
+                            "Lotação: Minas Gerais (prioridade BH)"
+                        ], null, "p"),
+                        L("💻", "SERPRO — Analista (Tecnologia)", "Área: TI · Localidade: Nacional · Situação: Monitorar · Prioridade: Média", [
+                            "💰 Salário inicial: R$ 9.025,73 (edital 2023) + benefícios e PLR",
+                            "🎟️ Taxa: R$ 100 (valor do edital 2023 — referência)",
+                            "📅 Edital 2023 (Cebraspe), prorrogado até ~nov/2027",
+                            "+310 vagas autorizadas em 21/07/2026 (convocação do CR)",
+                            "Sem comissão ou banca para novo concurso · Unidades em BH; possibilidade de home office"
+                        ], null, "g"),
+                        L("🏛️", "DATAPREV — Analista de TI", "Área: TI · Localidade: Nacional · Situação: Monitorar · Prioridade: Média", [
+                            "💰 Salário: Analista de TI R$ 10.685,44 (40h) · Processamento R$ 8.273,94 (30h)",
+                            "🎟️ Taxa: R$ 110 (oficial confirmado no edital 2026)",
+                            "📅 Edital 03/07/2026 (FGV), 1.823 vagas · prova 11/10/2026 · resultado 14/01/2027",
+                            "Atenção: unidades do edital 2026 não incluem Minas Gerais",
+                            "PLR média paga em jun/2026: ~R$ 18,9 mil"
+                        ], null, "g"),
+                        L("🏦", "BACEN — Banco Central", "Área: Financeira / TI · Localidade: Nacional · Situação: Monitorar · Prioridade: Média", [
+                            "💰 Salário: Auditor R$ 18 mil · Técnico R$ 8,3 mil",
+                            "🎟️ Taxa: a confirmar (edital ainda não publicado)",
+                            "📅 170 vagas autorizadas",
+                            "Atenção: verificar localidades de lotação no edital — não conte automaticamente com BH"
+                        ], null, "g"),
+                        L("🔒", "Polícia Penal de MG", "Área: Policial · Localidade: MG · Situação: Monitorar · Prioridade: Complementar", [
+                            "💰 Salário: a confirmar",
+                            "🎟️ Taxa: a confirmar",
+                            "📅 Acompanhar movimentações estaduais",
+                            "Lotação: Minas Gerais"
+                        ], null, "p"),
+                        L("🎖️", "PMMG — Polícia Militar de MG", "Área: Policial · Localidade: MG · Situação: Monitorar · Prioridade: Complementar", [
+                            "💰 Salário: a confirmar (conforme cargo e edital)",
+                            "🎟️ Taxa: a confirmar",
+                            "📅 Acompanhar movimentações estaduais",
+                            "Lotação: Minas Gerais"
+                        ], null, "p"),
+                        L("⚖️", "TRE-MG — Tribunal Regional Eleitoral de MG", "Área: TI / Eleitoral · Localidade: MG · Situação: Monitorar · Prioridade: Média", [
+                            "💰 Salário: a confirmar (conforme cargo)",
+                            "🎟️ Taxa: a confirmar",
+                            "📅 Concursos de tribunais eleitorais são recorrentes — acompanhar",
+                            "Lotação: Minas Gerais"
+                        ], null, "p"),
+                        L("🎓", "UFMG / CEFET-MG / IFMG", "Área: TI / Técnico-administrativa · Localidade: MG · Situação: Monitorar · Prioridade: Média", [
+                            "💰 Salário: a confirmar (conforme cargo e instituição)",
+                            "🎟️ Taxa: a confirmar",
+                            "📅 Concursos federais de instituições de ensino — acompanhar editais próprios",
+                            "Lotação: Minas Gerais"
+                        ], null, "p"),
+                        L("🚒", "CBMMG — Corpo de Bombeiros de MG", "Área: Militar · Localidade: MG · Situação: Monitorar · Prioridade: Complementar", [
+                            "💰 Salário: a confirmar",
+                            "🎟️ Taxa: a confirmar",
+                            "📅 Acompanhar movimentações estaduais",
+                            "Lotação: Minas Gerais"
+                        ], null, "p"),
+                        L("🛡️", "SEJUSP-MG", "Área: Segurança pública / TI, conforme cargo · Localidade: MG · Situação: Monitorar · Prioridade: Complementar", [
+                            "💰 Salário: a confirmar",
+                            "🎟️ Taxa: a confirmar",
+                            "📅 Acompanhar editais estaduais",
+                            "Lotação: Minas Gerais"
+                        ], null, "p"),
+                        L("🛣️", "DER-MG", "Área: Administrativa / TI, se houver cargo · Localidade: MG · Situação: Monitorar · Prioridade: Complementar", [
+                            "💰 Salário: a confirmar no edital",
+                            "🎟️ Taxa: R$ 78 / R$ 94 / R$ 98 (valor de referência no contrato — edital ainda não publicado)",
+                            "📅 Acompanhar: der.mg.gov.br — Concursos",
+                            "Lotação: Minas Gerais"
+                        ], null, "p"),
+                        L("💰", "Receita Federal", "Área: Fiscal / TI · Localidade: Nacional · Situação: Autorizado · Prioridade: Alta", [
+                            "💰 Salário: Auditor-Fiscal R$ 24 mil · Analista-Tributário R$ 13,9 mil",
+                            "🎟️ Taxa: Auditor R$ 230 · Analista R$ 130 (oficial confirmado no edital)",
+                            "📅 146 vagas autorizadas",
+                            "Atenção: verificar localidades de lotação no edital — não conte automaticamente com BH"
+                        ], null, "g"),
+                        L("🏦", "Banco do Brasil / Caixa", "Área: Bancária / TI · Localidade: Nacional · Situação: Monitorar · Prioridade: Média", [
+                            "💰 Salário BB: base R$ 4.414,34 (total ~R$ 6k+ com benefícios)",
+                            "💰 Salário Caixa: inicial varia entre fontes (R$ 3,7k a 5,2k + benefícios)",
+                            "🎟️ Taxa BB: a confirmar · Taxa Caixa: nível médio R$ 50 · nível superior R$ 65 (previsto no contrato)",
+                            "📅 BB: edital descartado em 2026 — expectativa 2027 · Caixa: estudos em andamento",
+                            "Lotação: boa opção para BH"
+                        ], null, "p")
+                    ]
+                },
+                calendario2: {
+                    t: "Calendário 2 — 12 concursos, um por mês (2027 a 2030)",
+                    s: "Calendário de acompanhamento e preparação, não um cronograma oficial de publicação de editais. Ainda não existem datas confirmadas para todos os concursos. Prioridade: Belo Horizonte, Minas Gerais, carreiras policiais, TI e remunerações elevadas.",
+                    cards: [
+                        L("1️⃣", "Janeiro — TRT-MG (TRT 3ª Região)", "Área: TI / Judiciário", [
+                            "Sede em Belo Horizonte — prioridade para BH",
+                            "Cargos: Analista Judiciário e Técnico Judiciário (especialidades de TI a monitorar)",
+                            "💰 Salário: até R$ 21 mil (referência de carreira, conforme cargo e progressão)",
+                            "🎟️ Taxa de inscrição: não divulgada (estimativa de arrecadação de R$ 8 milhões no orçamento)",
+                            "Situação: movimentações para nova seleção — cargos e vagas a confirmar",
+                            "Acompanhar: trt3.jus.br — Concursos"
+                        ], null, "g"),
+                        L("2️⃣", "Fevereiro — TJMG", "Área: TI / Judiciário", [
+                            "Lotação em Minas Gerais — prioridade BH",
+                            "Banca prevista para o 1º semestre de 2027",
+                            "Cargos ainda não definidos — acompanhar analista e especialidades de TI",
+                            "💰 Salário: a confirmar",
+                            "🎟️ Taxa de inscrição: a confirmar (edital ainda não publicado)",
+                            "Acompanhar: tjmg.jus.br — Concursos"
+                        ], null, "g"),
+                        L("3️⃣", "Março — DER-MG", "Área: Estadual", [
+                            "Departamento de Estradas de Rodagem de Minas Gerais",
+                            "Lotação em Minas Gerais",
+                            "💰 Salário: a confirmar no edital",
+                            "🎟️ Taxa de inscrição: R$ 78 / R$ 94 / R$ 98 (valor de referência no contrato — edital ainda não publicado)",
+                            "Cargos e salários: a confirmar no edital",
+                            "Acompanhar: der.mg.gov.br — Concursos"
+                        ], null, "p"),
+                        L("4️⃣", "Abril — EPAMIG", "Área: Estadual", [
+                            "Empresa de Pesquisa Agropecuária de Minas Gerais",
+                            "Lotação em Minas Gerais",
+                            "💰 Salário: a confirmar no edital",
+                            "🎟️ Taxa de inscrição: a confirmar (edital ainda não publicado)",
+                            "Cargos e salários: a confirmar no edital",
+                            "Acompanhar: epamig.br — Concursos"
+                        ], null, "p"),
+                        L("5️⃣", "Maio — PCMG", "Área: Policial", [
+                            "Preparação de até 3.000 vagas; contratação de banca em andamento",
+                            "Carreiras: investigador/oficial investigador, delegado, perito e médico-legista",
+                            "💰 Salário: depende do cargo (a confirmar)",
+                            "🎟️ Taxa de inscrição: a confirmar (edital ainda não publicado)",
+                            "Previsão de ingresso escalonado entre 2028 e 2030",
+                            "Lotação: Minas Gerais"
+                        ], null, "g"),
+                        L("6️⃣", "Junho — Polícia Federal (PF)", "Área: Policial", [
+                            "Último edital: maio/2025 (Cebraspe), 1.000 vagas — resultado homologado em 01/09/2026",
+                            "💰 Salário: Agente/Escrivão/Papiloscopista R$ 14.710,10 · Delegado/Perito R$ 27.831,70",
+                            "🎟️ Taxa de inscrição: a confirmar para novo edital",
+                            "Novo edital: incerto para 2026/2027 — acompanhar site da PF e Cebraspe",
+                            "Possibilidade de lotação em BH"
+                        ], null, "p"),
+                        L("7️⃣", "Julho — Polícia Rodoviária Federal (PRF)", "Área: Policial", [
+                            "Último edital: 2021 (1.500 vagas, Cebraspe) — validade até 21/12/2026",
+                            "Pedido de 511 vagas em análise (263 policial + 248 administrativo)",
+                            "💰 Salário inicial: R$ 12.253,84 (a partir de maio/2026)",
+                            "🎟️ Taxa de inscrição: R$ 180 (valor do edital 2021 — referência)",
+                            "Requisitos: qualquer superior + CNH B",
+                            "Possibilidade de lotação em Minas Gerais"
+                        ], null, "p"),
+                        L("8️⃣", "Agosto — Receita Federal", "Área: Fiscal", [
+                            "146 vagas autorizadas",
+                            "💰 Salário: Auditor-Fiscal R$ 24 mil · Analista-Tributário R$ 13,9 mil",
+                            "🎟️ Taxa de inscrição: Auditor R$ 230 · Analista R$ 130 (oficial confirmado no edital)",
+                            "Atenção: verificar localidades de lotação no edital — não conte automaticamente com BH",
+                            "Acompanhar: gov.br/receitafederal — Concursos"
+                        ], null, "g"),
+                        L("9️⃣", "Setembro — Banco Central (BACEN)", "Área: Financeira / TI", [
+                            "170 vagas autorizadas",
+                            "💰 Salário: Auditor R$ 18 mil · Técnico R$ 8,3 mil",
+                            "🎟️ Taxa de inscrição: a confirmar (edital ainda não publicado)",
+                            "Atenção: verificar localidades de lotação no edital — não conte automaticamente com BH",
+                            "Acompanhar: bcb.gov.br — Concursos"
+                        ], null, "g"),
+                        L("🔟", "Outubro — Dataprev", "Área: TI", [
+                            "Edital 03/07/2026 (FGV), 1.823 vagas (212 imediatas + CR)",
+                            "💰 Salário: Analista de TI R$ 10.685,44 (40h) · Processamento R$ 8.273,94 (30h)",
+                            "🎟️ Taxa de inscrição: R$ 110 (oficial confirmado no edital 2026)",
+                            "Prova objetiva 11/10/2026 · resultado previsto 14/01/2027",
+                            "Atenção: unidades do edital 2026 não incluem Minas Gerais",
+                            "PLR média paga em jun/2026: ~R$ 18,9 mil"
+                        ], null, "g"),
+                        L("1️⃣1️⃣", "Novembro — Serpro", "Área: TI", [
+                            "Edital 2023 (Cebraspe), prorrogado até ~nov/2027",
+                            "💰 Salário inicial: R$ 9.025,73 (edital 2023) + benefícios e PLR",
+                            "🎟️ Taxa de inscrição: R$ 100 (valor do edital 2023 — referência)",
+                            "+310 vagas autorizadas em 21/07/2026 (convocação do CR)",
+                            "Sem comissão ou banca para novo concurso",
+                            "Unidades e equipes em BH; possibilidade de home office"
+                        ], null, "g"),
+                        L("1️⃣2️⃣", "Dezembro — Banco do Brasil / Caixa", "Área: Bancária / TI", [
+                            "BB: edital descartado em 2026 (período eleitoral) — expectativa 2027",
+                            "💰 Salário BB: base R$ 4.414,34 (total ~R$ 6k+ com benefícios)",
+                            "💰 Salário Caixa: inicial varia entre fontes (R$ 3,7k a 5,2k + benefícios)",
+                            "🎟️ Taxa BB: a confirmar · Taxa Caixa: nível médio R$ 50 · nível superior R$ 65 (previsto no contrato)",
+                            "Cargos: BB — Escriturário / Agente de Tecnologia; Caixa — Técnico Bancário Novo",
+                            "Lotação: boa opção para BH"
+                        ], null, "p")
+                    ]
                 },
                 provas: {
                     t: "Provas — bancas e treino", s: "Conheça o estilo de cada banca e treine com provas anteriores.", cards: [
@@ -983,8 +1243,7 @@
                 if (edit) b.append(ctl(D.stats, i, () => modal("Editar número", (s.auto ? [] : [{ k: "v", l: "Valor", v: s.v }]).concat([{ k: "l", l: "Descrição", v: s.l }]), v => { Object.assign(s, v); commit() }))); sb.append(b)
             });
             if (edit) sb.append(btn("+ número", "add", () => modal("Novo número", [{ k: "v", l: "Valor" }, { k: "l", l: "Descrição" }], v => { D.stats.push(v); commit() })));
-            ["ti", "policia", "bancos", "salarios", "calendario", "provas", "rmpol", "rmti", "bh"].forEach(cardSection);
-            const Q = D.quote, qb = $("#quote"); qb.innerHTML = `${esc(Q.t)}<small>${esc(Q.s)}</small>`;
+            ["ti", "policia", "bancos", "salarios", "calendario", "calendario2", "sites", "provas", "rmpol", "rmti", "bh"].forEach(cardSection); const Q = D.quote, qb = $("#quote"); qb.innerHTML = `${esc(Q.t)}<small>${esc(Q.s)}</small>`;
             if (edit) qb.append(btn("✎ Editar frase", "add", () => modal("Editar frase", [{ k: "t", l: "Frase", t: "area", v: Q.t }, { k: "s", l: "Legenda", v: Q.s }], v => { Object.assign(Q, v); commit() })));
             ["roadmap", "semana", "taf", "checklist"].forEach(checkSection);
             const tool = $("#tool"); tool.innerHTML = "";
@@ -1195,12 +1454,12 @@
             { n: 178, b: "III", d: "Contabilidade Geral", e: "O Balanço Patrimonial apresenta a posição patrimonial e financeira da entidade em determinada data.", g: "C", x: "Definição do BP." },
             { n: 179, b: "III", d: "Contabilidade Geral", e: "A Demonstração do Resultado do Exercício evidencia receitas, despesas e o resultado apurado em determinado período.", g: "C", x: "Definição da DRE." },
             { n: 180, b: "III", d: "Contabilidade Geral", e: "A Demonstração dos Fluxos de Caixa apresenta exclusivamente receitas e despesas reconhecidas pelo regime de competência.", g: "E", x: "DFC apresenta fluxos de caixa (regime de caixa)." },
-            
-            // ===== BLOCO IV — SERPRO / DATAPREV (120 ITENS) =====
-// Estilo Cebraspe (C/E) adaptado do conteúdo programático SERPRO 2023 e Dataprev 2026
 
-// --- LÍNGUA PORTUGUESA (15) ---
-{ n: 181, b: "IV", d: "SERPRO/Dataprev — Português", e: "A expressão “processamento de dados” é definida no texto como a conversão de dados brutos em informações úteis por meio de etapas estruturadas.", g: "C", x: "Definição presente no texto base da FGV." },
+            // ===== BLOCO IV — SERPRO / DATAPREV (120 ITENS) =====
+            // Estilo Cebraspe (C/E) adaptado do conteúdo programático SERPRO 2023 e Dataprev 2026
+
+            // --- LÍNGUA PORTUGUESA (15) ---
+            { n: 181, b: "IV", d: "SERPRO/Dataprev — Português", e: "A expressão “processamento de dados” é definida no texto como a conversão de dados brutos em informações úteis por meio de etapas estruturadas.", g: "C", x: "Definição presente no texto base da FGV." },
             { n: 182, b: "IV", d: "SERPRO/Dataprev — Português", e: "O advérbio “historicamente” remete a realidades passadas no terreno do processamento de dados.", g: "C", x: "Uso do advérbio indica tempo passado." },
             { n: 183, b: "IV", d: "SERPRO/Dataprev — Português", e: "A substituição de “tornaram-se essenciais” por “eram essenciais” preservaria o sentido original do texto.", g: "E", x: "Altera o aspecto verbal (processo vs. estado)." },
             { n: 184, b: "IV", d: "SERPRO/Dataprev — Português", e: "Na frase “As organizações podem ter insights praticáveis e informar a tomada de decisão”, o verbo “informar” foi empregado no sentido de “dar informação sobre” e exige complemento com preposição.", g: "E", x: "No sentido de “orientar/influenciar”, “informar” é transitivo direto." },

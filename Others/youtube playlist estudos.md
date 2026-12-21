@@ -26,7 +26,17 @@ projects cybersecurity
 06:29 Project #10: Automated CVE Scanner
 
 
-##
+## cod head
+O vídeo defende que aprender backend é essencial mesmo com ferramentas de IA que criam interfaces e páginas iniciais rapidamente (0:00-0:22), já que a parte crítica e cara de um sistema acontece nos bastidores com dados, autenticação, pagamentos e alto tráfego (0:28-0:36).
+
+Riscos e desempenho: Falhas como buckets abertos no Firebase, ausência de row-level security em apps gerados por IA e consultas sem índice no Postgres mostram como o backend pode vazar dados ou ficar lento (0:46-1:46).
+Simplicidade e escala: O autor cita o caso de Pieter Levels com Photo AI rodando em uma arquitetura simples (1:50-2:15) e como o Discord otimizou leituras massivas com Rust e request coalescing migrando de Cassandra para ScyllaDB (2:17-2:54).
+Prática e patrocinador: Recomenda dedicar 1 hora por semana a projetos sem interface, como um encurtador de URL com índice e rate limit (2:55-3:34), e testa o Bitrix24 e sua ferramenta de IA para criar um painel de tarefas atrasadas e sobrecarga da equipe (3:34-5:03).
+
+
+
+
+
 ##
 ##
 ##
@@ -40,6 +50,33 @@ Mapeamento avançado (42:11 - 51:25): Como lidar com dados recebidos via requisi
 monolito vs microserviços
 
 Busca Binária 
+
+
+Prompt:
+"Atue como um engenheiro de software sênior especialista em Java e Spring Boot. Crie um backend completo do zero chamado EventosTec para gerenciar eventos de tecnologia, cupons de desconto e endereços, seguindo boas práticas de arquitetura em camadas (controller, service, repository, domain/DTOs) e migrations com Flyway.
+
+1. Modelagem de Dados e Migrations (PostgreSQL + Flyway):
+
+Event (event): id (UUID, PK), title (String), description (String), date (Timestamp/Date), remote (Boolean), image_url (String), event_url (String).
+Coupon (coupon): id (UUID, PK), code (String), discount (Integer), valid (Timestamp), event_id (UUID, FK referenciando event.id com ON DELETE CASCADE).
+Address (address): id (UUID, PK), city (String), uf (String), event_id (UUID, FK referenciando event.id com ON DELETE CASCADE).
+Crie as migrations SQL (V1__create_event_table.sql, V2__create_coupon_table.sql, V3__create_address_table.sql) usando gen_random_uuid().
+2. Upload de Imagem na AWS S3:
+
+Configure um bean AmazonS3 usando região configurável (aws.region) e DefaultAWSCredentialsProviderChain.
+Ao criar um evento recebendo multipart/form-data, faça upload da imagem para um bucket S3 com nome único, salve apenas a URL resultante em image_url no banco (nunca o binário da imagem no SQL) e crie o registro em address quando remote for false.
+3. Endpoints REST e Consultas:
+
+POST /api/event (multipart/form-data): cadastra evento, faz upload da imagem no S3 e cria endereço se presencial.
+GET /api/event: lista eventos com paginação (page padrão 0, size padrão 10).
+GET /api/event/filter: filtra eventos com paginação por title, city, uf, startDate e endDate.
+Inclua também os endpoints/serviços para associar cupons a um evento.
+Gere as classes, DTOs, repositórios JPA, serviços, controllers, configuração AWS e application.properties."
+
+
+
+
+
 
 
 ## Galego

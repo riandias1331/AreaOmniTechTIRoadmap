@@ -8,6 +8,7 @@ rate limited
 branch
 merge
 trabalhar em equipe com outras pessoas
+token
 
 
 
@@ -106,3 +107,6 @@ DELETE para deletar por e-mail recebendo @RequestParam String email.
 PUT para atualizar recebendo @RequestParam Integer id e @RequestBody Usuario.
 Configuração (src/main/resources/application.properties): habilite o console do H2 (spring.h2.console.enabled=true), configure o caminho /h2-console, a URL JDBC em memória e a porta do servidor (server.port=8081). Inclua também as configurações necessárias no pom.xml para o Lombok e o compiler plugin.
 Se quiser expandir o projeto depois, você pode pedir à IA para adicionar DTOs, tratamento global de exceções com códigos HTTP adequados ou um arquivo README.md (16:56-17:29, 29:47-30:35, 43:05-43:29, 45:21-45:41).
+
+## amigos code
+instalação do IntelliJ IDEA e JDK (20:06, 28:28); compilação e execução via terminal (36:01); método main e sintaxe (44:31, 49:11); atalho sout (50:37); palavras reservadas (52:30); comentários (54:34); variáveis e tipos primitivos (57:08, 01:01:14); operadores matemáticos, incremento e comparação (01:08:06, 01:11:18, 01:16:03); strings (01:25:36); tipos de referência e objetos (01:34:36); array e loops (01:46:09, 01:58:54); estrutura condicional if (02:02:33); pacotes (02:05:56); métodos (02:08:26); classes e objetos (02:18:45).

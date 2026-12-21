@@ -1012,22 +1012,28 @@
           num: "Phase 5", time: "6–8 weeks", title: "Databases", subs: [
             {
               name: "5.1 MongoDB and Mongoose", tasks: [
-                ["Set up a MongoDB database with Atlas"],
-                ["Create a Mongoose schema and model"],
-                ["Perform CRUD operations with Mongoose"],
-                ["Set up indexes for performance"],
-                ["Project: Add MongoDB to your to-do list API for task storage"]
+                ["MongoDB Fundamentals (NoSQL, document databases, collections, documents, MongoDB Atlas)"],
+                ["Mongoose Fundamentals (installation, schemas, models, validation, connections)"],
+                ["CRUD Operations (create, find, findById, update, delete, queries)"],
+                ["Indexes & Performance (single-field indexes, compound indexes, query optimization)"],
+                ["Data Modeling (embedded documents, references, relationships, schema design)"],
+                ["Projects & Community (integrate MongoDB into your To-Do List API, optimize queries, explore MongoDB University and community discussions)"],
+                ["Resource: Primary: MongoDB University \"MongoDB Basics\" (free); Optional: MongoDB Atlas (free tier)"],
+                ["Project: Discuss MongoDB schemas in a NoSQL community"]
               ]
             },
             {
-              name: "5.2 PostgreSQL and Prisma", tasks: [
-                ["Create a database schema with tables and relationships"],
-                ["Set up CRUD operations with SQL"],
-                ["Set up a Prisma project with schema.prisma"],
-                ["Perform CRUD operations with Prisma Client"],
-                ["Run migrations with npx prisma migrate"],
-                ["Use Prisma Studio to visualize data"],
-                ["Project: Migrate your to-do list API to PostgreSQL with Prisma"]
+              name: "5.2 SQL, PostgreSQL and Prisma", tasks: [
+                ["SQL Fundamentals (SELECT, WHERE, DELETE, ORDER BY, GROUP BY, JOIN, CRUD)"],
+                ["Database Design & Relationships (create database schemas, tables, primary keys, foreign keys and relationships)"],
+                ["SQL CRUD Operations (INSERT, SELECT, UPDATE, DELETE)"],
+                ["Prisma Fundamentals (project setup, schema.prisma, configuration for MongoDB and PostgreSQL)"],
+                ["Prisma Client & CRUD (database queries, create, find, update, delete operations)"],
+                ["Prisma Studio (visualize and manage database records)"],
+                ["Migrations & Database Management (npx prisma migrate, schema changes, migration history)"],
+                ["SQL Resources & Learning (Mode Analytics SQL Tutorial, SQL for Data Science on Coursera, SQL in 10 Minutes)"],
+                ["Projects & Practical Development (migrate your To-Do List API to PostgreSQL using Prisma)"],
+                ["Community & Collaboration (share Prisma schemas, participate in SQL communities and code reviews)"]
               ]
             }
           ]
@@ -1036,22 +1042,31 @@
           num: "Phase 6", time: "8–10 weeks", title: "Data Science and AI", subs: [
             {
               name: "6.1 Data Science and Analysis", tasks: [
-                ["Learn Python for data analysis (Pandas, NumPy, Matplotlib, Seaborn)"],
-                ["Write SQL queries for data extraction"],
-                ["Perform statistical analysis (mean, median, hypothesis testing)"],
-                ["Create visualizations (bar charts, scatter plots)"],
-                ["Clean a dataset using Pandas"],
-                ["Build a dashboard in Jupyter or Power BI"],
-                ["Project: Analyze a Kaggle dataset and build a Jupyter dashboard"]
+                ["Excel Fundamentals (interface, shortcuts, formatting, formulas, SUM, IF, VLOOKUP/XLOOKUP, Pivot Tables, charts)"],
+                ["Power BI & Data Visualization (Power Query, ETL, data modeling, relationships, DAX, dashboards, publishing)"],
+                ["Python for Data Analysis (Pandas, NumPy, data manipulation, DataFrames, missing values, data cleaning)"],
+                ["SQL for Data Analysis (queries, filtering, JOINs, aggregations, GROUP BY, data extraction)"],
+                ["Statistics & Data Science Fundamentals (mean, median, distributions, hypothesis testing, regression, classification basics)"],
+                ["Data Visualization with Python (Matplotlib, Seaborn, bar charts, scatter plots, charts and dashboards)"],
+                ["Tools & Environment (Python, Anaconda, Jupyter Notebook, Power BI Desktop, Kaggle)"],
+                ["Projects & Practical Development (analyze a Kaggle dataset, clean data, perform statistical analysis and build a Jupyter or Power BI dashboard)"],
+                ["Resources & Learning (DataCamp Data Analyst with Python, Kaggle datasets and notebooks, Python for Data Analysis by O'Reilly)"],
+                ["Community & Collaboration (publish dashboards, share notebooks and participate in Kaggle discussions)"]
               ]
             },
             {
-              name: "6.2 Artificial Intelligence", tasks: [
-                ["Train a model with scikit-learn"],
-                ["Build a neural network with TensorFlow or PyTorch"],
-                ["Explore NLP with Hugging Face Transformers and LangChain"],
-                ["Study AI ethics and bias mitigation"],
-                ["Project: Build a text classifier with Hugging Face Transformers"]
+
+              name: "6.2 AI and Machine Learning", tasks: [
+                ["AI & Machine Learning Fundamentals (supervised learning, unsupervised learning, regression, classification, clustering)"],
+                ["Mathematics for AI (linear algebra, vectors, matrices, probability, statistics)"],
+                ["Data Preprocessing & Evaluation (data cleaning, normalization, training, testing, accuracy, precision, recall)"],
+                ["Machine Learning with Scikit-learn (model training, regression, classification, clustering, model evaluation)"],
+                ["Deep Learning & Neural Networks (neurons, layers, activation functions, backpropagation, TensorFlow, PyTorch)"],
+                ["Transformers & NLP (Hugging Face, pre-trained models, text classification, tokenization, embeddings)"],
+                ["LLMs & AI Application Development (LangChain, Hugging Face API, chatbot development, AI-powered applications)"],
+                ["AI Ethics & Responsible AI (bias mitigation, fairness, privacy, transparency, responsible model usage)"],
+                ["Projects & Practical Development (build a text classifier with Hugging Face Transformers and evaluate its performance)"],
+                ["Resources & Community (Google Colab, Deep Learning with PyTorch on Coursera, AI communities and Discord discussions)"]
               ]
             }
           ]
@@ -1060,117 +1075,171 @@
           num: "Phase 7", time: "8–10 weeks", title: "Platform-Specific Development (choose one)", subs: [
             {
               name: "7.0 Desktop Development (Electron)", tasks: [
-                ["Set up an Electron app with a UI"],
-                ["Access the file system"],
-                ["Project: Build a desktop version of your to-do app"]
+                ["Electron Fundamentals & Architecture (Chromium, Node.js, main and renderer processes, application lifecycle)"],
+                ["UI Development & Window Management (HTML, CSS, JavaScript, BrowserWindow, menus, dialogs, native interfaces)"],
+                ["Inter-Process Communication (IPC) (preload scripts, contextBridge, ipcMain, ipcRenderer, secure communication)"],
+                ["Native APIs & File System (file operations, notifications, system tray, clipboard, operating system integration)"],
+                ["Security & Best Practices (context isolation, sandboxing, permissions, secure IPC, dependency management)"],
+                ["Data Storage & Backend Integration (SQLite, local storage, REST APIs, authentication, offline functionality)"],
+                ["Testing, Packaging & Distribution (Electron Forge, application installers, code signing, auto-updates, cross-platform builds)"],
+                ["Projects & Practical Development (build a cross-platform To-Do desktop app with persistent storage, native features and API integration)"],
+                ["Resources & Community (official Electron documentation, Electron Forge, Electron From Scratch, GitHub and Electron communities)"]
               ]
             },
             {
-              name: "7.1 Mobile Development (Flutter)", tasks: [
-                ["Set up a Flutter project"],
-                ["Build a multi-screen app with navigation and API integration"],
-                ["Build a mobile to-do app linked to your API"],
-                ["Project: Share app on a Flutter subreddit"]
+              name: "7.1 Mobile Development (Flutter & Dart)", tasks: [
+                ["Dart Fundamentals (syntax, variables, data types, functions, classes, OOP, async/await, Futures)"],
+                ["Flutter Fundamentals (widgets, layouts, Material Design, UI composition, project structure, hot reload)"],
+                ["Navigation & Multi-Screen Apps (routes, navigation, named routes, screen transitions, deep linking)"],
+                ["State Management (setState, Provider, Riverpod, Bloc, state architecture)"],
+                ["API Integration & Data Persistence (REST APIs, HTTP requests, JSON, authentication, local storage, SQLite)"],
+                ["Native Features & Platform Integration (camera, location, permissions, push notifications, Android/iOS APIs)"],
+                ["Testing, Build & Deployment (unit tests, widget tests, integration tests, Android/iOS builds, simulators, app stores)"],
+                ["Tools & Resources (Flutter SDK, Android Studio, VS Code, Flutter documentation, Flutter & Dart – The Complete Guide, Expo as an alternative with React Native)"],
+                ["Projects & Practical Development (build a cross-platform To-Do mobile app connected to your REST API, with navigation, authentication, persistent storage and native features)"],
+                ["Community & Collaboration (publish your app, share it on Flutter communities and Reddit, receive feedback and contribute to projects)"]
               ]
             },
             {
-              name: "7.2 Game Development (Unity)", tasks: [
-                ["Create a 2D platformer with player movement, physics, animations"],
-                ["Build a simple 2D game level"],
-                ["Write a C# script for Unity (e.g., player movement)"],
-                ["Implement basic physics (collisions, gravity)"],
-                ["Build and export a simple game"],
-                ["Project: Share game on Unity forums"]
+              name: "7.2 Game Development (Unity & Unreal Engine)", tasks: [
+                ["Game Development Fundamentals (game loops, game objects, scenes, components, coordinates, vectors, transformations, collision detection, physics, game architecture)"],
+                ["C# & Programming for Games (C# fundamentals, OOP, classes, inheritance, interfaces, events, delegates, collections, coroutines, asynchronous programming, design patterns)"],
+                ["Unity Fundamentals & Editor (Unity Hub, Editor, GameObjects, Components, Prefabs, Scenes, Inspector, Hierarchy, Asset Pipeline, ScriptableObjects)"],
+                ["Unity Gameplay Programming (player movement, input system, physics, Rigidbody, colliders, animations, state machines, raycasting, camera control, UI, audio)"],
+                ["Unreal Engine Fundamentals (Unreal Editor, levels, actors, components, Blueprints, materials, lighting, assets, Content Browser)"],
+                ["Unreal Gameplay Programming (Blueprint scripting, C++ fundamentals, Actor lifecycle, Character classes, input mapping, collision, physics, animation Blueprints, AI behavior)"],
+                ["Game Design & World Building (game mechanics, level design, environments, terrain, lighting, materials, particles, UI/UX, sound design, storytelling)"],
+                ["Advanced Game Systems (NPCs, navigation and pathfinding, behavior trees, inventory, combat, save systems, multiplayer fundamentals, networking, optimization)"],
+                ["3D Modeling & Asset Pipeline (Blender, low-poly modeling, UV mapping, texturing, rigging, animation, importing assets, asset optimization)"],
+                ["Testing, Optimization & Publishing (debugging, profiling, frame rate, memory optimization, version control with Git, builds, platform deployment, Steam publishing fundamentals)"],
+                ["Projects & Practical Development (build a 2D platformer in Unity, develop a 3D game in Unreal, implement gameplay systems, create menus, audio, levels and publish playable builds)"],
+                ["Resources & Community (Unity Learn, Unity Documentation, Unreal Online Learning, Unreal Documentation, GameDev.tv, GitHub, Unity and Unreal developer communities)"]
               ]
             },
             {
-              name: "7.3 Hardware (Arduino)", tasks: [
-                ["Control an LED with Arduino"],
-                ["Read sensor data (e.g., temperature)"],
-                ["Project: Build a weather station with Arduino"]
+              name: "7.3 Hardware & Embedded Systems (Arduino)", tasks: [
+                ["Electronics Fundamentals (voltage, current, resistance, power, Ohm's Law, circuits, breadboards, electronic components)"],
+                ["Arduino Fundamentals (Arduino Uno, boards, IDE, setup, digital and analog pins, GPIO, sketches, compilation and uploading code)"],
+                ["C/C++ for Embedded Systems (variables, data types, functions, pointers, arrays, libraries, memory management, embedded programming)"],
+                ["Sensors & Input Devices (temperature, humidity, light, motion, ultrasonic sensors, buttons, potentiometers, analog and digital readings)"],
+                ["Actuators & Output Devices (LEDs, RGB LEDs, buzzers, displays, motors, servos, relays, PWM control)"],
+                ["Communication Protocols (UART, I2C, SPI, serial communication, Bluetooth, Wi-Fi, ESP32 integration)"],
+                ["Embedded Systems & Hardware Integration (interrupts, timers, signal processing, sensor calibration, power management, circuit troubleshooting)"],
+                ["IoT & Connectivity (ESP32, MQTT, HTTP, REST APIs, cloud integration, remote monitoring, connected devices)"],
+                ["Projects & Practical Development (build a weather station with temperature and humidity sensors, display readings on an LCD and transmit data through Wi-Fi; develop smart home and IoT projects)"],
+                ["Resources & Community (Arduino Documentation, Arduino Project Hub, Wokwi Simulator, Tinkercad Circuits, GitHub and Arduino communities)"]
               ]
-            }
+            },
           ]
         },
         {
           num: "Phase 8", time: "6–8 weeks", title: "DevOps and Cloud Infrastructure", subs: [
             {
               name: "8.1 Docker and Kubernetes", tasks: [
-                ["Write a Dockerfile for a Node.js app"],
-                ["Build and run a Docker container"],
-                ["Use docker-compose to run app + database"],
-                ["Deploy a Dockerized app to Google Cloud"],
-                ["Learn Docker basics (images, containers, Dockerfiles)"],
-                ["Set up volumes for persistent data"],
-                ["Study Kubernetes (pods, deployments, services)"],
-                ["Project: Containerize a web app and deploy it with Kubernetes"]
+                ["Docker Fundamentals (images, containers, Dockerfiles, Docker Hub, Docker CLI, build and run containers)"],
+                ["Docker Compose & Multi-Container Applications (compose files, services, networks, application and database integration)"],
+                ["Docker Storage & Networking (volumes, bind mounts, persistent data, networks, ports and container communication)"],
+                ["Advanced Docker & Optimization (multi-stage builds, layer caching, image size reduction, resource management, security and best practices)"],
+                ["Cloud Deployment with Docker (deploy containerized applications to Google Cloud)"],
+                ["Kubernetes Fundamentals (architecture, clusters, nodes, pods, deployments, services, namespaces and ConfigMaps)"],
+                ["Kubernetes Deployment & Management (Minikube, kubectl, scaling, rolling updates, secrets, persistent volumes and health checks)"],
+                ["CI/CD & Monitoring (GitHub Actions, automated builds, image registries, deployment pipelines, Prometheus and Grafana)"],
+                ["Resources & Tools (Docker Desktop, Minikube, Docker Mastery on Udemy, Docker Deep Dive by Nigel Poulton, official documentation)"],
+                ["Projects & Practical Development (containerize your To-Do List API with PostgreSQL, configure volumes and Docker Compose, deploy it to Kubernetes with Minikube, and share the Dockerfile in a DevOps community)"]
               ]
             },
             {
-              name: "8.2 Cloud (AWS / GCP / Azure)", tasks: [
-                ["Create free tier accounts: AWS, GCP, Azure"],
-                ["Install CLI tools: AWS CLI, gcloud CLI, Azure CLI"],
-                ["Deploy 'Hello World' static website"],
-                ["Deploy Node.js backend to EC2"],
-                ["Host static website on S3 + CloudFront"],
-                ["Build serverless API (Lambda + API Gateway + DynamoDB)"],
-                ["Deploy Node.js API to Cloud Run (GCP)"],
-                ["Connect Cloud SQL PostgreSQL to backend"],
-                ["Master IAM (roles, service accounts)"],
-                ["Project: Deploy a full-stack app to the cloud"]
+              name: "8.2 Cloud Computing (AWS, GCP & Azure)", tasks: [
+                ["Cloud Computing Fundamentals (cloud concepts, IaaS/PaaS/SaaS, virtualization, containers, DNS, VPN, firewalls, VPCs, IAM)"],
+                ["Cloud Architecture & Operations (public/private/hybrid/multi-cloud, regions, availability zones, scalability, load balancing, high availability, monitoring, logging, metrics, CI/CD)"],
+                ["Cloud Accounts & CLI Tools (AWS, GCP and Azure accounts, free tiers, AWS CLI, gcloud CLI, Azure CLI, credentials, resource management and billing)"],
+                ["AWS Fundamentals & Core Services (IAM, Organizations, billing, EC2, Lambda, ECS, Fargate, S3, RDS, DynamoDB, API Gateway, VPC, Route 53, CloudFront, CloudWatch, CloudTrail, CodePipeline, CodeBuild)"],
+                ["GCP Fundamentals & Core Services (projects, folders, organizations, IAM, Cloud Shell, Compute Engine, Cloud Run, App Engine, Cloud Storage, Cloud SQL, Firestore, BigQuery, Cloud Functions, VPC, Load Balancing, Cloud CDN, Cloud Build)"],
+                ["Azure Fundamentals & Core Services (subscriptions, Resource Groups, Entra ID, RBAC, Azure Portal, CLI, PowerShell, VMs, App Service, Functions, AKS, Blob Storage, Azure SQL, Cosmos DB, VNet, Load Balancer, Azure DevOps)"],
+                ["Cloud Security & Certifications (IAM, least privilege, secrets, encryption, network security, cost management; AWS Cloud Practitioner/Solutions Architect, Google Cloud Digital Leader/Associate Cloud Engineer, AZ-900/AZ-104)"],
+                ["Infrastructure as Code & Multi-Cloud (Terraform, infrastructure provisioning, reusable modules, state management, AWS/GCP/Azure infrastructure automation)"],
+                ["Containers, Kubernetes & Observability (Docker, EKS, GKE, AKS, microservices, CloudWatch, X-Ray, Google Cloud Operations Suite, Azure Monitor, Application Insights)"],
+                ["Projects & Practical Development (deploy Node.js/.NET applications to EC2, Cloud Run and App Service; host static websites with S3/Cloud Storage; build serverless APIs with Lambda/API Gateway/DynamoDB; integrate PostgreSQL, CI/CD pipelines and Terraform; deploy a multi-tier application)"],
+                ["Resources & Community (AWS Skill Builder, Google Cloud Skills Boost, Microsoft Learn, official documentation, Qwiklabs labs, A Cloud Guru and cloud engineering communities)"],
+                ["Recommended order: Cloud fundamentals → AWS as your primary platform → GCP → Azure → Terraform and Kubernetes. Focus on practical projects before pursuing certifications"]
               ]
-            }
+            },
           ]
         },
         {
           num: "Phase 9", time: "6–8 weeks", title: "Security", subs: [
             {
-              name: "9.1 Security Fundamentals", tasks: [
-                ["Understand core security concepts"],
-                ["Learn CIA triad"],
-                ["Study encryption (TLS/SSL, symmetric/asymmetric)"],
-                ["Explore vulnerabilities (XSS, CSRF, SQL injection)"],
-                ["Project: Write a report on a recent data breach"]
+              name: "9.1 Cybersecurity Fundamentals", tasks: [
+                ["Core Security Principles (CIA triad, confidentiality, integrity, availability, authentication, authorization, accountability, least privilege)"],
+                ["Threat Modeling & Risk Assessment (attack surfaces, assets, threats, vulnerabilities, risk analysis, STRIDE, security requirements)"],
+                ["Cryptography & Secure Communication (symmetric/asymmetric encryption, hashing, salting, digital signatures, certificates, TLS/HTTPS, key management)"],
+                ["Web Security Fundamentals (OWASP Top 10, XSS, CSRF, SQL injection, SSRF, IDOR, path traversal, security misconfigurations)"],
+                ["Identity & Access Security (authentication, authorization, sessions, cookies, JWT, OAuth 2.0, OpenID Connect, MFA, RBAC)"],
+                ["Application & Network Security (firewalls, DNS security, CORS, CSP, HTTPS, secure headers, input validation, rate limiting)"],
+                ["Secure Development Practices (OWASP ASVS, dependency scanning, secrets management, secure configuration, logging, error handling, security testing)"],
+                ["Security Testing & Vulnerability Assessment (Burp Suite, OWASP ZAP, Nmap, vulnerability scanning, penetration-testing fundamentals in authorized labs)"],
+                ["Resources & Community (OWASP documentation, OWASP Juice Shop, PortSwigger Web Security Academy, TryHackMe, Hack The Box, security communities)"],
+                ["Projects & Practical Development (perform a threat model for your To-Do API, identify and fix common OWASP vulnerabilities, configure HTTPS and secure authentication, then write a report analyzing a documented data breach)"]
               ]
             },
             {
-              name: "9.2 Security Implementation", tasks: [
-                ["Implement JWT authentication in your to-do list API"],
-                ["Add security headers (helmet) and rate limiting"],
-                ["Test with OWASP ZAP"],
-                ["Project: Secure your to-do list API with JWT and HTTPS"]
+              name: "9.2 API Security Implementation", tasks: [
+                ["Authentication & Authorization (implement JWT access and refresh tokens, password hashing with bcrypt/Argon2, role-based access control, protected routes and token expiration)"],
+                ["API Security & Protection (Helmet, security headers, CORS configuration, rate limiting, request validation, input sanitization and secure error handling)"],
+                ["HTTPS & Secure Communication (TLS certificates, HTTPS configuration, secure cookies, environment variables and secrets management)"],
+                ["Database & Data Security (SQL injection prevention, Prisma parameterized queries, least-privilege database access and sensitive data protection)"],
+                ["Security Testing & Vulnerability Scanning (OWASP ZAP, Burp Suite basics, automated scans, vulnerability identification and remediation)"],
+                ["Secure API Development (apply security controls to your To-Do List API, protect endpoints, validate permissions and prevent common OWASP vulnerabilities)"],
+                ["Projects & Practical Development (secure and deploy your To-Do List API with JWT, HTTPS, Helmet, rate limiting, protected routes and database security; test it with OWASP ZAP and document the results)"],
+                ["Resources & Community (OWASP ZAP documentation, OWASP API Security Top 10, PortSwigger Web Security Academy, cybersecurity Discord communities; share your security implementation and receive feedback)"]
               ]
             },
             {
-              name: "9.3 Security Advanced", tasks: [
-                ["Perform a penetration test with Metasploit"],
-                ["Secure a Docker container"],
-                ["Project: Conduct a security audit of your to-do app"]
+              name: "9.3 Advanced Cybersecurity & Security Auditing", tasks: [
+                ["Penetration Testing Fundamentals (reconnaissance, enumeration, vulnerability assessment, exploitation concepts, Metasploit, authorized testing environments)"],
+                ["Advanced Vulnerability Analysis (OWASP Top 10, privilege escalation concepts, insecure configurations, access control flaws, vulnerability prioritization)"],
+                ["Container & Infrastructure Security (Docker hardening, non-root users, minimal base images, image scanning, secrets management, network isolation, Kubernetes security basics)"],
+                ["Cloud Security (IAM hardening, least privilege, security groups, encryption, secrets management, cloud logging, infrastructure misconfigurations)"],
+                ["Security Auditing & Incident Response (security audits, log analysis, incident detection, evidence collection, remediation plans, vulnerability reports)"],
+                ["Bug Bounty & Responsible Disclosure (HackerOne, Bugcrowd, scope rules, vulnerability reporting, responsible disclosure and ethical testing)"],
+                ["Projects & Practical Development (conduct an authorized security audit of your To-Do List API and Docker environment, document vulnerabilities, prioritize risks, implement fixes and produce a final security report)"],
+                ["Resources & Community (TryHackMe, Hack The Box, Metasploit documentation, Docker security documentation, HackerOne and cybersecurity communities)"]
               ]
             }
           ]
         },
         {
           num: "Phase 10", time: "6–8 weeks", title: "Testing and Software Architecture", subs: [
+
             {
-              name: "10.1 Automated Testing", tasks: [
-                ["Write unit tests with Jest"],
-                ["Test API routes with Supertest"],
-                ["Create mocks with jest.mock()"],
-                ["Configure test coverage"],
-                ["Apply TDD for a new feature"],
-                ["Automate tests with GitHub Actions"],
-                ["Project: Write unit tests for a simple web app"]
+              name: "10.1 Automated Testing -  Testing & Quality Assurance", tasks: [
+                ["Testing Fundamentals (testing pyramid, unit, integration, end-to-end testing, test isolation and best practices)"],
+                ["Unit Testing (Jest, test suites, assertions, mocks, spies, isolated function testing)"],
+                ["Test Coverage & Quality (coverage reports, statements, branches, functions, lines, edge cases)"],
+                ["Testing Frameworks & Resources (Jest, Vitest, NUnit, xUnit, JUnit 5, Mockito, Cypress, Selenium, Playwright, freeCodeCamp Testing with Jest, official documentation)"],
+                ["Mocking & Test Data (mocks, stubs, spies, fixtures, factories, test data management)"],
+                ["Integration & API Testing (Supertest, HTTP requests, endpoints, status codes, authentication, database integration)"],
+                ["Database Testing (isolated test databases, transactions, migrations, cleanup, Testcontainers)"],
+                ["End-to-End & Frontend Testing (Playwright, Cypress, React Testing Library, complete user workflows)"],
+                ["Test-Driven Development (TDD) (Red-Green-Refactor, writing tests before implementation, refactoring and regression testing)"],
+                ["CI/CD & Test Automation (GitHub Actions, automated test pipelines, test reports, quality gates, flaky test prevention)"],
+                ["Projects & Practical Development (expand your To-Do List API test suite, apply TDD to a new feature, implement unit/integration/E2E tests, improve coverage and automate execution with GitHub Actions)"]
               ]
             },
             {
-              name: "10.2 Clean Architecture and Design Patterns", tasks: [
-                ["Design a REST API with proper status codes"],
-                ["Structure a project using MVC or Clean Architecture"],
-                ["Use DTOs for data validation"],
-                ["Document an API with Swagger or Postman"],
-                ["Apply Singleton, Factory, Strategy, Repository patterns"],
-                ["Project: Refactor API using Clean Architecture principles"]
+              name: "10.2 Clean Architecture & Design Patterns", tasks: [
+                ["Software Design Principles (SOLID, DRY, KISS, YAGNI, separation of concerns, modularity, cohesion and coupling)"],
+                ["REST API Design & Best Practices (resource naming, HTTP methods, status codes, pagination, filtering, versioning, error handling and API standards)"],
+                ["Project Architecture & MVC (MVC, layered architecture, controllers, services, models, dependency injection and project organization)"],
+                ["Clean Architecture Fundamentals (domain, application/use cases, infrastructure, presentation, separation of layers and dependency rules)"],
+                ["Domain-Driven Design (DDD) (entities, value objects, aggregates, repositories, domain services, bounded contexts and ubiquitous language)"],
+                ["Data Modeling & DTOs (entities, input/output DTOs, validation, mapping, interfaces and data transfer between layers)"],
+                ["Design Patterns (Singleton, Factory, Strategy, Repository, Adapter, Observer, Decorator, Builder and Dependency Injection)"],
+                ["Dependency Inversion & Testing (interfaces, abstractions, dependency injection, repository abstraction, mocking and testable architecture)"],
+                ["Code Quality & API Documentation (Clean Code, ESLint, Prettier, Swagger/OpenAPI, Postman, code reviews and architecture diagrams)"],
+                ["Projects & Practical Development (refactor your To-Do List API using Clean Architecture, MVC, SOLID, DTOs, Repository and Strategy patterns; document the architecture and API, then discuss your design decisions in a software engineering community)"],
+                ["Resources & Community (Clean Code by Robert C. Martin, Clean Architecture by Robert C. Martin, Udemy Clean Code courses, Postman, Swagger documentation and software engineering communities)"],
+                ["Recommended order: SOLID principles → MVC and REST → Clean Architecture → DDD → Design Patterns → practical API refactoring"]
               ]
             }
           ]
@@ -1179,19 +1248,29 @@
           num: "Phase 11", time: "4–6 weeks", title: "Advanced DevOps and Automation", subs: [
             {
               name: "11.1 CI/CD with GitHub Actions", tasks: [
-                ["Create pipeline that runs lint + test + build"],
-                ["Pipeline with deploy to staging"],
-                ["Pipeline with deploy to production"],
-                ["Add GitHub Actions status badge to README"]
+                ["CI/CD Fundamentals (continuous integration, continuous delivery/deployment, pipeline stages, workflows, runners, jobs, steps and triggers)"],
+                ["GitHub Actions Fundamentals (YAML workflows, events, actions, secrets, variables, artifacts, caching and environment configuration)"],
+                ["Automated Code Quality & Testing (ESLint, Prettier, unit tests, integration tests, build validation, coverage reports and quality gates)"],
+                ["Build & Deployment Pipelines (automated builds, Docker image creation, GitHub Container Registry, versioning and artifact management)"],
+                ["Staging & Production Deployment (deployment environments, approval gates, environment secrets, rollback strategies, release management and deployment automation)"],
+                ["Advanced Pipeline Practices (matrix builds, reusable workflows, dependency caching, concurrency, permissions, security scanning and supply chain protection)"],
+                ["Monitoring & Pipeline Status (workflow logs, failure notifications, execution reports, GitHub Actions status badges and README integration)"],
+                ["Projects & Practical Development (implement CI/CD for your To-Do List API with lint, tests, build, Docker image publishing and automated staging/production deployment; document and share the pipeline in a DevOps community)"]
               ]
             },
             {
-              name: "11.2 Advanced DevOps", tasks: [
-                ["Learn and use Kubernetes (basic)"],
-                ["Deploy with Helm"],
-                ["Use Terraform for infrastructure as code"],
-                ["Monitor services with Prometheus + Grafana"],
-                ["Centralized logging with Loki or ELK"]
+              name: "11.2 Advanced DevOps & Infrastructure Automation", tasks: [
+                ["Kubernetes & Container Orchestration (clusters, pods, deployments, services, namespaces, ConfigMaps, Secrets, scaling and health checks)"],
+                ["Helm & Kubernetes Deployment (charts, templates, values, releases, upgrades, rollbacks and environment-specific configurations)"],
+                ["Infrastructure as Code with Terraform (providers, resources, variables, outputs, modules, state management, remote backends and infrastructure provisioning)"],
+                ["Cloud & Infrastructure Automation (AWS/GCP/Azure resources, networking, IAM, managed Kubernetes, automated provisioning and configuration management)"],
+                ["Monitoring & Observability (Prometheus, Grafana, metrics, dashboards, alerts, service health, resource utilization and application performance)"],
+                ["Centralized Logging & Troubleshooting (Grafana Loki, ELK Stack, log aggregation, structured logging, log queries and incident investigation)"],
+                ["Reliability & Production Operations (high availability, autoscaling, load balancing, backup, disaster recovery, SLI, SLO, SLA and incident response)"],
+                ["DevSecOps & Infrastructure Security (container scanning, vulnerability management, secrets, RBAC, network policies, least privilege and automated security checks)"],
+                ["Projects & Practical Development (deploy your To-Do List API to Kubernetes using Helm, provision infrastructure with Terraform, configure Prometheus/Grafana monitoring and centralized logging with Loki; document and share the architecture in a DevOps community)"],
+                ["Resources & Community (GitHub Actions documentation, Kubernetes documentation, Helm documentation, Terraform tutorials, Prometheus, Grafana, Grafana Loki, CNCF and DevOps communities)"],
+                ["Recommended learning order: GitHub Actions → automated deployment → Kubernetes → Helm → Terraform → monitoring and logging → production reliability"]
               ]
             }
           ]
@@ -1199,24 +1278,39 @@
         {
           num: "Phase 12", time: "8–10 weeks", title: "Emerging Technologies", subs: [
             {
-              name: "12.1 Blockchain", tasks: [
-                ["Create a smart contract with Solidity"],
-                ["Deploy to Ethereum testnet"],
-                ["Project: Build a simple voting dApp"]
+              name: "12.1 Blockchain & Smart Contract Development", tasks: [
+                ["Blockchain Fundamentals (distributed ledgers, decentralization, blocks, transactions, nodes, consensus mechanisms, cryptographic hashing and public/private keys)"],
+                ["Ethereum & Web3 Fundamentals (Ethereum architecture, EVM, accounts, wallets, gas fees, transactions, testnets and Web3 ecosystem)"],
+                ["Solidity Programming (syntax, data types, functions, modifiers, events, mappings, structs, inheritance and error handling)"],
+                ["Smart Contract Development (contract deployment, interactions, access control, events, security vulnerabilities, reentrancy and gas optimization)"],
+                ["Development Tools & Testing (Remix IDE, Hardhat, Foundry, ethers.js, automated contract testing and debugging)"],
+                ["dApp Development (connect smart contracts to frontend applications, MetaMask, wallet authentication, Web3.js/ethers.js and decentralized interactions)"],
+                ["Projects & Practical Development (build a decentralized voting dApp with Solidity, deploy contracts to an Ethereum testnet, connect a frontend and test contract interactions)"],
+                ["Resources & Community (CryptoZombies, Solidity documentation, Ethereum documentation, Hardhat, Foundry, OpenZeppelin and blockchain developer communities)"]
               ]
             },
             {
-              name: "12.2 Quantum Computing", tasks: [
-                ["Learn quantum gates and circuits"],
-                ["Write a quantum program with Qiskit"],
-                ["Project: Simulate a quantum algorithm (e.g., Grover's)"]
+              name: "12.2 Quantum Computing & Qiskit", tasks: [
+                ["Quantum Computing Fundamentals (classical vs. quantum computing, qubits, superposition, entanglement, measurement and quantum states)"],
+                ["Mathematics for Quantum Computing (complex numbers, vectors, matrices, linear algebra, probability and tensor products)"],
+                ["Quantum Gates & Circuits (Pauli gates, Hadamard, CNOT, rotation gates, circuit construction, measurement and quantum operations)"],
+                ["Quantum Algorithms (Deutsch-Jozsa, Grover's search, quantum Fourier transform and Shor's algorithm fundamentals)"],
+                ["Python & Qiskit Development (Qiskit SDK, quantum circuit creation, simulators, transpilation, execution and result analysis)"],
+                ["Quantum Simulation & Hardware (simulate quantum circuits, IBM Quantum Platform, quantum backends, noise models and hardware limitations)"],
+                ["Projects & Practical Development (implement and simulate Grover's search algorithm using Qiskit, visualize quantum circuits and analyze measurement results)"],
+                ["Resources & Community (Qiskit documentation, IBM Quantum Learning, Quantum Computing for Everyone, edX quantum computing courses and quantum computing communities)"],
+                ["Recommended learning order: Blockchain fundamentals → Solidity → Smart Contracts → dApps → Quantum fundamentals → Mathematics → Qiskit → Quantum algorithms"]
               ]
             },
             {
-              name: "12.3 Virtual Reality", tasks: [
-                ["Learn 3D graphics basics (OpenGL, WebGL)"],
-                ["Set up Unity/Unreal for VR"],
-                ["Project: Build a VR game or immersive simulation"]
+              name: "12.3 Virtual Reality (VR), OpenGL & WebGL", tasks: [
+                ["Computer Graphics Fundamentals (2D/3D graphics, vectors, matrices, transformations, projections and rendering pipeline)"],
+                ["OpenGL & GLSL (graphics pipeline, buffers, textures, shaders, lighting, materials and 3D rendering)"],
+                ["WebGL & Three.js (JavaScript, canvas, shaders, 3D scenes, cameras, animations, models and interactions)"],
+                ["Virtual Reality Fundamentals (VR headsets, stereoscopic rendering, tracking, controllers, spatial interaction and user experience)"],
+                ["VR Development & Frameworks (WebXR, OpenXR, Unity XR, Unreal Engine VR and cross-platform development)"],
+                ["Projects & Practical Development (create an interactive OpenGL scene, a 3D web experience with Three.js and a VR application with Unity or WebXR)"],
+                ["Resources & Community (LearnOpenGL, MDN WebGL, Three.js, WebXR, OpenXR and Unity Learn)"]
               ]
             }
           ]
@@ -1224,44 +1318,89 @@
         {
           num: "Phase 13", time: "6–8 weeks", title: "Career Preparation and Integration Projects", subs: [
             {
-              name: "13.1 Career Skills", tasks: [
-                ["Create a GitHub portfolio with 3–5 projects"],
-                ["Write a tech resume for your chosen track"],
-                ["Practice mock interviews on Pramp"],
-                ["Project: Polish your to-do app into a portfolio piece"]
+              name: "13.1 Career Skills & Professional Development", tasks: [
+                ["GitHub & Developer Portfolio (professional profile, repositories, README, contribution history, pinned projects, documentation and open-source contributions)"],
+                ["Technical Resume & LinkedIn (ATS-friendly resume, international CV, professional summary, technical skills, project descriptions, LinkedIn optimization)"],
+                ["Technical Interview Preparation (data structures, algorithms, Big-O, LeetCode, problem-solving, system design and coding challenges)"],
+                ["Behavioral & Communication Skills (STAR method, teamwork, technical communication, English interviews, presentations and collaboration)"],
+                ["Software Engineering Practices (Git workflows, pull requests, code reviews, documentation, Agile, Scrum, issue tracking and teamwork)"],
+                ["Professional English (technical vocabulary, writing documentation, meetings, interviews, presentations and client communication)"],
+                ["Mock Interviews & Assessments (Pramp, interviewing.io, technical challenges, mock interviews and feedback)"],
+                ["Projects & Practical Development (polish your To-Do List API into a professional portfolio project with tests, documentation, Docker, CI/CD and cloud deployment)"]
               ]
             },
             {
-              name: "13.2 Integration Projects", tasks: [
-                ["Full-Stack Web: Build an e-commerce app (React, Next.js, Node.js, PostgreSQL, Docker, GCP)"],
-                ["Data Science/AI: Create an AI-powered recommendation system"],
-                ["Game Development: Build a 3D game with Unity"],
-                ["Emerging Tech: Develop a blockchain-based to-do app with smart contracts"],
-                ["Community: Present your project at a local hackathon"]
+              name: "13.2 Integration Projects & Specialization", tasks: [
+                ["Full-Stack Web Development (React, Next.js, Node.js, TypeScript, PostgreSQL, Prisma, authentication, Docker, cloud and CI/CD)"],
+                ["AI Engineering & Machine Learning (Python, FastAPI, LLMs, LangChain, RAG, embeddings, vector databases, model integration and deployment)"],
+                ["Data Science & Analytics (Python, Pandas, NumPy, SQL, Power BI, machine learning, data visualization and dashboards)"],
+                ["Mobile Development (Flutter/Dart or React Native, REST APIs, authentication, local storage, notifications and app publishing)"],
+                ["Game Development (Unity/C#, Unreal Engine/C++, gameplay systems, 2D/3D environments, UI, physics and publishing)"],
+                ["Cybersecurity (secure APIs, penetration-testing labs, vulnerability assessment, OWASP, security auditing and DevSecOps)"],
+                ["Desktop Development (Electron, TypeScript, React, Node.js, SQLite, native integrations and application packaging)"],
+                ["Cloud & DevOps Engineering (AWS/GCP/Azure, Docker, Kubernetes, Terraform, GitHub Actions, monitoring and infrastructure automation)"],
+                ["Emerging Technologies (Solidity, Ethereum, smart contracts, Web3, Qiskit and quantum computing experiments)"],
+                ["Projects & Practical Development (complete at least 2–3 substantial projects in your chosen specialization, integrating frontend, backend, databases, testing, security and deployment where applicable)"]
               ]
             },
             {
-              name: "13.3 Freelancing Skills", tasks: [
-                ["Create profiles on Upwork and Fiverr with your portfolio"],
-                ["Write a proposal for a sample freelance project"],
-                ["Research high-demand skills on LinkedIn"],
-                ["Project: Pitch your to-do app as a freelance service"]
+              name: "13.3 Freelancing & International Career", tasks: [
+                ["Freelancing Fundamentals (freelance business models, service positioning, niche selection, pricing, project scope and client expectations)"],
+                ["Freelance Platforms (create professional profiles on Upwork, Fiverr, Freelancer and Contra)"],
+                ["Portfolio & Service Presentation (personal website, project demonstrations, case studies, GitHub, testimonials and service descriptions)"],
+                ["Proposals & Client Acquisition (write proposals, understand client requirements, create estimates, negotiate contracts and pitch technical solutions)"],
+                ["International Payments & Business (invoicing, payment platforms, exchange rates, contracts, taxes and financial organization)"],
+                ["Remote Work & Collaboration (async communication, time zones, Slack, Discord, Trello, Jira, Notion and remote teamwork)"],
+                ["Market Research & Positioning (identify high-demand skills, research international salaries, analyze competitors and define profitable services)"],
+                ["Projects & Practical Development (create Upwork/Fiverr profiles, publish your portfolio, write sample proposals and pitch your To-Do API or another finished project as a freelance service)"],
+                ["Resources & Community (Upwork Academy, Fiverr Learn, LinkedIn, Indie Hackers, GitHub, freelance communities and international developer networks)"]
               ]
             },
             {
-              name: "13.4 Certifications and Interviews", tasks: [
-                ["Earn AWS Certified Developer – Associate"],
-                ["Earn CompTIA Security+ for cybersecurity projects"],
-                ["Practice mock interviews on Pramp"],
-                ["Project: Add certifications to your LinkedIn and portfolio"]
+              name: "13.4 Certifications & Technical Interviews", tasks: [
+                ["Cloud Certifications (AWS Certified Developer – Associate, AWS Solutions Architect – Associate, Google Associate Cloud Engineer, Microsoft Azure certifications)"],
+                ["Cybersecurity Certifications (CompTIA Security+, ISC2 Certified in Cybersecurity, practical security labs and vendor-specific certifications)"],
+                ["DevOps & Infrastructure Certifications (Terraform Associate, Kubernetes CKA/CKAD, cloud DevOps certifications)"],
+                ["Programming & Framework Assessments (technical coding challenges, language-specific assessments, backend and frontend interviews)"],
+                ["Algorithms & Data Structures (arrays, strings, linked lists, stacks, queues, hash maps, trees, graphs, sorting, searching and dynamic programming)"],
+                ["System Design Interviews (scalability, distributed systems, caching, databases, queues, load balancing, microservices and architecture decisions)"],
+                ["International Interview Preparation (English technical interviews, behavioral questions, live coding, take-home assignments and salary negotiation)"],
+                ["Professional Credentials & Portfolio (publish relevant certifications, project achievements, technical articles and contributions on LinkedIn and GitHub)"],
+                ["Certifications are optional and should follow your chosen career path. Prioritize practical experience and projects before collecting credentials"]
               ]
             },
             {
-              name: "13.5 Integration Projects (Global Clients)", tasks: [
-                ["Full-Stack Web: Build an e-commerce app (Next.js, Node.js, PostgreSQL, Docker, AWS Lambda)"],
-                ["AI: Create an AI chatbot with LangChain"],
-                ["Blockchain: Develop a blockchain-based to-do app"],
-                ["Project: Deploy your e-commerce app and pitch it on Upwork"]
+              name: "13.5 Professional Portfolio & Final Integration Projects", tasks: [
+                ["REST API & Backend Portfolio (Node.js, TypeScript, JWT, PostgreSQL, Prisma, validation, testing, Docker and cloud deployment)"],
+                ["Authentication & Authorization System (login, registration, JWT, refresh tokens, password hashing, RBAC, PostgreSQL/MongoDB and security testing)"],
+                ["Full-Stack Blog with Admin Panel (React, Node.js, TypeScript, MongoDB/PostgreSQL, authentication, dashboard and Docker)"],
+                ["Finance Management Dashboard (React, Node.js, Prisma, PostgreSQL, charts, authentication, Docker and Cloud Run)"],
+                ["E-commerce Platform (Next.js, Node.js, PostgreSQL, shopping cart, payments integration, authentication, admin panel, Docker and AWS)"],
+                ["SaaS Scheduling Platform (React, Node.js, TypeScript, MongoDB/PostgreSQL, multi-user accounts, scheduling, notifications, GCP and CI/CD)"],
+                ["AI-Powered Application (Python, FastAPI, LLMs, LangChain, RAG, vector database, authentication and cloud deployment)"],
+                ["Mobile & Desktop Application (Flutter or React Native; Electron, API integration, authentication, persistent storage and cross-platform builds)"],
+                ["Game & Blockchain Projects (publish a playable Unity/Unreal game and build a Solidity-based decentralized application)"],
+                ["Final Portfolio & Presentation (deploy your projects, write technical case studies, create architecture diagrams, record demonstrations, publish documentation and present your work at hackathons or developer communities)"]
+              ]
+            },
+            {
+              name: "13.6 Project Technology Reference", tasks: [
+                ["Use these stacks as starting points rather than treating every project as a separate mandatory assignment"],
+                ["REST API — Node.js + TypeScript + PostgreSQL + JWT"],
+                ["Authentication API — Node.js + TypeScript + Prisma + PostgreSQL/MongoDB"],
+                ["Containerized CRUD — React + Express + PostgreSQL + Prisma + Docker"],
+                ["Blog & Admin Panel — React + Node.js + MongoDB + Docker"],
+                ["Finance Dashboard — React + Node.js + Prisma + Cloud Run"],
+                ["E-commerce — Next.js + Node.js + PostgreSQL + Docker + AWS"],
+                ["SaaS Scheduling — React + Node.js + PostgreSQL + GCP + CI/CD"],
+                ["AI Recommendation System — Python + FastAPI + Scikit-learn + PostgreSQL"],
+                ["AI Chatbot — Python + LangChain + LLM API + Vector Database"],
+                ["Mobile Application — Flutter + Dart + REST API + PostgreSQL"],
+                ["Desktop Application — Electron + React + TypeScript + SQLite"],
+                ["3D Game — Unity + C# or Unreal Engine + C++"],
+                ["Cybersecurity Lab — Kali Linux + OWASP ZAP + Burp Suite + Docker"],
+                ["Cloud Infrastructure — AWS/GCP + Terraform + Kubernetes + GitHub Actions"],
+                ["Blockchain dApp — Solidity + Ethereum + Hardhat + React"]
               ]
             }
           ]
@@ -1290,29 +1429,37 @@
     };
     function norm(d) { d.phases.forEach(p => { if (p.tasks) p.tasks = p.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t); if (p.subs) p.subs.forEach(s => s.tasks = s.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t)) }); return d }
     let D, edit = false;
-    const PH1_VERSION = 2;
-    const PH0_VERSION = 1;
+    const CONTENT_VERSION = 3;   // aumente este número sempre que mudar o DEF (qualquer fase)
+
+    // mantém o que você já marcou, comparando pelo texto da task
+    function mergeDone(fresh, old) {
+      const done = new Set();
+      const walk = (d, fn) => d.phases.forEach(p => {
+        (p.tasks || []).forEach(fn);
+        (p.subs || []).forEach(s => s.tasks.forEach(fn));
+      });
+      walk(old, t => { if (t.d) done.add(t.t) });
+      walk(fresh, t => { if (done.has(t.t)) t.d = true });
+      return fresh;
+    }
 
     function load() {
       try {
         const r = localStorage.getItem(KEY);
         if (r) {
-          const d = norm(JSON.parse(r));
-          const fresh = norm(structuredClone(DEF));
-
-          if ((d.ph0v || 1) < PH0_VERSION) {
-            d.phases[0] = fresh.phases[0];
-            d.ph0v = PH0_VERSION;
+          const old = norm(JSON.parse(r));
+          if ((old.cv || 0) < CONTENT_VERSION) {
+            const fresh = mergeDone(norm(structuredClone(DEF)), old);
+            fresh.cv = CONTENT_VERSION;
+            localStorage.setItem(KEY, JSON.stringify(fresh));
+            return fresh;
           }
-          if ((d.ph1v || 1) < PH1_VERSION) {
-            d.phases[1] = fresh.phases[1];
-            d.ph1v = PH1_VERSION;
-          }
-          localStorage.setItem(KEY, JSON.stringify(d));
-          return d;
+          return old;
         }
       } catch (e) { }
-      return norm(structuredClone(DEF));
+      const fresh = norm(structuredClone(DEF));
+      fresh.cv = CONTENT_VERSION;
+      return fresh;
     }
     D = load();
     const $ = s => document.querySelector(s);
@@ -1321,8 +1468,7 @@
     const btn = (x, c, f) => { const b = el("button", c, x); b.onclick = e => { e.stopPropagation(); f() }; return b };
     function save() {
       try {
-        D.ph0v = PH0_VERSION;
-        D.ph1v = PH1_VERSION;
+        D.cv = CONTENT_VERSION;
         localStorage.setItem(KEY, JSON.stringify(D));
       } catch (e) { }
     }

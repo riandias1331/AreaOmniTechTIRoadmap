@@ -544,6 +544,181 @@
                 padding: 56px 0 40px
             }
         }
+
+        /* ===== MÓDULO DE QUESTÕES ===== */
+        .q-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+
+        .q-bloco {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 22px
+        }
+
+        .q-bloco h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: var(--gold)
+        }
+
+        .q-bloco .q-sub {
+            font-size: .8rem;
+            color: var(--faint);
+            margin-bottom: 14px
+        }
+
+        .q-item {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 10px
+        }
+
+        .q-item .q-enun {
+            font-size: .9rem;
+            color: var(--text);
+            margin-bottom: 10px
+        }
+
+        .q-item .q-meta {
+            font-size: .72rem;
+            color: var(--faint);
+            margin-bottom: 6px
+        }
+
+        .q-item .q-ops {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .q-item .q-ops button {
+            background: #1a2129;
+            border: 1px solid #2d3640;
+            color: var(--dim);
+            border-radius: 10px;
+            padding: 7px 16px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: .82rem;
+            cursor: pointer;
+            transition: .15s
+        }
+
+        .q-item .q-ops button:hover {
+            border-color: var(--accent)
+        }
+
+        .q-item .q-ops button.sel {
+            background: var(--accent);
+            color: #0b0d10;
+            border-color: var(--accent)
+        }
+
+        .q-item .q-ops button.sel.E {
+            background: var(--rose);
+            border-color: var(--rose)
+        }
+
+        .q-item .q-fb {
+            margin-top: 10px;
+            font-size: .82rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 10px;
+            display: none
+        }
+
+        .q-item .q-fb.show {
+            display: block
+        }
+
+        .q-item .q-fb.ok {
+            background: rgba(79, 158, 122, .15);
+            color: var(--green);
+            border: 1px solid rgba(79, 158, 122, .4)
+        }
+
+        .q-item .q-fb.bad {
+            background: rgba(217, 123, 143, .15);
+            color: var(--rose);
+            border: 1px solid rgba(217, 123, 143, .4)
+        }
+
+        .q-item .q-fb.blank {
+            background: rgba(232, 184, 107, .15);
+            color: var(--gold);
+            border: 1px solid rgba(232, 184, 107, .4)
+        }
+
+        .q-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px
+        }
+
+        .q-bar .q-score {
+            font-size: .9rem;
+            color: var(--dim)
+        }
+
+        .q-bar .q-score b {
+            color: var(--gold);
+            font-size: 1.1rem
+        }
+
+        .q-bar button {
+            background: var(--accent);
+            color: #0b0d10;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: .85rem;
+            cursor: pointer
+        }
+
+        .q-bar button:hover {
+            filter: brightness(1.1)
+        }
+
+        .q-bar button.ghost {
+            background: #1a2129;
+            color: var(--dim);
+            border: 1px solid #2d3640
+        }
+
+        .q-hidden {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--faint)
+        }
+
+        .q-hidden button {
+            background: var(--gold);
+            color: #0b0d10;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 26px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: .95rem;
+            cursor: pointer;
+            margin-top: 12px
+        }
+
+        .q-hidden button:hover {
+            filter: brightness(1.1)
+        }
     </style>
 </head>
 
@@ -554,7 +729,8 @@
             <a href="#ti">TI</a><a href="#policia">PF &amp; PRF</a><a href="#bancos">Bancos</a><a
                 href="#salarios">Salários</a><a href="#calendario">Calendário</a><a href="#provas">Provas</a><a
                 href="#rmpol">Matérias PF/PRF</a><a href="#rmti">Roadmap TI</a><a href="#roadmap">SuperRoadmap</a><a
-                href="#semana">Semana</a><a href="#taf">TAF</a><a href="#checklist">Checklist</a><a href="#bh">BH</a>
+                href="#semana">Semana</a><a href="#taf">TAF</a><a href="#checklist">Checklist</a><a href="#bh">BH</a><a
+                href="#questoes">Questões</a>
         </div>
     </nav>
     <div class="wrap">
@@ -574,6 +750,15 @@
         <section id="taf"></section>
         <section id="checklist"></section>
         <section id="bh"></section>
+        <section id="questoes">
+            <h2>Simulado Integrado PF + PRF + TI</h2>
+            <p class="sub">180 itens Cebraspe (Certo/Errado) · pontuação: acerto +1 · erro −1 · em branco 0</p>
+            <div id="qArea" class="q-hidden">
+                <p>As questões estão ocultas para você fazer o simulado sem spoilers.</p>
+                <button id="qAtualizar">Atualizar questões</button>
+            </div>
+            <div id="qConteudo" class="q-wrap" style="display:none"></div>
+        </section>
     </div>
     <footer>
         <div class="wrap">📝 Concursos · 1% todo dia · disciplina &amp; constância<br>Dados pesquisados em 23/11/2026 —
@@ -582,7 +767,7 @@
     <div class="tool" id="tool"></div>
     <input type="file" id="imp" accept=".json" hidden>
     <script>
-        const KEY = "concursos-data-v2";
+        const KEY = "concursos-data-v3";
         const L = (e, t, p, l, c, u, cc) => ({ e, t, p, l, c, u, cc });
         const DEF = {
             hero: { badge: "📝 Concursos · TI · PF · PRF · SERPRO · Dataprev · Bancos", name: "Concursos", tag: "Estratégia híbrida: TI como plano principal, concurso como plano B inteligente. Foco em SERPRO, Dataprev, PF e PRF — sem largar a carreira técnica.", chips: ["SERPRO", "Dataprev", "Polícia Federal", "PRF", "Banco do Brasil", "TI / Backend", "Belo Horizonte"] },
@@ -603,7 +788,8 @@
                         L("🕵️", "Polícia Federal", null, ["Banca Cebraspe (única historicamente)", "Prova mais ampla: Contabilidade, Estatística e Direito detalhado", "Agente/Escrivão/Papiloscopista: R$ 14.710,10 inicial", "Delegado e Perito: R$ 27.831,70 inicial", "Último edital: 2025 (1.000 vagas), resultado final homologado em 01/09/2026"]),
                         L("🚔", "Polícia Rodoviária Federal", null, ["Conteúdo mais enxuto, foco operacional", "CTB, fiscalização, Física básica", "Salário inicial R$ 12.253,84 (a partir de maio/2026)", "Qualquer superior + CNH B", "Último edital: 2021 (1.500 vagas, Cebraspe)"]),
                         L("⚖️", "Qual escolher?", null, ["Quer passar mais rápido → PRF", "Quer algo mais técnico/prestígio → PF", "Quer equilíbrio → começa PRF, depois tenta PF", "Para TI: Perito PF, SERPRO e Dataprev são os mais fortes"]),
-                        L("⚠️", "Dica que muda o jogo", "Se ainda trabalha/estuda e não tem base forte, PRF é mais viável no curto prazo. Em ambas, o TAF elimina — treine desde o mês 1.")]
+                        L("⚠️", "Dica que muda o jogo", "Se ainda trabalha/estuda e não tem base forte, PRF é mais viável no curto prazo. Em ambas, o TAF elimina — treine desde o mês 1.")
+                    ]
                 },
                 bancos: {
                     t: "Bancos — BB e Caixa", s: "Nível médio, boa remuneração, concursos recorrentes (aguardando editais).", cards: [
@@ -811,6 +997,421 @@
         }
         $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const x = JSON.parse(r.result); if (!x.cs || !x.ck) throw 0; D = norm(x); commit() } catch (_) { alert("Arquivo inválido.") } }; r.readAsText(f); e.target.value = "" };
         render();
+
+        /* ============ MÓDULO DE QUESTÕES (SIMULADO INTEGRADO PF + PRF + TI — 180 ITENS) ============ */
+        const QUESTOES = [
+            // ===== BLOCO I — LÍNGUA PORTUGUESA E INTERPRETAÇÃO (30) =====
+            { n: 1, b: "I", d: "Língua Portuguesa", e: "O texto defende que os recursos tecnológicos devem substituir integralmente os métodos tradicionais de investigação criminal.", g: "E", x: "O texto fala em integração, não substituição." },
+            { n: 2, b: "I", d: "Língua Portuguesa", e: "A expressão “dessas ferramentas” retoma os recursos tecnológicos mencionados anteriormente.", g: "C", x: "Retomada anafórica correta." },
+            { n: 3, b: "I", d: "Língua Portuguesa", e: "A conjunção “Entretanto” estabelece uma relação de oposição entre as ideias que conecta.", g: "C", x: "Conjunção adversativa." },
+            { n: 4, b: "I", d: "Língua Portuguesa", e: "A substituição de “não constitui necessariamente” por “necessariamente não constitui” preservaria integralmente o sentido original.", g: "E", x: "Altera o escopo da negação." },
+            { n: 5, b: "I", d: "Língua Portuguesa", e: "De acordo com o texto, a origem e a integridade dos dados são aspectos relevantes para sua avaliação investigativa.", g: "C", x: "O texto menciona origem, integridade, contexto e relação." },
+            { n: 6, b: "I", d: "Língua Portuguesa", e: "Na frase “Fazem dois anos que a unidade iniciou suas atividades”, a forma verbal está de acordo com a norma-padrão da língua portuguesa.", g: "E", x: "O verbo “fazer” indicando tempo decorrido é impessoal: “Faz dois anos”." },
+            { n: 7, b: "I", d: "Língua Portuguesa", e: "Na frase “O agente informou à autoridade os resultados da diligência”, o emprego do sinal indicativo de crase está correto.", g: "C", x: "Informar algo a alguém: “à autoridade”." },
+            { n: 8, b: "I", d: "Língua Portuguesa", e: "A frase “Houveram diversas diligências durante a investigação” apresenta concordância verbal correta.", g: "E", x: "“Haver” no sentido de existir é impessoal: “Houve diversas diligências”." },
+            { n: 9, b: "I", d: "Língua Portuguesa", e: "A substituição de “Embora os dados fossem relevantes, não eram conclusivos” por “Apesar de os dados serem relevantes, não eram conclusivos” mantém a relação semântica essencial.", g: "C", x: "Ambas expressam concessão." },
+            { n: 10, b: "I", d: "Língua Portuguesa", e: "Na redação oficial, a impessoalidade, a clareza e a concisão são características desejáveis da comunicação administrativa.", g: "C", x: "Características previstas no manual de redação oficial." },
+            { n: 11, b: "I", d: "Língua Portuguesa", e: "Na frase “O relatório que o agente elaborou foi revisado”, o pronome “que” exerce função de objeto direto.", g: "C", x: "O agente elaborou o relatório: “que” é objeto direto." },
+            { n: 12, b: "I", d: "Língua Portuguesa", e: "A palavra “inconstitucionalíssimo” é formada por derivação prefixal e sufixal.", g: "C", x: "Prefixo in- + radical constitucional + sufixo -íssimo." },
+            { n: 13, b: "I", d: "Língua Portuguesa", e: "Em “Vossa Excelência deve comparecer à audiência”, o pronome de tratamento concorda com o verbo na terceira pessoa.", g: "C", x: "Pronomes de tratamento levam o verbo para a 3ª pessoa." },
+            { n: 14, b: "I", d: "Língua Portuguesa", e: "A frase “Ele disse-me que viria” está de acordo com a colocação pronominal da norma-padrão.", g: "C", x: "Próclise atraída por palavra invariável (que) na oração subordinada." },
+            { n: 15, b: "I", d: "Língua Portuguesa", e: "O termo “investigação” é um substantivo abstrato derivado do verbo “investigar”.", g: "C", x: "Derivação sufixal: investigar + -ção." },
+            { n: 16, b: "I", d: "Língua Portuguesa", e: "Na frase “Os agentes cujos relatórios foram entregues”, o pronome “cujos” estabelece relação de posse.", g: "C", x: "“Cujo” indica posse." },
+            { n: 17, b: "I", d: "Língua Portuguesa", e: "A frase “Aonde você vai?” está correta, pois o verbo “ir” indica movimento.", g: "C", x: "“Aonde” = para onde, com verbos de movimento." },
+            { n: 18, b: "I", d: "Língua Portuguesa", e: "Na frase “Tratam-se de casos isolados”, a concordância verbal está correta.", g: "E", x: "Verbo “tratar-se” é impessoal: “Trata-se de casos isolados”." },
+            { n: 19, b: "I", d: "Língua Portuguesa", e: "O uso da vírgula em “O agente, que chegou cedo, revisou o relatório” isola oração explicativa.", g: "C", x: "Oração adjetiva explicativa entre vírgulas." },
+            { n: 20, b: "I", d: "Língua Portuguesa", e: "A frase “Ele é mais bom do que inteligente” está correta quanto ao uso do comparativo.", g: "E", x: "O correto é “mais bom” → “melhor”." },
+            { n: 21, b: "I", d: "Língua Portuguesa", e: "Na frase “Faz-se necessário medidas urgentes”, a concordância verbal está correta.", g: "E", x: "O correto é “Fazem-se necessárias medidas urgentes”." },
+            { n: 22, b: "I", d: "Língua Portuguesa", e: "O termo “lato sensu” é uma expressão latina que deve ser grafada em itálico ou entre aspas em textos formais.", g: "C", x: "Estrangeirismo em texto formal pede destaque." },
+            { n: 23, b: "I", d: "Língua Portuguesa", e: "A frase “Prefiro estudar a trabalhar” está correta quanto à regência do verbo “preferir”.", g: "C", x: "Preferir algo a algo: “a trabalhar”." },
+            { n: 24, b: "I", d: "Língua Portuguesa", e: "Na frase “Assistimos o filme ontem”, o verbo “assistir” foi empregado conforme a norma-padrão.", g: "E", x: "No sentido de ver, “assistir” é transitivo indireto: “Assistimos ao filme”." },
+            { n: 25, b: "I", d: "Língua Portuguesa", e: "A palavra “guarda-chuva” é um substantivo composto por justaposição.", g: "C", x: "Justaposição: guarda + chuva." },
+            { n: 26, b: "I", d: "Língua Portuguesa", e: "Na frase “O agente visou o alvo”, o verbo “visar” foi empregado no sentido de “ter como objetivo”, exigindo transitividade direta.", g: "E", x: "No sentido de “ter como objetivo”, “visar” é transitivo indireto: “visou ao alvo”." },
+            { n: 27, b: "I", d: "Língua Portuguesa", e: "A frase “Há de se considerar os riscos” apresenta uso correto do verbo “haver” impessoal.", g: "C", x: "“Haver” impessoal + “de se considerar”." },
+            { n: 28, b: "I", d: "Língua Portuguesa", e: "O texto “A investigação criminal contemporânea depende cada vez mais da integração entre técnicas tradicionais e recursos tecnológicos” permite inferir que o autor é contrário ao uso de tecnologia.", g: "E", x: "O texto defende integração, não oposição." },
+            { n: 29, b: "I", d: "Língua Portuguesa", e: "Na frase “Os dados, ainda que aparentemente relevantes, não constituem prova suficiente”, a expressão destacada tem valor concessivo.", g: "C", x: "“Ainda que” introduz concessão." },
+            { n: 30, b: "I", d: "Língua Portuguesa", e: "A frase “O agente cujo o relatório foi aprovado recebeu elogio” está correta quanto ao uso do pronome relativo.", g: "E", x: "Não se usa artigo após “cujo”: “cujo relatório”." },
+
+            // ===== BLOCO I — RACIOCÍNIO LÓGICO E MATEMÁTICA (30) =====
+            { n: 31, b: "I", d: "Raciocínio Lógico e Matemática", e: "A proposição “Se o relatório foi concluído, então a investigação avançou” é logicamente equivalente à sua contrapositiva.", g: "C", x: "P→Q ≡ ¬Q→¬P." },
+            { n: 32, b: "I", d: "Raciocínio Lógico e Matemática", e: "A negação de “Todos os agentes foram aprovados” é “Nenhum agente foi aprovado”.", g: "E", x: "A negação é “Algum agente não foi aprovado”." },
+            { n: 33, b: "I", d: "Raciocínio Lógico e Matemática", e: "A proposição composta P ∧ Q será verdadeira somente quando ambas as proposições forem verdadeiras.", g: "C", x: "Definição de conjunção." },
+            { n: 34, b: "I", d: "Raciocínio Lógico e Matemática", e: "A proposição P ∨ Q, na disjunção inclusiva, será falsa somente quando ambas as proposições forem falsas.", g: "C", x: "Definição de disjunção inclusiva." },
+            { n: 35, b: "I", d: "Raciocínio Lógico e Matemática", e: "A negação de P ∧ Q é logicamente equivalente a ¬P ∨ ¬Q.", g: "C", x: "Lei de De Morgan." },
+            { n: 36, b: "I", d: "Raciocínio Lógico e Matemática", e: "Se uma equipe possui cinco integrantes e precisa escolher dois deles, existem dez maneiras distintas de realizar essa escolha.", g: "C", x: "C(5,2) = 10." },
+            { n: 37, b: "I", d: "Raciocínio Lógico e Matemática", e: "Ao lançar dois dados honestos de seis faces, a probabilidade de obter soma igual a 7 é de 1/6.", g: "C", x: "6 casos favoráveis em 36: 6/36 = 1/6." },
+            { n: 38, b: "I", d: "Raciocínio Lógico e Matemática", e: "Se todo investigador é servidor público e alguns servidores públicos são professores, então necessariamente alguns investigadores são professores.", g: "E", x: "Não há garantia lógica; pode haver servidores professores que não são investigadores." },
+            { n: 39, b: "I", d: "Raciocínio Lógico e Matemática", e: "A média aritmética dos valores 4, 6, 8 e 10 é igual a 7.", g: "C", x: "(4+6+8+10)/4 = 7." },
+            { n: 40, b: "I", d: "Raciocínio Lógico e Matemática", e: "A mediana do conjunto de dados 2, 4, 7, 9 e 15 é igual a 7.", g: "C", x: "Valor central da lista ordenada." },
+            { n: 41, b: "I", d: "Raciocínio Lógico e Matemática", e: "A moda de um conjunto de dados é necessariamente única.", g: "E", x: "Pode haver mais de uma moda (bimodal, multimodal)." },
+            { n: 42, b: "I", d: "Raciocínio Lógico e Matemática", e: "Em uma distribuição simétrica e unimodal, média, mediana e moda podem apresentar o mesmo valor.", g: "C", x: "Distribuição simétrica: média = mediana = moda." },
+            { n: 43, b: "I", d: "Raciocínio Lógico e Matemática", e: "Se dois eventos são independentes, a probabilidade de ocorrência simultânea é igual ao produto de suas probabilidades individuais.", g: "C", x: "P(A∩B) = P(A)·P(B)." },
+            { n: 44, b: "I", d: "Raciocínio Lógico e Matemática", e: "O desvio padrão é uma medida de tendência central.", g: "E", x: "É medida de dispersão." },
+            { n: 45, b: "I", d: "Raciocínio Lógico e Matemática", e: "Se a probabilidade de um evento ocorrer é 0,3, a probabilidade de ele não ocorrer é 0,7.", g: "C", x: "P(¬A) = 1 − P(A)." },
+            { n: 46, b: "I", d: "Raciocínio Lógico e Matemática", e: "A variância de um conjunto de dados é sempre expressa na mesma unidade de medida dos dados originais.", g: "E", x: "A variância é expressa em unidades ao quadrado." },
+            { n: 47, b: "I", d: "Raciocínio Lógico e Matemática", e: "Se uma proposição P é verdadeira e Q é falsa, então P → Q é falsa.", g: "C", x: "Único caso em que a condicional é falsa." },
+            { n: 48, b: "I", d: "Raciocínio Lógico e Matemática", e: "A proposição “Se chove, então a rua fica molhada” é logicamente equivalente a “Se a rua não fica molhada, então não chove”.", g: "C", x: "Contrapositiva." },
+            { n: 49, b: "I", d: "Raciocínio Lógico e Matemática", e: "A negação de “Algum agente é honesto” é “Nenhum agente é honesto”.", g: "E", x: "A negação é “Todo agente não é honesto” (nenhum)." },
+            { n: 50, b: "I", d: "Raciocínio Lógico e Matemática", e: "O número 17 é primo.", g: "C", x: "Divisível apenas por 1 e por 17." },
+            { n: 51, b: "I", d: "Raciocínio Lógico e Matemática", e: "Se 3x − 5 = 10, então x = 5.", g: "C", x: "3x = 15 → x = 5." },
+            { n: 52, b: "I", d: "Raciocínio Lógico e Matemática", e: "O produto de dois números ímpares é sempre ímpar.", g: "C", x: "Ímpar × ímpar = ímpar." },
+            { n: 53, b: "I", d: "Raciocínio Lógico e Matemática", e: "A soma dos ângulos internos de um triângulo é 180°.", g: "C", x: "Propriedade geométrica." },
+            { n: 54, b: "I", d: "Raciocínio Lógico e Matemática", e: "Se A é subconjunto de B e B é subconjunto de C, então A é subconjunto de C.", g: "C", x: "Transitividade da inclusão." },
+            { n: 55, b: "I", d: "Raciocínio Lógico e Matemática", e: "A raiz quadrada de 144 é 12.", g: "C", x: "12² = 144." },
+            { n: 56, b: "I", d: "Raciocínio Lógico e Matemática", e: "Se 20% de um valor é 40, então o valor total é 200.", g: "C", x: "40 / 0,20 = 200." },
+            { n: 57, b: "I", d: "Raciocínio Lógico e Matemática", e: "A sequência 2, 4, 8, 16, 32 segue uma progressão aritmética.", g: "E", x: "É progressão geométrica de razão 2." },
+            { n: 58, b: "I", d: "Raciocínio Lógico e Matemática", e: "A negação de “P ou Q” é “não P e não Q”.", g: "C", x: "Lei de De Morgan: ¬(P∨Q) ≡ ¬P∧¬Q." },
+            { n: 59, b: "I", d: "Raciocínio Lógico e Matemática", e: "Se uma pessoa caminha 3 km em 30 minutos, sua velocidade média é de 6 km/h.", g: "C", x: "3 km / 0,5 h = 6 km/h." },
+            { n: 60, b: "I", d: "Raciocínio Lógico e Matemática", e: "O conjunto vazio é subconjunto de qualquer conjunto.", g: "C", x: "Propriedade dos conjuntos." },
+
+            // ===== BLOCO I — DIREITO CONSTITUCIONAL (20) =====
+            { n: 61, b: "I", d: "Direito Constitucional", e: "A Constituição Federal assegura a inviolabilidade do domicílio, permitindo o ingresso sem consentimento do morador, durante o dia, por determinação judicial.", g: "C", x: "Art. 5º, XI, CF." },
+            { n: 62, b: "I", d: "Direito Constitucional", e: "A casa é asilo inviolável do indivíduo, não sendo permitido nela ingressar sem consentimento do morador em nenhuma hipótese.", g: "E", x: "Há exceções: flagrante delito, desastre, socorro, determinação judicial (dia)." },
+            { n: 63, b: "I", d: "Direito Constitucional", e: "A segurança pública é dever do Estado, direito e responsabilidade de todos.", g: "C", x: "Art. 144, caput, CF." },
+            { n: 64, b: "I", d: "Direito Constitucional", e: "A Polícia Federal é órgão permanente, organizado e mantido pela União e estruturado em carreira.", g: "C", x: "Art. 144, §1º, CF." },
+            { n: 65, b: "I", d: "Direito Constitucional", e: "Os direitos e garantias fundamentais previstos na Constituição possuem aplicação exclusivamente nas relações entre particulares.", g: "E", x: "Aplicam-se também nas relações entre particular e Estado." },
+            { n: 66, b: "I", d: "Direito Constitucional", e: "O habeas corpus pode ser utilizado para proteger a liberdade de locomoção contra ilegalidade ou abuso de poder.", g: "C", x: "Art. 5º, LXVIII, CF." },
+            { n: 67, b: "I", d: "Direito Constitucional", e: "A Polícia Rodoviária Federal é órgão permanente, organizado e mantido pela União e estruturado em carreira.", g: "C", x: "Art. 144, §2º, CF." },
+            { n: 68, b: "I", d: "Direito Constitucional", e: "A Polícia Federal exerce, com exclusividade, as funções de polícia judiciária da União.", g: "C", x: "Art. 144, §1º, IV, CF." },
+            { n: 69, b: "I", d: "Direito Constitucional", e: "A Polícia Rodoviária Federal destina-se ao patrulhamento ostensivo das rodovias federais.", g: "C", x: "Art. 144, §2º, CF." },
+            { n: 70, b: "I", d: "Direito Constitucional", e: "A Constituição Federal prevê que a polícia federal tem competência para apurar infrações penais contra a ordem política e social.", g: "C", x: "Art. 144, §1º, I, CF." },
+            { n: 71, b: "I", d: "Direito Constitucional", e: "A prisão em flagrante pode ser efetuada por qualquer do povo.", g: "C", x: "Art. 5º, LXI, CF." },
+            { n: 72, b: "I", d: "Direito Constitucional", e: "A Constituição Federal garante o direito ao silêncio ao preso.", g: "C", x: "Art. 5º, LXIII, CF." },
+            { n: 73, b: "I", d: "Direito Constitucional", e: "A tortura é proibida pela Constituição Federal em qualquer hipótese.", g: "C", x: "Art. 5º, III, CF." },
+            { n: 74, b: "I", d: "Direito Constitucional", e: "A pena de morte é permitida no Brasil em caso de guerra declarada.", g: "C", x: "Art. 5º, XLVII, “a”, CF." },
+            { n: 75, b: "I", d: "Direito Constitucional", e: "A Constituição Federal assegura o direito de greve aos servidores públicos nos termos de lei específica.", g: "C", x: "Art. 37, VII, CF." },
+            { n: 76, b: "I", d: "Direito Constitucional", e: "A investidura em cargo público depende de aprovação prévia em concurso público, ressalvadas as nomeações para cargo em comissão.", g: "C", x: "Art. 37, II, CF." },
+            { n: 77, b: "I", d: "Direito Constitucional", e: "A aposentadoria compulsória ocorre aos 75 anos de idade.", g: "C", x: "Art. 40, §1º, II, CF (com redação da EC 88/2015)." },
+            { n: 78, b: "I", d: "Direito Constitucional", e: "O mandado de segurança pode ser impetrado por pessoa física ou jurídica.", g: "C", x: "Art. 5º, LXIX, CF." },
+            { n: 79, b: "I", d: "Direito Constitucional", e: "O habeas data assegura o conhecimento de informações relativas à pessoa do impetrante constantes de registros de entidades governamentais.", g: "C", x: "Art. 5º, LXXII, CF." },
+            { n: 80, b: "I", d: "Direito Constitucional", e: "A Constituição Federal permite a extradição de brasileiro nato em caso de crime hediondo.", g: "E", x: "Brasileiro nato não pode ser extraditado (art. 5º, LI, CF)." },
+
+            // ===== BLOCO I — DIREITO ADMINISTRATIVO (15) =====
+            { n: 81, b: "I", d: "Direito Administrativo", e: "A desconcentração administrativa consiste na distribuição interna de competências dentro de uma mesma pessoa jurídica.", g: "C", x: "Desconcentração: mesma pessoa jurídica; descentralização: pessoa distinta." },
+            { n: 82, b: "I", d: "Direito Administrativo", e: "As autarquias possuem personalidade jurídica de direito público e integram a Administração indireta.", g: "C", x: "Definição de autarquia." },
+            { n: 83, b: "I", d: "Direito Administrativo", e: "A presunção de legitimidade dos atos administrativos é absoluta, não admitindo prova em contrário.", g: "E", x: "A presunção é relativa (juris tantum)." },
+            { n: 84, b: "I", d: "Direito Administrativo", e: "O poder hierárquico permite à Administração distribuir e escalonar funções, fiscalizar atividades e rever atos de subordinados, nos limites legais.", g: "C", x: "Características do poder hierárquico." },
+            { n: 85, b: "I", d: "Direito Administrativo", e: "A inexigibilidade de licitação ocorre quando existe inviabilidade de competição.", g: "C", x: "Art. 74 da Lei 14.133/2021." },
+            { n: 86, b: "I", d: "Direito Administrativo", e: "A responsabilidade civil objetiva do Estado, em regra, exige a demonstração de conduta estatal, dano e nexo causal, admitindo causas excludentes ou atenuantes.", g: "C", x: "Art. 37, §6º, CF." },
+            { n: 87, b: "I", d: "Direito Administrativo", e: "A licitação é dispensável quando há inviabilidade de competição.", g: "E", x: "Inviabilidade de competição é hipótese de inexigibilidade, não de dispensa." },
+            { n: 88, b: "I", d: "Direito Administrativo", e: "Os princípios da legalidade, impessoalidade, moralidade, publicidade e eficiência estão previstos expressamente na Constituição Federal.", g: "C", x: "Art. 37, caput, CF." },
+            { n: 89, b: "I", d: "Direito Administrativo", e: "O ato administrativo discricionário permite ao administrador escolher, dentro dos limites legais, a conveniência e a oportunidade.", g: "C", x: "Definição de discricionariedade." },
+            { n: 90, b: "I", d: "Direito Administrativo", e: "A anulação do ato administrativo pode ser feita pela própria Administração, em razão de ilegalidade.", g: "C", x: "Autotutela administrativa." },
+            { n: 91, b: "I", d: "Direito Administrativo", e: "A revogação do ato administrativo pode ser feita por razões de conveniência e oportunidade.", g: "C", x: "Revogação por mérito administrativo." },
+            { n: 92, b: "I", d: "Direito Administrativo", e: "Os atos administrativos gozam de presunção de veracidade, que é relativa.", g: "C", x: "Presunção relativa (juris tantum)." },
+            { n: 93, b: "I", d: "Direito Administrativo", e: "O poder de polícia pode ser delegado a particulares em qualquer hipótese.", g: "E", x: "O poder de polícia não pode ser delegado integralmente a particulares." },
+            { n: 94, b: "I", d: "Direito Administrativo", e: "A improbidade administrativa pode ser praticada por qualquer agente público, independentemente de cargo ou função.", g: "C", x: "Lei 8.429/1992." },
+            { n: 95, b: "I", d: "Direito Administrativo", e: "O princípio da eficiência foi introduzido na Constituição Federal pela EC 19/1998.", g: "C", x: "EC 19/1998 incluiu a eficiência no art. 37, caput." },
+
+            // ===== BLOCO I — DIREITO PENAL E PROCESSUAL PENAL (20) =====
+            { n: 96, b: "I", d: "Direito Penal e Processual Penal", e: "A lei penal mais benéfica retroage para alcançar fatos anteriores, ainda que exista condenação transitada em julgado.", g: "C", x: "Art. 2º, parágrafo único, CP." },
+            { n: 97, b: "I", d: "Direito Penal e Processual Penal", e: "O crime tentado ocorre quando, iniciada a execução, o agente não consuma o delito por circunstâncias alheias à sua vontade.", g: "C", x: "Art. 14, II, CP." },
+            { n: 98, b: "I", d: "Direito Penal e Processual Penal", e: "A legítima defesa exige agressão injusta, atual ou iminente, contra direito próprio ou alheio, bem como uso moderado dos meios necessários.", g: "C", x: "Art. 25, CP." },
+            { n: 99, b: "I", d: "Direito Penal e Processual Penal", e: "O inquérito policial é procedimento administrativo, inquisitivo e indispensável ao oferecimento da denúncia.", g: "E", x: "O inquérito não é indispensável ao oferecimento da denúncia." },
+            { n: 100, b: "I", d: "Direito Penal e Processual Penal", e: "A autoridade policial poderá mandar arquivar autos de inquérito policial quando entender que não há elementos suficientes para a persecução penal.", g: "E", x: "Arquivamento do inquérito é atribuição do Ministério Público." },
+            { n: 101, b: "I", d: "Direito Penal e Processual Penal", e: "A cadeia de custódia compreende procedimentos destinados a manter e documentar a história cronológica do vestígio coletado em locais ou vítimas de crimes.", g: "C", x: "Art. 158-A, CPP." },
+            { n: 102, b: "I", d: "Direito Penal e Processual Penal", e: "A prisão em flagrante pode ser efetuada por qualquer do povo ou pela autoridade policial.", g: "C", x: "Art. 301, CPP." },
+            { n: 103, b: "I", d: "Direito Penal e Processual Penal", e: "A prisão preventiva pode ser decretada de ofício pelo juiz, sem requerimento.", g: "E", x: "A prisão preventiva não pode ser decretada de ofício (art. 311, CPP)." },
+            { n: 104, b: "I", d: "Direito Penal e Processual Penal", e: "A confissão do réu, por si só, não é prova suficiente para condenação.", g: "C", x: "A confissão deve ser confrontada com outras provas." },
+            { n: 105, b: "I", d: "Direito Penal e Processual Penal", e: "O habeas corpus pode ser impetrado por qualquer pessoa, inclusive por estrangeiro.", g: "C", x: "Art. 654, CPP." },
+            { n: 106, b: "I", d: "Direito Penal e Processual Penal", e: "A ação penal pública é exclusiva do Ministério Público.", g: "C", x: "Art. 24, CPP." },
+            { n: 107, b: "I", d: "Direito Penal e Processual Penal", e: "O princípio da insignificância pode ser aplicado a qualquer crime, independentemente da matéria.", g: "E", x: "Não se aplica a crimes de maior gravidade, como violência ou ameaça." },
+            { n: 108, b: "I", d: "Direito Penal e Processual Penal", e: "A prescrição penal pode ser suspensa pela falta de cumprimento de pena.", g: "E", x: "A prescrição é suspensa, por exemplo, por questão processual pendente." },
+            { n: 109, b: "I", d: "Direito Penal e Processual Penal", e: "A interceptação telefônica pode ser realizada sem autorização judicial.", g: "E", x: "Exige autorização judicial (Lei 9.296/1996)." },
+            { n: 110, b: "I", d: "Direito Penal e Processual Penal", e: "A busca e apreensão domiciliar pode ser realizada durante a noite, com mandado judicial.", g: "E", x: "Regra: durante o dia, salvo flagrante delito." },
+            { n: 111, b: "I", d: "Direito Penal e Processual Penal", e: "O princípio do juiz natural está previsto na Constituição Federal.", g: "C", x: "Art. 5º, LIII, CF." },
+            { n: 112, b: "I", d: "Direito Penal e Processual Penal", e: "A pena de multa pode ser aplicada isoladamente em alguns casos.", g: "C", x: "Art. 44, CP." },
+            { n: 113, b: "I", d: "Direito Penal e Processual Penal", e: "O princípio da anterioridade da lei penal impede a retroatividade da lei mais gravosa.", g: "C", x: "Art. 5º, XL, CF." },
+            { n: 114, b: "I", d: "Direito Penal e Processual Penal", e: "A prova ilícita pode ser utilizada em processo penal em qualquer hipótese.", g: "E", x: "Provas ilícitas são inadmissíveis (art. 5º, LVI, CF)." },
+            { n: 115, b: "I", d: "Direito Penal e Processual Penal", e: "O recurso de apelação pode ser interposto pelo Ministério Público.", g: "C", x: "Legitimidade do MP." },
+
+            // ===== BLOCO I — LEGISLAÇÃO ESPECIAL (15) =====
+            { n: 116, b: "I", d: "Legislação Especial", e: "A Lei nº 12.850/2013 define organização criminosa como associação de quatro ou mais pessoas, estruturalmente ordenada e caracterizada pela divisão de tarefas, com objetivo de obter vantagem mediante a prática de infrações penais cujas penas máximas sejam superiores a quatro anos ou de caráter transnacional.", g: "C", x: "Art. 1º, §1º, Lei 12.850/2013." },
+            { n: 117, b: "I", d: "Legislação Especial", e: "A colaboração premiada, nos termos da Lei nº 12.850/2013, constitui meio de obtenção de prova.", g: "C", x: "Art. 3º-A, Lei 12.850/2013." },
+            { n: 118, b: "I", d: "Legislação Especial", e: "A Lei nº 9.613/1998 trata dos crimes de lavagem ou ocultação de bens, direitos e valores.", g: "C", x: "Ementa da lei." },
+            { n: 119, b: "I", d: "Legislação Especial", e: "O crime de lavagem de dinheiro exige que a infração penal antecedente seja necessariamente um crime contra o sistema financeiro nacional.", g: "E", x: "Qualquer infração penal pode ser antecedente." },
+            { n: 120, b: "I", d: "Legislação Especial", e: "A Lei nº 11.343/2006 prevê medidas de prevenção do uso indevido de drogas, atenção e reinserção social de usuários e dependentes, além de normas de repressão à produção não autorizada e ao tráfico ilícito de drogas.", g: "C", x: "Ementa da Lei de Drogas." },
+            { n: 121, b: "I", d: "Legislação Especial", e: "A Lei nº 9.455/1997 tipifica o crime de tortura, que pode ser praticado por qualquer pessoa nas hipóteses previstas em lei.", g: "C", x: "Art. 1º, Lei 9.455/1997." },
+            { n: 122, b: "I", d: "Legislação Especial", e: "A Lei nº 13.869/2019 estabelece que todo ato de autoridade pública contrário à lei configura automaticamente abuso de autoridade, independentemente de finalidade específica.", g: "E", x: "A lei exige finalidade específica e demais requisitos." },
+            { n: 123, b: "I", d: "Legislação Especial", e: "A Lei nº 10.826/2003 disciplina o registro, a posse e a comercialização de armas de fogo e munições, além de definir crimes.", g: "C", x: "Estatuto do Desarmamento." },
+            { n: 124, b: "I", d: "Legislação Especial", e: "A Lei nº 9.296/1996 permite a interceptação telefônica para investigação criminal ou instrução processual penal, mediante ordem judicial e observância dos requisitos legais.", g: "C", x: "Art. 1º, Lei 9.296/1996." },
+            { n: 125, b: "I", d: "Legislação Especial", e: "A Convenção de Budapeste trata da cooperação internacional e de medidas relacionadas ao combate aos crimes cibernéticos.", g: "C", x: "Convenção sobre Cibercrime." },
+            { n: 126, b: "I", d: "Legislação Especial", e: "A Lei nº 12.850/2013 prevê a possibilidade de infiltração de agentes em organizações criminosas.", g: "C", x: "Art. 10 e seguintes." },
+            { n: 127, b: "I", d: "Legislação Especial", e: "A Lei nº 8.072/1990 trata dos crimes hediondos.", g: "C", x: "Lei de Crimes Hediondos." },
+            { n: 128, b: "I", d: "Legislação Especial", e: "A Lei nº 11.340/2006 (Maria da Penha) prevê medidas protetivas de urgência.", g: "C", x: "Art. 18 e seguintes." },
+            { n: 129, b: "I", d: "Legislação Especial", e: "A Lei nº 13.260/2016 disciplina o terrorismo.", g: "C", x: "Lei Antiterrorismo." },
+            { n: 130, b: "I", d: "Legislação Especial", e: "A Lei nº 12.016/2009 disciplina o mandado de segurança.", g: "C", x: "Lei do Mandado de Segurança." },
+
+            // ===== BLOCO II — INFORMÁTICA / TI (35) =====
+            { n: 131, b: "II", d: "Informática / TI", e: "A memória RAM é volátil, de modo que seus dados são normalmente perdidos quando o computador é desligado.", g: "C", x: "RAM é volátil." },
+            { n: 132, b: "II", d: "Informática / TI", e: "A memória cache é utilizada para reduzir o tempo médio de acesso do processador a dados e instruções frequentemente utilizados.", g: "C", x: "Função da cache." },
+            { n: 133, b: "II", d: "Informática / TI", e: "O sistema operacional é responsável exclusivamente pela interface gráfica, não participando do gerenciamento de memória e processos.", g: "E", x: "O SO gerencia memória, processos, arquivos etc." },
+            { n: 134, b: "II", d: "Informática / TI", e: "No Windows, as permissões NTFS permitem controlar o acesso de usuários e grupos a arquivos e pastas.", g: "C", x: "NTFS permite permissões granulares." },
+            { n: 135, b: "II", d: "Informática / TI", e: "No Linux, o comando chmod permite modificar permissões de arquivos e diretórios.", g: "C", x: "chmod altera permissões." },
+            { n: 136, b: "II", d: "Informática / TI", e: "No Linux, o comando grep é utilizado principalmente para alterar permissões de execução de arquivos.", g: "E", x: "grep busca padrões em texto." },
+            { n: 137, b: "II", d: "Informática / TI", e: "No Microsoft Excel, a referência absoluta $A$1 permanece fixa quando uma fórmula é copiada para outra célula.", g: "C", x: "Referência absoluta." },
+            { n: 138, b: "II", d: "Informática / TI", e: "O OneDrive permite armazenar e sincronizar arquivos na nuvem.", g: "C", x: "Serviço de nuvem da Microsoft." },
+            { n: 139, b: "II", d: "Informática / TI", e: "Um worm é um tipo de malware capaz de se autorreplicar e se disseminar pela rede sem necessariamente precisar infectar um arquivo hospedeiro.", g: "C", x: "Definição de worm." },
+            { n: 140, b: "II", d: "Informática / TI", e: "O ransomware é um tipo de malware frequentemente utilizado para bloquear ou criptografar dados e exigir pagamento para sua recuperação.", g: "C", x: "Definição de ransomware." },
+            { n: 141, b: "II", d: "Informática / TI", e: "O phishing utiliza técnicas de engenharia social para induzir usuários a revelar informações ou executar ações prejudiciais.", g: "C", x: "Definição de phishing." },
+            { n: 142, b: "II", d: "Informática / TI", e: "A autenticação multifator exige necessariamente a utilização de duas senhas diferentes.", g: "E", x: "Pode combinar fatores distintos (algo que sabe, possui, é)." },
+            { n: 143, b: "II", d: "Informática / TI", e: "Um firewall pode controlar o tráfego de rede com base em regras previamente estabelecidas.", g: "C", x: "Função do firewall." },
+            { n: 144, b: "II", d: "Informática / TI", e: "A utilização de HTTPS garante que o conteúdo de um site seja verdadeiro e que seu proprietário não pratique fraudes.", g: "E", x: "HTTPS garante criptografia, não veracidade do conteúdo." },
+            { n: 145, b: "II", d: "Informática / TI", e: "Uma função hash criptográfica é projetada para produzir um resumo dos dados, sendo utilizada, entre outras finalidades, na verificação de integridade.", g: "C", x: "Função hash." },
+            { n: 146, b: "II", d: "Informática / TI", e: "A assinatura digital baseada em criptografia assimétrica permite verificar a autenticidade e a integridade de um documento, além de oferecer suporte à comprovação de autoria.", g: "C", x: "Assinatura digital." },
+            { n: 147, b: "II", d: "Informática / TI", e: "A criptografia simétrica utiliza necessariamente um par de chaves diferentes, uma pública e outra privada.", g: "E", x: "Simétrica usa a mesma chave." },
+            { n: 148, b: "II", d: "Informática / TI", e: "A autenticação multifator pode combinar algo que o usuário sabe, algo que possui e algo que ele é.", g: "C", x: "Fatores de autenticação." },
+            { n: 149, b: "II", d: "Informática / TI", e: "Uma rede LAN normalmente abrange uma área geográfica menor que uma rede WAN.", g: "C", x: "LAN local; WAN ampla." },
+            { n: 150, b: "II", d: "Informática / TI", e: "O protocolo TCP oferece mecanismos de comunicação orientados à conexão e entrega confiável de dados.", g: "C", x: "TCP é orientado à conexão." },
+            { n: 151, b: "II", d: "Informática / TI", e: "O protocolo UDP estabelece obrigatoriamente uma conexão antes de transmitir dados.", g: "E", x: "UDP não é orientado à conexão." },
+            { n: 152, b: "II", d: "Informática / TI", e: "O DNS é utilizado para traduzir nomes de domínio em endereços IP.", g: "C", x: "Função do DNS." },
+            { n: 153, b: "II", d: "Informática / TI", e: "O DHCP pode fornecer automaticamente configurações de rede aos dispositivos, incluindo endereço IP e gateway.", g: "C", x: "Função do DHCP." },
+            { n: 154, b: "II", d: "Informática / TI", e: "O endereço IPv4 possui 128 bits, enquanto o IPv6 possui 32 bits.", g: "E", x: "IPv4: 32 bits; IPv6: 128 bits." },
+            { n: 155, b: "II", d: "Informática / TI", e: "Uma VPN pode criar um túnel protegido para comunicação através de uma rede pública.", g: "C", x: "Função da VPN." },
+            { n: 156, b: "II", d: "Informática / TI", e: "O protocolo HTTPS utiliza mecanismos de proteção baseados em TLS para proteger a comunicação entre cliente e servidor.", g: "C", x: "HTTPS = HTTP + TLS." },
+            { n: 157, b: "II", d: "Informática / TI", e: "Em bancos de dados relacionais, uma chave primária identifica unicamente cada registro de uma tabela.", g: "C", x: "Definição de chave primária." },
+            { n: 158, b: "II", d: "Informática / TI", e: "Uma chave estrangeira pode estabelecer um relacionamento entre registros de tabelas diferentes.", g: "C", x: "Definição de chave estrangeira." },
+            { n: 159, b: "II", d: "Informática / TI", e: "Em SQL, o comando DELETE é utilizado para remover registros de uma tabela.", g: "C", x: "DELETE remove registros." },
+            { n: 160, b: "II", d: "Informática / TI", e: "O comando SELECT é utilizado para consultar dados armazenados em bancos de dados relacionais.", g: "C", x: "SELECT consulta dados." },
+            { n: 161, b: "II", d: "Informática / TI", e: "Dados não estruturados possuem obrigatoriamente um esquema tabular rígido, composto por linhas e colunas.", g: "E", x: "Dados não estruturados não têm esquema rígido." },
+            { n: 162, b: "II", d: "Informática / TI", e: "Em computação em nuvem, o modelo SaaS disponibiliza aplicações como serviços, geralmente acessíveis pela internet.", g: "C", x: "SaaS: Software as a Service." },
+            { n: 163, b: "II", d: "Informática / TI", e: "O modelo IaaS oferece recursos computacionais de infraestrutura, como processamento, armazenamento e redes.", g: "C", x: "IaaS: Infrastructure as a Service." },
+            { n: 164, b: "II", d: "Informática / TI", e: "No aprendizado supervisionado, os modelos são treinados utilizando dados que possuem rótulos ou respostas conhecidas.", g: "C", x: "Aprendizado supervisionado usa rótulos." },
+            { n: 165, b: "II", d: "Informática / TI", e: "O aprendizado não supervisionado utiliza exclusivamente conjuntos de dados previamente classificados por especialistas.", g: "E", x: "Não supervisionado não usa rótulos." },
+
+            // ===== BLOCO III — CONTABILIDADE GERAL (15) =====
+            { n: 166, b: "III", d: "Contabilidade Geral", e: "O patrimônio de uma entidade é composto por bens, direitos e obrigações.", g: "C", x: "Definição de patrimônio." },
+            { n: 167, b: "III", d: "Contabilidade Geral", e: "A equação fundamental do patrimônio pode ser representada por: Ativo = Passivo + Patrimônio Líquido.", g: "C", x: "Equação fundamental." },
+            { n: 168, b: "III", d: "Contabilidade Geral", e: "Se uma entidade possui ativos de R$ 150.000 e passivos exigíveis de R$ 90.000, seu patrimônio líquido será de R$ 60.000.", g: "C", x: "PL = 150.000 − 90.000 = 60.000." },
+            { n: 169, b: "III", d: "Contabilidade Geral", e: "O patrimônio líquido representa necessariamente o total de recursos disponíveis em caixa e bancos.", g: "E", x: "PL é a diferença entre ativo e passivo." },
+            { n: 170, b: "III", d: "Contabilidade Geral", e: "O ativo compreende recursos controlados pela entidade como resultado de eventos passados, dos quais se espera que fluam benefícios econômicos futuros.", g: "C", x: "Definição de ativo." },
+            { n: 171, b: "III", d: "Contabilidade Geral", e: "As obrigações exigíveis da entidade são classificadas no ativo circulante ou não circulante, conforme seu prazo de realização.", g: "E", x: "Obrigações são classificadas no passivo." },
+            { n: 172, b: "III", d: "Contabilidade Geral", e: "O método das partidas dobradas determina que cada fato contábil seja registrado por meio de débitos e créditos de igual valor total.", g: "C", x: "Partidas dobradas." },
+            { n: 173, b: "III", d: "Contabilidade Geral", e: "As contas do ativo apresentam, normalmente, saldo devedor.", g: "C", x: "Ativo: saldo devedor." },
+            { n: 174, b: "III", d: "Contabilidade Geral", e: "As contas de receitas apresentam, normalmente, saldo devedor.", g: "E", x: "Receitas: saldo credor." },
+            { n: 175, b: "III", d: "Contabilidade Geral", e: "O pagamento de uma obrigação anteriormente registrada reduz simultaneamente o ativo e o passivo da entidade, sem necessariamente alterar seu patrimônio líquido.", g: "C", x: "Pagamento de obrigação: reduz ativo e passivo." },
+            { n: 176, b: "III", d: "Contabilidade Geral", e: "A compra de mercadorias à vista provoca aumento do estoque e redução do caixa, sem alterar necessariamente o valor total do patrimônio líquido no momento da aquisição.", g: "C", x: "Fato permutativo." },
+            { n: 177, b: "III", d: "Contabilidade Geral", e: "O recebimento de um valor de cliente referente a uma venda anteriormente realizada a prazo aumenta o caixa e reduz as contas a receber.", g: "C", x: "Fato permutativo." },
+            { n: 178, b: "III", d: "Contabilidade Geral", e: "O Balanço Patrimonial apresenta a posição patrimonial e financeira da entidade em determinada data.", g: "C", x: "Definição do BP." },
+            { n: 179, b: "III", d: "Contabilidade Geral", e: "A Demonstração do Resultado do Exercício evidencia receitas, despesas e o resultado apurado em determinado período.", g: "C", x: "Definição da DRE." },
+            { n: 180, b: "III", d: "Contabilidade Geral", e: "A Demonstração dos Fluxos de Caixa apresenta exclusivamente receitas e despesas reconhecidas pelo regime de competência.", g: "E", x: "DFC apresenta fluxos de caixa (regime de caixa)." },
+            
+            // ===== BLOCO IV — SERPRO / DATAPREV (120 ITENS) =====
+// Estilo Cebraspe (C/E) adaptado do conteúdo programático SERPRO 2023 e Dataprev 2026
+
+// --- LÍNGUA PORTUGUESA (15) ---
+{ n: 181, b: "IV", d: "SERPRO/Dataprev — Português", e: "A expressão “processamento de dados” é definida no texto como a conversão de dados brutos em informações úteis por meio de etapas estruturadas.", g: "C", x: "Definição presente no texto base da FGV." },
+            { n: 182, b: "IV", d: "SERPRO/Dataprev — Português", e: "O advérbio “historicamente” remete a realidades passadas no terreno do processamento de dados.", g: "C", x: "Uso do advérbio indica tempo passado." },
+            { n: 183, b: "IV", d: "SERPRO/Dataprev — Português", e: "A substituição de “tornaram-se essenciais” por “eram essenciais” preservaria o sentido original do texto.", g: "E", x: "Altera o aspecto verbal (processo vs. estado)." },
+            { n: 184, b: "IV", d: "SERPRO/Dataprev — Português", e: "Na frase “As organizações podem ter insights praticáveis e informar a tomada de decisão”, o verbo “informar” foi empregado no sentido de “dar informação sobre” e exige complemento com preposição.", g: "E", x: "No sentido de “orientar/influenciar”, “informar” é transitivo direto." },
+            { n: 185, b: "IV", d: "SERPRO/Dataprev — Português", e: "A coesão textual por referenciação ocorre quando um termo retoma outro já mencionado, como em “Essas ferramentas auxiliam a análise”.", g: "C", x: "Referenciação anafórica." },
+            { n: 186, b: "IV", d: "SERPRO/Dataprev — Português", e: "A frase “Fazem-se necessárias medidas urgentes” apresenta concordância verbal correta.", g: "C", x: "Verbo “fazer” com sujeito “medidas” concorda no plural." },
+            { n: 187, b: "IV", d: "SERPRO/Dataprev — Português", e: "Na frase “O analista visou o relatório”, o verbo “visar” foi empregado no sentido de “ter como objetivo”, exigindo transitividade direta.", g: "E", x: "No sentido de “ter como objetivo”, “visar” é transitivo indireto: “visou ao relatório”." },
+            { n: 188, b: "IV", d: "SERPRO/Dataprev — Português", e: "A substituição de “Embora os dados fossem insuficientes” por “Apesar de os dados serem insuficientes” mantém a relação concessiva.", g: "C", x: "Ambas expressam concessão." },
+            { n: 189, b: "IV", d: "SERPRO/Dataprev — Português", e: "Na frase “O relatório que o analista elaborou foi aprovado”, o pronome “que” exerce função de objeto direto.", g: "C", x: "O analista elaborou o relatório." },
+            { n: 190, b: "IV", d: "SERPRO/Dataprev — Português", e: "A frase “Houveram diversas falhas no sistema” está correta quanto à concordância verbal.", g: "E", x: "“Haver” no sentido de existir é impessoal: “Houve diversas falhas”." },
+            { n: 191, b: "IV", d: "SERPRO/Dataprev — Português", e: "O termo “segurança” é um substantivo abstrato derivado do adjetivo “seguro”.", g: "C", x: "Derivação sufixal: seguro + -ança." },
+            { n: 192, b: "IV", d: "SERPRO/Dataprev — Português", e: "Na frase “Os dados cujos valores foram alterados precisam de revisão”, o pronome “cujos” estabelece relação de posse.", g: "C", x: "“Cujo” indica posse." },
+            { n: 193, b: "IV", d: "SERPRO/Dataprev — Português", e: "A frase “Tratam-se de questões complexas” apresenta concordância verbal correta.", g: "E", x: "“Tratar-se” é impessoal: “Trata-se de questões complexas”." },
+            { n: 194, b: "IV", d: "SERPRO/Dataprev — Português", e: "O uso da vírgula em “O sistema, que foi atualizado, apresentou falhas” isola oração explicativa.", g: "C", x: "Oração adjetiva explicativa." },
+            { n: 195, b: "IV", d: "SERPRO/Dataprev — Português", e: "Na redação oficial, a impessoalidade e a concisão são características desejáveis da comunicação administrativa.", g: "C", x: "Manual de redação oficial." },
+
+            // --- LÍNGUA INGLESA (10) ---
+            { n: 196, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "No texto “They like to lavish their prose with Latinate words”, a palavra “lavish” indica a ideia de enriquecer ou adornar o texto com palavras de origem latina.", g: "C", x: "“Lavish” = cobrir em abundância." },
+            { n: 197, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "A expressão “Anglo-Saxon words are often punchier” significa que palavras de origem anglo-saxônica tendem a ser mais diretas e impactantes.", g: "C", x: "“Punchier” = mais incisivas." },
+            { n: 198, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "No contexto de TI, “deploy” refere-se ao processo de disponibilizar uma aplicação em ambiente de produção.", g: "C", x: "Termo comum em DevOps." },
+            { n: 199, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "A palavra “reliability” é sinônimo de “performance” no contexto de sistemas computacionais.", g: "E", x: "Reliability = confiabilidade; performance = desempenho." },
+            { n: 200, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "A expressão “trade-off” indica uma situação em que se abre mão de uma vantagem para obter outra.", g: "C", x: "Definição de trade-off." },
+            { n: 201, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "No texto “the system must handle peak loads”, “peak loads” refere-se a períodos de menor demanda de processamento.", g: "E", x: "Peak = pico, maior demanda." },
+            { n: 202, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "A palavra “throughput” designa a quantidade de dados processados por unidade de tempo.", g: "C", x: "Definição de throughput." },
+            { n: 203, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "A expressão “legacy system” refere-se a sistemas modernos, recentemente desenvolvidos com as tecnologias mais atuais.", g: "E", x: "Legacy = legado, sistema antigo." },
+            { n: 204, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "No contexto de segurança, “breach” indica uma violação ou incidente que comprometeu dados.", g: "C", x: "Definição de breach." },
+            { n: 205, b: "IV", d: "SERPRO/Dataprev — Inglês", e: "A expressão “scalability” refere-se à capacidade de um sistema de manter o mesmo desempenho independentemente do aumento de carga.", g: "C", x: "Definição de escalabilidade." },
+
+            // --- RACIOCÍNIO LÓGICO (15) ---
+            { n: 206, b: "IV", d: "SERPRO/Dataprev — RLM", e: "A proposição “Se o sistema falhou, então houve erro de configuração” é logicamente equivalente a “Se não houve erro de configuração, então o sistema não falhou”.", g: "C", x: "Contrapositiva." },
+            { n: 207, b: "IV", d: "SERPRO/Dataprev — RLM", e: "A negação de “Todos os servidores estão ativos” é “Nenhum servidor está ativo”.", g: "E", x: "A negação é “Algum servidor não está ativo”." },
+            { n: 208, b: "IV", d: "SERPRO/Dataprev — RLM", e: "A proposição P ∧ Q será verdadeira somente quando ambas as proposições forem verdadeiras.", g: "C", x: "Definição de conjunção." },
+            { n: 209, b: "IV", d: "SERPRO/Dataprev — RLM", e: "A proposição P ∨ Q será falsa somente quando ambas as proposições forem falsas.", g: "C", x: "Definição de disjunção inclusiva." },
+            { n: 210, b: "IV", d: "SERPRO/Dataprev — RLM", e: "A negação de P ∧ Q é logicamente equivalente a ¬P ∨ ¬Q.", g: "C", x: "Lei de De Morgan." },
+            { n: 211, b: "IV", d: "SERPRO/Dataprev — RLM", e: "Se uma equipe possui 6 integrantes e precisa escolher 3 deles, existem 20 maneiras distintas de realizar essa escolha.", g: "C", x: "C(6,3) = 20." },
+            { n: 212, b: "IV", d: "SERPRO/Dataprev — RLM", e: "Ao lançar uma moeda honesta três vezes, a probabilidade de obter exatamente duas caras é de 3/8.", g: "C", x: "C(3,2)/2³ = 3/8." },
+            { n: 213, b: "IV", d: "SERPRO/Dataprev — RLM", e: "Se todo analista é servidor e alguns servidores são gestores, então necessariamente alguns analistas são gestores.", g: "E", x: "Não há garantia lógica." },
+            { n: 214, b: "IV", d: "SERPRO/Dataprev — RLM", e: "A média aritmética dos valores 2, 4, 6, 8 e 10 é igual a 6.", g: "C", x: "(2+4+6+8+10)/5 = 6." },
+            { n: 215, b: "IV", d: "SERPRO/Dataprev — RLM", e: "A mediana do conjunto 1, 3, 5, 7 e 9 é igual a 5.", g: "C", x: "Valor central." },
+            { n: 216, b: "IV", d: "SERPRO/Dataprev — RLM", e: "A moda de um conjunto de dados é necessariamente única.", g: "E", x: "Pode haver mais de uma moda." },
+            { n: 217, b: "IV", d: "SERPRO/Dataprev — RLM", e: "O desvio padrão é uma medida de dispersão.", g: "C", x: "Mede a variabilidade dos dados." },
+            { n: 218, b: "IV", d: "SERPRO/Dataprev — RLM", e: "Se a probabilidade de um evento ocorrer é 0,4, a probabilidade de ele não ocorrer é 0,6.", g: "C", x: "P(¬A) = 1 − 0,4 = 0,6." },
+            { n: 219, b: "IV", d: "SERPRO/Dataprev — RLM", e: "A variância é expressa na mesma unidade de medida dos dados originais.", g: "E", x: "Variância é expressa em unidades ao quadrado." },
+            { n: 220, b: "IV", d: "SERPRO/Dataprev — RLM", e: "Se P é verdadeira e Q é falsa, então P → Q é falsa.", g: "C", x: "Único caso em que a condicional é falsa." },
+
+            // --- ATUALIDADES E IA (10) ---
+            { n: 221, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "O aprendizado de máquina supervisionado utiliza conjuntos de dados com rótulos ou respostas conhecidas para treinar modelos.", g: "C", x: "Definição de aprendizado supervisionado." },
+            { n: 222, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "Modelos generativos são capazes de produzir textos, imagens e outros conteúdos a partir de padrões aprendidos durante o treinamento.", g: "C", x: "Definição de modelos generativos." },
+            { n: 223, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "A ética em IA não se aplica a sistemas de aprendizado de máquina, apenas a sistemas baseados em regras.", g: "E", x: "A ética em IA aplica-se a todos os sistemas de IA." },
+            { n: 224, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "A governança em IA envolve a definição de responsabilidades, políticas e mecanismos de supervisão sobre sistemas de IA.", g: "C", x: "Definição de governança em IA." },
+            { n: 225, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "A privacidade em IA diz respeito exclusivamente à proteção de dados pessoais durante o treinamento, não se aplicando ao uso do modelo em produção.", g: "E", x: "A privacidade em IA aplica-se também ao uso em produção." },
+            { n: 226, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "Modelos de linguagem de grande escala (LLMs) são treinados com grandes volumes de texto e podem gerar respostas que não são necessariamente verdadeiras.", g: "C", x: "LLMs podem alucinar." },
+            { n: 227, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "A LGPD (Lei nº 13.709/2018) disciplina o tratamento de dados pessoais no Brasil e prevê direitos aos titulares.", g: "C", x: "Definição da LGPD." },
+            { n: 228, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "O Marco Civil da Internet (Lei nº 12.965/2014) estabelece princípios, garantias, direitos e deveres para o uso da internet no Brasil.", g: "C", x: "Definição do Marco Civil." },
+            { n: 229, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "A Lei de Acesso à Informação (Lei nº 12.527/2011) garante o direito de acesso a informações públicas, sem exceções.", g: "E", x: "Há hipóteses de sigilo legalmente previstas." },
+            { n: 230, b: "IV", d: "SERPRO/Dataprev — Atualidades/IA", e: "A Lei nº 12.737/2012 (Lei Carolina Dieckmann) tipifica crimes relacionados à invasão de dispositivos informáticos.", g: "C", x: "Definição da lei." },
+
+            // --- LEGISLAÇÃO DE SEGURANÇA E PROTEÇÃO DE DADOS (10) ---
+            { n: 231, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "A LGPD estabelece que o tratamento de dados pessoais deve observar a finalidade específica, a adequação e a necessidade.", g: "C", x: "Princípios da LGPD." },
+            { n: 232, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "A LGPD permite o tratamento de dados pessoais sem consentimento do titular em qualquer hipótese.", g: "E", x: "Há hipóteses legais específicas, mas não “em qualquer hipótese”." },
+            { n: 233, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "A Lei de Acesso à Informação prevê que o acesso à informação pública é a regra e o sigilo é a exceção.", g: "C", x: "Princípio da publicidade." },
+            { n: 234, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "O Marco Civil da Internet assegura aos usuários o direito à inviolabilidade e ao sigilo de suas comunicações pela internet, salvo por ordem judicial.", g: "C", x: "Art. 7º, Marco Civil." },
+            { n: 235, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "A Lei nº 12.737/2012 tipifica a invasão de dispositivo informático, mas não prevê agravantes.", g: "E", x: "A lei prevê causas de aumento de pena." },
+            { n: 236, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "A LGPD prevê a figura do encarregado de proteção de dados (DPO) como responsável pela comunicação entre controlador, titulares e autoridade nacional.", g: "C", x: "Art. 41, LGPD." },
+            { n: 237, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "O Decreto nº 7.845/2012 trata do credenciamento de segurança da informação e comunicações no âmbito da administração pública federal.", g: "C", x: "Definição do decreto." },
+            { n: 238, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "A LGPD se aplica exclusivamente a pessoas jurídicas de direito privado, não alcançando órgãos públicos.", g: "E", x: "A LGPD aplica-se também a órgãos públicos." },
+            { n: 239, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "A Lei de Acesso à Informação prevê a classificação de informações em ultrassecreta, secreta e reservada.", g: "C", x: "Art. 23, LAI." },
+            { n: 240, b: "IV", d: "SERPRO/Dataprev — Legislação", e: "O Marco Civil da Internet estabelece a neutralidade de rede como princípio, garantindo tratamento isonômico dos pacotes de dados.", g: "C", x: "Art. 3º, IV, e Art. 9º, Marco Civil." },
+
+            // --- SEGURANÇA DA INFORMAÇÃO (15) ---
+            { n: 241, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "A tríade CIA da segurança da informação compreende confidencialidade, integridade e disponibilidade.", g: "C", x: "Definição clássica." },
+            { n: 242, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "Um firewall é capaz de inspecionar pacotes de rede e aplicar regras de filtragem com base em endereços IP, portas e protocolos.", g: "C", x: "Função do firewall." },
+            { n: 243, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "A criptografia simétrica utiliza um par de chaves distintas, uma pública e uma privada.", g: "E", x: "Simétrica usa a mesma chave." },
+            { n: 244, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "Uma função hash criptográfica é projetada para ser reversível, permitindo recuperar a mensagem original a partir do resumo.", g: "E", x: "Hash é função de mão única." },
+            { n: 245, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "A assinatura digital baseada em criptografia assimétrica permite verificar autenticidade e integridade de documentos.", g: "C", x: "Definição de assinatura digital." },
+            { n: 246, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "O phishing é uma técnica de engenharia social que induz usuários a revelar informações ou executar ações prejudiciais.", g: "C", x: "Definição de phishing." },
+            { n: 247, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "Um ransomware é um tipo de malware que criptografa dados e exige pagamento para recuperação.", g: "C", x: "Definição de ransomware." },
+            { n: 248, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "A autenticação multifator exige necessariamente a utilização de duas senhas diferentes.", g: "E", x: "Pode combinar fatores distintos." },
+            { n: 249, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "O princípio do menor privilégio determina que cada usuário deve ter apenas as permissões necessárias para suas funções.", g: "C", x: "Princípio de segurança." },
+            { n: 250, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "A norma ISO/IEC 27001 estabelece requisitos para sistemas de gestão de segurança da informação.", g: "C", x: "Definição da norma." },
+            { n: 251, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "O ataque de negação de serviço (DoS) tem como objetivo principal obter acesso não autorizado aos dados do sistema.", g: "E", x: "DoS visa indisponibilidade, não acesso." },
+            { n: 252, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "A análise de vulnerabilidades é uma atividade que busca identificar falhas de segurança em sistemas antes que sejam exploradas.", g: "C", x: "Definição de análise de vulnerabilidades." },
+            { n: 253, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "O conceito de defesa em profundidade pressupõe a adoção de múltiplas camadas de segurança.", g: "C", x: "Definição de defesa em profundidade." },
+            { n: 254, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "A engenharia social explora exclusivamente falhas técnicas nos sistemas computacionais.", g: "E", x: "Explora o fator humano." },
+            { n: 255, b: "IV", d: "SERPRO/Dataprev — Segurança", e: "O backup incremental copia apenas os dados que foram alterados desde o último backup, seja completo ou incremental.", g: "C", x: "Definição de backup incremental." },
+
+            // --- BANCO DE DADOS (10) ---
+            { n: 256, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "Em bancos de dados relacionais, uma chave primária identifica unicamente cada registro de uma tabela.", g: "C", x: "Definição de chave primária." },
+            { n: 257, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "Uma chave estrangeira estabelece um relacionamento entre registros de tabelas diferentes.", g: "C", x: "Definição de chave estrangeira." },
+            { n: 258, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "O comando SQL SELECT é utilizado para inserir novos registros em uma tabela.", g: "E", x: "SELECT consulta; INSERT insere." },
+            { n: 259, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "O comando SQL DELETE remove registros de uma tabela, podendo ser utilizado com a cláusula WHERE para filtrar os registros a serem removidos.", g: "C", x: "Definição de DELETE." },
+            { n: 260, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "A normalização de dados tem como objetivo eliminar redundâncias e anomalias de atualização.", g: "C", x: "Objetivo da normalização." },
+            { n: 261, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "O modelo NoSQL é exclusivamente relacional, baseado em tabelas com esquema rígido.", g: "E", x: "NoSQL não é relacional." },
+            { n: 262, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "Uma transação ACID garante atomicidade, consistência, isolamento e durabilidade.", g: "C", x: "Definição de ACID." },
+            { n: 263, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "O comando SQL UPDATE é utilizado para modificar registros existentes em uma tabela.", g: "C", x: "Definição de UPDATE." },
+            { n: 264, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "Um índice em banco de dados tem como objetivo acelerar consultas, mas pode aumentar o custo de operações de escrita.", g: "C", x: "Trade-off de índices." },
+            { n: 265, b: "IV", d: "SERPRO/Dataprev — Banco de Dados", e: "A cláusula JOIN é utilizada para combinar registros de duas ou mais tabelas com base em uma condição de relacionamento.", g: "C", x: "Definição de JOIN." },
+
+            // --- REDES DE COMPUTADORES (10) ---
+            { n: 266, b: "IV", d: "SERPRO/Dataprev — Redes", e: "O protocolo TCP é orientado à conexão e oferece entrega confiável de dados.", g: "C", x: "Definição de TCP." },
+            { n: 267, b: "IV", d: "SERPRO/Dataprev — Redes", e: "O protocolo UDP estabelece obrigatoriamente uma conexão antes de transmitir dados.", g: "E", x: "UDP não é orientado à conexão." },
+            { n: 268, b: "IV", d: "SERPRO/Dataprev — Redes", e: "O DNS traduz nomes de domínio em endereços IP.", g: "C", x: "Função do DNS." },
+            { n: 269, b: "IV", d: "SERPRO/Dataprev — Redes", e: "O DHCP fornece automaticamente configurações de rede, incluindo endereço IP e gateway.", g: "C", x: "Função do DHCP." },
+            { n: 270, b: "IV", d: "SERPRO/Dataprev — Redes", e: "O endereço IPv4 possui 128 bits, enquanto o IPv6 possui 32 bits.", g: "E", x: "IPv4: 32 bits; IPv6: 128 bits." },
+            { n: 271, b: "IV", d: "SERPRO/Dataprev — Redes", e: "Uma VPN pode criar um túnel protegido para comunicação através de uma rede pública.", g: "C", x: "Função da VPN." },
+            { n: 272, b: "IV", d: "SERPRO/Dataprev — Redes", e: "O protocolo HTTPS utiliza TLS para proteger a comunicação entre cliente e servidor.", g: "C", x: "HTTPS = HTTP + TLS." },
+            { n: 273, b: "IV", d: "SERPRO/Dataprev — Redes", e: "Uma rede LAN normalmente abrange uma área geográfica maior que uma rede WAN.", g: "E", x: "LAN é local; WAN é ampla." },
+            { n: 274, b: "IV", d: "SERPRO/Dataprev — Redes", e: "O protocolo IP é responsável pelo endereçamento e roteamento de pacotes na camada de rede.", g: "C", x: "Função do IP." },
+            { n: 275, b: "IV", d: "SERPRO/Dataprev — Redes", e: "O NAT (Network Address Translation) permite que múltiplos dispositivos em uma rede privada compartilhem um único endereço IP público.", g: "C", x: "Função do NAT." },
+
+            // --- CLOUD, DEVOPS E CONTAINERS (10) ---
+            { n: 276, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "No modelo SaaS, o cliente é responsável por gerenciar o sistema operacional e a infraestrutura subjacente.", g: "E", x: "No SaaS, o provedor gerencia a infraestrutura." },
+            { n: 277, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "O modelo IaaS oferece recursos de infraestrutura como processamento, armazenamento e redes.", g: "C", x: "Definição de IaaS." },
+            { n: 278, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "Docker é uma plataforma de containers que permite empacotar aplicações e suas dependências em unidades isoladas.", g: "C", x: "Definição de Docker." },
+            { n: 279, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "Kubernetes é um sistema de orquestração de containers que automatiza a implantação, o escalonamento e a gestão de aplicações containerizadas.", g: "C", x: "Definição de Kubernetes." },
+            { n: 280, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "A prática de CI/CD em DevOps refere-se exclusivamente à integração contínua, não abrangendo a entrega ou implantação contínua.", g: "E", x: "CI/CD abrange integração, entrega e implantação contínuas." },
+            { n: 281, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "O conceito de infraestrutura como código (IaC) permite provisionar e gerenciar recursos de infraestrutura por meio de arquivos de configuração versionados.", g: "C", x: "Definição de IaC." },
+            { n: 282, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "A computação em nuvem híbrida combina ambientes de nuvem pública e privada, permitindo que dados e aplicações se movam entre eles.", g: "C", x: "Definição de nuvem híbrida." },
+            { n: 283, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "Um container Docker compartilha o kernel do sistema operacional hospedeiro, o que o torna mais leve que uma máquina virtual tradicional.", g: "C", x: "Característica de containers." },
+            { n: 284, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "O Git é um sistema de controle de versão distribuído amplamente utilizado no desenvolvimento de software.", g: "C", x: "Definição de Git." },
+            { n: 285, b: "IV", d: "SERPRO/Dataprev — Cloud/DevOps", e: "A esteira de deploy contínuo implica que toda alteração aprovada é automaticamente implantada em produção, sem intervenção manual.", g: "C", x: "Definição de deploy contínuo." },
+
+            // --- ENGENHARIA DE SOFTWARE E PROGRAMÇÃO (15) ---
+            { n: 286, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "O paradigma de programação orientada a objetos baseia-se nos conceitos de encapsulamento, herança e polimorfismo.", g: "C", x: "Pilares da OOP." },
+            { n: 287, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "Uma API REST utiliza exclusivamente o protocolo SOAP para comunicação entre sistemas.", g: "E", x: "REST utiliza HTTP; SOAP é outro estilo." },
+            { n: 288, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "O conceito de microsserviços preconiza a construção de uma aplicação como um conjunto de serviços pequenos e independentes.", g: "C", x: "Definição de microsserviços." },
+            { n: 289, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "O padrão MVC (Model-View-Controller) separa a aplicação em três componentes: modelo, visão e controlador.", g: "C", x: "Definição de MVC." },
+            { n: 290, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "Testes unitários têm como objetivo verificar o funcionamento de componentes isolados do sistema.", g: "C", x: "Definição de teste unitário." },
+            { n: 291, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "O conceito de Clean Code defende que o código deve ser de fácil leitura e manutenção, mesmo que isso implique maior verbosidade.", g: "C", x: "Princípio de Clean Code." },
+            { n: 292, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "Spring Boot é um framework Java que simplifica a configuração e o desenvolvimento de aplicações baseadas em Spring.", g: "C", x: "Definição de Spring Boot." },
+            { n: 293, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "O conceito de refatoração consiste em modificar o código-fonte para melhorar sua estrutura interna sem alterar seu comportamento externo.", g: "C", x: "Definição de refatoração." },
+            { n: 294, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "A metodologia Scrum é um framework ágil que organiza o trabalho em sprints de duração fixa.", g: "C", x: "Definição de Scrum." },
+            { n: 295, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "O conceito de integração contínua (CI) implica que desenvolvedores integram suas alterações ao repositório principal frequentemente, com execução automatizada de testes.", g: "C", x: "Definição de CI." },
+            { n: 296, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "Em Java, o conceito de herança permite que uma classe herde atributos e métodos de outra classe.", g: "C", x: "Definição de herança." },
+            { n: 297, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "O padrão de projeto Singleton garante que uma classe tenha apenas uma instância e fornece um ponto global de acesso a ela.", g: "C", x: "Definição de Singleton." },
+            { n: 298, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "A programação assíncrona em JavaScript é frequentemente implementada com Promises e async/await.", g: "C", x: "Recursos de JS." },
+            { n: 299, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "O conceito de acoplamento fraco entre componentes é desejável em arquiteturas de software.", g: "C", x: "Baixo acoplamento é princípio de design." },
+            { n: 300, b: "IV", d: "SERPRO/Dataprev — Eng. Software", e: "A linguagem Python é exclusivamente utilizada para desenvolvimento web, não tendo aplicação em ciência de dados.", g: "E", x: "Python é amplamente usada em ciência de dados." }
+        ];
+        const BLOCO_NOMES = {
+            I: "Bloco I — Conhecimentos básicos (1–130)",
+            II: "Bloco II — Informática / TI (131–165)",
+            III: "Bloco III — Contabilidade Geral (166–180)",
+            IV: "Bloco IV — SERPRO / Dataprev (181–300)"
+        };
+        let qRespostas = {};
+        let qCorrigido = false;
+
+        function qRender() {
+            const area = $("#qConteudo"); if (!area) return;
+            area.innerHTML = "";
+            const bar = el("div", "q-bar");
+            const score = el("div", "q-score");
+            const btnCorrigir = el("button", "", "Corrigir simulado");
+            const btnLimpar = el("button", "ghost", "Limpar respostas");
+            btnCorrigir.onclick = () => { qCorrigido = true; qRender(); };
+            btnLimpar.onclick = () => { qRespostas = {}; qCorrigido = false; qRender(); };
+            bar.append(score, btnCorrigir, btnLimpar);
+            area.append(bar);
+
+            ["I", "II", "III", "IV"].forEach(b => {
+                const qs = QUESTOES.filter(q => q.b === b);
+                const bloco = el("div", "q-bloco");
+                bloco.append(el("h3", "", BLOCO_NOMES[b]));
+                bloco.append(el("div", "q-sub", `${qs.length} itens · ${[...new Set(qs.map(q => q.d))].join(" · ")}`));
+                qs.forEach(q => {
+                    const item = el("div", "q-item");
+                    item.append(el("div", "q-meta", `Questão ${q.n} · ${q.d}`));
+                    item.append(el("div", "q-enun", esc(q.e)));
+                    const ops = el("div", "q-ops");
+                    const bC = el("button", "C", "Certo");
+                    const bE = el("button", "E", "Errado");
+                    const sel = qRespostas[q.n];
+                    if (sel === "C") bC.classList.add("sel");
+                    if (sel === "E") bE.classList.add("sel", "E");
+                    bC.onclick = () => { if (qCorrigido) return; qRespostas[q.n] = "C"; qRender(); };
+                    bE.onclick = () => { if (qCorrigido) return; qRespostas[q.n] = "E"; qRender(); };
+                    ops.append(bC, bE);
+                    item.append(ops);
+                    if (qCorrigido) {
+                        const fb = el("div", "q-fb show");
+                        if (!sel) { fb.classList.add("blank"); fb.textContent = `Em branco · Gabarito: ${q.g}${q.x ? " · " + q.x : ""}`; }
+                        else if (sel === q.g) { fb.classList.add("ok"); fb.textContent = `✓ Acertou · Gabarito: ${q.g}${q.x ? " · " + q.x : ""}`; }
+                        else { fb.classList.add("bad"); fb.textContent = `✗ Errou · Você marcou ${sel} · Gabarito: ${q.g}${q.x ? " · " + q.x : ""}`; }
+                        item.append(fb);
+                    }
+                    bloco.append(item);
+                });
+                area.append(bloco);
+            });
+
+            if (qCorrigido) {
+                let acertos = 0, erros = 0, brancos = 0;
+                QUESTOES.forEach(q => {
+                    const r = qRespostas[q.n];
+                    if (!r) brancos++;
+                    else if (r === q.g) acertos++;
+                    else erros++;
+                });
+                const pontos = acertos - erros;
+                score.innerHTML = `Acertos: <b>${acertos}</b> · Erros: <b>${erros}</b> · Brancos: <b>${brancos}</b> · Pontuação: <b>${pontos}</b> / ${QUESTOES.length}`;
+            } else {
+                const respondidas = Object.keys(qRespostas).length;
+                score.innerHTML = `Respondidas: <b>${respondidas}</b> / ${QUESTOES.length}`;
+            }
+        }
+
+        $("#qAtualizar").onclick = () => {
+            $("#qArea").style.display = "none";
+            $("#qConteudo").style.display = "flex";
+            qRender();
+        };
     </script>
 </body>
 

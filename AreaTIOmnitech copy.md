@@ -663,6 +663,17 @@ Build scalable SPAs with modern frameworks.
 
 Use NoSQL for flexible data (e.g., MVPs).
 
+- [ ] MongoDB Fundamentals (NoSQL, document databases, collections, documents, MongoDB Atlas).
+- [ ] Mongoose Fundamentals (installation, schemas, models, validation, connections).
+- [ ] CRUD Operations (create, find, findById, update, delete, queries).
+- [ ] Indexes & Performance (single-field indexes, compound indexes, query optimization).
+- [ ] Data Modeling (embedded documents, references, relationships, schema design).
+- [ ] Projects & Community (integrate MongoDB into your To-Do List API, optimize queries, explore MongoDB University and community discussions).
+- [ ]  Resource: **Primary**: MongoDB University “MongoDB Basics” (free); *Optional*: MongoDB Atlas (free tier).
+- **Project**: Discuss MongoDB schemas in a NoSQL community
+
+versus
+
 - [x]  Set up a MongoDB database with Atlas.
 - [x]  Create a Mongoose schema and model.
 - [x]  Perform CRUD operations with Mongoose.
@@ -678,6 +689,20 @@ Use NoSQL for flexible data (e.g., MVPs).
 ### 5.2 PostgreSQL and Prisma
 
 Use SQL for structured data (e.g., e-commerce).
+
+5.2 SQL, PostgreSQL and Prisma
+- [x] SQL Fundamentals (SELECT, WHERE, DELETE, ORDER BY, GROUP BY, JOIN, CRUD).
+- [x] Database Design & Relationships (create database schemas, tables, primary keys, foreign keys and relationships).
+- [x] SQL CRUD Operations (INSERT, SELECT, UPDATE, DELETE).
+- [x] Prisma Fundamentals (project setup, schema.prisma, configuration for MongoDB and PostgreSQL).
+- [x] Prisma Client & CRUD (database queries, create, find, update, delete operations).
+- [x] Prisma Studio (visualize and manage database records).
+- [ ] Migrations & Database Management (npx prisma migrate, schema changes, migration history).
+- [ ] SQL Resources & Learning (Mode Analytics SQL Tutorial, SQL for Data Science on Coursera, SQL in 10 Minutes).
+- [ ] Projects & Practical Development (migrate your To-Do List API to PostgreSQL using Prisma).
+- [ ] Community & Collaboration (share Prisma schemas, participate in SQL communities and code reviews).
+
+versus
 
 - [x]  Delete
 - [x]  Where
@@ -707,6 +732,19 @@ Use SQL for structured data (e.g., e-commerce).
 ### 6.1 Data Science and Analysis
 
 Analyze data with Python and visualization tools.
+
+- [ ] Excel Fundamentals (interface, shortcuts, formatting, formulas, SUM, IF, VLOOKUP/XLOOKUP, Pivot Tables, charts).
+- [ ] Power BI & Data Visualization (Power Query, ETL, data modeling, relationships, DAX, dashboards, publishing).
+- [ ] Python for Data Analysis (Pandas, NumPy, data manipulation, DataFrames, missing values, data cleaning).
+- [ ] SQL for Data Analysis (queries, filtering, JOINs, aggregations, GROUP BY, data extraction).
+- [ ] Statistics & Data Science Fundamentals (mean, median, distributions, hypothesis testing, regression, classification basics).
+- [ ] Data Visualization with Python (Matplotlib, Seaborn, bar charts, scatter plots, charts and dashboards).
+- [ ] Tools & Environment (Python, Anaconda, Jupyter Notebook, Power BI Desktop, Kaggle).
+- [ ] Projects & Practical Development (analyze a Kaggle dataset, clean data, perform statistical analysis and build a Jupyter or Power BI dashboard).
+- [ ] Resources & Learning (DataCamp Data Analyst with Python, Kaggle datasets and notebooks, Python for Data Analysis by O'Reilly).
+- [ ] Community & Collaboration (publish dashboards, share notebooks and participate in Kaggle discussions).
+
+versus
 
 - [ ]  Excel - Interface e Atalhos → Formatação Básica → Fórmulas Essenciais (SOMA, SE, PROCV/X) → Tabelas Dinâmicas → Gráficos e Dashboards.
 - [ ]  Study data visualization (Power BI, Tableau).
@@ -742,6 +780,21 @@ Analyze data with Python and visualization tools.
 
 Build AI models with modern frameworks.
 
+
+- [ ] AI & Machine Learning Fundamentals (supervised learning, unsupervised learning, regression, classification, clustering).
+- [ ] Mathematics for AI (linear algebra, vectors, matrices, probability, statistics).
+- [ ] Data Preprocessing & Evaluation (data cleaning, normalization, training, testing, accuracy, precision, recall).
+- [ ] Machine Learning with Scikit-learn (model training, regression, classification, clustering, model evaluation).
+- [ ] Deep Learning & Neural Networks (neurons, layers, activation functions, backpropagation, TensorFlow, PyTorch).
+- [ ] Transformers & NLP (Hugging Face, pre-trained models, text classification, tokenization, embeddings).
+- [ ] LLMs & AI Application Development (LangChain, Hugging Face API, chatbot development, AI-powered applications).
+- [ ] AI Ethics & Responsible AI (bias mitigation, fairness, privacy, transparency, responsible model usage).
+- [ ] Projects & Practical Development (build a text classifier with Hugging Face Transformers and evaluate its performance).
+- [ ] Resources & Community (Google Colab, Deep Learning with PyTorch on Coursera, AI communities and Discord discussions).
+
+
+versus
+
 - [ ]  Train a model with scikit-learn.
 - [ ]  Build a neural network with PyTorch.
 - [ ]  Create a chatbot with LangChain.
@@ -776,6 +829,19 @@ Build AI models with modern frameworks.
 
 Create cross-platform desktop apps.
 
+7.0 Desktop Development (Electron)
+- [ ] Electron Fundamentals & Architecture (Chromium, Node.js, main and renderer processes, application lifecycle).
+- [ ] UI Development & Window Management (HTML, CSS, JavaScript, BrowserWindow, menus, dialogs, native interfaces).
+- [ ] Inter-Process Communication (IPC) (preload scripts, contextBridge, ipcMain, ipcRenderer, secure communication).
+- [ ] Native APIs & File System (file operations, notifications, system tray, clipboard, operating system integration).
+- [ ] Security & Best Practices (context isolation, sandboxing, permissions, secure IPC, dependency management).
+- [ ] Data Storage & Backend Integration (SQLite, local storage, REST APIs, authentication, offline functionality).
+- [ ] Testing, Packaging & Distribution (Electron Forge, application installers, code signing, auto-updates, cross-platform builds).
+- [x] Projects & Practical Development (build a cross-platform To-Do desktop app with persistent storage, native features and API integration).
+- [ ] Resources & Community (official Electron documentation, Electron Forge, Electron From Scratch, GitHub and Electron communities).
+
+versus
+
 - [ ]  Set up an Electron app with a UI.
 - [ ]  Access the file system.
 - [x]  Project: Build a desktop version of your to-do app.
@@ -784,66 +850,64 @@ Create cross-platform desktop apps.
 
 ### 7.1 Mobile Development (Flutter - android studio - )
 
-- [ ]  Set up a Flutter project
-- [ ]  Build a multi-screen app with navigation and API integration
-- [ ]  Build a mobile to-do app linked to your API
-- [ ]  **Project**: Share app on a Flutter subreddit
-- [ ]  Set up a React Native or Flutter project.
-- [ ]  Create a multi-screen app with navigation.
-- [ ]  Manage state in a mobile app (e.g., Redux for React Native).
-- [ ]  Access a native API (e.g., camera or location).
-- [ ]  Deploy an app to a simulator or store.
-- [ ]  Learn Dart (variables, functions, classes).
-- [ ]  Understand Flutter basics (widgets, state management).
-- [ ]  Study Flutter navigation and routing.
-- [ ]  Explore state management (Provider, Riverpod, or Bloc).
-- [ ]  Learn to integrate APIs with Flutter apps.
-- [ ]  Understand platform-specific integrations (e.g., push notifications).
-- [ ]  Tool: Install Flutter and Android Studio.
-- [ ]  Project: Build a cross-platform to-do app with Flutter.
-- [ ]  Resource: Complete “Flutter & Dart – The Complete Guide” on Udemy.
-- [ ]  Resource: Expo (React Native).
+- [ ] Dart Fundamentals (syntax, variables, data types, functions, classes, OOP, async/await, Futures).
+- [ ] Flutter Fundamentals (widgets, layouts, Material Design, UI composition, project structure, hot reload).
+- [ ] Navigation & Multi-Screen Apps (routes, navigation, named routes, screen transitions, deep linking).
+- [ ] State Management (setState, Provider, Riverpod, Bloc, state architecture).
+- [ ] API Integration & Data Persistence (REST APIs, HTTP requests, JSON, authentication, local storage, SQLite).
+- [ ] Native Features & Platform Integration (camera, location, permissions, push notifications, Android/iOS APIs).
+- [ ] Testing, Build & Deployment (unit tests, widget tests, integration tests, Android/iOS builds, simulators, app stores).
+- [ ] Tools & Resources (Flutter SDK, Android Studio, VS Code, Flutter documentation, Flutter & Dart – The Complete Guide, Expo as an alternative with React Native).
+- [ ] Projects & Practical Development (build a cross-platform To-Do mobile app connected to your REST API, with navigation, authentication, persistent storage and native features).
+- [ ] Community & Collaboration (publish your app, share it on Flutter communities and Reddit, receive feedback and contribute to projects).
 
 ### 7.2 Game Development (Unity)
 
-- [ ]  Create a 2D platformer with player movement, physics, animations
-- [ ]  Build a simple 2D game level
-- [ ]  **Project**: Share game on Unity forums
-- [ ]  Set up a Unity/Unreal project and create a simple scene.
-- [x]  Write a C# script for Unity (e.g., player movement).
-- [ ]  Create a Blueprint or C++ script in Unreal (e.g., trigger an event).
-- [ ]  Implement basic physics (e.g., collisions, gravity).
-- [x]  Add animations to a character or object.
-- [ ]  Build and export a simple game (e.g., 2D platformer).
-- [ ]  Learn ragdoll physics.
-- [x]  Create terrain in Unity/Unreal.
-- [x]  Implement a controller for game input.
-- [x]  Build a first-person shooter (FPS) mechanic.
-- [ ]  Create a car movement system.
-- [ ]  Implement a fighting mechanic.
-- [ ]  Set up camera systems (e.g., third-person cam).
-- [ ]  Resource: Complete “Complete C# Unity Game Developer 2D” on Udemy.
-- [ ]  Resource: Unity Learn, Unreal Online Learning.
-- [ ]  Resource: *Unity in Action* (Manning).
+- [ ] Game Development Fundamentals (game loops, game objects, scenes, components, coordinates, vectors, transformations, collision detection, physics, game architecture).
+- [ ] C# & Programming for Games (C# fundamentals, OOP, classes, inheritance, interfaces, events, delegates, collections, coroutines, asynchronous programming, design patterns).
+- [ ] Unity Fundamentals & Editor (Unity Hub, Editor, GameObjects, Components, Prefabs, Scenes, Inspector, Hierarchy, Asset Pipeline, ScriptableObjects).
+- [ ] Unity Gameplay Programming (player movement, input system, physics, Rigidbody, colliders, animations, state machines, raycasting, camera control, UI, audio).
+- [ ] Unreal Engine Fundamentals (Unreal Editor, levels, actors, components, Blueprints, materials, lighting, assets, Content Browser).
+- [ ] Unreal Gameplay Programming (Blueprint scripting, C++ fundamentals, Actor lifecycle, Character classes, input mapping, collision, physics, animation Blueprints, AI behavior).
+- [ ] Game Design & World Building (game mechanics, level design, environments, terrain, lighting, materials, particles, UI/UX, sound design, storytelling).
+- [ ] Advanced Game Systems (NPCs, navigation and pathfinding, behavior trees, inventory, combat, save systems, multiplayer fundamentals, networking, optimization).
+- [ ] 3D Modeling & Asset Pipeline (Blender, low-poly modeling, UV mapping, texturing, rigging, animation, importing assets, asset optimization).
+- [ ] Testing, Optimization & Publishing (debugging, profiling, frame rate, memory optimization, version control with Git, builds, platform deployment, Steam publishing fundamentals).
+- [ ] Projects & Practical Development (build a 2D platformer in Unity, develop a 3D game in Unreal, implement gameplay systems, create menus, audio, levels and publish playable builds).
+- [ ] Resources & Community (Unity Learn, Unity Documentation, Unreal Online Learning, Unreal Documentation, GameDev.tv, GitHub, Unity and Unreal developer communities).
 
 ### 7.3 Hardware (Arduino)
 
 Program hardware for IoT.
 
-- [ ]  Control an LED with Arduino.
-- [ ]  Read sensor data (e.g., temperature).
-- [ ]  Project: Build a weather station with Arduino.
-- [ ]  Community: Share your project on a maker subreddit.
-- [ ]  Resource: **Primary**: Tinkercad Circuits (free); *Optional*: “Arduino for Beginners” on Udemy.
-- [ ]  Control an LED and read sensor data (e.g., temperature)
-- [ ]  Build a weather station with Arduino
-- [ ]  **Project**: Share project on a maker subreddit (e.g., r/arduino)
+- [ ] Electronics Fundamentals (voltage, current, resistance, power, Ohm's Law, circuits, breadboards, electronic components).
+- [ ] Arduino Fundamentals (Arduino Uno, boards, IDE, setup, digital and analog pins, GPIO, sketches, compilation and uploading code).
+- [ ] C/C++ for Embedded Systems (variables, data types, functions, pointers, arrays, libraries, memory management, embedded programming).
+- [ ] Sensors & Input Devices (temperature, humidity, light, motion, ultrasonic sensors, buttons, potentiometers, analog and digital readings).
+- [ ] Actuators & Output Devices (LEDs, RGB LEDs, buzzers, displays, motors, servos, relays, PWM control).
+- [ ] Communication Protocols (UART, I2C, SPI, serial communication, Bluetooth, Wi-Fi, ESP32 integration).
+- [ ] Embedded Systems & Hardware Integration (interrupts, timers, signal processing, sensor calibration, power management, circuit troubleshooting).
+- [ ] IoT & Connectivity (ESP32, MQTT, HTTP, REST APIs, cloud integration, remote monitoring, connected devices).
+- [ ] Projects & Practical Development (build a weather station with temperature and humidity sensors, display readings on an LCD and transmit data through Wi-Fi; develop smart home and IoT projects).
+- [ ] Resources & Community (Arduino Documentation, Arduino Project Hub, Wokwi Simulator, Tinkercad Circuits, GitHub and Arduino communities).
 
 ## Phase 8: DevOps and Cloud Infrastructure (6-8 weeks)
 
 ### 8.1 Docker and Kubernetes
 
 Containerization and orchestration with Docker and Kubernetes are critical for modern deployment pipelines in 2025.
+
+
+- Docker Fundamentals (images, containers, Dockerfiles, Docker Hub, Docker CLI, build and run containers).
+- [x] Docker Compose & Multi-Container Applications (compose files, services, networks, application and database integration).
+- [ ] Docker Storage & Networking (volumes, bind mounts, persistent data, networks, ports and container communication).
+- [ ] Advanced Docker & Optimization (multi-stage builds, layer caching, image size reduction, resource management, security and best practices).
+- [x] Cloud Deployment with Docker (deploy containerized applications to Google Cloud).
+- [ ] Kubernetes Fundamentals (architecture, clusters, nodes, pods, deployments, services, namespaces and ConfigMaps).
+- [ ] Kubernetes Deployment & Management (Minikube, kubectl, scaling, rolling updates, secrets, persistent volumes and health checks).
+- [ ] CI/CD & Monitoring (GitHub Actions, automated builds, image registries, deployment pipelines, Prometheus and Grafana).
+- [ ] Resources & Tools (Docker Desktop, Minikube, Docker Mastery on Udemy, Docker Deep Dive by Nigel Poulton, official documentation).
+- [ ] Projects & Practical Development (containerize your To-Do List API with PostgreSQL, configure volumes and Docker Compose, deploy it to Kubernetes with Minikube, and share the Dockerfile in a DevOps community).
 
 - [x]  Write a `Dockerfile` for a Node.js app.
 - [x]  Build and run a Docker container.
@@ -873,6 +937,19 @@ Containerization and orchestration with Docker and Kubernetes are critical for m
 Cloud platforms are essential for scalable infrastructure in 2025. This roadmap covers **fundamentals first**, then **AWS** (most jobs), **GCP** (easiest), and **Azure** (enterprise). Start with fundamentals, master **1 platform**, then expand. Use **free tiers** for all.
 
 ---
+
+- [x] Cloud Computing Fundamentals (cloud concepts, IaaS/PaaS/SaaS, virtualization, containers, DNS, VPN, firewalls, VPCs, IAM).
+- [ ] Cloud Architecture & Operations (public/private/hybrid/multi-cloud, regions, availability zones, scalability, load balancing, high availability, monitoring, logging, metrics, CI/CD).
+- [ ] Cloud Accounts & CLI Tools (AWS, GCP and Azure accounts, free tiers, AWS CLI, gcloud CLI, Azure CLI, credentials, resource management and billing).
+- [ ] AWS Fundamentals & Core Services (IAM, Organizations, billing, EC2, Lambda, ECS, Fargate, S3, RDS, DynamoDB, API Gateway, VPC, Route 53, CloudFront, CloudWatch, CloudTrail, CodePipeline, CodeBuild).
+- [ ] GCP Fundamentals & Core Services (projects, folders, organizations, IAM, Cloud Shell, Compute Engine, Cloud Run, App Engine, Cloud Storage, Cloud SQL, Firestore, BigQuery, Cloud Functions, VPC, Load Balancing, Cloud CDN, Cloud Build).
+- [ ] Azure Fundamentals & Core Services (subscriptions, Resource Groups, Entra ID, RBAC, Azure Portal, CLI, PowerShell, VMs, App Service, Functions, AKS, Blob Storage, Azure SQL, Cosmos DB, VNet, Load Balancer, Azure DevOps).
+- [ ] Cloud Security & Certifications (IAM, least privilege, secrets, encryption, network security, cost management; AWS Cloud Practitioner/Solutions Architect, Google Cloud Digital Leader/Associate Cloud Engineer, AZ-900/AZ-104).
+- [ ] Infrastructure as Code & Multi-Cloud (Terraform, infrastructure provisioning, reusable modules, state management, AWS/GCP/Azure infrastructure automation).
+- [ ] Containers, Kubernetes & Observability (Docker, EKS, GKE, AKS, microservices, CloudWatch, X-Ray, Google Cloud Operations Suite, Azure Monitor, Application Insights).
+- [ ] Projects & Practical Development (deploy Node.js/.NET applications to EC2, Cloud Run and App Service; host static websites with S3/Cloud Storage; build serverless APIs with Lambda/API Gateway/DynamoDB; integrate PostgreSQL, CI/CD pipelines and Terraform; deploy a multi-tier application).
+- [ ] Resources & Community (AWS Skill Builder, Google Cloud Skills Boost, Microsoft Learn, official documentation, Qwiklabs labs, A Cloud Guru and cloud engineering communities).
+Recommended order: Cloud fundamentals → AWS as your primary platform → GCP → Azure → Terraform and Kubernetes. Focus on practical projects before pursuing certifications.
 
 ### **1. Cloud Computing Fundamentals**
 
@@ -927,14 +1004,7 @@ Cloud platforms are essential for scalable infrastructure in 2025. This roadmap 
 - [ ]  Observability: CloudWatch, CloudTrail
 - [ ]  CI/CD: CodePipeline, CodeBuild
 
-**Projects**:
 
-- [x]  Deploy Node.js backend to EC2
-- [x]  Deploy Node to ec2 + docker
-- [ ]  Host static website on S3 + CloudFront
-- [ ]  Build serverless API (Lambda + API Gateway + DynamoDB)
-- [ ]  CI/CD pipeline with CodePipeline + GitHub
-- [ ]  Multi-tier web app (EC2 + RDS + ELB)
 
 **Certifications**:
 
@@ -1012,13 +1082,7 @@ Cloud platforms are essential for scalable infrastructure in 2025. This roadmap 
 - [ ]  Networking: Virtual Network (VNet), Load Balancer, Application Gateway
 - [ ]  CI/CD: Azure DevOps (Pipelines)
 
-**Projects**:
 
-- [ ]  Deploy Node.js/.NET app to App Service
-- [ ]  Create serverless email function (Azure Functions)
-- [ ]  Build NoSQL app with Cosmos DB
-- [ ]  CI/CD pipeline in Azure DevOps
-- [ ]  Hybrid app (Azure + on-premises SQL)
 
 **Certifications**:
 
@@ -1030,6 +1094,23 @@ Cloud platforms are essential for scalable infrastructure in 2025. This roadmap 
 
 - Microsoft Learn (free interactive training)
 - Azure Free Account ($200 credit)
+
+
+---
+**Projects**:
+
+- [ ]  Deploy Node.js/.NET app to App Service
+- [ ]  Create serverless email function (Azure Functions)
+- [ ]  Build NoSQL app with Cosmos DB
+- [ ]  CI/CD pipeline in Azure DevOps
+- [ ]  Hybrid app (Azure + on-premises SQL)
+
+- [x]  Deploy Node.js backend to EC2
+- [x]  Deploy Node to ec2 + docker
+- [ ]  Host static website on S3 + CloudFront
+- [ ]  Build serverless API (Lambda + API Gateway + DynamoDB)
+- [ ]  CI/CD pipeline with CodePipeline + GitHub
+- [ ]  Multi-tier web app (EC2 + RDS + ELB)
 
 ---
 
@@ -1080,6 +1161,18 @@ Cloud platforms are essential for scalable infrastructure in 2025. This roadmap 
 
 *Track*: Cybersecurity, Web Development.
 
+- [x] Core Security Principles (CIA triad, confidentiality, integrity, availability, authentication, authorization, accountability, least privilege).
+- [ ] Threat Modeling & Risk Assessment (attack surfaces, assets, threats, vulnerabilities, risk analysis, STRIDE, security requirements).
+- [ ] Cryptography & Secure Communication (symmetric/asymmetric encryption, hashing, salting, digital signatures, certificates, TLS/HTTPS, key management).
+- [ ] Web Security Fundamentals (OWASP Top 10, XSS, CSRF, SQL injection, SSRF, IDOR, path traversal, security misconfigurations).
+- [ ] Identity & Access Security (authentication, authorization, sessions, cookies, JWT, OAuth 2.0, OpenID Connect, MFA, RBAC).
+- [ ] Application & Network Security (firewalls, DNS security, CORS, CSP, HTTPS, secure headers, input validation, rate limiting).
+- [ ] Secure Development Practices (OWASP ASVS, dependency scanning, secrets management, secure configuration, logging, error handling, security testing).
+- [ ] Security Testing & Vulnerability Assessment (Burp Suite, OWASP ZAP, Nmap, vulnerability scanning, penetration-testing fundamentals in authorized labs).
+- [ ] Resources & Community (OWASP documentation, OWASP Juice Shop, PortSwigger Web Security Academy, TryHackMe, Hack The Box, security communities).
+- [ ] Projects & Practical Development (perform a threat model for your To-Do API, identify and fix common OWASP vulnerabilities, configure HTTPS and secure authentication, then write a report analyzing a documented data breach).
+
+
 - [x]  Understand core security concepts.
 - [x]  Learn CIA triad
 - [ ]  threat models.
@@ -1092,6 +1185,15 @@ Cloud platforms are essential for scalable infrastructure in 2025. This roadmap 
 ### 9.2 Security Implementation
 
 Apply security in code.
+
+- [ ] Authentication & Authorization (implement JWT access and refresh tokens, password hashing with bcrypt/Argon2, role-based access control, protected routes and token expiration).
+- [ ] API Security & Protection (Helmet, security headers, CORS configuration, rate limiting, request validation, input sanitization and secure error handling).
+- [ ] HTTPS & Secure Communication (TLS certificates, HTTPS configuration, secure cookies, environment variables and secrets management).
+- [ ] Database & Data Security (SQL injection prevention, Prisma parameterized queries, least-privilege database access and sensitive data protection).
+- [ ] Security Testing & Vulnerability Scanning (OWASP ZAP, Burp Suite basics, automated scans, vulnerability identification and remediation).
+- [ ] Secure API Development (apply security controls to your To-Do List API, protect endpoints, validate permissions and prevent common OWASP vulnerabilities).
+- [ ] Projects & Practical Development (secure and deploy your To-Do List API with JWT, HTTPS, Helmet, rate limiting, protected routes and database security; test it with OWASP ZAP and document the results).
+- [ ] Resources & Community (OWASP ZAP documentation, OWASP API Security Top 10, PortSwigger Web Security Academy, cybersecurity Discord communities; share your security implementation and receive feedback).
 
 - [ ]  Implement JWT authentication in your to-do list API.
 - [ ]  Add security headers (helmet) and rate limiting.
@@ -1107,6 +1209,14 @@ Apply security in code.
 ### 9.3 Security III: Advanced
 
 Master advanced security practices.
+- [ ] Penetration Testing Fundamentals (reconnaissance, enumeration, vulnerability assessment, exploitation concepts, Metasploit, authorized testing environments).
+- [ ] Advanced Vulnerability Analysis (OWASP Top 10, privilege escalation concepts, insecure configurations, access control flaws, vulnerability prioritization).
+- [ ] Container & Infrastructure Security (Docker hardening, non-root users, minimal base images, image scanning, secrets management, network isolation, Kubernetes security basics).
+- [ ] Cloud Security (IAM hardening, least privilege, security groups, encryption, secrets management, cloud logging, infrastructure misconfigurations).
+- [ ] Security Auditing & Incident Response (security audits, log analysis, incident detection, evidence collection, remediation plans, vulnerability reports).
+- [ ] Bug Bounty & Responsible Disclosure (HackerOne, Bugcrowd, scope rules, vulnerability reporting, responsible disclosure and ethical testing).
+- [ ] Projects & Practical Development (conduct an authorized security audit of your To-Do List API and Docker environment, document vulnerabilities, prioritize risks, implement fixes and produce a final security report).
+- [ ] Resources & Community (TryHackMe, Hack The Box, Metasploit documentation, Docker security documentation, HackerOne and cybersecurity communities).
 
 - [ ]  Perform a penetration test with Metasploit.
 - [ ]  Secure a Docker container.
@@ -1117,6 +1227,17 @@ Master advanced security practices.
 ## Phase 10: Testing and Software Architecture (6-8 weeks)
 
 ### 10.1 Automated Testing
+
+- [x] Testing Fundamentals (testing pyramid, unit, integration, end-to-end testing, test isolation and best practices).
+- [x] Unit Testing (Jest, test suites, assertions, mocks, spies, isolated function testing).
+- [x] Test Coverage & Quality (coverage reports, statements, branches, functions, lines, edge cases).
+- [ ] Mocking & Test Data (mocks, stubs, spies, fixtures, factories, test data management).
+- [ ] Integration & API Testing (Supertest, HTTP requests, endpoints, status codes, authentication, database integration).
+- [ ] Database Testing (isolated test databases, transactions, migrations, cleanup, Testcontainers).
+- [ ] End-to-End & Frontend Testing (Playwright, Cypress, React Testing Library, complete user workflows).
+- [ ] Test-Driven Development (TDD) (Red-Green-Refactor, writing tests before implementation, refactoring and regression testing).
+- [ ] CI/CD & Test Automation (GitHub Actions, automated test pipelines, test reports, quality gates, flaky test prevention).
+- [ ] Projects & Practical Development (expand your To-Do List API test suite, apply TDD to a new feature, implement unit/integration/E2E tests, improve coverage and automate execution with GitHub Actions).
 
 - [x]  Write unit tests with Jest for to-do list API
 - [ ]  Apply TDD for a new feature
@@ -1151,6 +1272,21 @@ Testing ensures robust, bug-free applications in 2025. Unit, integration, and en
 
 Ensure maintainable and professional codebases with REST API standards and clean architecture principles in 2025.
 
+
+- Software Design Principles (SOLID, DRY, KISS, YAGNI, separation of concerns, modularity, cohesion and coupling).
+- [ ] REST API Design & Best Practices (resource naming, HTTP methods, status codes, pagination, filtering, versioning, error handling and API standards).
+- [ ] Project Architecture & MVC (MVC, layered architecture, controllers, services, models, dependency injection and project organization).
+- [ ] Clean Architecture Fundamentals (domain, application/use cases, infrastructure, presentation, separation of layers and dependency rules).
+- [ ] Domain-Driven Design (DDD) (entities, value objects, aggregates, repositories, domain services, bounded contexts and ubiquitous language).
+- [ ] Data Modeling & DTOs (entities, input/output DTOs, validation, mapping, interfaces and data transfer between layers).
+- [ ] Design Patterns (Singleton, Factory, Strategy, Repository, Adapter, Observer, Decorator, Builder and Dependency Injection).
+- [ ] Dependency Inversion & Testing (interfaces, abstractions, dependency injection, repository abstraction, mocking and testable architecture).
+- [ ] Code Quality & API Documentation (Clean Code, ESLint, Prettier, Swagger/OpenAPI, Postman, code reviews and architecture diagrams).
+- [ ] Projects & Practical Development (refactor your To-Do List API using Clean Architecture, MVC, SOLID, DTOs, Repository and Strategy patterns; document the architecture and API, then discuss your design decisions in a software engineering community).
+- [ ] Resources & Community ( Clean Code by Robert C. Martin, Clean Architecture by Robert C. Martin, Udemy Clean Code courses, Postman, Swagger documentation and software engineering communities).
+
+Ordem recomendada: princípios SOLID → MVC e REST → Clean Architecture → DDD → Design Patterns → refatoração prática da API.
+
 - [ ]  Design a REST API with proper status codes.
 - [ ]  Structure a project using MVC or Clean Architecture.
 - [ ]  Use DTOs for data validation.
@@ -1182,6 +1318,15 @@ Apply common design patterns to solve recurring problems in 2025’s software de
 
 ### 11.1 CI/CD with GitHub Actions
 
+- [ ] CI/CD Fundamentals (continuous integration, continuous delivery/deployment, pipeline stages, workflows, runners, jobs, steps and triggers).
+- [ ] GitHub Actions Fundamentals (YAML workflows, events, actions, secrets, variables, artifacts, caching and environment configuration).
+- [ ] Automated Code Quality & Testing (ESLint, Prettier, unit tests, integration tests, build validation, coverage reports and quality gates).
+- [ ] Build & Deployment Pipelines (automated builds, Docker image creation, GitHub Container Registry, versioning and artifact management).
+- [ ] Staging & Production Deployment (deployment environments, approval gates, environment secrets, rollback strategies, release management and deployment automation).
+- [ ] Advanced Pipeline Practices (matrix builds, reusable workflows, dependency caching, concurrency, permissions, security scanning and supply chain protection).
+- [ ] Monitoring & Pipeline Status (workflow logs, failure notifications, execution reports, GitHub Actions status badges and README integration).
+- [x] Projects & Practical Development (implement CI/CD for your To-Do List API with lint, tests, build, Docker image publishing and automated staging/production deployment; document and share the pipeline in a DevOps community).
+
 - Create a pipeline for linting, testing, deployment
 - Add CI/CD to to-do list app
 - **Project**: Share pipeline on a DevOps Discord
@@ -1196,6 +1341,17 @@ Automate development workflows with professional CI/CD pipelines in 2025.
 - [ ]  Add GitHub Actions status badge to README.
 
 ### 11.2 Advanced DevOps
+
+- [ ] Kubernetes & Container Orchestration (clusters, pods, deployments, services, namespaces, ConfigMaps, Secrets, scaling and health checks).
+- [ ] Helm & Kubernetes Deployment (charts, templates, values, releases, upgrades, rollbacks and environment-specific configurations).
+- [ ] Infrastructure as Code with Terraform (providers, resources, variables, outputs, modules, state management, remote backends and infrastructure provisioning).
+- [ ] Cloud & Infrastructure Automation (AWS/GCP/Azure resources, networking, IAM, managed Kubernetes, automated provisioning and configuration management).
+- [ ] Monitoring & Observability (Prometheus, Grafana, metrics, dashboards, alerts, service health, resource utilization and application performance).
+- [ ] Centralized Logging & Troubleshooting (Grafana Loki, ELK Stack, log aggregation, structured logging, log queries and incident investigation).
+- [ ] Reliability & Production Operations (high availability, autoscaling, load balancing, backup, disaster recovery, SLI, SLO, SLA and incident response).
+- [ ] DevSecOps & Infrastructure Security (container scanning, vulnerability management, secrets, RBAC, network policies, least privilege and automated security checks).
+- [ ] Projects & Practical Development (deploy your To-Do List API to Kubernetes using Helm, provision infrastructure with Terraform, configure Prometheus/Grafana monitoring and centralized logging with Loki; document and share the architecture in a DevOps community).
+- [ ] Resources & Community (GitHub Actions documentation, Kubernetes documentation, Helm documentation, Terraform tutorials, Prometheus, Grafana, Grafana Loki, CNCF and DevOps communities).
 
 - Deploy with Helm on Kubernetes
 - Monitor with Prometheus and Grafana
@@ -1222,6 +1378,14 @@ Advanced DevOps practices ensure scalable and reliable deployments in 2025.
 ### 12.1 Blockchain
 
 Build decentralized applications.
+- [ ] Blockchain Fundamentals (distributed ledgers, decentralization, blocks, transactions, nodes, consensus mechanisms, cryptographic hashing and public/private keys).
+- [ ] Ethereum & Web3 Fundamentals (Ethereum architecture, EVM, accounts, wallets, gas fees, transactions, testnets and Web3 ecosystem).
+- [ ] Solidity Programming (syntax, data types, functions, modifiers, events, mappings, structs, inheritance and error handling).
+- [ ] Smart Contract Development (contract deployment, interactions, access control, events, security vulnerabilities, reentrancy and gas optimization).
+- [ ] Development Tools & Testing (Remix IDE, Hardhat, Foundry, ethers.js, automated contract testing and debugging).
+- [ ] dApp Development (connect smart contracts to frontend applications, MetaMask, wallet authentication, Web3.js/ethers.js and decentralized interactions).
+- [ ] Projects & Practical Development (build a decentralized voting dApp with Solidity, deploy contracts to an Ethereum testnet, connect a frontend and test contract interactions).
+- [ ] Resources & Community (CryptoZombies, Solidity documentation, Ethereum documentation, Hardhat, Foundry, OpenZeppelin and blockchain developer communities).
 
 - [ ]  Create a smart contract with Solidity.
 - [ ]  Deploy to Ethereum testnet.
@@ -1232,12 +1396,30 @@ Build decentralized applications.
 ### 12.2 Quantum Computing
 
 Explore quantum programming.
+- [ ] Quantum Computing Fundamentals (classical vs. quantum computing, qubits, superposition, entanglement, measurement and quantum states).
+- [ ] Mathematics for Quantum Computing (complex numbers, vectors, matrices, linear algebra, probability and tensor products).
+- [ ] Quantum Gates & Circuits (Pauli gates, Hadamard, CNOT, rotation gates, circuit construction, measurement and quantum operations).
+- [ ] Quantum Algorithms (Deutsch-Jozsa, Grover's search, quantum Fourier transform and Shor's algorithm fundamentals).
+- [ ] Python & Qiskit Development (Qiskit SDK, quantum circuit creation, simulators, transpilation, execution and result analysis).
+- [ ] Quantum Simulation & Hardware (simulate quantum circuits, IBM Quantum Platform, quantum backends, noise models and hardware limitations).
+- [ ] Projects & Practical Development (implement and simulate Grover's search algorithm using Qiskit, visualize quantum circuits and analyze measurement results).
+- [ ] Resources & Community (Qiskit documentation, IBM Quantum Learning, Quantum Computing for Everyone, edX quantum computing courses and quantum computing communities).
 
 - [ ]  Learn quantum gates and circuits.
 - [ ]  Write a quantum program with Qiskit.
 - [ ]  Project: Simulate a quantum algorithm (e.g., Grover’s).
 - [ ]  Community: Join a quantum computing forum on Reddit.
 - [ ]  Resource: **Primary**: Qiskit documentation (free); *Optional*: “Quantum Computing for Everyone” on edX.
+
+
+### 12.3 Virtual Reality (VR), OpenGL & WebGL
+- [ ] Computer Graphics Fundamentals (2D/3D graphics, vectors, matrices, transformations, projections and rendering pipeline).
+- [ ] OpenGL & GLSL (graphics pipeline, buffers, textures, shaders, lighting, materials and 3D rendering).
+- [ ] WebGL & Three.js (JavaScript, canvas, shaders, 3D scenes, cameras, animations, models and interactions).
+- [ ] Virtual Reality Fundamentals (VR headsets, stereoscopic rendering, tracking, controllers, spatial interaction and user experience).
+- [ ] VR Development & Frameworks (WebXR, OpenXR, Unity XR, Unreal Engine VR and cross-platform development).
+- [ ] Projects & Practical Development (create an interactive OpenGL scene, a 3D web experience with Three.js and a VR application with Unity or WebXR).
+- [ ] Resources & Community (LearnOpenGL, MDN WebGL, Three.js, WebXR, OpenXR and Unity Learn).
 
 ## Phase 1: Career Preparation and Integration Projects (6-8 weeks)
 
@@ -1274,6 +1456,78 @@ Explore quantum programming.
 *Track*: All.
 
 ### 13.1 Career Skills
+
+13.1 Career Skills & Professional Development
+- [ ] GitHub & Developer Portfolio (professional profile, repositories, README, contribution history, pinned projects, documentation and open-source contributions).
+- [ ] Technical Resume & LinkedIn (ATS-friendly resume, international CV, professional summary, technical skills, project descriptions, LinkedIn optimization).
+- [ ] Technical Interview Preparation (data structures, algorithms, Big-O, LeetCode, problem-solving, system design and coding challenges).
+- [ ] Behavioral & Communication Skills (STAR method, teamwork, technical communication, English interviews, presentations and collaboration).
+- [ ] Software Engineering Practices (Git workflows, pull requests, code reviews, documentation, Agile, Scrum, issue tracking and teamwork).
+- [ ] Professional English (technical vocabulary, writing documentation, meetings, interviews, presentations and client communication).
+- [ ] Mock Interviews & Assessments (Pramp, interviewing.io, technical challenges, mock interviews and feedback).
+- [ ] Projects & Practical Development (polish your To-Do List API into a professional portfolio project with tests, documentation, Docker, CI/CD and cloud deployment).
+13.2 Integration Projects & Specialization
+Combine multiple technologies and demonstrate professional engineering skills.
+- [ ] Full-Stack Web Development (React, Next.js, Node.js, TypeScript, PostgreSQL, Prisma, authentication, Docker, cloud and CI/CD).
+- [ ] AI Engineering & Machine Learning (Python, FastAPI, LLMs, LangChain, RAG, embeddings, vector databases, model integration and deployment).
+- [ ] Data Science & Analytics (Python, Pandas, NumPy, SQL, Power BI, machine learning, data visualization and dashboards).
+- [ ] Mobile Development (Flutter/Dart or React Native, REST APIs, authentication, local storage, notifications and app publishing).
+- [ ] Game Development (Unity/C#, Unreal Engine/C++, gameplay systems, 2D/3D environments, UI, physics and publishing).
+- [ ] Cybersecurity (secure APIs, penetration-testing labs, vulnerability assessment, OWASP, security auditing and DevSecOps).
+- [ ] Desktop Development (Electron, TypeScript, React, Node.js, SQLite, native integrations and application packaging).
+- [ ] Cloud & DevOps Engineering (AWS/GCP/Azure, Docker, Kubernetes, Terraform, GitHub Actions, monitoring and infrastructure automation).
+- [ ] Emerging Technologies (Solidity, Ethereum, smart contracts, Web3, Qiskit and quantum computing experiments).
+- [ ] Projects & Practical Development (complete at least 2–3 substantial projects in your chosen specialization, integrating frontend, backend, databases, testing, security and deployment where applicable).
+13.3 Freelancing & International Career
+- [ ] Freelancing Fundamentals (freelance business models, service positioning, niche selection, pricing, project scope and client expectations).
+- [ ] Freelance Platforms (create professional profiles on Upwork, Fiverr, Freelancer and Contra).
+- [ ] Portfolio & Service Presentation (personal website, project demonstrations, case studies, GitHub, testimonials and service descriptions).
+- [ ] Proposals & Client Acquisition (write proposals, understand client requirements, create estimates, negotiate contracts and pitch technical solutions).
+- [ ] International Payments & Business (invoicing, payment platforms, exchange rates, contracts, taxes and financial organization).
+- [ ] Remote Work & Collaboration (async communication, time zones, Slack, Discord, Trello, Jira, Notion and remote teamwork).
+- [ ] Market Research & Positioning (identify high-demand skills, research international salaries, analyze competitors and define profitable services).
+- [ ] Projects & Practical Development (create Upwork/Fiverr profiles, publish your portfolio, write sample proposals and pitch your To-Do API or another finished project as a freelance service).
+- [ ] Resources & Community (Upwork Academy, Fiverr Learn, LinkedIn, Indie Hackers, GitHub, freelance communities and international developer networks).
+13.4 Certifications & Technical Interviews
+- [ ] Cloud Certifications (AWS Certified Developer – Associate, AWS Solutions Architect – Associate, Google Associate Cloud Engineer, Microsoft Azure certifications).
+- [ ] Cybersecurity Certifications (CompTIA Security+, ISC2 Certified in Cybersecurity, practical security labs and vendor-specific certifications).
+- [ ] DevOps & Infrastructure Certifications (Terraform Associate, Kubernetes CKA/CKAD, cloud DevOps certifications).
+- [ ] Programming & Framework Assessments (technical coding challenges, language-specific assessments, backend and frontend interviews).
+- [ ] Algorithms & Data Structures (arrays, strings, linked lists, stacks, queues, hash maps, trees, graphs, sorting, searching and dynamic programming).
+- [ ] System Design Interviews (scalability, distributed systems, caching, databases, queues, load balancing, microservices and architecture decisions).
+- [ ] International Interview Preparation (English technical interviews, behavioral questions, live coding, take-home assignments and salary negotiation).
+- [ ] Professional Credentials & Portfolio (publish relevant certifications, project achievements, technical articles and contributions on LinkedIn and GitHub).
+Certifications are optional and should follow your chosen career path. Prioritize practical experience and projects before collecting credentials.
+13.5 Professional Portfolio & Final Integration Projects
+Build complete, documented and deployed projects that demonstrate your engineering capabilities.
+- [ ] REST API & Backend Portfolio (Node.js, TypeScript, JWT, PostgreSQL, Prisma, validation, testing, Docker and cloud deployment).
+- [ ] Authentication & Authorization System (login, registration, JWT, refresh tokens, password hashing, RBAC, PostgreSQL/MongoDB and security testing).
+- [ ] Full-Stack Blog with Admin Panel (React, Node.js, TypeScript, MongoDB/PostgreSQL, authentication, dashboard and Docker).
+- [ ] Finance Management Dashboard (React, Node.js, Prisma, PostgreSQL, charts, authentication, Docker and Cloud Run).
+- [ ] E-commerce Platform (Next.js, Node.js, PostgreSQL, shopping cart, payments integration, authentication, admin panel, Docker and AWS).
+- [ ] SaaS Scheduling Platform (React, Node.js, TypeScript, MongoDB/PostgreSQL, multi-user accounts, scheduling, notifications, GCP and CI/CD).
+- [ ] AI-Powered Application (Python, FastAPI, LLMs, LangChain, RAG, vector database, authentication and cloud deployment).
+- [ ] Mobile & Desktop Application (Flutter or React Native; Electron, API integration, authentication, persistent storage and cross-platform builds).
+- [ ] Game & Blockchain Projects (publish a playable Unity/Unreal game and build a Solidity-based decentralized application).
+- [ ] Final Portfolio & Presentation (deploy your projects, write technical case studies, create architecture diagrams, record demonstrations, publish documentation and present your work at hackathons or developer communities).
+13.6 Project Technology Reference
+Use these stacks as starting points rather than treating every project as a separate mandatory assignment.
+Project	Suggested technology stack
+REST API	Node.js + TypeScript + PostgreSQL + JWT
+Authentication API	Node.js + TypeScript + Prisma + PostgreSQL/MongoDB
+Containerized CRUD	React + Express + PostgreSQL + Prisma + Docker
+Blog & Admin Panel	React + Node.js + MongoDB + Docker
+Finance Dashboard	React + Node.js + Prisma + Cloud Run
+E-commerce	Next.js + Node.js + PostgreSQL + Docker + AWS
+SaaS Scheduling	React + Node.js + PostgreSQL + GCP + CI/CD
+AI Recommendation System	Python + FastAPI + Scikit-learn + PostgreSQL
+AI Chatbot	Python + LangChain + LLM API + Vector Database
+Mobile Application	Flutter + Dart + REST API + PostgreSQL
+Desktop Application	Electron + React + TypeScript + SQLite
+3D Game	Unity + C# or Unreal Engine + C++
+Cybersecurity Lab	Kali Linux + OWASP ZAP + Burp Suite + Docker
+Cloud Infrastructure	AWS/GCP + Terraform + Kubernetes + GitHub Actions
+Blockchain dApp	Solidity + Ethereum + Hardhat + React
 
 Prepare for the job market.
 
@@ -1350,6 +1604,48 @@ Build portfolio pieces for global clients.
 | **E-commerce with Cart** | React + Node.js + PostgreSQL + JWT |
 | **SaaS Scheduling (Barber Shop)** | React + Node.js + MongoDB + GCP + CI/CD |
 | **Complete CRUD with Docker** | React + Express + PostgreSQL + Prisma |
+
+
+
+## Phase 14: IT Careers (Superficial Overview)
+
+- **Software Engineer (Web/Full-Stack)**: Programming logic, data structures, algorithms, paradigms (OOP, functional), frontend (HTML, CSS, JS, React/Vue), backend (Node.js, Java, C#, Python), databases (SQL/NoSQL), architecture (MVC, Microservices), testing, APIs (REST/GraphQL), system design (scalability), Git, Docker.
+- **AI Engineer**: Mathematics (linear algebra, calculus, statistics), Python (NumPy, Pandas), machine learning (scikit-learn, regression, classification), deep learning (TensorFlow, PyTorch), NLP (transformers, chatbots), computer vision (CNNs, OpenCV), LLMs (LangChain, RAG), ethics and AI safety, Docker for model deployment.
+- **Mobile Engineer**: Mobile fundamentals (app lifecycle), Android (Kotlin/Java, Jetpack Compose), iOS (Swift, SwiftUI), cross-platform (Flutter, React Native), backend integration/APIs, mobile databases (SQLite, Realm), app store publishing, performance optimization.
+- **Game Engineer (Unity & Unreal)**: Mathematics (vectors, matrices, physics), Unity (C#, 2D/3D, physics engine, UI, animations), Unreal (Blueprints, C++, graphics), game design patterns, multiplayer/networking, graphical performance, deployment (Steam, consoles, mobile).
+- **Data Engineer, Data Scientist & Data Analyst**: Advanced SQL, Python (Pandas, Seaborn), statistics, ETL (Airflow, Spark), data warehousing (BigQuery, Snowflake), data lakes (Hadoop), visualization (Power BI, Tableau), storytelling; for Scientist: machine learning (regression, clustering); for Analyst: Excel, dashboards.
+- **DevOps Engineer**: Git/GitHub (CI/CD), continuous integration (GitHub Actions, Jenkins), containers (Docker), orchestration (Kubernetes), infrastructure as code (Terraform, Ansible), monitoring (Prometheus, Grafana), cloud platforms (AWS/GCP/Azure), DevOps culture (agility, automation).
+- **Blockchain/Web3 Engineer**: Blockchain fundamentals, cryptography (hashes, signatures), Ethereum/Smart Contracts (Solidity), DApps (Web3.js, Ethers.js), DeFi/NFTs, blockchain security, Docker for blockchain nodes.
+- **Cloud Engineer**: Cloud fundamentals (IaaS, PaaS, SaaS), platforms (AWS: EC2/S3/Lambda; GCP: Compute Engine/Cloud Run/Firestore; Azure: App Service/Functions/SQL), containers (Docker/Kubernetes), infrastructure as code (Terraform), observability (logs, metrics), cost optimization.
+- **Cybersecurity Engineer**: Networking (TCP/IP, firewalls), cryptography (symmetric/asymmetric), OWASP Top 10, pentesting (Metasploit, Burp Suite, Kali), system/cloud security, compliance (GDPR, CCPA), Red/Blue Team, operating systems security.
+- **Systems Engineer**: Computer architecture, operating systems (Linux, Windows), low-level programming (C, Assembly), compilers/interpreters, kernel/drivers, virtualization/containers (Docker).
+- **Network Engineer**: Networking fundamentals (LAN/WAN, protocols), routing/switching (Cisco), security protocols (VPN, TLS), wireless networks (Wi-Fi, 5G), SDN, cloud networking.
+- **Embedded/IoT Engineer**: Basic electronics, microcontrollers (Arduino, ESP32, Raspberry Pi), C/C++ for hardware, RTOS, IoT protocols (MQTT, CoAP), cloud + IoT (AWS IoT, GCP IoT Core).
+- **Research Engineer**: Advanced mathematics (optimization, graph theory), theoretical computer science (complexity, automata), advanced algorithms (DP, parallel), AI research (papers, architectures), academic contributions (conferences).
+- **Desktop Engineer**: Desktop app frameworks (Electron, Qt, .NET), GUI design, system APIs (Windows/Linux), cross-platform development, performance optimization, deployment.
+- **Quantum Computing Engineer**: Quantum mechanics basics, quantum algorithms (Shor’s, Grover’s), programming (Qiskit, Cirq), quantum hardware, simulation tools.
+- **Virtual Reality Engineer**: 3D graphics (OpenGL, WebGL), Unity/Unreal for VR, VR hardware (Oculus, HTC Vive), spatial audio, interaction design, performance optimization for VR.
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+---
+
+---
+
+---
 
 ---
 
@@ -1754,3 +2050,448 @@ Fundamentos Matemáticos (Álgebra Linear Básica: vetores, matrizes, autovalore
 - **Virtual Reality Engineer**: 3D graphics (OpenGL, WebGL), Unity/Unreal for VR, VR hardware (Oculus, HTC Vive), spatial audio, interaction design, performance optimization for VR.
 
 ---
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+### Phase 0: Mathematical Foundations
+
+**Projeto**: Notebook Jupyter de Análise Estatística Básica
+
+- Use Python + NumPy + Matplotlib
+- Carregue um dataset simples (ex: notas de alunos ou dados do Kaggle)
+- Calcule média, mediana, variância, distribuições
+- Crie gráficos (histograma, boxplot)
+- Explique conceitos de vetores/matrizes com exemplos simples
+→ Deploy no Google Colab ou GitHub Pages
+
+### Phase 1: IT Foundations
+
+**Projeto**: Servidor Linux Personalizado em VM
+
+- Instale Ubuntu em VirtualBox/Proxmox
+- Configure rede estática, SSH, firewall básico
+- Crie usuários/grupos, permissões
+- Instale e gerencie serviços (nginx, docker via systemd)
+- Escreva scripts Bash para backup automático
+- Analise tráfego com Wireshark (capture HTTP local)
+→ Documente tudo em README + screenshots
+
+### Phase 2: Core Programming Skills
+
+**Projeto**: LeetCode Solver Dashboard
+
+- Resolva 50+ problemas do Blind 75/NeetCode
+- Crie um script Python que trackea seu progresso (Big-O, tempo)
+- Use Git com branches estratégicas
+- Publique repo público com soluções comentadas
+→ Inclua análise de complexidade em cada solução
+
+### Phase 3: Front-End Web Development
+
+**Projeto**: Portfólio Pessoal Responsivo
+
+- HTML semântico + CSS Grid/Flexbox + media queries
+- JavaScript para interatividade (menu mobile, dark mode)
+- React + React Router (páginas: Home, Sobre, Projetos)
+- Next.js para SSR + deploy no Vercel
+- Formulário de contato com validação
+→ Use TailwindCSS e deploy grátis
+
+### Phase 4: Back-End Development
+
+**Projeto**: API de Tarefas (To-Do List) Multi-Backend
+
+- Implemente a mesma API em **3 stacks diferentes**:
+    1. Node.js/Express + TypeScript + JWT
+    2. Spring Boot (Java)
+    3. Django REST Framework (Python)
+- Todas com CRUD, auth e validação
+→ Compare performance e dificuldades no README
+
+### Phase 5: Databases
+
+**Projeto**: Sistema de Blog com Duas DBs
+
+- Frontend simples (React)
+- Backend Node.js
+- Dados de posts em **PostgreSQL** (Prisma)
+- Comentários em **MongoDB** (Mongoose)
+- Queries complexas (joins + aggregation)
+→ Deploy com Docker
+
+### Phase 6: Data Science and AI
+
+**Projeto**: Previsor de Preços de Casas
+
+- Dataset clássico (Boston ou Kaggle House Prices)
+- Limpeza com Pandas
+- Análise exploratória + visualizações (Seaborn)
+- Modelo de regressão (scikit-learn)
+- Neural network simples (TensorFlow)
+- Dashboard interativo (Streamlit ou Jupyter)
+→ Deploy no Streamlit Sharing ou Hugging Face Spaces
+
+### Phase 7: Platform-Specific Development (escolha uma)
+
+**Opção recomendada: Mobile com FlutterProjeto**: App de Tarefas Cross-Platform
+
+- Telas: lista, adicionar, editar
+- Estado com Provider/Riverpod
+- Integração com sua API do Phase 4
+- Notificações locais
+- Deploy Android/iOS (TestFlight + Google Play Internal)
+
+### Phase 8: DevOps and Cloud Infrastructure
+
+**Projeto**: Deploy Automatizado de App Full-Stack
+
+- Dockerize frontend + backend + DB
+- docker-compose local
+- Terraform para infra na AWS/GCP
+- CI/CD com GitHub Actions
+- Deploy em Kubernetes (Minikube ou cloud)
+→ Inclua monitoramento básico
+
+### Phase 9: Security
+
+**Projeto**: Auditoria de Segurança da Sua API
+
+- Teste vulnerabilidades OWASP Top 10 na API do Phase 4
+- Use ZAP ou Burp Suite
+- Implemente fixes (rate limiting, helmet, JWT seguro)
+- Documente relatório de pentest
+→ Publique versão "segura" vs "vulnerável"
+
+### Phase 10: Testing and Software Architecture
+
+**Projeto**: Refatoração com Clean Architecture
+
+- Pegue a API do Phase 4
+- Refatore para Clean Architecture (camadas: entities, useCases, controllers)
+- Adicione testes completos (unit + integration)
+- Coverage > 80%
+- Documente com Swagger
+
+### Phase 11: Advanced DevOps and Automation
+
+**Projeto**: Pipeline CI/CD Multi-Cloud
+
+- Use Terraform para criar infra idêntica em AWS e GCP
+- GitHub Actions com matrix strategy
+- Deploy automático em ambas as nuvens
+- Monitoring com Prometheus/Grafana
+
+### Phase 12: Emerging Technologies
+
+**Projeto**: dApp de Votação Descentralizada
+
+- Smart contract Solidity (votação simples)
+- Frontend React conectando com MetaMask
+- Deploy em testnet (Sepolia)
+→ Inclua explicação de blockchain basics
+
+### Phase 13: Career Preparation and Integration Projects
+
+**Projeto Final**: Plataforma Omni Tech (seu portfólio definitivo)
+
+- Site full-stack com todos os projetos anteriores integrados
+- Seções: Sobre, Projetos, Blog técnico, Contato
+- Deploy em cloud com CI/CD
+- Certificações + resume embutido
+→ Publique no LinkedIn/X e candidate-se!
+
+---
+
+---
+
+---
+
+---
+
+---
+
+## Other Roadmap
+
+### 1. IT Careers (Superficial Overview)
+
+Here’s a concise overview of key IT careers, based on the provided roadmaps, with duplicates (e.g., repeated languages, frameworks, or generic concepts) removed and missing careers added (e.g., Systems Engineer, Network Engineer, Embedded/IoT Engineer, Research Engineer). Irrelevant items (e.g., truncated Notion links, vague “ALURA 1%”) are excluded.
+
+- **Software Engineer (Web/Full-Stack)**: Programming logic, data structures, algorithms, paradigms (OOP, functional), frontend (HTML, CSS, JS, React/Vue), backend (Node.js, Java, C#, Python), databases (SQL/NoSQL), architecture (MVC, Microservices), testing, APIs (REST/GraphQL), system design (scalability), Git, Docker.
+- **AI Engineer**: Mathematics (linear algebra, calculus, statistics), Python (NumPy, Pandas), machine learning (scikit-learn, regression, classification), deep learning (TensorFlow, PyTorch), NLP (transformers, chatbots), computer vision (CNNs, OpenCV), LLMs (LangChain, RAG), ethics and AI safety, Docker for model deployment.
+- **Mobile Engineer**: Mobile fundamentals (app lifecycle), Android (Kotlin/Java, Jetpack Compose), iOS (Swift, SwiftUI), cross-platform (Flutter, React Native), backend integration/APIs, mobile databases (SQLite, Realm), app store publishing, performance optimization.
+- **Game Engineer (Unity & Unreal)**: Mathematics (vectors, matrices, physics), Unity (C#, 2D/3D, physics engine, UI, animations), Unreal (Blueprints, C++, graphics), game design patterns, multiplayer/networking, graphical performance, deployment (Steam, consoles, mobile).
+- **Data Engineer, Data Scientist & Data Analyst**: Advanced SQL, Python (Pandas, Seaborn), statistics, ETL (Airflow, Spark), data warehousing (BigQuery, Snowflake), data lakes (Hadoop), visualization (Power BI, Tableau), storytelling; for Scientist: machine learning (regression, clustering); for Analyst: Excel, dashboards.
+- **DevOps Engineer**: Git/GitHub (CI/CD), continuous integration (GitHub Actions, Jenkins), containers (Docker), orchestration (Kubernetes), infrastructure as code (Terraform, Ansible), monitoring (Prometheus, Grafana), cloud platforms (AWS/GCP/Azure), DevOps culture (agility, automation).
+- **Blockchain/Web3 Engineer**: Blockchain fundamentals, cryptography (hashes, signatures), Ethereum/Smart Contracts (Solidity), DApps (Web3.js, Ethers.js), DeFi/NFTs, blockchain security, Docker for blockchain nodes.
+- **Cloud Engineer**: Cloud fundamentals (IaaS, PaaS, SaaS), platforms (AWS: EC2/S3/Lambda; GCP: Compute Engine/Cloud Run/Firestore; Azure: App Service/Functions/SQL), containers (Docker/Kubernetes), infrastructure as code (Terraform), observability (logs, metrics), cost optimization.
+- **Cybersecurity Engineer**: Networking (TCP/IP, firewalls), cryptography (symmetric/asymmetric), OWASP Top 10, pentesting (Metasploit, Burp Suite, Kali), system/cloud security, compliance (GDPR, CCPA), Red/Blue Team, operating systems security.
+- **Systems Engineer**: Computer architecture, operating systems (Linux, Windows), low-level programming (C, Assembly), compilers/interpreters, kernel/drivers, virtualization/containers (Docker).
+- **Network Engineer**: Networking fundamentals (LAN/WAN, protocols), routing/switching (Cisco), security protocols (VPN, TLS), wireless networks (Wi-Fi, 5G), SDN, cloud networking.
+- **Embedded/IoT Engineer**: Basic electronics, microcontrollers (Arduino, ESP32, Raspberry Pi), C/C++ for hardware, RTOS, IoT protocols (MQTT, CoAP), cloud + IoT (AWS IoT, GCP IoT Core).
+- **Research Engineer**: Advanced mathematics (optimization, graph theory), theoretical computer science (complexity, automata), advanced algorithms (DP, parallel), AI research (papers, architectures), academic contributions (conferences).
+- **Desktop Engineer**: Desktop app frameworks (Electron, Qt, .NET), GUI design, system APIs (Windows/Linux), cross-platform development, performance optimization, deployment.
+- **Quantum Computing Engineer**: Quantum mechanics basics, quantum algorithms (Shor’s, Grover’s), programming (Qiskit, Cirq), quantum hardware, simulation tools.
+- **Virtual Reality Engineer**: 3D graphics (OpenGL, WebGL), Unity/Unreal for VR, VR hardware (Oculus, HTC Vive), spatial audio, interaction design, performance optimization for VR.
+
+**General Recommended Order**: Fundamentals (logic, programming, mathematics), infrastructure (Git, networks, OS, hardware), software engineering (patterns, testing, architecture), specialization (web, data, AI, etc.), cloud/DevOps, blockchain/quantum/VR (advanced/optional).
+
+---
+
+### 2. Detailed Roadmaps (Precise and Optimized)
+
+Below are optimized roadmaps for the requested areas, incorporating Docker, Kubernetes, Operating Systems, and Git, and organized by difficulty (e.g., Mathematics for IT, Data Structures, and Git at the top, with Blockchain, Cloud, Quantum Computing, and Virtual Reality lower down). Duplicates (e.g., repeated React, Docker, SQL) and irrelevant items (e.g., empty checkboxes, incomplete “Phase 5”, generic projects) are removed. Each roadmap progresses logically from beginner to advanced.
+
+### **Mathematics for IT**
+
+- **Beginner**: Basic operations (addition, multiplication), functions/graphs, probability/statistics (mean, variance).
+- **Intermediate**: Matrices/vectors, linear systems, probability distributions (Normal, Binomial), hypothesis testing.
+- **Advanced**: Eigenvalues/eigenvectors, optimization, graph theory, algorithmic complexity, applications in AI (gradient descent, PCA), projects (mathematical simulations with Python/SymPy).
+
+### **Data Structures**
+
+- **Beginner**: Arrays, linked lists, stacks, queues.
+- **Intermediate**: Trees (binary, BST), graphs (DFS/BFS), hash tables.
+- **Advanced**: Time/space complexity (Big-O), advanced algorithms (sorting, searching, dynamic programming), projects (implement BST in Python, solve LeetCode medium/hard problems).
+
+### **Git**
+
+- **Beginner**: Basic commands (clone, commit, push, pull), GitHub basics (repos, branches), version control concepts.
+- **Intermediate**: Branching/merging strategies (Git Flow), resolving conflicts, pull requests, CI/CD integration (GitHub Actions).
+- **Advanced**: Rebasing, stashing, Git hooks, advanced workflows (monorepo, trunk-based), projects (set up CI/CD pipeline, contribute to open-source).
+
+### **Operating Systems**
+
+- **Beginner**: OS fundamentals (processes, threads, memory management), Linux basics (commands, file system), Windows basics.
+- **Intermediate**: Process scheduling, file systems, shell scripting (Bash), virtualization (VMware, VirtualBox).
+- **Advanced**: Kernel modules, drivers, system calls, containers (Docker), performance tuning, projects (build a simple Linux shell, configure a VM).
+
+### **Web Development**
+
+- **Beginner**: HTML/CSS (Flexbox, Grid), JavaScript (ES6+), programming logic (variables, loops, functions), Git/GitHub, internet basics (HTTP, DNS).
+- **Intermediate**: Frameworks (React/Vue + TypeScript, Node.js/Express), APIs (REST, GraphQL), databases (PostgreSQL/MySQL, MongoDB), ORMs (Prisma, Sequelize), authentication (JWT, OAuth), testing (Jest, Postman).
+- **Advanced**: Full-stack integration (WebSockets, state management like Redux/Zustand), deployment (Docker, CI/CD with GitHub Actions), best practices (responsive design, WCAG accessibility, SEO), microservices, clean code, projects (build a full-stack e-commerce app).
+
+### **Internet and Network**
+
+- **Beginner**: OSI/TCP/IP models, IP addressing (IPv4/IPv6), protocols (HTTP, DNS, TCP).
+- **Intermediate**: Network devices (routers, switches, firewalls), security protocols (VPN, TLS), wireless networks (Wi-Fi).
+- **Advanced**: Software-defined networking (SDN), cloud networking, 5G, projects (set up a home network, analyze traffic with Wireshark).
+
+### **Hardware**
+
+- **Beginner**: Computer components (CPU, RAM, storage), computer architecture basics.
+- **Intermediate**: Operating systems (Linux basics), virtualization, basic electronics.
+- **Advanced**: Microcontrollers (Arduino, Raspberry Pi), IoT integration, projects (build a simple PC, create a weather station with Raspberry Pi).
+
+### **Mobile Development**
+
+- **Beginner**: App lifecycle, cross-platform frameworks (Flutter, React Native), Git for version control.
+- **Intermediate**: Backend integration (APIs), mobile databases (SQLite, Firebase), push notifications.
+- **Advanced**: Performance optimization, app store publishing, projects (build a task management app, mobile e-commerce app).
+
+### **Data (Data Science & Analyst)**
+
+- **Beginner**: Excel/Power BI (functions, pivot tables, dashboards), statistics (mean, median, standard deviation), SQL (SELECT, JOIN, GROUP BY).
+- **Intermediate**: Python (Pandas, NumPy, Matplotlib/Seaborn), data analysis (cleaning, ETL), visualization (Tableau, storytelling), applied statistics (hypothesis testing, distributions).
+- **Advanced**: ETL pipelines (Airflow, Spark), data warehousing (BigQuery, Snowflake), data lakes (Hadoop), basic machine learning (regression, clustering with scikit-learn), projects (interactive dashboards, analyze Kaggle datasets).
+
+### **AI (AI Engineer)**
+
+- **Beginner**: Python (NumPy, Pandas), mathematics (linear algebra, calculus, statistics), machine learning (regression, classification, clustering with scikit-learn).
+- **Intermediate**: Deep learning (TensorFlow/PyTorch, CNNs, RNNs), NLP (transformers, embeddings), computer vision (OpenCV, CNNs).
+- **Advanced**: LLMs (LangChain, RAG, APIs like OpenAI/Hugging Face), AI ethics/safety, MLOps (deploy with FastAPI, Docker), projects (build a chatbot, predictive model), AutoML (AutoKeras).
+
+### **Games (Unity & Unreal)**
+
+- **Beginner**: Mathematics (vectors, physics), Unity (C#, 2D/3D, physics engine, UI), Unreal (Blueprints, C++), Git for version control.
+- **Intermediate**: Game design patterns, multiplayer/networking, animations, graphical performance.
+- **Advanced**: Deployment (Steam, mobile), optimization (LOD, batching), advanced AI (NavMesh), projects (build a 2D platformer, 3D FPS, multiplayer game).
+
+### **Desktop Development**
+
+- **Beginner**: GUI frameworks (Electron, Qt), basic programming (Python, C#), Git for version control.
+- **Intermediate**: System APIs (Windows/Linux), cross-platform development, database integration.
+- **Advanced**: Performance optimization, packaging/deployment, projects (build a desktop task manager, cross-platform app).
+
+### **DevOps**
+
+- **Beginner**: Git/GitHub (CI/CD), Linux basics, Docker fundamentals.
+- **Intermediate**: Continuous integration (GitHub Actions, Jenkins), Kubernetes basics, infrastructure as code (Terraform, Ansible).
+- **Advanced**: Monitoring (Prometheus, Grafana), advanced Kubernetes (helm, operators), cloud-native pipelines, projects (deploy a microservice app with CI/CD).
+
+### **Security**
+
+- **Beginner**: Networking (TCP/IP, firewalls), cryptography (symmetric/asymmetric), OWASP Top 10, operating systems security.
+- **Intermediate**: Pentesting (Metasploit, Burp Suite, Kali), system/cloud security.
+- **Advanced**: Compliance (GDPR, CCPA), Red/Blue Team, projects (audit a web app, participate in bug bounty), certifications (Security+, CEH).
+
+### **Cloud (AWS, GCP, Azure)**
+
+- **Beginner**: Cloud fundamentals (IaaS, PaaS, SaaS), compute (EC2/Compute Engine/VMs), storage (S3/Cloud Storage/Blob), Git for infra code.
+- **Intermediate**: Databases (RDS/Cloud SQL/Azure SQL), networking (VPC/Virtual Network), IAM, infrastructure as code (Terraform), Docker.
+- **Advanced**: CI/CD (GitHub Actions, Jenkins), Kubernetes (EKS/GKE/AKS), monitoring (CloudWatch/Operations/Monitor), projects (deploy scalable apps), certifications (Cloud Practitioner, Associate Cloud Engineer, Azure Fundamentals).
+
+### **Blockchain and Web3**
+
+- **Beginner**: Blockchain fundamentals, cryptography (hashes, signatures), Git for version control.
+- **Intermediate**: Ethereum/Smart Contracts (Solidity), DApps (Web3.js, Ethers.js), Docker for blockchain nodes.
+- **Advanced**: DeFi/NFTs, blockchain security (51% attacks), deploy on testnets, projects (build a voting DApp, simple smart contract).
+
+### **Virtual Reality**
+
+- **Beginner**: 3D graphics basics (OpenGL, WebGL), Unity/Unreal for VR, Git for version control.
+- **Intermediate**: VR hardware (Oculus, HTC Vive), spatial audio, interaction design.
+- **Advanced**: Performance optimization for VR, multiplayer VR, projects (build a VR game, immersive simulation).
+
+### **Quantum Computing**
+
+- **Beginner**: Quantum mechanics basics, linear algebra, quantum gates, programming (Qiskit, Cirq), Git for quantum code.
+- **Intermediate**: Quantum algorithms (Shor’s, Grover’s), quantum simulation.
+- **Advanced**: Quantum hardware, error correction, projects (implement Grover’s algorithm, simulate a quantum circuit).
+
+
+
+# IT Learning Roadmap  Simple
+
+**Phase 0: Mathematical Foundations** (4 semanas)
+Fundamentos Matemáticos (Álgebra Linear Básica: vetores, matrizes, autovalores; Estatística: média, variância, distribuições de probabilidade; Matemática Discreta: conjuntos, lógica, grafos básicos)
+
+**Phase 1: IT Foundations** (4-6 semanas)
+
+- Hardware e Arquitetura de Computadores (Componentes: CPU, RAM, GPU, armazenamento; Arquitetura von Neumann; Binário/Hexadecimal; Troubleshooting básico)
+- Sistemas Operacionais e Virtualização (Funcionamento do SO: kernel, processos, memória, arquivos; Linux CLI: navegação, arquivos, permissões, processos, pipes, grep/sed/awk; Comparação Windows/Linux/macOS; VMs: VirtualBox, VMware, Proxmox; Dual-boot Linux; Administração básica: apt/snap/flatpak, systemd, logs, usuários)
+- Terminal e Linux Basics (Comandos essenciais; Scripts Bash para automação; Troubleshooting avançado)
+- Internet e Networking (Modelos OSI/TCP-IP; Endereçamento IP e subnetting; Protocolos: HTTP/HTTPS, DNS, TCP; Dispositivos de rede: routers, switches, firewalls; Análise com Wireshark; Segurança básica: VPNs, proxies)
+- Programming and Logic (Variáveis, tipos, operadores; Estruturas de controle: if, loops; OOP: classes, herança, polimorfismo; Estruturas de dados básicas: arrays, listas encadeadas, stacks, queues; Async/await e error handling)
+- Hardware e Embedded Systems (Opcional) (Componentes em profundidade; Eletrônica básica: Ohm’s law, breadboards; Microcontroladores: Arduino/ESP32/Raspberry Pi Pico; Programação C/C++/MicroPython; Sensores e atuadores; Comunicação: UART, I2C, SPI; Projetos IoT: estação meteorológica, monitor de plantas)
+
+**Phase 2: Core Programming Skills** (8-10 semanas)
+
+- Data Structures and Algorithms (Análise Big-O; Arrays, Strings, Two Pointers; Linked Lists; Stacks, Queues, Deques, Priority Queues; Hash Maps; Árvores Binárias e BST; Heaps; Graphs: DFS/BFS; Binary Search variações; Sorting: Merge/Quick; Topological Sort, Union-Find; Blind 75 + NeetCode 150 + LeetCode contests)
+- Version Control with Git & GitHub (Init, commit, branch, merge, push/pull; .gitignore, README; Contribuição open-source)
+
+**Phase 3: Front-End Web Development** (6-8 semanas)
+
+- HTML, CSS e JavaScript (HTML semântico e acessível; Flexbox/Grid; Media queries responsivas; DOM manipulation; Events; Fetch API async/await)
+- React e Next.js (Componentes JSX, props, state: useState/useEffect; React Router; Next.js static sites; TailwindCSS/styled-components; Forms: react-hook-form + Zod; Deploy: Vercel/Firebase)
+
+**Phase 4: Back-End Development** (6-8 semanas)
+
+- Node.js e Express (Rotas MVC; Middlewares: cors, helmet, morgan; Validação: zod/joi; JWT auth; Bcrypt passwords; File uploads: multer; Testes: Jest/Supertest)
+- TypeScript for Back-End (Tipos, interfaces; Typed routes/middleware; Integração Prisma/Mongoose)
+- Java with Spring Boot (REST controllers; Spring Security JWT; Validação Jakarta; Testes JUnit/MockMvc)
+- C# with .NET (ASP.NET Core controllers; Middleware CORS/HTTPS; Validação; JWT auth; Testes xUnit)
+- Python with Django (DRF views/models/serializers; CORS; JWT simplejwt; Testes Django TestCase)
+
+**Phase 5: Databases** (6-8 semanas)
+
+- MongoDB e Mongoose (Schemas, models, CRUD; Indexes; Integração com API)
+- PostgreSQL e Prisma (SQL queries: SELECT/JOIN/GROUP BY; Schema.prisma migrations; CRUD com Prisma Client; Prisma Studio)
+
+**Phase 6: Data Science and AI** (8-10 semanas)
+
+- Data Science e Analysis (Python: Pandas, NumPy, Matplotlib/Seaborn; SQL queries; Estatística: média, mediana, hypothesis testing; Limpeza de dados; Visualizações e dashboards)
+- Artificial Intelligence (ML basics: regression/classification/clustering com scikit-learn; Neural networks: TensorFlow/PyTorch; NLP: Hugging Face Transformers, LangChain; Ética AI)
+
+**Phase 7: Platform-Specific Development** (8-10 semanas, escolha uma)
+
+- Desktop Development (Electron para apps cross-platform)
+- Mobile Development (Flutter/Dart: widgets, navigation, state management, API integration)
+- Game Development (Unity C#: movimento, física, animações, níveis 2D/3D)
+- Hardware (Arduino: controle LED/sensores, projetos IoT)
+
+**Phase 8: DevOps and Cloud Infrastructure** (6-8 semanas)
+
+- Docker e Kubernetes (Dockerfile, docker-compose; Volumes; Deploy com Minikube/Kubernetes)
+- Cloud (AWS/GCP/Azure: Fundamentos IaaS/PaaS/SaaS; Compute: EC2/Lambda/Cloud Run; Storage: S3/Cloud Storage; Databases: RDS/DynamoDB/Cloud SQL; Networking VPC; CI/CD pipelines; IaC Terraform)
+
+**Phase 9: Security** (6-8 semanas)
+
+- Security Fundamentals (CIA triad; Threat models; Encryption TLS; Vulnerabilidades: XSS/CSRF/SQL injection)
+- Security Implementation (JWT auth; Security headers/helmet; Rate limiting; Testes OWASP ZAP)
+- Security Advanced (Pentesting Metasploit; Secure Docker; Security audit)
+
+**Phase 10: Testing and Software Architecture** (6-8 semanas)
+
+- Automated Testing (Unit/Integration: Jest/Supertest; Mocks; Coverage; TDD; CI GitHub Actions)
+- Clean Architecture and Design Patterns (MVC/Clean Architecture; DTOs; Patterns: Singleton, Factory, Strategy, Repository; Swagger docs)
+
+**Phase 11: Advanced DevOps and Automation** (4-6 semanas)
+
+- CI/CD with GitHub Actions (Pipelines lint/test/build/deploy)
+- Advanced DevOps (Kubernetes Helm; Monitoring Prometheus/Grafana; Terraform IaC)
+
+**Phase 12: Emerging Technologies** (8-10 semanas)
+
+- Blockchain (Smart contracts Solidity; Deploy Ethereum testnet; DApps)
+- Virtual really
+- Quantum Computing (Gates/circuits; Qiskit programs; Algoritmos quantum)
+
+**Phase 13: Career Preparation and Integration Projects** (6-8 semanas)
+
+- Career Skills (Portfolio GitHub 3-5 projetos; Resume tech; Mock interviews Pramp)
+- Freelancing Skills (Perfis Upwork/Fiverr; Propostas; Pitch projetos)
+- Integration Projects (E-commerce full-stack; AI recommendation system; 3D game Unity; Blockchain to-do app; Deploy e apresentação hackathon)
+- Certifications and Interviews (AWS Developer Associate; CompTIA Security+; Compartilhar jornada)
+
+
+
+
+
+
+
+
+
+
+
+1. Software Engineer (Full Stack)
+2. Frontend Engineer
+3. Backend Engineer
+4. Mobile Engineer
+5. Desktop Engineer
+6. Game Engineer
+7. Virtual Reality (VR) Engineer
+Artificial Intelligence & Data
+8. AI Engineer
+9. Machine Learning Engineer
+10. MLOps Engineer
+11. Data Engineer
+12. Data Scientist
+13. Data Analyst
+14. Research Engineer
+Infrastructure & Cloud
+15. DevOps Engineer
+16. Cloud Engineer
+17. Site Reliability Engineer (SRE)
+18. Platform Engineer
+19. Solutions Architect
+20. Systems Engineer
+21. Network Engineer
+22. Database Administrator (DBA)
+23. IT Support / Systems Administrator
+Security
+24. Cybersecurity Engineer
+25. Security Analyst / SOC Analyst
+26. Penetration Tester / Ethical Hacker
+27. Cloud Security Engineer
+Emerging Technologies
+28. Blockchain / Web3 Engineer
+29. Quantum Computing Engineer
+30. Embedded Systems / IoT Engineer
+31. Robotics Engineer
+Business, Quality & Design
+32. QA Engineer / Test Automation Engineer
+33. Software Architect
+34. UX/UI Designer
+35. Business Analyst
+36. Product Manager
+37. ERP Consultant / Developer

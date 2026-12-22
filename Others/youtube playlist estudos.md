@@ -20,7 +20,59 @@ merge
 trabalhar em equipe com outras pessoas
 token
 
+Bucket 1: Fundações e Segurança (01:40-06:09)
 
+Projetos e Organização (02:02-03:02)
+Faturamento (Billing) e alertas de orçamento (03:02-03:14)
+Cloud Shell (com Gemini Code Assist) (03:14-04:13)
+IAM (Identity and Access Management) e Contas de Serviço (04:15-05:24)
+Secret Manager (05:24-05:49)
+Bucket 2: Computação e Contêineres (06:10-11:13)
+6. Compute Engine (GCE) (06:36-07:40)
+7. Cloud Run Functions (07:40-08:49)
+8. Google Kubernetes Engine (GKE) (08:49-09:56)
+9. Cloud Run (09:56-10:38)
+10. App Engine (10:38-11:10)
+
+Bucket 3: Armazenamento e Bancos de Dados (11:13-15:42)
+11. Cloud Storage (armazenamento de objetos) (11:46-12:36)
+12. Persistent Disk (armazenamento em bloco) (12:36-13:13)
+13. Filestore (armazenamento de arquivos) (13:13-13:32)
+14. Cloud SQL (banco relacional gerenciado) (13:32-13:59)
+15. Cloud Spanner (banco relacional globalmente distribuído) (13:59-14:35)
+16. Firestore (banco NoSQL de documentos) (14:35-14:54)
+17. BigQuery (data warehouse para analytics) (14:54-15:19)
+18. Bigtable (banco NoSQL wide-column em larga escala) (15:19-15:34)
+19. Memorystore (Redis e Memcached gerenciados) (15:34-15:42)
+
+Bucket 4: Rede e Entrega de Conteúdo (15:42-18:48)
+20. VPC (Virtual Private Cloud) (15:47-16:37)
+21. Cloud Load Balancing (16:37-17:06)
+22. Cloud CDN (17:06-17:25)
+23. Cloud DNS (17:25-17:44)
+24. Cloud Armor (proteção DDoS e WAF) (17:44-18:09)
+
+Bucket 5: DevOps e Automação (18:48-21:24)
+25. Terraform para GCP (18:59-19:24)
+26. Cloud Build (CI/CD) (19:24-20:09)
+27. Cloud Source Repositories (20:09-20:22)
+28. Artifact Registry (20:22-20:37)
+29. Pub/Sub (mensageria assíncrona / event-driven) (20:37-21:18)
+30. Cloud Tasks e Cloud Scheduler (21:18-21:23)
+
+Bucket 6: IA e Machine Learning (21:24-24:59)
+31. Vertex AI (plataforma unificada de ML) (21:28-22:47)
+32. Vertex AI Search e Conversation (22:47-23:09)
+33. Cloud Vision API (23:10-23:20)
+34. Cloud Natural Language API (23:20-23:33)
+35. Document AI (23:33-23:58)
+36. Speech-to-Text, Text-to-Speech e Translation API (23:58-24:11)
+37. Gemini API (24:11-24:58)
+
+Bucket 7: Monitoramento e Custos (24:59-26:45)
+38. Cloud Monitoring (25:06-25:41)
+39. Cloud Logging (25:41-25:57)
+40. Cloud Trace, Cloud Profiler e Cost Management (25:57-26:45)
 
 
 projects cybersecurity
@@ -34,6 +86,14 @@ projects cybersecurity
 05:17 Project #8: Digital Forensics Tool
 05:53 Project #9: DNS Exfiltration Detector
 06:29 Project #10: Automated CVE Scanner
+
+
+O vídeo apresenta o que Pedro Passos considera o novo cenário para quem quer começar na programação em 2027, dividindo as exigências em três camadas (0:00-0:15).
+
+A base tradicional: Linguagens como Python, Java ou JavaScript, lógica de programação, algoritmos, estrutura de dados, POO, herança, SQL, Git, debug, API, CRUD e HTTP continuam sendo fundamentos essenciais (0:14-0:35, 4:30-5:46).
+O novo esperado: Para júniores, saber Docker, alguma cloud (como AWS, Azure ou Google) e pipelines CI/CD passou a ser o mínimo esperado, exigindo projetos hospedados e rodando em produção (0:42-1:36, 5:46-7:21).
+O inevitável (IA): Usar inteligência artificial no dia a dia, criar agentes e skills (arquivos de texto com instruções e habilidades específicas), gerenciar contexto/prompts e revisar entregas é o maior diferencial, embora o autor alerte que algumas práticas podem mudar rápido (1:45-2:47, 7:21-11:57).
+Como começar hoje: Ele incentiva iniciantes a não desistirem, usarem IA para dar os primeiros passos em minutos e investirem no aprendizado contínuo em vez de apenas reclamar do mercado (2:55-4:23, 11:57-13:17).
 
 
 ## cod head
@@ -151,6 +211,27 @@ Traceroute (14:22): Testa o caminho salto a salto para medir latência e identif
 Access port (14:49): Porta de switch configurada para transportar o tráfego de apenas uma VLAN, geralmente para dispositivos finais.
 Trunk port (15:09): Porta entre switches que transporta múltiplas VLANs, usando marcação como 802.1Q.
 LAN e WAN (15:31): Rede local (LAN) dentro de um escopo/sub-rede e rede de longa distância (WAN) interligando redes locais, como a internet.
+
+## galego
+
+O vídeo analisa o plano de Yudi para conquistar uma vaga remota de US$ 6.000 por mês como desenvolvedor sênior em três meses, destacando pontos fortes e ajustes práticos (0:00-2:44).
+
+Objetivo e posicionamento
+Base realista: Com mais de 7 anos de experiência e passagens por empresas como Revolut, Grupo Boticário, C6 Bank e iFood, a meta é considerada viável e alinhada ao perfil sênior (1:21-3:28).
+Foco 100% remoto: Yudi prioriza vagas remotas no exterior e recusou convites de mudança para Londres (Arc Finance) e Alemanha por não atenderem ao objetivo (6:49-7:12).
+LinkedIn e currículo: Ele trocou uma headline genérica (Java and Kotlin Specialist) por palavras-chave técnicas, domínios (payments e orders) e escala (+100 milhões de usuários mensais), removendo adjetivos subjetivos como "organizado" ou "proativo" (7:20-11:24).
+Rotina diária de estudos
+Revisão com flashcards (15 minutos): Anota conceitos importantes e revisa em intervalos crescentes para fixar fundamentos e arquitetura (14:33-16:33, 20:29-20:41).
+Algoritmos e estruturas de dados: Dedica cerca de 40 minutos a 1 hora por dia ao LeetCode, com foco em identificar padrões (como sliding window, two pointers, DFS/BFS e backtracking) e resolver questões de nível médio (16:33-19:45).
+System Design (cerca de 2 horas): Estuda conceitos e rascunha arquiteturas no Whimsical (como um sistema de ATM), aprofundando fundamentos como load balancer e HTTP (19:47-21:11).
+Treino de entrevistas e execução
+Histórias e evidências: Mantém um documento estruturando projetos, desafios e resultados para explicar seu impacto com clareza em entrevistas comportamentais e técnicas (3:32-4:04, 12:36-14:32).
+Iteração contínua: A recomendação final é aplicar bastante, ajustar currículo e LinkedIn conforme o retorno das empresas e manter a consistência diária sem buscar atalhos (23:56-24:54).
+
+
+
+AI can make mistakes, so double-check it. Learn more
+Por que remover adjetivos sub
 
 
 ### Javanauta

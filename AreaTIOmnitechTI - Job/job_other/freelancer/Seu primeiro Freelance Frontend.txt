@@ -1,0 +1,108 @@
+# Seu primeiro Freelance Frontend
+
+## Passo-a-passo
+
+- [x]  Especificações do cliente
+    
+    **Requisitos do Site:**
+    
+    1. **Design e Cores:** O site deve ter um design limpo e moderno, utilizando cores pastéis como rosa e azul pastel, que são as cores da minha marca. A estética geral deve ser convidativa e profissional, refletindo a qualidade e a criatividade dos meus produtos.
+    2. **Funcionalidades:**
+        - Uma galeria de imagens para exibir os bolos, com opções para adicionar descrições e preços.
+        - Uma página "Sobre" que detalha a história da minha confeitaria e informações sobre mim.
+        - Uma seção de contato ou um botão claramente visível em todas as páginas que direcione os clientes para me enviar uma mensagem no WhatsApp.
+        - Integração com as redes sociais, permitindo que os visitantes acessem minhas páginas no Instagram, Facebook, etc.
+        - Responsividade para garantir que o site funcione bem em dispositivos móveis e desktops.
+    3. **Fácil de encontrar:** Otimização básica de palavras chaves para ajudar meu site a ser encontrado no Google. 
+    4. **Endereço:** Quero que meu site fique no endereço confeitadocomamor.com
+- [x]  Análise de requisitos
+    - Design com cores pasteis
+    - 2 páginas (principal e sobre)
+    - Comprar dominio
+    - Hospedagem
+- [x]  Precificação
+    - [x]  Custo do seu trabalho
+        - [x]  Design
+        - [x]  Desenvolvimento
+    - [x]  Custos adicionais (infra para deploy, domino, design)
+        - [x]  Dominio
+        - [x]  Hospedagem
+    
+    | Serviço | Custo |
+    | --- | --- |
+    | Desenvolvimento (16 horas) | R$ 400,00 |
+    | Atendimento e configurações | R$ 150,00 |
+    | Hospedagem + Dominio (2 anos) | R$ 323,79 |
+    | Total | R$ 973,79 |
+- [x]  Desenvolvimento
+    - [x]  Layout
+    - [x]  Código
+- [x]  Revisão do cliente
+    - [x]  Revisar os textos
+    - [x]  Revisar imagens
+- [x]  Deploy
+
+# Dicas para precificação
+
+### **1. Entenda seus Custos**
+
+- **Custos Fixos:** Despesas recorrentes como serviço de hosting, banco de dados (ou espaço de trabalho em casa), assinaturas de software, internet, etc.
+- **Custos Variáveis:** Custos que variam de projeto para projeto, incluindo despesas com freelancers adicionais (como contratar um designer), compra de imagens (para botar na homepage) ou licenças específicas (mais dificil, mas pra casos mais especificos, que usem bancos de dados especificos, por exemplo).
+
+### **2. Avalie o Mercado**
+
+- **Posicionamento:** Se você oferece uma especialização rara ou tem um portfólio robusto, pode cobrar mais. Isso tende a vir com o tempo
+    - **Pesquisa de Mercado:** Investigue o que outros freelancers com habilidades e experiências semelhantes estão cobrando. Lei da oferta e da demanda. Se tem muita gente requisitando esse tipo de serviço quer dizer que ele agrega muito valor para as empresas
+    
+    **R$18,46  + beneficio → por hora para desenvolvedor Júnior**
+    
+    **R$ 25 reais**
+    
+    Media do Fiverr para Landing Page → 500 reais
+    
+    **NOSSO CUSTO → 26 horas * 25 = R$ 650**
+    
+    ~~CUSTO DE DOMINIO → R$96.96 para 2 anos~~
+    
+    CUSTO DE HOSPEDAGEM + DOMINIO → **R$323,78 / p 2 anos**
+    
+    = TOTAL
+    
+    **973,79**
+    
+
+### **3. Métodos de Precificação**
+
+- **Por Hora:** Cobrar um valor fixo por hora de trabalho. É simples, mas pode penalizar a eficiência.
+- **Por Projeto:** Estabelecer um preço fixo para o projeto inteiro. Isso requer uma boa estimativa do tempo e esforço envolvidos. (falar que é esse que vamos usar com a mulher dos bolos)
+- **Valor Baseado:** Precificação baseada no valor que o projeto traz para o cliente, ideal para projetos que impactam diretamente o faturamento ou a eficiência do cliente.
+
+### **4. Fatores Adicionais a Considerar**
+
+- **Escopo do Projeto:** Entenda claramente o escopo para evitar o escopo de trabalho não remunerado (scope creep). Basicamente, cuidar par anão trabalhar de graça
+- **Expertise e Experiência:** Se você tem habilidades especializadas ou anos de experiência, isso deve ser refletido no seu preço.
+- **Prazos Apertados:** Se um projeto requer uma entrega muito rápida, é razoável cobrar mais.
+
+### **5. Comunique-se Claramente**
+
+- **Propostas e Contratos:** Detalhe o escopo do trabalho, os custos, os prazos e as condições de pagamento em uma proposta ou contrato claro.
+- **Revisões e Alterações de Escopo:** Defina quantas rodadas de revisões estão incluídas e como as alterações de escopo serão tratadas financeiramente.
+    - As conversas normalmente nao sao como as que a gente teve com a dona delva, entao deixe bem claro esse tipo de coisa para que o valor final não seja uma surpresa pra ninguém
+
+### **6. Considerações Finais sobre Precificação**
+
+- **Margem de Lucro:** Além de cobrir seus custos, inclua uma margem de lucro para reinvestir no seu negócio ou como sua renda.
+- **Flexibilidade:** Esteja aberto a negociar, especialmente com projetos de longo prazo ou clientes recorrentes, mas conheça seu limite mínimo.
+- **Transparência:** Seja transparente sobre seus preços e o que eles incluem para construir confiança com seus clientes.
+
+# Dicas para o design
+
+Nós podemos seguir duas vertentes para definir o design do projeto do nosso cliente
+
+1. **Contratar o trabalho de um Design UX/UI**
+    
+    Em ferramentas como o [Fiverr.com](http://Fiverr.com) nós encontramos vários profissionais oferecendo trabalhos freelance, lá você consegue encontrar um design que caiba dentro do orçamento para seu cliente e então mandar todas as especificações para que ele construa o Layout
+    
+2. **Buscar inspirações**
+    
+    Podemos buscar inspirações para o Layout em ferramentas como o [dribbble.com](http://dribbble.com) ou [pinterest.com](http://pinterest.com)

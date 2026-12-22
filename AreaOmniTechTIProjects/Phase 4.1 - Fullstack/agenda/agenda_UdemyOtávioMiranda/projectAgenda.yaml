@@ -1,0 +1,11 @@
+Criar a estrutura: criar pastas
+definir: controllers, rotas e o model
+
+
+classe login no modelLogin: class LoginDatabase 
+# constructor(body) {
+#         this.body = body // Dados recebidos (e-mail e senha)
+#         this.errors = [] // Array para armazenar mensagens de erro
+#         this.user = null // Propriedade que armazenará o usuário, se encontrado
+
+validator:

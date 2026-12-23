@@ -564,7 +564,7 @@
       esp: { t: 'Esportes', d: ['⚽ Futsal', '⚽ Futebol', '⚽ Fut7', '🏀 Basquete', '🏐 Futvolei', '🥊 Boxe', '🥋 Jiu-jitsu', '🏎️ F1', '🏄 Surf'] },
       die: { t: '🍽️ Dieta para hipertrofia — 60 kg → 80 kg', f: ['Refeição · Item', 'Observação'], d: ['🎯 Meta|2.800–3.000 kcal/dia · 100–130 g proteína · ganhar 20 kg (60 → 80 kg)', '☕ Café da manhã|4 ovos · 300 g banana · 30 g leite em pó · 50 g aveia · ~850 kcal', '🍖 Almoço|300 g arroz cozido · 200 g proteína (frango, carne bovina com gordura, porco ou peixe) · 100 g feijão · verduras e legumes · ~800 kcal', '🥪 Lanche|2 bananas · 2 ovos · 2 fatias de pão · 15 g pasta de amendoim · ~450 kcal', '🍽️ Jantar|250 g arroz cozido · 200 g proteína (frango, boi, porco ou peixe) · 100 g feijão · verduras e legumes · ~750 kcal', '🥤 Shake hipercalórico com whey|300 ml leite integral · 2 bananas · 50 g aveia · 30 g farinha de arroz · 30 g Neston · 30 g pasta de amendoim · 30 g whey · 5 g cacau · ~900 kcal', '🥤 Shake econômico sem whey|400 ml leite integral · 1 banana · 30 g aveia · 20 g amendoim · 30 g Mucilon · 20 g Farinha Láctea · 20 g leite em pó · ~700 kcal', '💧 Água com sal integral + bicarbonato|Ao longo do dia'] },
       sup: { t: 'Supermercado', sc: 'm', f: ['Item', 'Observação'], d: ['🥩 Carne vermelha (1–2 kg)', '🍗 Frango (1 kg)', '🥓 Bacon (500 g)', '🥚 Ovos (30 unidades)', '🧀 Queijo (500 g)', '🧈 Manteiga (500 g)', '🐟 Sardinha / peixe (500 g)', '💧 Sal integral', '🥤 Bicarbonato de sódio', '☕ Café (500 g)'] },
-      plan: { t: 'Planner de foco · TI + Empreender', sc: 'd', cols: ['Horário', 'Atividade', 'Tempo', '✓'], d: [] }
+      plan: { t: 'Planner de foco · TI + Empreender (folga)', sc: 'd', cols: ['Horário', 'Atividade', 'Tempo', '✓'], d: [] }
     };
     TAR.forEach((a, i) => DEF['tar' + i] = { t: 'Tarefas de hoje · ' + DN[i], sc: 'd', d: a });
     const Q = ['Cumpri o Top 3 da semana?', 'TI: criei, publiquei ou apliquei para vaga?', 'Empreendedorismo: fiz alguma oferta real?', 'Onde procrastinei e qual foi o gatilho?', 'Treino: quantos dias dos possíveis? (de 6)', 'Sono: média da semana?', '3 mudanças para a semana que vem (máx.)', 'Top 3 da próxima semana', 'Nota do mês (0–10), só na revisão mensal'];
@@ -602,19 +602,27 @@
     function planMin() { return (S.planH || 4) * 60; }
     function planBuild() {
       const total = planMin();
-      const fixed = PLAN_BASE.filter(x => x[2] === 'base').reduce((a, x) => a + x[1], 0);
-      const breaks = PLAN_BASE.filter(x => x[2] === 'break').reduce((a, x) => a + x[1], 0);
-      const coreBase = PLAN_BASE.filter(x => x[2] === 'core');
-      const coreSum = coreBase.reduce((a, x) => a + x[1], 0);
-      let coreTarget = Math.max(total - fixed - breaks, coreSum);
-      const scale = coreTarget / coreSum;
-      const breakScale = Math.max(1, coreTarget / coreSum);
+      const sumBase = PLAN_BASE.filter(x => x[2] === 'base').reduce((a, x) => a + x[1], 0);
+      const sumBreak = PLAN_BASE.filter(x => x[2] === 'break').reduce((a, x) => a + x[1], 0);
+      const sumCore = PLAN_BASE.filter(x => x[2] === 'core').reduce((a, x) => a + x[1], 0);
+      const sumAll = sumBase + sumBreak + sumCore;
+
+      // Se o total for menor que a soma mínima, escala tudo proporcionalmente.
+      const globalScale = total < sumAll ? total / sumAll : 1;
+
+      // Para tempos maiores, mantém base e pausas fixos e escala só o core.
+      const fixed = sumBase + sumBreak;
+      const coreTarget = total > sumAll ? Math.max(total - fixed, sumCore) : sumCore * globalScale;
+      const coreScale = sumCore ? coreTarget / sumCore : 1;
+      const breakScale = total > sumAll ? Math.max(1, coreTarget / sumCore) : globalScale;
+
       const out = [];
       let acc = 0;
       PLAN_BASE.forEach(([nome, min, tipo]) => {
         let m = min;
-        if (tipo === 'core') m = Math.round(min * scale);
+        if (tipo === 'core') m = Math.round(min * coreScale);
         else if (tipo === 'break') m = Math.round(min * breakScale);
+        else m = Math.round(min * globalScale);
         if (m < 1) m = 1;
         const ini = acc, fim = acc + m;
         out.push([
@@ -647,6 +655,61 @@
       return h + (extra || '') + '</section>';
     }
 
+    /* ---------- TEMPORIZADOR POR LINHA ---------- */
+    let rowTimers = {}; // id -> { end, dur, interval, done }
+    function parseMin(str) {
+      const m = /(\d+)\s*min/i.exec(String(str || ''));
+      return m ? +m[1] : 0;
+    }
+    function rowFmt(left) { return p2(Math.floor(left / 60)) + ':' + p2(left % 60); }
+    function rowTimersTick() {
+      let changed = false;
+      Object.keys(rowTimers).forEach(id => {
+        const rt = rowTimers[id];
+        if (!rt.end) return;
+        const left = Math.max(0, Math.round((rt.end - Date.now()) / 1000));
+        const el = document.querySelector(`[data-row-timer="${id}"]`);
+        if (el) el.textContent = rowFmt(left);
+        if (left === 0) {
+          clearInterval(rt.interval); rt.end = 0; rt.running = false;
+          const btn = document.querySelector(`[data-a="rowtg"][data-rowid="${id}"]`);
+          if (btn) btn.textContent = '▶';
+          const el2 = document.querySelector(`[data-row-timer="${id}"]`);
+          if (el2) el2.textContent = '';
+          beep(); setTimeout(beep, 600); setTimeout(beep, 1200);
+          const row = document.querySelector(`[data-id="${id}"]`);
+          const at = row ? row.querySelector('td:nth-child(2)') : null;
+          toast('⏰ ' + (at ? at.textContent.trim() : 'Tarefa') + ' — tempo esgotado!');
+          changed = true;
+        }
+      });
+      if (changed) sv();
+    }
+    function rowTimerStart(id, dur, end) {
+      if (rowTimers[id]) clearInterval(rowTimers[id].interval);
+      const rt = { end: end, dur: dur, interval: setInterval(rowTimersTick, 500), running: true };
+      rowTimers[id] = rt;
+      rowTimersTick();
+    }
+    function rowTimerStop(id) {
+      const rt = rowTimers[id];
+      if (!rt) return;
+      clearInterval(rt.interval); rt.end = 0; rt.running = false;
+      const el = document.querySelector(`[data-row-timer="${id}"]`);
+      if (el) el.textContent = '';
+      const btn = document.querySelector(`[data-a="rowtg"][data-rowid="${id}"]`);
+      if (btn) btn.textContent = '▶';
+    }
+    function renderRowTimerCell(it) {
+      const rt = rowTimers[it.id];
+      const show = rt && rt.running;
+      const min = parseMin(it.c[2]);
+      return `<td style="white-space:nowrap">
+        <button class="ib" data-a="rowtg" data-rowid="${it.id}" title="Iniciar/pausar temporizador desta tarefa" style="${min ? '' : 'display:none'}">${show ? '⏸' : '▶'}</button>
+        <span data-row-timer="${it.id}" class="mu" style="font-variant-numeric:tabular-nums;min-width:38px;display:inline-block;text-align:right">${show ? rowFmt(Math.max(0, Math.round((rt.end - Date.now()) / 1000))) : ''}</span>
+      </td>`;
+    }
+
     /* ---------- PÁGINAS ---------- */
     let RT = null;
     function pHoje() {
@@ -667,7 +730,7 @@
     const fmt = () => p2(Math.floor(left / 60)) + ':' + p2(left % 60);
     function pFoco() {
       ensurePlan();
-      const hours = [4, 6, 8];
+      const hours = [1, 2, 4, 6, 8];
       const sel = `<div class="seg">${hours.map(h =>
         `<button class="bt${S.planH == h ? ' on' : ''}" data-a="ph" data-v="${h}">${h}h</button>`
       ).join('')}<button class="bt" data-a="prst" title="Recalcular">↺ Recalcular</button></div>`;
@@ -675,13 +738,14 @@
         `<button class="dy${S.d21.includes(i) ? ' on' : ''}" data-a="d21" data-i="${i}">${i + 1}</button>`
       ).join('')}</div><div class="pr"><i style="width:${S.d21.length / 21 * 100}%"></i></div>`;
       return `<div class="g">
-        <section class="cd" data-s="plan"><header><h2>Planner de foco · TI + Empreender</h2><span class="bg">${S.planH}h</span><span class="sp"></span><button class="bt" data-a="add">＋ Adicionar</button><button class="ib" data-a="rst" title="Recalcular padrão">↺</button></header>
+        <section class="cd" data-s="plan"><header><h2>Planner de foco · TI + Empreender (folga)</h2><span class="bg">${S.planH}h</span><span class="sp"></span><button class="bt" data-a="add">＋ Adicionar</button><button class="ib" data-a="rst" title="Recalcular padrão">↺</button></header>
           ${sel}
-          <div class="tw"><table><tr><th>Horário</th><th>Atividade</th><th>Tempo</th><th></th></tr>
+          <div class="tw"><table><tr><th>Horário</th><th>Atividade</th><th>Tempo</th><th>⏱️</th><th></th></tr>
           ${getL('plan').map(it => `<tr draggable="true" data-s="plan" data-id="${it.id}">
             <td>${esc(it.c[0] || '')}</td><td>${esc(it.c[1] || '')}</td><td>${esc(it.c[2] || '')}</td>
+            ${renderRowTimerCell(it)}
             <td>${ACT}</td></tr>`).join('')}</table></div>
-          <p class="mu sm">Escolha 4, 6 ou 8h. Edite qualquer linha (✎ 🗑). O botão ↺ recalcula a partir do modelo.</p>
+          <p class="mu sm">Escolha 1, 2, 4, 6 ou 8h. Edite qualquer linha (✎ 🗑). O botão ↺ recalcula a partir do modelo. ▶ inicia o timer individual da tarefa.</p>
         </section>
         <section class="cd"><header><h2>Modo caverna</h2></header>
           <div class="tmr" id="tm">${fmt()}</div>
@@ -747,6 +811,31 @@
       const b = e.target.closest('[data-a]'); if (!b) return;
       const a = b.dataset.a, s = b.closest('[data-s]'), k = s && s.dataset.s, D = k && DEF[k];
       const it = s && s.dataset.id ? getL(k).find(i => i.id == s.dataset.id) : null;
+      if (a == 'rowtg') {
+        const rid = b.dataset.rowid;
+        const rtt = rowTimers[rid];
+        if (rtt && rtt.running) {
+          clearInterval(rtt.interval);
+          rtt.running = false;
+          rtt.remaining = Math.max(0, Math.round((rtt.end - Date.now()) / 1000));
+          rtt.end = 0;
+          b.textContent = '▶';
+          const el = document.querySelector(`[data-row-timer="${rid}"]`);
+          if (el) el.textContent = '';
+        } else {
+          let leftSec = (rtt && rtt.remaining) ? rtt.remaining : parseMin(it.c[2]) * 60;
+          if (!leftSec) return;
+          rowTimers[rid] = rowTimers[rid] || {};
+          rowTimers[rid].dur = leftSec;
+          rowTimers[rid].end = Date.now() + leftSec * 1000;
+          if (rowTimers[rid].interval) clearInterval(rowTimers[rid].interval);
+          rowTimers[rid].interval = setInterval(rowTimersTick, 500);
+          rowTimers[rid].running = true;
+          b.textContent = '⏸';
+          rowTimersTick();
+        }
+        return;
+      }
       if (a == 'add') openM('Novo item · ' + D.t, D.cols || D.f || ['Texto'], [], v => { if (!v[0].trim()) return; getL(k).push({ id: k + Date.now(), c: v.map(x => x.trim()) }); if (k === 'plan') S.planEdited = true; show() });
       else if (a == 'ed') openM('Editar item', D.cols || D.f || ['Texto'], it.c, v => { if (!v[0].trim()) return; it.c = v.map(x => x.trim()); if (k === 'plan') S.planEdited = true; show() });
       else if (a == 'del') { const L = getL(k), i = L.indexOf(it); L.splice(i, 1); if (k === 'plan') S.planEdited = true; show(); toast('Item excluído', () => { L.splice(i, 0, it); show() }) }

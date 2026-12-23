@@ -168,7 +168,29 @@ Hospedagem: Para projetos iniciantes, o autor recomenda a Vercel, que oferece um
 Modelo de Negócio e Recorrência
 Um ponto crucial do método ensinado é a implementação de uma mensalidade de manutenção. Além do valor cobrado pelo desenvolvimento do site, o autor enfatiza a importância de manter um contrato recorrente com o cliente para cobrir custos de hospedagem, banco de dados e suporte técnico. Essa estratégia garante uma fonte de renda estável e previsível, permitindo escalar o faturamento da empresa ao longo do tempo.
 
+O criador Herbert Carnaúba apresenta estratégias para empreender com tecnologia e inteligência artificial, dividindo o conteúdo entre venda de sites/aplicativos e o mercado de SaaS com infoprodutos (0:00-0:44, 1:40-1:50).
 
+Empreender com sites e apps usando IA:
+
+Mercado e demanda: aponta milhões de empresas no Brasil e que cerca de 40% não possuem site, destacando que não é preciso depender apenas de vagas júnior ou plataformas prontas como WordPress e Shopify quando se usa IA (2:25-2:35, 3:52-4:40, 6:30-7:05).
+Tipos e precificação: menciona landing pages simples, sites institucionais (citando exemplos de R$ 2.500 a R$ 8.000 na tela e até projetos maiores com integrações), sites personalizados (R$ 3.000 a R$ 6.000) e aplicativos a partir de R$ 8.000 (4:50-5:25, 6:15-6:25, 7:20-8:12).
+Captação de clientes (outbound vs. inbound): explica a prospecção ativa (outbound, como ferramentas de raspagem de leads no GitHub) e prioriza o inbound por meio de criação de conteúdo para atrair leads interessados (8:13-9:59, 11:18-13:45).
+Estratégia de SaaS e infoproduto:
+
+Funil combinado: em vez de jogar tráfego pago direto para um SaaS de ticket baixo, sugere vender um infoproduto de entrada (para cobrir o custo de aquisição) que ensina o cliente a usar o software/SaaS no dia a dia, gerando recorrência e upsells como consultorias (15:05-15:48, 17:40-20:54).
+Exemplos e mentoria: ilustra o modelo com o caso de uma cliente do nicho fitness/treinos em casa e apresenta ao final sua mentoria individual e garantias comerciais (16:00-17:20, 21:38-23:36).
+
+
+
+Por que ele prefere inbound em vez de outbound?
+Como funciona o funil de infoproduto com SaaS?
+Quais tipos de sites ele recomenda vender?
+como achar clientes?
+Para achar clientes, o vídeo divide a prospecção em duas abordagens principais: outbound (ir atrás de empresas) e inbound (atrair quem já tem interesse) (08:13-09:59, 11:18-11:45).
+
+Outbound com ferramentas e nichos: escolher um nicho local (como restaurantes, clínicas ou prestadores de serviço) e usar ferramentas como o Google Search Scraper no GitHub para encontrar empresas sem site ou com site desatualizado (08:18-08:49, 10:01-10:16).
+Inbound com criação de conteúdo: produzir vídeos mostrando exemplos de sites ou soluções feitas com IA e chamar os interessados para pedir orçamento, o que gera leads mais qualificados (11:18-12:22, 13:28-14:22).
+Alternativa sem aparecer (SaaS + infoproduto): para quem não quer expor a imagem criando conteúdo, o vídeo sugere vender um infoproduto que ensina a usar o software/SaaS, rodando anúncios focados no criativo (14:58-15:15, 18:18-18:45, 21:21-21:32).
 
 
 ## 
@@ -186,7 +208,10 @@ O vídeo serve como um chamado à ação para que o espectador pare de consumir 
 
 
 
-
+Precificação e valor: Landing pages e sites podem custar entre R$ 4.000 e R$ 5.000, pois clientes buscam praticidade, animações e integrações mesmo com ferramentas de IA disponíveis (2:17-4:05).
+Ferramentas visuais e fluxo: Ele cria imagens no Nano Banana, gera animações no Higgsfield e integra tudo via MCP direto no terminal com Claude (5:21-6:36), além de hospedar projetos na Vercel (14:45-15:09).
+Prospecção Outbound e Inbound: No outbound, ele busca empresas locais no Google Maps sem site ou com sites ruins para abordar pelo WhatsApp ou telefone (7:07-9:07). No inbound, atrai clientes com produção de conteúdo e anúncios no Instagram (9:45-12:33).
+Portfólio, recorrência e mentoria: Recomenda montar portfólio (usando templates) e cobrar mensalidade recorrente por hospedagem e manutenção (13:17-14:43), encerrando com o convite para sua mentoria individual de três meses (15:11-16:56).
 
 
 ## Bailian
@@ -243,3 +268,39 @@ O objetivo final é criar um sistema previsível de entrada de clientes, economi
 
 - Modelos de negócios: landing pages, site institucionais, sistemas, automação, bot, e-commerce
 * evitar saas, sistema própro e produto
+
+
+
+### Gabriel Oliveira apresenta um modelo de negócio SaaS escalável para negócios locais cobrando R$ 1.500/mês, utilizando o software white label GoHighLevel para replicar o mesmo sistema com pequenas adaptações de marca (0:00, 01:15). Ele relata ter alcançado cerca de 15 clientes e R$ 15 mil a R$ 16 mil de receita recorrente em cerca de 42 dias começando do zero (00:27, 02:24).
+
+Modelo, nicho e prospecção:
+
+Regra do 1 e custos: Focar em um sistema, um problema e um preço evita confusão na compra (02:12). O plano de US$ 297/mês do GoHighLevel permite subcontas/clientes ilimitados, favorecendo a margem na escala (02:46).
+Quem comprar e como achar: Em vez de focar em clínicas, restaurantes ou imobiliárias, ele prioriza prestadores de serviço de ticket alto e pouco marketing digital (como ar-condicionado, limpeza de telhados e jardinagem), buscando no Google Maps empresas sem site ou com site ruim e poucas avaliações (03:12, 05:00). No Brasil, costuma incluir gestão simples de Google Ads na oferta (04:23).
+As 4 peças do sistema:
+
+Site rápido (06:01): Montado em menos de 5 minutos com AI Studio e templates prontos, incluindo formulários e chat com IA.
+Automação anti-perda de leads (07:16): Responde chamadas perdidas via WhatsApp com apoio de IA e atende no chat do site fora de hora para evitar que o cliente perca orçamentos.
+Reativação de base e filtro de avaliações (09:10): Na primeira semana, dispara mensagens para contatos antigos pedindo avaliação; notas 4 ou 5 estrelas vão para o Google, e notas 3 ou menos vão para um formulário interno, ajudando a reter o cliente no segundo mês.
+Aplicativo no celular (10:45): Usa o app Lead Connector para que o dono do negócio acompanhe leads, mensagens e notificações pelo celular, tornando o sistema central na operação.
+Clonagem, desafios e lições:
+
+Replicação em dois cliques (11:40): Com snapshots do GoHighLevel, ele cria a conta do novo cliente buscando no Google e clonando site e automações em 10 a 20 minutos (11:40, 15:02).
+Esforço real e prospecção (13:29): Ele reforça que não é dinheiro fácil, cita reuniões à noite e aos domingos, e destaca a prospecção ativa por cold call e visitas presenciais (como no caso do cliente Gilmar), apontando que a primeira ligação costuma ser o maior bloqueio de quem começa (13:58, 14:43, 15:02).
+
+
+
+## bem facil, na real
+O vídeo acompanha Caio Marçal, um trabalhador CLT que tenta abrir uma loja de dropshipping empolgado por vídeos no Reels e desiste já na terceira semana sem construir uma base sólida (00:00-02:23). A partir dessa história, o narrador explica o que é empreender de verdade, como evitar quatro erros comuns e como tocar um negócio sem largar o emprego (02:35-14:56).
+
+O que é empreender e qual a vantagem
+Ter empresa vs. empreender: Ter CNPJ é diferente de empreender, que exige resolver um problema de forma repetida e organizada assumindo o risco financeiro (02:35-03:08).
+Troca com a CLT e vantagem real: A CLT traz segurança com teto salarial, enquanto o negócio oferece escala sem segurança; a vantagem vem de sistemas, baixo custo ou escala — não de um logo bonito (03:10-04:12).
+Os 4 erros que matam o negócio antes de existir
+Escolher o negócio pelo Instagram/Reels (04:14-05:49): Em vez de copiar modinhas como o massajeador RGB de Caio, o vídeo sugere cruzar o que você sabe fazer (de preferência duas habilidades combinadas) com problemas que as pessoas já pagam para resolver, buscando sócios no network real.
+Vender sem conhecer o cliente (05:50-07:00): Em vez de adivinhar uma persona, estude avaliações ruins de concorrentes e aplique a lógica do livro The Mom Test, perguntando sobre o passado real de compra e buscando sinais concretos como perguntar preço ou fazer Pix.
+Gastar antes de vender (07:01-09:55): Quem começa do zero costuma ter mais tempo que dinheiro (serviços, conteúdo ou infoprodutos) e deve separar o balde de existir (custos fixos mensais, como MEI) do balde de vender (custo por venda), calculando a margem e quantas vendas por mês mantêm o negócio vivo.
+Não ter plano para a terça-feira (09:56-10:39): Em vez de largar o emprego por impulso, use o salário para bancar o início e reserve horários fixos na semana para falar com clientes, mostrar o produto e anotar números, mesmo quando der zero.
+Uso de IA, volta no tempo e o sistema Meta
+IA como suporte, não protagonista (10:40-12:10): A inteligência artificial ajuda a resumir reclamações, rascunhar mensagens, montar planilhas e cronogramas, mas não deve escolher seu negócio, gerar fotos enganosas de produtos ou fazer conversas de validação por você.
+Caio da base certa e o Meta (12:11-14:56): Em uma cena alternativa, o mesmo Caio aplica o método — vendendo marmitas para colegas de treino com horário marcado — e usa o sistema Meta para organizar tarefas, ganhar XP/moedas e manter a consistência mesmo após atrasos.

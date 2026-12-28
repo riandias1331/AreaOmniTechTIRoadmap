@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Job · Rian</title>
+<meta name="claude:search" content="Painel pessoal de busca de emprego em tecnologia. Guarda versões do currículo com preview formatado para PDF, vagas com checklist de candidatura e status, listas de empresas de tecnologia e de Belo Horizonte e um espaço livre para notas. Visual escuro em cards, parecido com um painel do Notion.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0d10;--card:#12171d;--hover:#181f27;--line:#232b34;--text:#e8edf2;--dim:#9bb8da;--faint:#6f7e8f;--accent:#7fa9d0;--gold:#e8b86b;--green:#4f9e7a;--rose:#d97b8f;--nav:rgba(11,13,16,.92);--in:#1a2129;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f6f9;--card:#fff;--hover:#eef2f7;--line:#d9e0e8;--text:#17212e;--dim:#3f566e;--faint:#66778a;--accent:#2f6b9e;--gold:#9a6a12;--green:#2f7d5b;--rose:#b94a62;--nav:rgba(244,246,249,.92);--in:#e9eef4;color-scheme:light}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;height:54px;align-items:center;white-space:nowrap}
+nav a{color:var(--dim);text-decoration:none;font-size:.85rem;font-weight:500;padding:6px 12px;border-radius:20px}
+nav a:hover{background:var(--in);color:var(--text)}
+nav .back{margin-right:auto;color:var(--gold);font-weight:600}
+.hero{text-align:center;padding:64px 0 40px}
+.badge{display:inline-block;background:var(--in);border:1px solid var(--line);padding:6px 16px;border-radius:40px;font-size:.78rem;color:var(--dim);margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:14px;background:linear-gradient(135deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--dim);max-width:600px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:56px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.stat b{display:block;font-size:1.8rem;font-weight:800;color:var(--gold)}
+.stat span{font-size:.78rem;color:var(--faint)}
+section{margin-bottom:56px}
+h2{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--faint);margin:4px 0 20px;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h3{font-size:1.02rem;margin-bottom:8px}
+.card h3 a{color:var(--accent);text-decoration:none}
+.card p{color:var(--dim);font-size:.9rem;margin-bottom:8px;white-space:pre-wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(127,169,208,.1);border:1px solid rgba(127,169,208,.28);color:var(--accent);padding:4px 12px;border-radius:30px;font-size:.8rem;font-weight:500;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--accent)}
+.chip.g{background:rgba(232,184,107,.12);border-color:var(--gold);color:var(--gold)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 12px;border-radius:20px;color:#0b0d10;cursor:pointer;margin-bottom:8px}
+.task{display:flex;gap:10px;padding:6px 8px;border-radius:10px;cursor:pointer;font-size:.88rem;color:var(--dim);user-select:none}
+.task:hover{background:var(--hover)}
+.box{flex:none;width:18px;height:18px;margin-top:3px;border:2px solid #3a4652;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#0b0d10}
+.task.done{color:var(--faint);text-decoration:line-through}
+.task.done .box{background:var(--green);border-color:var(--green)}
+.add{display:block;margin-top:14px;background:transparent;border:1px dashed #3a4652;color:var(--faint);border-radius:12px;padding:10px 16px;font-family:inherit;font-size:.85rem;cursor:pointer}
+.add:hover{border-color:var(--accent);color:var(--accent)}
+.ta{width:100%;min-height:540px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:inherit;font-size:.82rem;line-height:1.5;resize:vertical}
+.prev{background:#fff;color:#111;border-radius:12px;padding:28px;font-size:.84rem;line-height:1.5;border:1px solid var(--line)}
+.prev h1{font-size:1.5rem;font-weight:800;letter-spacing:0;color:#1f3a5f}
+.prev .rl{font-weight:600;color:#333;margin-bottom:2px}
+.prev .ct{font-size:.78rem;color:#555}
+.prev h4{margin:14px 0 6px;font-size:.8rem;color:#1f3a5f;border-bottom:1.5px solid #1f3a5f;padding-bottom:2px}
+.prev p{margin-bottom:4px}
+.prev .bl{padding-left:14px;position:relative;margin-bottom:3px}
+.prev .bl::before{content:"•";position:absolute;left:2px}
+.tool{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20}
+.tool button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:30px;padding:10px 18px;font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer;box-shadow:0 8px 24px -8px #000}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.md{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;width:100%;max-width:480px;max-height:90vh;overflow:auto}
+.md h3{margin-bottom:12px}
+.md label{display:block;font-size:.78rem;color:var(--faint);margin:12px 0 4px}
+.md input,.md textarea,.md select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:.9rem}
+.md textarea{min-height:140px}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.row button{border-radius:10px;padding:9px 18px;border:1px solid var(--line);background:var(--in);color:var(--text);cursor:pointer;font-family:inherit;font-weight:600}
+.row .ok{background:var(--accent);color:#0b0d10;border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;text-align:center;color:var(--faint);font-size:.85rem}
+@media print{body::before,nav,.hero,.stats,.tool,.np,.ov,footer,section:not(#cv){display:none!important}:root{padding:0}body{background:#fff}.two{display:block}.prev{border:none;padding:0;font-size:11pt}}
+</style>
+</head>
+<body>
+<nav>
+    <a class="back" href="./Hub.html">← Hub</a>
+    <div class="wrap"><a href="#cv">Currículos</a><a href="#vagas">Vagas</a><a href="#dev">Empresas tech</a><a href="#bh">Empresas BH</a><a href="#links">Sites de vagas</a><a href="#slots">Slots</a></div></nav>
+<div class="wrap">
+<header class="hero"><div class="badge">💼 New Job · estágio e júnior backend</div><h1>New Job</h1><p>Currículos, vagas, candidaturas e empresas num lugar só. 1% todo dia.</p></header>
+<div class="stats" id="st"></div>
+<section id="cv"></section><section id="vagas"></section><section id="dev"></section><section id="bh"></section><section id="links"></section><section id="slots"></section>
+</div>
+<footer><div class="wrap">Seus dados ficam salvos neste navegador. Use o Backup de vez em quando.</div></footer>
+<div class="tool"><button data-a="bk">💾 Backup</button></div>
+<script>
+const KEY="newjob-v1",$=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const R=(n,t)=>({n,t});
+const CVS=[
+R("1 · Backend Node (ATS)",`Rian Pereira Dias
+Estagiário / Desenvolvedor Backend Júnior | Node.js · TypeScript
+Belo Horizonte – MG | (31) 98917-0992 | pereiradiasrian@gmail.com
+LinkedIn: linkedin.com/in/rian-dias | GitHub: github.com/riandias1331
+RESUMO PROFISSIONAL
+Estudante de Engenharia de Software com foco em desenvolvimento backend com Node.js e TypeScript. Experiência prática na criação de APIs RESTful com autenticação JWT, bancos de dados relacionais e não relacionais, containerização com Docker e deploy em nuvem (GCP e AWS). Com vivência na indústria desde 2023, trago responsabilidade, pontualidade e facilidade para aprender. Busco vaga de estágio ou desenvolvedor júnior backend.
+COMPETÊNCIAS TÉCNICAS
+Backend: Node.js, TypeScript, Express, APIs RESTful, Prisma ORM, autenticação JWT, refresh tokens, bcrypt
+Bancos de Dados: PostgreSQL, MongoDB, SQL Server, SQL
+Cloud e DevOps: Docker, Docker Compose, Google Cloud Platform (Compute Engine, Cloud Run), AWS (EC2, VPC, Elastic IP)
+Ferramentas: Git, GitHub, Postman
+Conhecimentos Básicos: HTML, CSS, React
+Dados: Excel (intermediário), Power BI (básico)
+PROJETOS
+TechShop – API Full-Stack Containerizada | github.com/riandias1331/TechShop
+• Desenvolvi o backend com Node.js e TypeScript, com autenticação JWT, refresh tokens e criptografia de senhas.
+• Integrei as aplicações com PostgreSQL e MongoDB.
+• Containerizei frontend, backend e bancos de dados com Docker Compose.
+• Realizei o deploy em nuvem com GCP (Compute Engine) e AWS (EC2).
+Sistema de Gerenciamento de Tarefas
+• Desenvolvi API REST em Node.js com SQL Server, seguindo padrões REST.
+• Implementei CRUD completo com validação de dados.
+EXPERIÊNCIA PROFISSIONAL
+Operador de Máquina (Sacoleira e Blocadora) – Maxiplásticos
+Mai/2023 – Atual | CLT | Promovido de Auxiliar de Estoque
+• Opero máquinas de produção, cumprindo metas e padrões de qualidade.
+• Atuo em equipe em ambiente industrial, com pontualidade, responsabilidade e atenção à segurança.
+FORMAÇÃO ACADÊMICA
+Bacharelado em Engenharia de Software – Universidade Estácio de Sá, Belo Horizonte
+Cursando | Conclusão prevista: 12/2027
+IDIOMAS E INFORMAÇÕES ADICIONAIS
+Inglês: básico | CNH categoria B`),
+R("2 · Java Spring (Bancos/BigTechs)",`Rian Pereira Dias
+Estagiário Backend | Java · Spring Boot
+Belo Horizonte – MG | (31) 98917-0992 | pereiradiasrian@gmail.com
+LinkedIn: linkedin.com/in/rian-dias | GitHub: github.com/riandias1331
+RESUMO PROFISSIONAL
+Estudante de Engenharia de Software (conclusão em 12/2027) com foco em desenvolvimento backend e interesse em Java e Spring Boot. Experiência prática na criação de APIs RESTful com autenticação JWT e criptografia de senhas, modelagem de bancos de dados relacionais e não relacionais, containerização com Docker e deploy em nuvem (GCP e AWS). Com vivência na indústria desde 2023, trago responsabilidade, pontualidade e facilidade para aprender. Busco estágio em desenvolvimento backend.
+COMPETÊNCIAS TÉCNICAS
+Backend: Java, Spring Boot (em estudo); Node.js, TypeScript, Express, APIs RESTful, Prisma ORM
+Segurança: Autenticação JWT, refresh tokens, criptografia de senhas (bcrypt)
+Bancos de Dados: PostgreSQL, SQL Server, MongoDB, SQL
+Cloud e DevOps: Docker, Docker Compose, Google Cloud Platform (Compute Engine, Cloud Run), AWS (EC2, VPC, Elastic IP)
+Ferramentas: Git, GitHub, Postman
+Conhecimentos Básicos: HTML, CSS, React, Excel, Power BI
+PROJETOS
+TechShop – API Full-Stack Containerizada | github.com/riandias1331/TechShop
+• Desenvolvi o backend em Node.js e TypeScript, com autenticação JWT, refresh tokens e criptografia de senhas.
+• Integrei as aplicações com PostgreSQL e MongoDB.
+• Containerizei frontend, backend e bancos de dados com Docker Compose.
+• Realizei o deploy em nuvem com GCP (Compute Engine) e AWS (EC2).
+Sistema de Gerenciamento de Tarefas
+• Desenvolvi API REST com SQL Server, com CRUD completo e validação de dados.
+EXPERIÊNCIA PROFISSIONAL
+Operador de Máquina (Sacoleira e Blocadora) – Maxiplásticos
+Mai/2023 – Atual | CLT | Promovido de Auxiliar de Estoque
+• Opero máquinas de produção, cumprindo metas e padrões de qualidade.
+• Atuo em equipe em ambiente industrial, com pontualidade, responsabilidade e atenção à segurança.
+FORMAÇÃO ACADÊMICA
+Bacharelado em Engenharia de Software – Universidade Estácio de Sá, Belo Horizonte
+Cursando | Conclusão prevista: 12/2027
+IDIOMAS E INFORMAÇÕES ADICIONAIS
+Inglês: básico | CNH categoria B`),
+R("3 · Operacional (indústria)",`Rian Pereira Dias
+Operador de Máquinas Industriais | Estudante de Engenharia de Software
+Belo Horizonte – MG · (31) 98917-0992 · pereiradiasrian@gmail.com · linkedin.com/in/rian-dias
+RESUMO PROFISSIONAL
+Profissional da indústria desde 2023, promovido de auxiliar de estoque a operador de máquina na Maxiplásticos em reconhecimento ao bom desempenho. Responsável, pontual e com grande facilidade para aprender, combino a rotina de produção com a formação em Engenharia de Software, aplicando Excel e Power BI na análise de dados. Busco uma oportunidade para crescer e unir experiência industrial e tecnologia.
+EXPERIÊNCIA PROFISSIONAL
+Operador de Máquina (Sacoleira e Blocadora) — Maxiplásticos
+Mai/2023 – Atual · CLT · Promovido de Auxiliar de Estoque
+• Opero máquinas de produção (sacoleira e blocadora), garantindo o cumprimento das metas e dos padrões de qualidade.
+• Realizo o acompanhamento do funcionamento dos equipamentos, contribuindo para a segurança e a continuidade da produção.
+• Atuo em equipe em ambiente industrial, com responsabilidade, pontualidade e atenção às normas de segurança.
+• Evoluí de auxiliar de estoque para operador em pouco tempo, demonstrando capacidade de aprendizado e confiança da liderança.
+FORMAÇÃO
+Bacharelado em Engenharia de Software — Universidade Estácio de Sá, Belo Horizonte
+Cursando · Conclusão prevista: 12/2027
+COMPETÊNCIAS
+Análise de dados: Excel (intermediário) · Power BI (básico)
+Tecnologia: Noções de Node.js, TypeScript e SQL
+Indústria: Operação de sacoleira e blocadora · Controle de qualidade · Segurança no trabalho
+Comportamental: Responsabilidade · Pontualidade · Trabalho em equipe · Aprendizado rápido
+IDIOMAS E INFORMAÇÕES ADICIONAIS
+• Inglês: básico
+• CNH categoria B (carro)`)];
+const ST=["Salva","Aplicada","Triagem","Teste técnico","Entrevista","Oferta","Recusada"],SC=["#7fa9d0","#e8b86b","#a78bda","#e08a5a","#d97b8f","#4f9e7a","#6f7e8f"];
+const TPL=["Ler a descrição e anotar as palavras-chave","Adaptar o currículo à vaga","Conferir LinkedIn, GitHub e README","Enviar a candidatura","Fazer follow-up em 5 a 7 dias"];
+const DEV=[["⭐ Prioridade para a sua stack (Node, Docker, Postgres, cloud)",["Nubank","Mercado Livre","Hotmart","Take Blip","iFood","VTEX","Banco Inter","Framework Digital","dti digital","Sydle"]],
+["Big techs (elite)",["Google","NVIDIA","AWS","Microsoft","Meta","Apple","Salesforce","ServiceNow","Oracle","IBM"]],
+["Engenharia forte no Brasil",["Stone","BTG Pactual","Itaú","XP Inc.","QuintoAndar","OLX Brasil"]],
+["Multinacionais e consultorias",["Accenture","EPAM","CI&T","Capgemini","Thoughtworks","TCS","Infosys","Cognizant","NTT DATA","Globant"]],
+["Bancos e fintechs",["C6 Bank","Bradesco","PicPay","PagBank","Banco PAN","Banco BV","Neon","Will Bank","Cielo","BB Tecnologia"]],
+["Produto e SaaS",["Sólides","Sympla","Conta Azul","RD Station","Méliuz","Loft","LogComex"]],
+["Boas para entrar cedo",["Squadra Digital","Zup Innovation","FCamara","BRQ Digital","TIVIT","Lambda3","Invillia","Compass UOL"]],
+["Grandes grupos",["SAP","Siemens","Ericsson","Dell","Intel","Cisco","Motorola Solutions","Huawei","Samsung","Lenovo"]],
+["Dados, IA e cloud",["A3Data","Kunumi","Databricks","Snowflake","CloudWalk","Hashdex","Neurotech","Indicium","Semantix","Avanade"]],
+["Ainda excelentes",["Globo","Magazine Luiza","Casas Bahia Tech","Buser","Olist","Bemobi","TOTVS","Sankhya","Boticário Tech","Localiza","Ambev Tech","Natura Tech","Embraer Tech","Vivo","Claro","TIM","Serasa Experian","Serpro","Petrobras Digital","Globo Ads"]]];
+const BH=[["Indústria e mineração (combina com o currículo 3)",["Localiza&Co","MRV&CO","Cemig","Vale","Gerdau","ArcelorMittal","Usiminas","Stellantis","Anglo American","Maxiplásticos"]],
+["Saúde",["Unimed-BH","Hapvida","Mater Dei","Dasa","Fleury"]],
+["Bancos e seguros",["Sicoob","Banco BMG","Mercantil do Brasil","Sicredi","Banco Inter","Porto"]],
+["Educação e instituições",["Cogna","Ânima Educação","Bernoulli","Fundep","SENAI Minas","Sebrae Minas","Fiemg"]],
+["Setor público de TI",["Prodemge","Prodabel","Serpro","Dataprev"]]];
+const LK=[["Gupy","https://portal.gupy.io"],["LinkedIn Vagas","https://www.linkedin.com/jobs"],["Programathor","https://programathor.com.br"],["Glassdoor","https://www.glassdoor.com.br"],["Indeed","https://br.indeed.com"],["Catho","https://www.catho.com.br"],["Vagas.com","https://www.vagas.com.br"],["Revelo","https://www.revelo.com.br"]];
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.cv||!S.jobs)S={cv:CVS,ci:0,jobs:[],co:{},nt:[{t:"Ideias de novas opções",x:"Mensagens prontas, preparação de entrevista, metas semanais, contatos de recrutadores."}]};
+const fix=()=>{S.dev=S.dev||JSON.parse(JSON.stringify(DEV));S.bh=S.bh||JSON.parse(JSON.stringify(BH));S.lk=S.lk||LK.map(x=>x.slice())};fix();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const up=()=>{save();render()};
+function pv(t){let h="",k=0,sec=0;t.split("\n").map(x=>x.trim()).filter(Boolean).forEach(l=>{
+if(k===0){h+=`<h1>${esc(l)}</h1>`;k=1}else if(k===1){h+=`<div class="rl">${esc(l)}</div>`;k=2}
+else if(/^[A-ZÀ-Ú0-9 &\/·,.\-–—]{4,}$/.test(l)){h+=`<h4>${esc(l)}</h4>`;sec=1}
+else if(/^[•\-*]\s/.test(l))h+=`<div class="bl">${esc(l.replace(/^[•\-*]\s+/,""))}</div>`;
+else h+=`<p class="${sec?"":"ct"}">${esc(l)}</p>`});return h}
+function mod(title,fs,ok,lbl){const o=document.createElement("div");o.className="ov";
+o.innerHTML=`<div class="md"><h3>${esc(title)}</h3>${fs.map(f=>`<label>${esc(f.l)}</label>${f.o?`<select name="${f.k}">${f.o.map((x,i)=>`<option value="${i}"${i==f.v?" selected":""}>${esc(x)}</option>`).join("")}</select>`:f.a?`<textarea name="${f.k}">${esc(f.v)}</textarea>`:`<input name="${f.k}" value="${esc(f.v)}">`}`).join("")}<div class="row"><button data-c>Cancelar</button><button class="ok" data-s>${lbl||"Salvar"}</button></div></div>`;
+o.onclick=e=>{if(e.target===o||e.target.hasAttribute("data-c"))o.remove();else if(e.target.hasAttribute("data-s")){const v={};o.querySelectorAll("[name]").forEach(x=>v[x.name]=x.value);o.remove();ok(v)}};
+document.body.append(o)}
+function jm(j){mod(j?"Editar vaga":"Nova vaga",[{k:"c",l:"Empresa",v:j?j.c:""},{k:"r",l:"Cargo",v:j?j.r:""},{k:"l",l:"Link da vaga (https://...)",v:j?j.l:""},{k:"v",l:"Currículo usado",v:j?j.v:0,o:S.cv.map(x=>x.n)},{k:"s",l:"Status",v:j?j.s:0,o:ST}],v=>{if(!v.c.trim())return;const o={c:v.c.trim(),r:v.r.trim(),l:v.l.trim(),v:+v.v,s:+v.s};if(j)Object.assign(j,o);else S.jobs.push({...o,t:TPL.map(x=>({x,d:false}))});up()})}
+function drop(n){if(![...S.dev,...S.bh].some(g=>g[1].includes(n)))delete S.co[n]}
+function gm(key,i){const L=S[key],g=i==null?["",[]]:L[i];mod(i==null?"Novo grupo":"Editar grupo",[{k:"t",l:"Nome do grupo",v:g[0]},{k:"c",l:"Empresas (uma por linha)",v:g[1].join("\n"),a:1}],v=>{if(!v.t.trim())return;const ns=[...new Set(v.c.split("\n").map(x=>x.trim()).filter(Boolean))],old=g[1];if(i==null)L.push([v.t.trim(),ns]);else{g[0]=v.t.trim();g[1]=ns}old.forEach(drop);up()})}
+function nm(n){mod(n?"Editar slot":"Novo slot",[{k:"t",l:"Título",v:n?n.t:""},{k:"x",l:"Conteúdo",v:n?n.x:"",a:1}],v=>{if(!v.t.trim())return;if(n)Object.assign(n,v);else S.nt.push(v);up()})}
+function grp(id,t,s,key){const G=S[key];$(id).innerHTML=`<h2>${t}</h2><p class="sub">${s}</p>`+G.map((g,gi)=>`<div class="card" style="margin-bottom:14px"><h3>${esc(g[0])}</h3><div class="chips">${g[1].map(n=>{const k=S.co[n],c=k==null?"":SC[k];return `<button class="chip" data-a="co" data-n="${esc(n)}"${c?` style="border-color:${c};color:${c};background:${c}22"`:""}>${esc(n)}${k==null?"":" · "+ST[k]}</button>`}).join("")}<button class="chip" style="opacity:.65" data-a="ca" data-g="${key}" data-i="${gi}">+ empresa</button><button class="chip" style="opacity:.65" data-a="ce" data-g="${key}" data-i="${gi}">✎ Editar grupo</button><button class="chip" style="opacity:.65" data-a="cx" data-g="${key}" data-i="${gi}">✕ Excluir grupo</button></div></div>`).join("")+`<button class="add" data-a="cg" data-g="${key}">+ Novo grupo</button>`}
+function render(){
+const J=S.jobs;let n=0,d=0;J.forEach(j=>j.t.forEach(t=>{n++;if(t.d)d++}));
+const all=[...J.map(j=>j.s),...Object.values(S.co)];
+$("#st").innerHTML=[[n?Math.round(d/n*100)+"%":"0%","checklists feitos"],[J.length,"vagas na lista"],[all.filter(s=>s>=1).length,"candidaturas"],[all.filter(s=>s===4).length,"entrevistas"],[S.cv.length,"currículos"]].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+const c=S.cv[S.ci]||S.cv[0];
+$("#cv").innerHTML=`<h2>📄 Currículos</h2><p class="sub np">Cole o texto e o preview formata sozinho: linhas em MAIÚSCULAS viram seções e linhas com • viram itens. Para o PDF, abra o menu da página e use Export → PDF. Só o currículo selecionado é impresso.</p><div class="chips np">${S.cv.map((x,i)=>`<button class="chip${i==S.ci?" g":""}" data-a="cv" data-i="${i}">${esc(x.n)}</button>`).join("")}<button class="chip" data-a="cvn">+ Novo currículo</button><button class="chip" data-a="cvr">✎ Renomear</button><button class="chip" data-a="cvd">✕ Excluir</button></div><div class="two" style="margin-top:16px"><textarea id="ta" class="ta np">${esc(c.t)}</textarea><div class="prev" id="pv">${pv(c.t)}</div></div>`;
+$("#vagas").innerHTML=`<h2>🎯 Vagas para candidatar</h2><p class="sub">Clique no status para avançar e nas tarefas para marcar.</p><div class="grid">${J.map((j,i)=>`<div class="card"><h3>${/^https?:\/\//.test(j.l)?`<a href="${esc(j.l)}" target="_blank" rel="noopener">${esc(j.c)} ↗</a>`:esc(j.c)}</h3><p>${esc(j.r)} · 📄 ${esc((S.cv[j.v]||{}).n||"—")}</p><span class="pill" data-a="js" data-i="${i}" style="background:${SC[j.s]}">${ST[j.s]}</span>${j.t.map((t,k)=>`<div class="task${t.d?" done":""}" data-a="jt" data-i="${i}" data-k="${k}"><span class="box">${t.d?"✓":""}</span>${esc(t.x)}</div>`).join("")}<div class="chips" style="margin-top:10px"><button class="chip" data-a="je" data-i="${i}">✎ Editar</button><button class="chip" data-a="jd" data-i="${i}">✕ Excluir</button></div></div>`).join("")}</div><button class="add" data-a="ja">+ Nova vaga</button>`;
+grp("#dev","🚀 Empresas dev tech","Clique no nome para marcar o status: salva, aplicada, triagem, teste, entrevista, oferta ou recusada. Para mudar a lista, use + empresa, ✎ Editar grupo ou + Novo grupo.","dev");
+grp("#bh","🏙️ Empresas em Belo Horizonte (nem todas são tech)","Boas para estágio de TI interna e para vagas industriais ou administrativas. Confirme as vagas no site de carreiras. Edite à vontade.","bh");
+$("#links").innerHTML=`<h2>🔎 Sites de vagas</h2><p class="sub">Filtre por Belo Horizonte e estágio ou júnior.</p><div class="chips">${S.lk.map(x=>`<a class="chip" style="text-decoration:none" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join("")}</div><button class="add" data-a="le">✎ Editar sites</button>`;
+$("#slots").innerHTML=`<h2>🧩 Slots livres</h2><p class="sub">Espaço para novas opções: notas, mensagens, perguntas de entrevista, contatos.</p><div class="grid">${S.nt.map((x,i)=>`<div class="card"><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p><div class="chips"><button class="chip" data-a="ne" data-i="${i}">✎ Editar</button><button class="chip" data-a="nd" data-i="${i}">✕ Excluir</button></div></div>`).join("")}</div><button class="add" data-a="na">+ Novo slot</button>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,i=+b.dataset.i,k=+b.dataset.k;
+if(a==="cv")S.ci=i;
+else if(a==="cvn")return mod("Novo currículo",[{k:"n",l:"Nome da versão",v:""},{k:"t",l:"Cole o texto do currículo",v:"",a:1}],v=>{if(!v.n.trim())return;S.cv.push(R(v.n.trim(),v.t));S.ci=S.cv.length-1;up()});
+else if(a==="cvr")return mod("Renomear currículo",[{k:"n",l:"Nome da versão",v:S.cv[S.ci].n}],v=>{if(v.n.trim())S.cv[S.ci].n=v.n.trim();up()});
+else if(a==="cvd"){if(S.cv.length<2)return;return mod("Excluir “"+S.cv[S.ci].n+"”?",[],()=>{const x=S.ci;S.cv.splice(x,1);S.ci=0;S.jobs.forEach(j=>{if(j.v===x)j.v=0;else if(j.v>x)j.v--});up()},"Excluir")}
+else if(a==="ja")return jm();
+else if(a==="je")return jm(S.jobs[i]);
+else if(a==="jd")return mod("Excluir a vaga de "+S.jobs[i].c+"?",[],()=>{S.jobs.splice(i,1);up()},"Excluir");
+else if(a==="js")S.jobs[i].s=(S.jobs[i].s+1)%ST.length;
+else if(a==="jt")S.jobs[i].t[k].d=!S.jobs[i].t[k].d;
+else if(a==="co"){const n=b.dataset.n,v=S.co[n];if(v==null)S.co[n]=0;else if(v>=6)delete S.co[n];else S.co[n]=v+1}
+else if(a==="cg")return gm(b.dataset.g);
+else if(a==="ce")return gm(b.dataset.g,i);
+else if(a==="cx"){const L=S[b.dataset.g],g=L[i];return mod("Excluir o grupo “"+g[0]+"”?",[],()=>{L.splice(L.indexOf(g),1);g[1].forEach(drop);up()},"Excluir")}
+else if(a==="ca"){const g=S[b.dataset.g][i];return mod("Nova empresa em “"+g[0]+"”",[{k:"n",l:"Nome da empresa",v:""}],v=>{const n=v.n.trim();if(n&&!g[1].includes(n))g[1].push(n);up()})}
+else if(a==="le")return mod("Editar sites de vagas",[{k:"t",l:"Um por linha: Nome | link",v:S.lk.map(x=>x[0]+" | "+x[1]).join("\n"),a:1}],v=>{S.lk=v.t.split("\n").map(l=>l.split("|")).map(p=>[(p[0]||"").trim(),(p[1]||"").trim()]).filter(p=>p[0]).map(p=>[p[0],p[1]&&!/^https?:\/\//.test(p[1])?"https://"+p[1]:p[1]]);up()});
+else if(a==="na")return nm();
+else if(a==="ne")return nm(S.nt[i]);
+else if(a==="nd")return mod("Excluir “"+S.nt[i].t+"”?",[],()=>{S.nt.splice(i,1);up()},"Excluir");
+else if(a==="bk")return mod("Backup: copie o texto abaixo. Para restaurar, cole um backup e salve.",[{k:"j",l:"Dados",v:JSON.stringify(S),a:1}],v=>{try{const x=JSON.parse(v.j);if(!x.cv||!x.jobs)return;S=x;fix();up()}catch(_){}});
+up()});
+document.addEventListener("input",e=>{if(e.target.id==="ta"){S.cv[S.ci].t=e.target.value;save();$("#pv").innerHTML=pv(e.target.value)}});
+render();
+</script>
+</body>
+</html>

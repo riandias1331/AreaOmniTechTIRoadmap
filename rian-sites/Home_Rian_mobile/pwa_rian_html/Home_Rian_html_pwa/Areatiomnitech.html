@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AreaTIOmnitech · Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%2312171d%22/><text x=%2250%22 y=%2278%22 font-size=%2280%22 text-anchor=%22middle%22>💻</text></svg>">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --bg: #0b0d10;
+      --card: #12171d;
+      --hover: #181f27;
+      --line: #232b34;
+      --text: #e8edf2;
+      --dim: #9bb8da;
+      --faint: #6f7e8f;
+      --accent: #7fa9d0;
+      --gold: #e8b86b;
+      --green: #4f9e7a;
+      --rose: #d97b8f;
+      --purple: #a78bda;
+      --orange: #e08a5a;
+      --teal: #5bbcc4
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      background-image: radial-gradient(circle at 15% 5%, rgba(127, 169, 208, .09), transparent 40%), radial-gradient(circle at 85% 60%, rgba(232, 184, 107, .06), transparent 40%);
+      background-attachment: fixed
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 13, 16, .85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      height: 56px;
+      white-space: nowrap
+    }
+
+    nav a {
+      color: var(--dim);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: .2s
+    }
+
+    nav a:hover {
+      background: #1a2129;
+      color: var(--text)
+    }
+
+    nav .back {
+      margin-right: auto;
+      color: var(--gold);
+      font-weight: 600
+    }
+
+    .hero {
+      text-align: center;
+      padding: 64px 0 40px
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      background: #1a2129;
+      border: 1px solid #2d3640;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: .78rem;
+      color: var(--dim);
+      margin-bottom: 18px
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #fff, #7fa9d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .hero p {
+      color: var(--dim);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 18px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 48px
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      position: relative
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: -.02em
+    }
+
+    .stat span {
+      font-size: .78rem;
+      color: var(--faint)
+    }
+
+    section {
+      margin-bottom: 56px
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 4px
+    }
+
+    .sub {
+      color: var(--faint);
+      margin-bottom: 22px;
+      font-size: .9rem
+    }
+
+    /* Map */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px
+    }
+
+    .node {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      transition: .2s;
+      position: relative;
+      display: flex;
+      flex-direction: column
+    }
+
+    .node:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      background: var(--hover)
+    }
+
+    .node .top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px
+    }
+
+    .node .id {
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--faint);
+      background: #1a2129;
+      padding: 2px 8px;
+      border-radius: 12px;
+      border: 1px solid #2d3640
+    }
+
+    .node .status {
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: auto;
+      text-transform: uppercase;
+      letter-spacing: .04em
+    }
+
+    .status.active {
+      background: rgba(79, 158, 122, .18);
+      color: var(--green);
+      border: 1px solid rgba(79, 158, 122, .35)
+    }
+
+    .status.explore {
+      background: rgba(127, 169, 208, .15);
+      color: var(--accent);
+      border: 1px solid rgba(127, 169, 208, .3)
+    }
+
+    .status.queued {
+      background: rgba(232, 184, 107, .12);
+      color: var(--gold);
+      border: 1px solid rgba(232, 184, 107, .3)
+    }
+
+    .node .icon {
+      font-size: 1.4rem
+    }
+
+    .node h3 {
+      font-size: .98rem;
+      font-weight: 700;
+      margin-bottom: 6px
+    }
+
+    .node p {
+      font-size: .8rem;
+      color: var(--dim);
+      margin-bottom: 10px;
+      flex: 1
+    }
+
+    .node .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto
+    }
+
+    .node .tag {
+      font-size: .68rem;
+      background: rgba(127, 169, 208, .1);
+      border: 1px solid rgba(127, 169, 208, .2);
+      color: var(--accent);
+      padding: 1px 8px;
+      border-radius: 20px
+    }
+
+    /* ===== SEPARAÇÃO FORTE DAS FASES ===== */
+    .phase-block {
+      margin-bottom: 56px;
+      padding-bottom: 48px;
+      border-bottom: 2px solid var(--line)
+    }
+
+    .phase-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0
+    }
+
+    .phase-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 10px;
+      flex-wrap: wrap
+    }
+
+    .phase-banner .pbig {
+      font-size: .75rem;
+      font-weight: 800;
+      color: #0b0d10;
+      background: var(--accent);
+      padding: 6px 14px;
+      border-radius: 12px;
+      letter-spacing: .05em;
+      text-transform: uppercase
+    }
+
+    .phase-banner h2 {
+      font-size: 1.7rem;
+      margin: 0;
+      background: linear-gradient(135deg, #fff, #7fa9d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .phase-banner .ptime {
+      font-size: .8rem;
+      color: var(--faint);
+      margin-left: auto;
+      background: #1a2129;
+      border: 1px solid #2d3640;
+      padding: 4px 12px;
+      border-radius: 20px
+    }
+
+    .phase-meta {
+      color: var(--faint);
+      font-size: .85rem;
+      margin-bottom: 22px;
+      padding-left: 2px
+    }
+
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, .25)
+    }
+
+    .phase-card:last-child {
+      margin-bottom: 0
+    }
+
+    .subphase {
+      margin: 20px 0 8px;
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 9px 14px;
+      background: rgba(127, 169, 208, .08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .subphase:first-child {
+      margin-top: 0
+    }
+
+    .task {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: .88rem;
+      color: var(--dim);
+      transition: .15s;
+      user-select: none;
+      border-bottom: 1px solid rgba(35, 43, 52, .5)
+    }
+
+    .task:last-of-type {
+      border-bottom: none
+    }
+
+    .task:hover {
+      background: var(--hover)
+    }
+
+    .task .box {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin-top: 4px;
+      border: 2px solid #3a4652;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .6rem;
+      color: #0b0d10
+    }
+
+    .task.done {
+      color: var(--faint);
+      text-decoration: line-through
+    }
+
+    .task.done .box {
+      background: var(--green);
+      border-color: var(--green)
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--faint);
+      font-size: .85rem
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none
+    }
+
+    /* Controls */
+    .ctl {
+      display: inline-flex;
+      gap: 3px;
+      margin-left: auto;
+      flex: none
+    }
+
+    .ctl button {
+      background: #1a2129;
+      border: 1px solid #2d3640;
+      color: var(--dim);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: .7rem;
+      cursor: pointer;
+      font-family: inherit
+    }
+
+    .ctl button:hover {
+      background: var(--accent);
+      color: #0b0d10
+    }
+
+    .ctl button:last-child:hover {
+      background: var(--rose)
+    }
+
+    .mini {
+      background: #1a2129;
+      border: 1px solid #2d3640;
+      color: var(--dim);
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-size: .72rem;
+      cursor: pointer;
+      font-family: inherit;
+      margin-left: 8px;
+      vertical-align: middle
+    }
+
+    .mini:hover {
+      background: var(--accent);
+      color: #0b0d10
+    }
+
+    .add {
+      display: block;
+      margin: 12px 0 0;
+      background: transparent;
+      border: 1px dashed #3a4652;
+      color: var(--faint);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: .8rem;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .add:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .add.sm {
+      padding: 4px 10px;
+      margin-top: 8px;
+      font-size: .75rem
+    }
+
+    .tool {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end
+    }
+
+    .tool button {
+      background: var(--card);
+      border: 1px solid #2d3640;
+      color: var(--text);
+      border-radius: 30px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: .85rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px -8px #000
+    }
+
+    .tool button:hover {
+      border-color: var(--accent)
+    }
+
+    .tool .on {
+      background: var(--gold);
+      color: #0b0d10;
+      border-color: var(--gold)
+    }
+
+    .ov {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .7);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px
+    }
+
+    .md {
+      background: var(--card);
+      border: 1px solid #2d3640;
+      border-radius: 20px;
+      padding: 26px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow: auto
+    }
+
+    .md h3 {
+      margin-bottom: 16px
+    }
+
+    .md label {
+      display: block;
+      font-size: .78rem;
+      color: var(--faint);
+      margin: 12px 0 4px
+    }
+
+    .md input,
+    .md textarea,
+    .md select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: .9rem
+    }
+
+    .md textarea {
+      min-height: 80px;
+      resize: vertical
+    }
+
+    .md .row {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px
+    }
+
+    .md .row button {
+      border-radius: 10px;
+      padding: 9px 18px;
+      border: 1px solid #2d3640;
+      background: #1a2129;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600
+    }
+
+    .md .row .ok {
+      background: var(--accent);
+      color: #0b0d10;
+      border-color: var(--accent)
+    }
+
+    @media(max-width:600px) {
+      .hero {
+        padding: 44px 0 32px
+      }
+
+      .phase-banner h2 {
+        font-size: 1.35rem
+      }
+
+      .phase-banner .ptime {
+        margin-left: 0
+      }
+    }
+
+    /* Reorder (drag & drop) */
+    .task[draggable=true] {
+      cursor: grab
+    }
+
+    .task.drag {
+      opacity: .4
+    }
+
+    .task.over-top {
+      box-shadow: 0 -2px 0 var(--accent)
+    }
+
+    .task.over-bot {
+      box-shadow: 0 2px 0 var(--accent)
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="back" href="./Hub.html">← Hub</a>
+      <a href="#map">Map</a><a href="#phases">Roadmap</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <header class="hero" id="hero"></header>
+    <div class="stats" id="stats"></div>
+    <section id="map">
+      <h2>🗺️ Map</h2>
+      <p class="sub">All 17 nodes of the AreaTIOmnitech roadmap.</p>
+      <div class="map-grid" id="mapGrid"></div>
+    </section>
+    <section id="phases">
+      <h2>✅ Roadmap</h2>
+      <p class="sub">Structured learning phases from foundations to career.</p>
+      <div id="phasesBox"></div>
+    </section>
+  </div>
+  <footer>
+    <div class="wrap">💻 AreaTIOmnitech · 1% todo dia · disciplina &amp; constância<br><a href="./Hub.html">← Voltar ao
+        Hub</a></div>
+  </footer>
+  <div class="tool" id="tool"></div>
+  <script>
+    const KEY = "areatiomnitech-data-v2";
+    const DEF = {
+      hero: { badge: "💻 AreaTIOmnitech · IT Learning Roadmap", name: "AreaTIOmnitech", tag: "From mathematical foundations to full-stack, cloud, AI and career. A structured path with phases, checklists and a visual node map.", chips: ["Math", "Hardware", "OS", "Networking", "DSA", "Git", "Front-End", "Back-End", "Databases", "DevOps", "Cloud", "Security", "AI", "Mobile", "Games", "Desktop", "Career"] },
+      stats: [{ auto: 1, l: "checklist done" }, { v: "17", l: "nodes" }, { v: "13", l: "phases" }, { v: "2026", l: "target" }],
+      nodes: [
+        { id: "A1", status: "explore", icon: "∑", title: "Mathematical Foundations", desc: "Linear algebra, statistics, discrete math — the base for AI and algorithms.", tags: ["Linear Algebra", "Stats", "Graphs"] },
+        { id: "A2", status: "explore", icon: "▣", title: "Hardware & CS", desc: "CPU, RAM, binary, von Neumann architecture and basic troubleshooting.", tags: ["CPU", "Binary", "Architecture"] },
+        { id: "A3", status: "active", icon: "⌘", title: "Operating Systems", desc: "Linux deeply, processes, memory, VMs and system administration.", tags: ["Linux", "Bash", "VirtualBox"] },
+        { id: "B1", status: "explore", icon: "⬡", title: "Networking", desc: "OSI/TCP-IP, HTTP, DNS, subnetting, Wireshark and basic security.", tags: ["TCP/IP", "HTTP", "Wireshark"] },
+        { id: "B2", status: "queued", icon: "◈", title: "DSA & Algorithms", desc: "Big-O, arrays, trees, graphs, Blind 75 and NeetCode 150.", tags: ["LeetCode", "Big-O", "Graphs"] },
+        { id: "B3", status: "active", icon: "⎇", title: "Git & GitHub", desc: "Branching, PRs, rebase, conventional commits and open source.", tags: ["Git", "GitHub", "PRs"] },
+        { id: "C1", status: "active", icon: "⬚", title: "Front-End", desc: "HTML, CSS, TypeScript, React, Next.js and Tailwind.", tags: ["React", "Next.js", "TS"] },
+        { id: "C2", status: "active", icon: "⬡", title: "Back-End", desc: "Spring Boot, Node.js, Express, JWT, validation and REST APIs.", tags: ["Spring", "Node", "JWT"] },
+        { id: "C3", status: "queued", icon: "▣", title: "Databases", desc: "PostgreSQL, MongoDB, Prisma, Redis and advanced SQL.", tags: ["PostgreSQL", "MongoDB", "Prisma"] },
+        { id: "D1", status: "explore", icon: "⚙", title: "DevOps & Docker", desc: "Docker, Compose, multi-stage builds, CI/CD and Kubernetes basics.", tags: ["Docker", "CI/CD", "K8s"] },
+        { id: "D2", status: "queued", icon: "☁", title: "Cloud", desc: "AWS (EC2, S3, Lambda, RDS), GCP Cloud Run and Azure basics.", tags: ["AWS", "GCP", "Terraform"] },
+        { id: "D3", status: "queued", icon: "🔒", title: "Security", desc: "OWASP Top 10, JWT hardening, Helmet, rate limiting and basic pentest.", tags: ["OWASP", "JWT", "ZAP"] },
+        { id: "E1", status: "queued", icon: "◈", title: "AI & Data Science", desc: "Python, Pandas, scikit-learn, LangChain, RAG and agents.", tags: ["Python", "LangChain", "RAG"] },
+        { id: "E2", status: "queued", icon: "▣", title: "Mobile", desc: "Flutter or Kotlin + Jetpack Compose for cross-platform apps.", tags: ["Flutter", "Kotlin"] },
+        { id: "E3", status: "queued", icon: "▶", title: "Games", desc: "Unity + C# — 2D platformers, FPS prototypes and physics.", tags: ["Unity", "C#"] },
+        { id: "F1", status: "queued", icon: "▢", title: "Desktop", desc: "Electron and Tauri for cross-platform desktop applications.", tags: ["Electron", "Tauri"] },
+        { id: "F2", status: "explore", icon: "★", title: "Career", desc: "Portfolio, resume, LinkedIn, mock interviews and freelancing.", tags: ["GitHub", "LinkedIn", "Portfolio"] }
+      ],
+      phases: [
+        {
+          num: "Phase 0", time: "4 weeks", title: "Mathematical Foundations", subs: [
+            {
+              name: "Core Topics", tasks: [
+                ["Basic Mathematics (Arithmetic, algebra, functions and graphs, number systems)"],
+                ["Basic Mathematics TI (Bits & Binary: bits, bytes, binary, hexadecimal, number representation)"],
+                ["Probability and Statistics (Descriptive statistics, probability, distributions, inference, mean, variance)"],
+                ["Linear Algebra (Vectors, matrices, eigenvalues/eigenvectors, systems of equations)"],
+                ["Discrete Mathematics (Sets, logic, relations, basic graph theory, combinatorics)"],
+                ["Mathematics for Algorithms (Asymptotic notation, recurrence relations, basic counting)"],
+                ["Mathematics for Artificial Intelligence (Key concepts used in ML/AI)"],
+                ["Python Mathematical Tools (NumPy, SciPy, Matplotlib, SymPy basics)"],
+                ["Calculus (Limits, derivatives, integrals, basic multivariable)"],
+                ["Trigonometry and Analytic Geometry (Trigonometric functions, coordinate geometry)"],
+                ["Numerical Methods (Root finding, interpolation, numerical integration)"],
+                ["Advanced Mathematics for Computing (Selected advanced topics for computing)"]
+              ]
+            },
+            {
+              name: "Recursos principais", tasks: [
+                ["Solve 5 linear algebra problems on Khan Academy"],
+                ["Create a Jupyter notebook visualizing matrix operations with NumPy"],
+                ["Project: Create a Jupyter notebook visualizing matrix operations with NumPy"],
+                ["Project: Build a notebook demonstrating statistical analysis on a dataset"],
+                ["Community: Share your notebook on a data science Discord"],
+                ["Portfolio: Add your notebook to a GitHub portfolio repository"],
+                ["Resource: Primary: Khan Academy Linear Algebra (free); Optional: Mathematics for Machine Learning on Coursera"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 1", time: "4–6 weeks", title: "IT Foundations", subs: [
+            {
+              name: "1.0 Hardware and Computer Science", tasks: [
+                ["História da TI e Fundamentos da Computação (pilares hardware/software/dados, origens, 1ª à 7ª geração, presente/futuro, iceberg da área de TI)", true],
+              ]
+            },
+            {
+              name: "1.1 Hardware and Computer Science", tasks: [
+                ["Learn computer components (CPU, GPU, RAM, motherboard, storage..)", true],
+                ["Computer architecture (Von Neumann, registers and memory hierarchy)"],
+                ["Basic electronics"],
+                ["Number systems (Study binary and hexadecimal systems for low-level computing)", true],
+                ["Understand operating systems (Windows, Linux, macOS)", true],
+                ["Explore virtualization concepts (e.g., VMs, hypervisors like VirtualBox)", true],
+                ["Troubleshooting (hardware problem diagnosis and maintenance)"],
+                ["Microcontrollers and IoT (Arduino and Raspberry Pi)"],
+                ["My PC (hardware, laptop vs. desktop, upgrades and network)"],
+                ["Learn about computer architecture (von Neumann, registers, memory hierarchy)", true],
+                ["Understand basic troubleshooting (e.g., diagnosing hardware issues)", true],
+                ["Practice (PC assembly and computer generations)"]
+              ]
+            },
+            {
+              name: "1.2 Operating Systems & Virtualization", tasks: [
+                ["Operating Systems Fundamentals (deep dive, OS architecture, kernel, system calls, processes, memory, file systems, scheduler, Windows vs Linux vs macOS)"],
+                ["Process & Memory Management (process lifecycle, scheduling, threads, concurrency, synchronization, RAM, virtual memory, cache, stack, heap, paging)"],
+                ["File Systems & Storage (directories, permissions, NTFS, FAT32, EXT4, partitions, disk management, backup and recovery)"],
+                ["Linux Command Line (master Bash/Zsh, 100+ essential commands, variables, loops, functions, pipes, redirection and shell scripting)"],
+                ["Linux System Administration (users and groups, apt, snap, flatpak, systemd, services, processes, logs and permissions)"],
+                ["Virtualization Fundamentals (hypervisors, virtual machines, VirtualBox, VMware, Hyper-V, Proxmox VE and UTM)"],
+                ["Virtual Machine Management (install Ubuntu VM, snapshots, cloning, shared folders, networking and port forwarding)"],
+                ["Linux Installation & Dual Boot (install and configure Linux alongside Windows using Linux Mint or Pop!_OS)"],
+                ["Troubleshooting & Practical Labs (boot failures, network issues, disk full, system errors, process and performance monitoring)"],
+                ["Projects & Documentation (document VM setups, Linux labs and automation scripts in GitHub using Vagrant and shell scripts)"]
+              ]
+            },
+            {
+              name: "1.3 Terminal and Linux", tasks: [
+                ["Linux & Terminal Fundamentals (Linux architecture, kernel, distributions, GNU/Linux, terminal, shell, CLI, filesystem hierarchy, boot process, systemd)"],
+                ["Essential Linux Commands (navigation, file management, text processing, search, pipes, redirection, command chaining, help, manual pages, disk and system information)"],
+                ["Essential macOS Commands (Terminal, Zsh, Homebrew, pwd, ls, cd, open, mkdir, cp, mv, rm, find, grep, cat, less, chmod, chown, ps, top, kill, diskutil, networksetup, ifconfig, ping, ssh, scutil)"],
+                ["Essential Windows Commands (Command Prompt, PowerShell, dir, cd, tree, mkdir, copy, move, del, type, findstr, where, ipconfig, ping, tracert, netstat, tasklist, taskkill, systeminfo, Get-Process, Get-Service, Get-ChildItem, Get-Help)"],
+                ["Users, Groups & Permissions (user and group management, ownership, chmod, chown, rwx, root, sudo, SUID, SGID, Sticky Bit)"],
+                ["Process & System Management (processes, PID, signals, foreground/background tasks, ps, top, htop, systemctl, journalctl, cron, resource monitoring)"],
+                ["Package Management (APT, DPKG, DNF, RPM, Pacman, repositories, dependencies, software installation, Flatpak, Snap, Homebrew, WinGet, Chocolatey)"],
+                ["Bash & Shell Scripting (Bash, Zsh, PowerShell, shell configuration, variables, parameters, conditions, loops, functions, input/output, error handling, automation)"],
+                ["Linux Networking & SSH (IP configuration, DNS, ports, ping, traceroute, network connections, SSH keys, remote access, SCP, rsync, firewalls, curl, wget)"],
+                ["Terminal Productivity & Editors (Nano, Vim, terminal customization, aliases, autocomplete, shell functions, tmux, persistent sessions)"],
+                ["Linux Security & Administration (least privilege, system hardening, SSH security, firewall, authentication logs, security auditing, updates, vulnerability patches, Lynis)"],
+                ["Developer Environment, DevOps & Practical Labs (Git, GitHub SSH, Java, Python, Node.js, WSL2, Docker, Nginx, Linux servers, deployment, troubleshooting, backups, monitoring and hands-on projects)"]
+              ]
+            },
+            {
+              name: "1.4 Internet and Networking", tasks: [
+                ["Networking Fundamentals & Models (network concepts, LAN, WAN, MAN, PAN, WLAN, topologies, client-server, P2P, bandwidth, latency, jitter, packet loss, OSI and TCP/IP models, encapsulation)"],
+                ["IP Addressing & Subnetting (IPv4, IPv6, public and private IPs, static and dynamic addressing, subnet masks, CIDR, gateways, subnetting, supernetting, NAT, PAT)"],
+                ["Network Devices & Infrastructure (NIC, Ethernet, switches, routers, hubs, bridges, modems, ONTs, access points, firewalls, load balancers, cables, fiber optics, PoE)"],
+                ["Core Network Protocols & Internet Fundamentals (TCP, UDP, ICMP, ARP, DHCP, DNS, HTTP, HTTPS, TLS, SSH, FTP, SMTP, POP3, IMAP, NTP, SNMP, ports, sockets, how the Internet works, ISPs, CDNs, data centers)"],
+                ["Routing, Switching & Wireless Networking (routing tables, static and dynamic routing, RIP, OSPF, BGP, VLANs, trunk/access ports, STP, inter-VLAN routing, Wi-Fi standards, frequencies, channels, WPA2, WPA3, mesh networks)"],
+                ["Network Services & Administration (DHCP and DNS servers, DNS records, NAT, port forwarding, proxies, VPNs, Active Directory fundamentals, file sharing, network documentation, IP management, monitoring and configuration backups)"],
+                ["Network Security (CIA triad, authentication, authorization, firewalls, VPNs, IDS/IPS, segmentation, DoS/DDoS, ARP/DNS spoofing, packet sniffing, TLS certificates, Zero Trust, network hardening)"],
+                ["Network Troubleshooting & Analysis Tools (ping, traceroute, ipconfig, ifconfig, ip, nslookup, dig, netstat, ss, arp, curl, wget, Wireshark, Nmap, iPerf3, Cisco Packet Tracer, GNS3)"],
+                ["Advanced Networking & Cloud (IPv6 advanced configuration, MPLS, SDN, SD-WAN, network virtualization, VXLAN, cloud networking, AWS, Azure, GCP, Kubernetes networking, container networking, QoS, network automation with Python)"],
+                ["Practical Labs, Projects & Certifications (home network mapping, IP configuration, subnetting, Packet Tracer, DHCP, DNS, VLANs, routing, Wireshark, firewall, SSH, Nmap, network monitoring, complete company network project, CCNA and Network+)"]
+              ]
+            },
+            {
+              name: "1.5 Programming and Logic", tasks: [
+                ["Programming Fundamentals & Computational Thinking (how computers execute programs, source code, machine code, compilation, interpreted vs compiled languages, syntax, semantics, algorithms, abstraction, decomposition, pseudocode, flowcharts, debugging)"],
+                ["Computational Logic & Mathematics (propositions, Boolean logic, AND, OR, NOT, truth tables, comparison and logical operators, binary numbers, mathematical operations, sets, functions, sequences, basic discrete mathematics)"],
+                ["Variables, Data Types & Input/Output (variables, constants, primitive data types, strings, numbers, booleans, type conversion, user input, output, formatting, scope and initialization)"],
+                ["Operators, Expressions & Control Flow (arithmetic, relational, logical and assignment operators, expressions, precedence, conditionals, nested conditions, switch/case, loops, break, continue, async/await, try/catch, HTTP status codes and error handling)"],
+                ["Functions & Modular Programming (function declaration, parameters, arguments, return values, scope, recursion, modularization, code reuse, decomposition and clean code)"],
+                ["Data Structures & Algorithms (arrays, matrices, lists, stacks, queues, linked lists, hash tables, sets, searching, sorting, recursion, algorithm complexity, Big O notation)"],
+                ["Object-Oriented Programming & Software Engineering (classes, objects, constructors, encapsulation, inheritance, polymorphism, abstraction, SOLID fundamentals, code organization, testing, debugging and error handling)"],
+                ["Programming Languages & Development Tools (Java, Python, JavaScript, C, IDEs, code editors, compilers, interpreters, Git, GitHub, debugging tools, documentation, community: share projects on Discord)"],
+                ["Problem Solving, Coding Challenges & Practical Projects (Beecrowd, LeetCode, HackerRank, Codewars, Exercism, algorithms exercises, calculator, ATM, CRUD systems, inventory, student management, expense tracker, CLI to-do list app and other independent projects)"],
+                ["Study Method & Continuous Practice (theory, exercises, projects, code reviews, weekly challenges, independent problem solving, reviewing previous code, documenting learning, practicing without relying on AI-generated solutions; Resources: CS50 on edX, Python for Everybody on Coursera)"]
+              ]
+            },
+            {
+              name: "1.6 Hardware and Embedded Systems - Optional", tasks: [
+                ["Computer Hardware Fundamentals (hardware vs software, computer architecture, Von Neumann and Harvard architectures, CPU/ALU/Control Unit/Registers, cores/threads/clock speed, ISA, x86/x64/ARM, RAM/ROM, cache L1/L2/L3, HDD/SSD/NVMe, motherboard, chipsets/buses, GPU architecture, power supplies/cooling, BIOS/UEFI, POST and boot processes)"],
+                ["Electronics Fundamentals (electricity, voltage/current/resistance, Ohm's Law, power, AC/DC, series/parallel circuits, polarity, conductors/insulators/semiconductors, analog/digital signals, frequency/amplitude, capacitors/inductors, resistors/potentiometers, diodes/LEDs, transistors NPN/PNP/MOSFET, integrated circuits, logic gates AND/OR/NOT/NAND/NOR/XOR, binary logic and digital circuits, pull-up/pull-down resistors, debouncing)"],
+                ["Computer Architecture & Low-Level Computing (CPU instruction execution, Fetch-Decode-Execute cycle, registers and memory addressing, binary/decimal/hexadecimal, signed/unsigned numbers, two's complement, bitwise operators, memory hierarchy, stack and heap, pointers and memory addresses, interrupts and exceptions, DMA, machine instructions and assembly, basic Assembly programming, memory-mapped I/O)"],
+                ["Microprocessors, Microcontrollers & Embedded Systems (microprocessor vs microcontroller, microcontroller architecture, CPU/RAM/ROM/Flash, GPIO, digital input/output, ADC/DAC, PWM, timers/counters, hardware interrupts, watchdog timers, clock sources/oscillators, power management/sleep modes, bootloaders/firmware, embedded systems characteristics, hardware-software interaction, bare-metal programming, real-time systems, hard/soft real-time, deterministic execution, resource constraints, memory/power optimization, HAL, device drivers, embedded boot processes, embedded debugging, fault tolerance)"],
+                ["Programming for Embedded Systems (C fundamentals, pointers and memory management, structs/unions/enums, bit manipulation, bitwise operations for hardware registers, volatile/const, header files and compilation, linker and startup code, register-level programming, interrupt service routines ISR, embedded C coding practices, C++ for embedded, memory-safe programming, cross-compilation, debugging with GDB)"],
+                ["Communication Protocols (serial communication, UART, SPI, I²C, CAN Bus, USB fundamentals, RS-232/RS-485, Modbus, Ethernet in embedded devices, Bluetooth Low Energy BLE, Wi-Fi, MQTT for IoT, communication between microcontrollers and sensors)"],
+                ["Sensors, Actuators & Development Boards (temperature/humidity/ultrasonic/IR/LDR/PIR/pressure sensors, accelerometers/gyroscopes, GPS modules, microphones/sound sensors, relays/motor drivers, DC/servo/stepper motors, reading sensor data, calibration and noise filtering, Arduino Uno, ESP32, Raspberry Pi, STM32 Nucleo)"],
+                ["RTOS, IoT & Embedded Security (bare-metal vs RTOS, task scheduling, multitasking/concurrency, task priorities, context switching, semaphores/mutexes, queues/message passing, race conditions/deadlocks, interrupt management, FreeRTOS, real-time scheduling, task synchronization, multitasking application, IoT architecture, connected devices/gateways, device-to-device communication, MQTT, HTTP APIs, cloud integration, telemetry, remote monitoring, device provisioning, OTA updates, IoT security, AWS/Azure IoT, secure boot, firmware integrity, secure firmware updates, hardware-based security, encryption/authentication, device identity/certificates, physical attack surfaces, access control, secrets/key storage, HSM/TPM fundamentals)"],
+                ["Advanced Hardware & Embedded Engineering (PCB design fundamentals, schematics, PCB layout and routing, signal integrity, EMI, power management/battery design, low-power embedded systems, bootloader development, firmware architecture, HAL, FPGA fundamentals, HDL Verilog/VHDL, RISC-V architecture, hardware testing and validation, industrial automation and PLC fundamentals)"],
+                ["Practical Projects, Home Lab & Portfolio (LED Controller, Traffic Light, Digital Button, Temperature Monitor, Distance Sensor, Smart Lighting, Motion Detector, Mini Weather Station, Motor Controller, Wi-Fi Dashboard, IoT Monitoring, Smart Home Prototype, Embedded Data Logger, RTOS Project with FreeRTOS; home lab: Tinkercad Circuits, Wokwi, Falstad Circuit Simulator, Digital, Arduino Uno, ESP32, protoboard, jumpers, LEDs, resistors, buttons, potentiometer, DHT22, ultrasonic sensor, multimeter, USB cable; 12-week study plan, 60-min daily routine, Build a Modern Computer, Khan Academy, Arduino Docs, Espressif Docs, FreeRTOS, Nand2Tetris, SparkFun Learn, Adafruit Learning; final portfolio project: IoT weather station with ESP32 + Java/Spring Boot + PostgreSQL + Web dashboard)"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 2", time: "8–10 weeks", title: "Core Programming Skills", subs: [
+            {
+              name: "2.1 Data Structures and Algorithms - Big Tech Ready",
+              tasks: [
+                ["Complexity Analysis & Algorithm Fundamentals (Big O, Big Omega, Big Theta, time and space complexity, best/average/worst cases, amortized analysis, recursion complexity, complexity classes and time-space trade-offs)"],
+                ["Arrays, Strings & Hash Tables (static and dynamic arrays, matrices, string manipulation, two pointers, sliding window, prefix sums, difference arrays, hash maps, hash sets, custom hash functions, collisions, frequency counting, anagrams and grouping keys)"],
+                ["Linked Lists, Stacks, Queues & LRU Cache (singly, doubly and circular linked lists, reverse, merge, cycle detection, fast and slow pointers, insertion, deletion, LIFO, FIFO, deque, monotonic stack and build LRU Cache from scratch using hash map + doubly linked list)"],
+                ["Recursion, Backtracking & Sorting Algorithms (base and recursive cases, call stack, recursion vs iteration, subsets, permutations, combinations, pruning, Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Counting Sort and Radix Sort)"],
+                ["Searching, Binary Search & Trees (linear and binary search + all variations, lower/upper bounds, rotated arrays, 2D matrices, peak elements, binary trees, 4 traversals, BST insert/delete/validate, LCA, AVL, Red-Black Trees, Tries and N-ary trees)"],
+                ["Heaps, Priority Queues & Graph Algorithms (min/max-heaps, heapify, top-K, kth largest/smallest, merging K sorted lists, graph representations, adjacency lists, recursive & iterative DFS/BFS, connected components, cycle detection, topological sort, Dijkstra, Bellman-Ford, Floyd-Warshall, Kruskal, Prim and Union-Find with path compression + rank)"],
+                ["Dynamic Programming, Greedy & Bit Manipulation (memoization, tabulation, state transitions, 1D/2D DP, knapsack, subset sum, LCS, LIS, interval DP, tree DP, greedy strategies, interval scheduling, Huffman coding, binary representation, bitwise operators, XOR and bitmasks)"],
+                ["Advanced Data Structures & Algorithms (segment trees, Fenwick trees, monotonic queues, KMP, Rabin-Karp, randomized algorithms, reservoir sampling, computational geometry, NP-completeness, P vs NP, approximation algorithms and concurrency-safe data structures)"],
+                ["Language Implementation & Practical Projects (implement structures from scratch in Python/Java/C++/Go, clean code, debugging, caching, B-trees, hash indexes, rate limiting, consistent hashing, Bloom filters, DSA library, graph library, maze solver, autocomplete with Trie, mini search engine, unit tests, benchmarks and GitHub portfolio)"]
+              ]
+            },
+            {
+              name: "2.1.1 LeetCode Execution Layer (Interview Performance Focus)",
+              tasks: [
+                ["Complete Blind 75 (strictly timed – interview conditions)"],
+                ["Complete NeetCode 150 (pattern-based thinking, no brute force)"],
+                ["Solve 50+ LeetCode Medium problems under real interview constraints"],
+                ["Solve problems out loud (simulate real interview communication)"],
+                ["Participate in 1 LeetCode contest per week (Weekly or Biweekly)"],
+                ["Sunday review: re-solve 5 previously solved problems (no peeking)"],
+                ["Refactor every solution to: reduce lines of code, improve variable/function naming and optimize space complexity"],
+                ["Master interview frameworks (UMPIRE / REACTO) + edge cases + complexity explanation under pressure"]
+              ]
+            },
+            {
+              name: "2.2 Version Control with Git & GitHub",
+              tasks: [
+                ["Git Fundamentals: repository initialization with git init, cloning with git clone, understanding the working directory, staging area and repository, staging changes with git add, committing with git commit, and writing good commit messages"],
+                ["Remote Repositories & GitHub Basics: creating a GitHub repository, connecting local repo to remote with git remote, pushing and pulling with git push / git pull, setting up .gitignore, and writing a proper README.md"],
+                ["Branching & Merging: creating and switching branches with git branch, git checkout -b / git switch -c, merging with git merge, understanding fast-forward vs three-way merge, and resolving simple merge conflicts"],
+                ["Inspecting History & Undoing Changes: git status, git log, git diff, git show, undoing changes with git restore, git reset, git revert, and amending the last commit"],
+                ["Advanced Branching & Collaboration Workflows: rebase vs merge, interactive rebase git rebase -i, stashing changes with git stash, cherry-picking, and understanding Git workflows like Git Flow and Trunk-Based Development"],
+                ["Pull Requests & Code Review: opening Pull Requests on GitHub, writing good PR descriptions, reviewing code, requesting changes, and merging PRs"],
+                ["Open Source Contribution: finding beginner-friendly issues, forking a repository, creating a feature branch, submitting a small Pull Request, and following contribution guidelines"],
+                ["Git Best Practices & Professional Workflow: conventional commits, meaningful branch names, keeping history clean, using aliases, and protecting main/master branch"],
+                ["Projects & Community: create a complete GitHub repository for a real project with proper README, .gitignore and commit history; perform a code review on a peer's repository; share the project on a community like r/learnprogramming"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 3", time: "6–8 weeks", title: "Front-End Web Development", subs: [
+
+            {
+              name: "3.1 HTML, CSS, and JavaScript", tasks: [
+                ["HTML & Semantic HTML (HTML5, document structure, semantic elements, headings, paragraphs, links, images, lists, attributes, <header>, <nav>, <main>, <section>, <article>, <aside>, <footer>)"],
+                ["HTML Forms & Accessibility (forms, input types, labels, buttons, textarea, select, form validation, required fields, ARIA attributes, accessible names, keyboard navigation, screen reader fundamentals)"],
+                ["CSS Fundamentals & Styling (CSS syntax, selectors, specificity, cascade, inheritance, box model, margin, padding, borders, colors, typography, backgrounds, positioning, pseudo-classes and pseudo-elements)"],
+                ["CSS Layout & Positioning (Flexbox, CSS Grid, alignment, justification, rows, columns, gaps, responsive containers, positioning, layout composition and element distribution)"],
+                ["Responsive Web Design (mobile-first design, media queries, breakpoints, relative units, fluid layouts, responsive images, flexible typography, adaptive layouts and mobile/tablet/desktop compatibility)"],
+                ["JavaScript Fundamentals & DOM Manipulation (variables, data types, operators, functions, arrays, objects, ES6+, DOM structure, element selection, traversal, creation, modification, insertion and removal)"],
+                ["DOM Events & Event Handling (addEventListener, click, input, change, submit, event objects, event propagation, bubbling, capturing, event delegation, preventDefault and interactive interfaces)"],
+                ["Asynchronous JavaScript & API Integration (callbacks, Promises, async/await, asynchronous execution, Fetch API, HTTP requests, REST APIs, endpoints, JSON, response handling and external data integration)"],
+                ["Error Handling & Exception Management (try/catch/finally, Promise rejection, response.ok, HTTP status codes, network failures, invalid JSON, API errors and fallback states)"],
+                ["Web Development Learning Resources (complete Angela's Complete Web Development Course on Udemy and freeCodeCamp HTML, CSS and JavaScript curricula, exercises and coding challenges)"],
+                ["Projects & Practical Development (build and deploy a responsive personal portfolio website with semantic HTML, accessible contact form, CSS Flexbox/Grid, JavaScript DOM manipulation, event handling, form validation, Fetch API integration and error handling)"]
+              ]
+            },
+
+            {
+              name: "3.2 React and Next.js", tasks: [
+                ["React Fundamentals & JSX (React architecture, component-based development, JSX syntax, functional components, props, component composition, reusable components, conditional rendering, list rendering, keys and component lifecycle fundamentals)"],
+                ["React State & Lifecycle Management (state management with useState, side effects with useEffect, dependency arrays, component mounting and unmounting, state updates, derived state, event-driven updates and cleanup functions)"],
+                ["React Routing & Single Page Applications (SPA) (React Router DOM, BrowserRouter, Routes, Route, Link, NavLink, useNavigate, dynamic routes, URL parameters, nested routes, navigation, route organization and multi-page application architecture)"],
+                ["Next.js Fundamentals & Architecture (Next.js framework architecture, project structure, file-based routing, pages and layouts, App Router fundamentals, static site generation, server-side rendering, static rendering and client-side rendering)"],
+                ["Styling & UI Development (Tailwind CSS, utility-first styling, responsive design, reusable design patterns, component styling, styled-components, CSS-in-JS, theme configuration and consistent UI development)"],
+                ["Forms & Schema Validation (form management with React Hook Form, registration and control of inputs, form state, validation rules, submission handling, error messages, schema validation with Zod, type-safe validation and integration between React Hook Form and Zod)"],
+                ["Deployment & Production Hosting (production builds, environment variables, build configuration, deployment with Vercel and Firebase Hosting, GitHub integration, continuous deployment, production environments and basic deployment troubleshooting)"],
+                ["Projects & Practical Development (extend the existing responsive portfolio using React and Next.js, migrate reusable components, implement routing and application state, integrate Tailwind CSS or styled-components, create validated forms using React Hook Form and Zod, add a blog section with dynamic content and deploy the application to Vercel or Firebase)"]
+              ]
+            },
+          ]
+        },
+        {
+          num: "Phase 4", time: "6–8 weeks", title: "Back-End Development", subs: [
+            {
+              name: "4.0 Backend Fundamentals & Architecture", tasks: [
+                ["Backend Fundamentals & Client-Server Architecture (backend concepts, frontend vs backend, client-server architecture, request-response lifecycle, application layers, server-side execution, business logic, APIs and backend responsibilities)"],
+                ["Networking & Internet Fundamentals (IP addresses, DNS, TCP/IP, UDP, ports, sockets, client-server communication, localhost, loopback, proxies, reverse proxies, firewalls and network troubleshooting)"],
+                ["HTTP & HTTPS Protocols (HTTP request/response structure, methods GET/POST/PUT/PATCH/DELETE, status codes, headers, body, cookies, caching, HTTPS, TLS/SSL, certificates, HTTP/1.1, HTTP/2 and HTTP/3 fundamentals)"],
+                ["API Fundamentals & REST Architecture (API concepts, REST principles, resources, endpoints, routing, URI design, JSON, XML, serialization, deserialization, CRUD operations, stateless communication and API conventions)"],
+                ["API Design & Documentation (REST API design principles, resource naming, nested resources, pagination, filtering, sorting, versioning, response standards, error formats, OpenAPI, Swagger and API documentation)"],
+                ["Databases & Data Modeling (relational and non-relational databases, SQL fundamentals, tables, records, relationships, primary keys, foreign keys, normalization, indexes, transactions, ACID properties and database schema design)"],
+                ["SQL & Database Operations (SELECT, INSERT, UPDATE, DELETE, JOINs, GROUP BY, subqueries, constraints, aggregate functions, views, stored procedures and query optimization fundamentals)"],
+                ["NoSQL & Data Storage (document databases, key-value stores, collections, documents, MongoDB fundamentals, data modeling, embedded documents, references, indexing and SQL vs NoSQL trade-offs)"],
+                ["ORM & Database Integration (Object-Relational Mapping, entities, models, repositories, migrations, relationships, CRUD abstractions, query builders, Prisma, Sequelize, TypeORM, Hibernate and Entity Framework fundamentals)"],
+                ["Authentication & Authorization (authentication vs authorization, identity management, password hashing, sessions, cookies, JWT, access tokens, refresh tokens, OAuth 2.0, OpenID Connect, RBAC and permissions)"],
+                ["Backend Security & OWASP (OWASP Top 10, SQL injection, XSS, CSRF, SSRF, broken access control, insecure authentication, input validation, output encoding, rate limiting, CORS, security headers, secrets management and HTTPS)"],
+                ["Validation, Error Handling & Logging (request validation, data sanitization, schema validation, exception handling, centralized error handling, structured logging, log levels, debugging, tracing and application monitoring)"],
+                ["Backend Architecture & Design Patterns (MVC, layered architecture, controllers, services, repositories, DTOs, dependency injection, separation of concerns, modular architecture, SOLID principles, DRY, KISS and clean code)"],
+                ["Asynchronous Processing & Concurrency (synchronous vs asynchronous execution, concurrency, parallelism, event-driven architecture, background jobs, task queues, workers, scheduling, message brokers and RabbitMQ fundamentals)"],
+                ["Caching & Performance Optimization (caching strategies, in-memory caching, Redis fundamentals, cache invalidation, database indexing, query optimization, connection pooling, pagination, response compression and performance profiling)"],
+                ["Real-Time Communication & Messaging (WebSockets, Server-Sent Events (SSE), real-time APIs, publish-subscribe patterns, message queues, event-driven communication and asynchronous messaging)"],
+                ["File Handling & External Integrations (file uploads, multipart/form-data, file validation, storage management, cloud storage fundamentals, third-party APIs, webhooks, API keys, external service integration and error handling)"],
+                ["Testing & Quality Assurance (unit testing, integration testing, end-to-end testing, API testing, test coverage, mocking, stubbing, test automation, regression testing and test-driven development fundamentals)"],
+                ["Git, Environment & Configuration Management (Git workflows, branching, environment variables, .env files, development/staging/production environments, dependency management, configuration files and secrets protection)"],
+                ["Deployment & DevOps Fundamentals (Linux server basics, application builds, hosting, cloud deployment, reverse proxies, Nginx, Docker, containers, CI/CD pipelines, environment configuration, process management and production deployment)"],
+                ["Scalability, Reliability & Distributed Systems (horizontal and vertical scaling, load balancing, stateless services, high availability, fault tolerance, microservices fundamentals, service communication, distributed systems and database replication)"],
+                ["Backend Observability & Production Monitoring (application logs, metrics, distributed tracing, health checks, uptime monitoring, error tracking, performance monitoring, alerts and production troubleshooting)"],
+                ["Backend Learning Resources & Technical Documentation (study official documentation for HTTP, REST, SQL, PostgreSQL, MongoDB, OWASP, OpenAPI and Docker. Practice technical reading, API documentation and architecture analysis)"],
+                ["Projects & Practical Development (design and build a complete backend system from scratch: REST API, relational database, data modeling, authentication, authorization, validation, CRUD operations, error handling, automated tests, API documentation, caching, Docker containerization and cloud deployment)"]
+              ]
+            },
+            {
+              name: "4.1 Node.js and Express", tasks: [
+                ["Node.js Fundamentals & Runtime Environment (Node.js architecture, V8 engine, event-driven architecture, non-blocking I/O, asynchronous execution, event loop, callbacks, Promises, async/await and server-side JavaScript execution)"],
+                ["NPM & Project Configuration (Node Package Manager, package.json, package-lock.json, dependency management, installing and removing packages, production and development dependencies, NPM scripts, semantic versioning and project configuration)"],
+                ["Node.js Core Modules & APIs (built-in modules including fs, path, http, events and stream; file system operations, path manipulation, HTTP server creation, event emitters, readable and writable streams and asynchronous file handling)"],
+                ["Express.js Fundamentals & Server Architecture (Express installation and configuration, HTTP server setup, application instances, request and response objects, routing, route parameters, query strings, HTTP methods, status codes and RESTful endpoint organization)"],
+                ["Middleware & Request Processing (middleware architecture, custom middleware, application-level and router-level middleware, request lifecycle, error-handling middleware, CORS configuration, Helmet security headers, Morgan HTTP logging and request processing pipelines)"],
+                ["MVC Architecture & Project Structure (Model-View-Controller architecture, separation of concerns, routes, controllers, services, models, configuration files, reusable modules, centralized business logic and maintainable backend project organization)"],
+                ["Input Validation & Data Sanitization (request body validation, query and route parameter validation, schema-based validation using Zod or Joi, required fields, data types, constraints, validation errors and safe input handling)"],
+                ["Authentication & Authorization (JWT-based authentication, token generation and verification, access tokens, protected routes, authentication middleware, authorization fundamentals, session-based authentication, session management and secure cookie configuration)"],
+                ["Password Security & Cryptography (password hashing with bcryptjs, salts, hash comparison, secure password storage, authentication credential protection and basic password security practices)"],
+                ["File Uploads & Multipart Handling (file uploads using Multer, multipart/form-data, upload middleware, file size restrictions, file type validation, storage configuration, file handling and upload security fundamentals)"],
+                ["CORS & HTTP Security (Cross-Origin Resource Sharing, allowed origins, HTTP methods, request headers, preflight requests, credentials configuration, Helmet security headers and basic API security practices)"],
+                ["Sessions & Session Management (session creation, session storage, session identifiers, cookies, session expiration, session persistence, session middleware and session-based authentication)"],
+                ["API Testing & Quality Assurance (automated backend testing with Jest and Supertest, unit tests, integration tests, HTTP request simulation, endpoint validation, authentication testing, middleware testing, response assertions and test coverage)"],
+                ["Node.js & Express Learning Resources (complete Angela's Node.js, Express, MongoDB & More course on Udemy and the relevant freeCodeCamp Node.js/Express curriculum. Reinforce backend fundamentals through guided exercises and practical implementations)"],
+                ["Advanced Node.js Resources & Design Patterns (study Node.js Design Patterns by Packt, focusing on modular architecture, reusable design patterns, asynchronous programming patterns, event-driven systems, scalability and maintainable backend applications)"],
+                ["Node.js Community & Technical Collaboration (join a Node.js Discord community, participate in backend discussions, share API architecture decisions, review other developers' implementations and exchange feedback on REST API design)"],
+                ["Projects & Practical Development (build and deploy a complete REST API using Node.js and Express with MVC architecture, routes, controllers, services, input validation, JWT authentication, bcrypt password hashing, sessions, middleware, file uploads, centralized error handling and automated tests with Jest and Supertest)"]
+              ]
+            },
+            {
+              name: "4.2 TypeScript for Node.js", tasks: [
+                ["TypeScript Fundamentals & Node.js Configuration (TypeScript setup with Node.js, TypeScript compiler, tsconfig.json, compiler options, strict mode, type inference, annotations, primitive types, functions, modules and compilation)"],
+                ["Interfaces, Types & Data Modeling (interfaces, type aliases, unions, intersections, enums, generics, optional properties, utility types, type narrowing and strongly typed API request/response data)"],
+                ["Express.js with TypeScript (typed Express applications, routes, controllers, services, Request, Response, NextFunction, route parameters, query strings, request bodies and custom middleware)"],
+                ["Database Integration & Type Safety (TypeScript integration with Prisma or Mongoose, typed models, schemas, CRUD operations, database queries, relationships, generated types and type-safe data access)"],
+                ["Authentication & Typed Middleware (JWT authentication, typed authentication middleware, custom request interfaces, user payload types, token verification, protected routes and authorization)"],
+                ["Error Handling & Exception Management (typed custom errors, error interfaces, centralized Express error middleware, exception handling, Promise rejections, validation errors and standardized API error responses)"],
+                ["Projects & Practical Development (convert an existing To-Do List REST API from JavaScript to TypeScript, implementing typed routes, controllers, services, middleware, authentication, database integration, validation and error handling)"],
+                ["TypeScript Community & Collaboration (join TypeScript communities and forums, share code implementations, discuss typing strategies, receive code reviews and explore backend development best practices)"]
+              ]
+            },
+            {
+              name: "4.3 Java and Spring Boot", tasks: [
+                ["Java Fundamentals & Modern Java (Java syntax, primitive and reference types, variables, operators, control flow, methods, classes, objects, constructors, encapsulation, inheritance, polymorphism, abstraction, interfaces, generics, collections, Streams API, Lambda expressions, Optional, exception handling and modern Java features)"],
+                ["Spring Boot Fundamentals & Project Configuration (Spring ecosystem, Spring Boot architecture, project initialization with Spring Initializr, Maven or Gradle, dependency management, starters, auto-configuration, IoC container, Dependency Injection, annotations, application.properties, application.yml, profiles and environment configuration)"],
+                ["REST API Development & MVC Architecture (Spring Web, REST controllers, @RestController, @RequestMapping, @GetMapping, @PostMapping, @PutMapping, @PatchMapping, @DeleteMapping, request/response handling, DTOs, HTTP status codes, route parameters, query parameters, MVC architecture, services, repositories and separation of concerns)"],
+                ["Database Integration & Persistence with Spring Data JPA (relational databases, PostgreSQL or MySQL integration, Hibernate, JPA, entities, @Entity, @Id, repositories, JpaRepository, CRUD operations, entity relationships, lazy and eager loading, JPQL, derived queries, pagination, sorting, database migrations with Flyway or Liquibase and transaction management with @Transactional)"],
+                ["Data Validation & Exception Handling (Jakarta Bean Validation, @Valid, @NotNull, @NotBlank, @Size, @Email, custom validators, DTO validation, centralized exception handling with @ControllerAdvice and @ExceptionHandler, custom exceptions, standardized API error responses and validation error messages)"],
+                ["Spring Security & Authentication (Spring Security architecture, security filters, authentication, authorization, password hashing with BCrypt, PasswordEncoder, JWT generation and verification, access and refresh tokens, stateless authentication, protected endpoints, role-based access control, authorities, method-level security, CORS configuration and secure HTTP communication)"],
+                ["File Handling & HTTP Integrations (file uploads using MultipartFile, multipart/form-data, file validation, file size restrictions, file storage, file downloads, external API consumption with RestClient or WebClient, HTTP clients, request headers, timeouts, response handling and integration with third-party services)"],
+                ["Testing, Code Quality & API Documentation (JUnit 5, Mockito, Spring Boot Test, MockMvc, unit testing, integration testing, controller and service testing, repository testing, security testing, test profiles, test coverage, debugging, code quality, OpenAPI, Swagger UI and automated API documentation)"],
+                ["Production, Deployment & Spring Boot Best Practices (Spring Boot Actuator, health checks, application logging, monitoring, environment variables, production profiles, Maven/Gradle builds, Docker, Docker Compose, database configuration, CI/CD fundamentals, deployment, configuration management and production troubleshooting)"],
+                ["Projects & Community & Practical Development (rebuild the To-Do List REST API using Java and Spring Boot with layered MVC architecture, controllers, services, repositories, PostgreSQL, Spring Data JPA, DTOs, validation, centralized exception handling, Spring Security, JWT, BCrypt, role-based authorization, file uploads, automated tests with JUnit/Mockito/MockMvc, Swagger documentation and Docker deployment. Share the architecture on Spring Boot communities, participate in technical discussions and request code reviews)"]
+              ]
+            },
+            {
+              name: "4.4 C# and ASP.NET Core", tasks: [
+                ["C# Fundamentals & Modern C# (C# syntax, variables, primitive and reference types, operators, control flow, methods, classes, objects, constructors, encapsulation, inheritance, polymorphism, abstraction, interfaces, generics, collections, LINQ, delegates, events, Lambda expressions, extension methods, nullable reference types, exception handling, asynchronous programming with async/await and modern C# features)"],
+                [".NET Fundamentals & Project Configuration (.NET ecosystem, .NET SDK, CLR, runtime architecture, project structure, CLI commands, project creation, NuGet package management, .csproj, dependency management, configuration files, appsettings.json, environment variables, development and production environments, build and publish processes)"],
+                ["ASP.NET Core & REST API Development (ASP.NET Core architecture, Web API, project setup, controllers, ControllerBase, routing, attribute routing, HTTP methods, model binding, request/response handling, DTOs, dependency injection, service registration, configuration, RESTful conventions, HTTP status codes and layered architecture)"],
+                ["Database Integration & Entity Framework Core (relational databases, PostgreSQL or SQL Server integration, Entity Framework Core, DbContext, entities, DbSet, migrations, relationships, CRUD operations, LINQ queries, eager/lazy/explicit loading, tracking and no-tracking queries, repository pattern, transactions, pagination, filtering and database optimization)"],
+                ["Data Validation & Exception Handling (Data Annotations, FluentValidation, model validation, custom validators, DTO validation, required fields, input constraints, centralized exception handling, custom exceptions, exception middleware, Problem Details, standardized HTTP error responses and validation feedback)"],
+                ["ASP.NET Core Security & Authentication (ASP.NET Core Identity, authentication, authorization, JWT generation and validation, access and refresh tokens, password hashing, claims, roles, policies, role-based access control, authorization attributes, authentication middleware, CORS policies, HTTPS enforcement, secure cookies and protection against common web vulnerabilities)"],
+                ["Middleware, File Handling & External Integrations (middleware pipeline, custom middleware, request/response processing, CORS, HTTPS redirection, logging, file uploads with IFormFile, multipart/form-data, file validation, storage management, file downloads, HTTP clients with HttpClient and IHttpClientFactory, external REST APIs, dependency injection and third-party service integration)"],
+                ["Testing, Code Quality & API Documentation (xUnit, unit testing, integration testing, WebApplicationFactory, TestServer, Moq, service and controller testing, HTTP request simulation, authentication and authorization testing, database testing, test fixtures, code coverage, debugging, logging, OpenAPI, Swagger and automated API documentation)"],
+                ["Production, Deployment & .NET Best Practices (ASP.NET Core configuration, environment-specific settings, structured logging with ILogger, health checks, monitoring, diagnostics, performance optimization, caching, asynchronous request processing, Docker, Docker Compose, CI/CD pipelines, application publishing, Linux hosting, cloud deployment and production troubleshooting)"],
+                ["Projects & Community & Practical Development (rebuild the To-Do List REST API using C# and ASP.NET Core with layered architecture, controllers, services, repositories, Entity Framework Core, PostgreSQL or SQL Server, DTOs, validation, centralized exception handling, JWT authentication, ASP.NET Core Identity, role-based authorization, file uploads, automated tests with xUnit and WebApplicationFactory, Swagger documentation and Docker deployment. Share projects with .NET communities, participate in technical discussions and request code reviews)"]
+              ]
+            },
+            {
+              name: "4.5 Python and Django", tasks: [
+                ["Python Fundamentals (syntax, data types, functions, OOP, modules, exceptions, type hints, async/await)"],
+                ["Django Fundamentals (project structure, settings, apps, URLs, views, templates, middleware)"],
+                ["Django REST Framework (serializers, APIView, ViewSets, routers, REST APIs, JSON)"],
+                ["Database & Django ORM (models, migrations, QuerySets, CRUD, relationships, PostgreSQL)"],
+                ["Validation & Error Handling (serializer validation, custom exceptions, standardized API responses)"],
+                ["Authentication & Security (Django Auth, permissions, JWT, CSRF, CORS, password hashing)"],
+                ["Integrations & Middleware (file uploads, external APIs, HTTPX, webhooks, storage)"],
+                ["Testing & Documentation (Django TestCase, APIClient, pytest, Ruff, OpenAPI, Swagger)"],
+                ["Deployment & Production (Gunicorn, Uvicorn, Redis, Celery, Docker, CI/CD, cloud hosting)"],
+                ["Projects & Community (build a complete REST API with authentication, PostgreSQL, tests and deployment; participate in communities and code reviews)"]
+              ]
+            },
+          ]
+        },
+        {
+          num: "Phase 5", time: "6–8 weeks", title: "Databases", subs: [
+            {
+              name: "5.1 MongoDB and Mongoose", tasks: [
+                ["MongoDB Fundamentals (NoSQL, document databases, collections, documents, MongoDB Atlas)"],
+                ["Mongoose Fundamentals (installation, schemas, models, validation, connections)"],
+                ["CRUD Operations (create, find, findById, update, delete, queries)"],
+                ["Indexes & Performance (single-field indexes, compound indexes, query optimization)"],
+                ["Data Modeling (embedded documents, references, relationships, schema design)"],
+                ["Projects & Community (integrate MongoDB into your To-Do List API, optimize queries, explore MongoDB University and community discussions)"],
+                ["Resource: Primary: MongoDB University \"MongoDB Basics\" (free); Optional: MongoDB Atlas (free tier)"],
+                ["Project: Discuss MongoDB schemas in a NoSQL community"]
+              ]
+            },
+            {
+              name: "5.2 SQL, PostgreSQL and Prisma", tasks: [
+                ["SQL Fundamentals (SELECT, WHERE, DELETE, ORDER BY, GROUP BY, JOIN, CRUD)"],
+                ["Database Design & Relationships (create database schemas, tables, primary keys, foreign keys and relationships)"],
+                ["SQL CRUD Operations (INSERT, SELECT, UPDATE, DELETE)"],
+                ["Prisma Fundamentals (project setup, schema.prisma, configuration for MongoDB and PostgreSQL)"],
+                ["Prisma Client & CRUD (database queries, create, find, update, delete operations)"],
+                ["Prisma Studio (visualize and manage database records)"],
+                ["Migrations & Database Management (npx prisma migrate, schema changes, migration history)"],
+                ["SQL Resources & Learning (Mode Analytics SQL Tutorial, SQL for Data Science on Coursera, SQL in 10 Minutes)"],
+                ["Projects & Practical Development (migrate your To-Do List API to PostgreSQL using Prisma)"],
+                ["Community & Collaboration (share Prisma schemas, participate in SQL communities and code reviews)"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 6", time: "8–10 weeks", title: "Data Science and AI", subs: [
+            {
+              name: "6.1 Data Science and Analysis", tasks: [
+                ["Excel Fundamentals (interface, shortcuts, formatting, formulas, SUM, IF, VLOOKUP/XLOOKUP, Pivot Tables, charts)"],
+                ["Power BI & Data Visualization (Power Query, ETL, data modeling, relationships, DAX, dashboards, publishing)"],
+                ["Python for Data Analysis (Pandas, NumPy, data manipulation, DataFrames, missing values, data cleaning)"],
+                ["SQL for Data Analysis (queries, filtering, JOINs, aggregations, GROUP BY, data extraction)"],
+                ["Statistics & Data Science Fundamentals (mean, median, distributions, hypothesis testing, regression, classification basics)"],
+                ["Data Visualization with Python (Matplotlib, Seaborn, bar charts, scatter plots, charts and dashboards)"],
+                ["Tools & Environment (Python, Anaconda, Jupyter Notebook, Power BI Desktop, Kaggle)"],
+                ["Projects & Practical Development (analyze a Kaggle dataset, clean data, perform statistical analysis and build a Jupyter or Power BI dashboard)"],
+                ["Resources & Learning (DataCamp Data Analyst with Python, Kaggle datasets and notebooks, Python for Data Analysis by O'Reilly)"],
+                ["Community & Collaboration (publish dashboards, share notebooks and participate in Kaggle discussions)"]
+              ]
+            },
+            {
+
+              name: "6.2 AI and Machine Learning", tasks: [
+                ["AI & Machine Learning Fundamentals (supervised learning, unsupervised learning, regression, classification, clustering)"],
+                ["Mathematics for AI (linear algebra, vectors, matrices, probability, statistics)"],
+                ["Data Preprocessing & Evaluation (data cleaning, normalization, training, testing, accuracy, precision, recall)"],
+                ["Machine Learning with Scikit-learn (model training, regression, classification, clustering, model evaluation)"],
+                ["Deep Learning & Neural Networks (neurons, layers, activation functions, backpropagation, TensorFlow, PyTorch)"],
+                ["Transformers & NLP (Hugging Face, pre-trained models, text classification, tokenization, embeddings)"],
+                ["LLMs & AI Application Development (LangChain, Hugging Face API, chatbot development, AI-powered applications)"],
+                ["AI Ethics & Responsible AI (bias mitigation, fairness, privacy, transparency, responsible model usage)"],
+                ["Projects & Practical Development (build a text classifier with Hugging Face Transformers and evaluate its performance)"],
+                ["Resources & Community (Google Colab, Deep Learning with PyTorch on Coursera, AI communities and Discord discussions)"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 7", time: "8–10 weeks", title: "Platform-Specific Development (choose one)", subs: [
+            {
+              name: "7.0 Desktop Development (Electron)", tasks: [
+                ["Electron Fundamentals & Architecture (Chromium, Node.js, main and renderer processes, application lifecycle)"],
+                ["UI Development & Window Management (HTML, CSS, JavaScript, BrowserWindow, menus, dialogs, native interfaces)"],
+                ["Inter-Process Communication (IPC) (preload scripts, contextBridge, ipcMain, ipcRenderer, secure communication)"],
+                ["Native APIs & File System (file operations, notifications, system tray, clipboard, operating system integration)"],
+                ["Security & Best Practices (context isolation, sandboxing, permissions, secure IPC, dependency management)"],
+                ["Data Storage & Backend Integration (SQLite, local storage, REST APIs, authentication, offline functionality)"],
+                ["Testing, Packaging & Distribution (Electron Forge, application installers, code signing, auto-updates, cross-platform builds)"],
+                ["Projects & Practical Development (build a cross-platform To-Do desktop app with persistent storage, native features and API integration)"],
+                ["Resources & Community (official Electron documentation, Electron Forge, Electron From Scratch, GitHub and Electron communities)"]
+              ]
+            },
+            {
+              name: "7.1 Mobile Development (Flutter & Dart)", tasks: [
+                ["Dart Fundamentals (syntax, variables, data types, functions, classes, OOP, async/await, Futures)"],
+                ["Flutter Fundamentals (widgets, layouts, Material Design, UI composition, project structure, hot reload)"],
+                ["Navigation & Multi-Screen Apps (routes, navigation, named routes, screen transitions, deep linking)"],
+                ["State Management (setState, Provider, Riverpod, Bloc, state architecture)"],
+                ["API Integration & Data Persistence (REST APIs, HTTP requests, JSON, authentication, local storage, SQLite)"],
+                ["Native Features & Platform Integration (camera, location, permissions, push notifications, Android/iOS APIs)"],
+                ["Testing, Build & Deployment (unit tests, widget tests, integration tests, Android/iOS builds, simulators, app stores)"],
+                ["Tools & Resources (Flutter SDK, Android Studio, VS Code, Flutter documentation, Flutter & Dart – The Complete Guide, Expo as an alternative with React Native)"],
+                ["Projects & Practical Development (build a cross-platform To-Do mobile app connected to your REST API, with navigation, authentication, persistent storage and native features)"],
+                ["Community & Collaboration (publish your app, share it on Flutter communities and Reddit, receive feedback and contribute to projects)"]
+              ]
+            },
+            {
+              name: "7.2 Game Development (Unity & Unreal Engine)", tasks: [
+                ["Game Development Fundamentals (game loops, game objects, scenes, components, coordinates, vectors, transformations, collision detection, physics, game architecture)"],
+                ["C# & Programming for Games (C# fundamentals, OOP, classes, inheritance, interfaces, events, delegates, collections, coroutines, asynchronous programming, design patterns)"],
+                ["Unity Fundamentals & Editor (Unity Hub, Editor, GameObjects, Components, Prefabs, Scenes, Inspector, Hierarchy, Asset Pipeline, ScriptableObjects)"],
+                ["Unity Gameplay Programming (player movement, input system, physics, Rigidbody, colliders, animations, state machines, raycasting, camera control, UI, audio)"],
+                ["Unreal Engine Fundamentals (Unreal Editor, levels, actors, components, Blueprints, materials, lighting, assets, Content Browser)"],
+                ["Unreal Gameplay Programming (Blueprint scripting, C++ fundamentals, Actor lifecycle, Character classes, input mapping, collision, physics, animation Blueprints, AI behavior)"],
+                ["Game Design & World Building (game mechanics, level design, environments, terrain, lighting, materials, particles, UI/UX, sound design, storytelling)"],
+                ["Advanced Game Systems (NPCs, navigation and pathfinding, behavior trees, inventory, combat, save systems, multiplayer fundamentals, networking, optimization)"],
+                ["3D Modeling & Asset Pipeline (Blender, low-poly modeling, UV mapping, texturing, rigging, animation, importing assets, asset optimization)"],
+                ["Testing, Optimization & Publishing (debugging, profiling, frame rate, memory optimization, version control with Git, builds, platform deployment, Steam publishing fundamentals)"],
+                ["Projects & Practical Development (build a 2D platformer in Unity, develop a 3D game in Unreal, implement gameplay systems, create menus, audio, levels and publish playable builds)"],
+                ["Resources & Community (Unity Learn, Unity Documentation, Unreal Online Learning, Unreal Documentation, GameDev.tv, GitHub, Unity and Unreal developer communities)"]
+              ]
+            },
+            {
+              name: "7.3 Hardware & Embedded Systems (Arduino)", tasks: [
+                ["Electronics Fundamentals (voltage, current, resistance, power, Ohm's Law, circuits, breadboards, electronic components)"],
+                ["Arduino Fundamentals (Arduino Uno, boards, IDE, setup, digital and analog pins, GPIO, sketches, compilation and uploading code)"],
+                ["C/C++ for Embedded Systems (variables, data types, functions, pointers, arrays, libraries, memory management, embedded programming)"],
+                ["Sensors & Input Devices (temperature, humidity, light, motion, ultrasonic sensors, buttons, potentiometers, analog and digital readings)"],
+                ["Actuators & Output Devices (LEDs, RGB LEDs, buzzers, displays, motors, servos, relays, PWM control)"],
+                ["Communication Protocols (UART, I2C, SPI, serial communication, Bluetooth, Wi-Fi, ESP32 integration)"],
+                ["Embedded Systems & Hardware Integration (interrupts, timers, signal processing, sensor calibration, power management, circuit troubleshooting)"],
+                ["IoT & Connectivity (ESP32, MQTT, HTTP, REST APIs, cloud integration, remote monitoring, connected devices)"],
+                ["Projects & Practical Development (build a weather station with temperature and humidity sensors, display readings on an LCD and transmit data through Wi-Fi; develop smart home and IoT projects)"],
+                ["Resources & Community (Arduino Documentation, Arduino Project Hub, Wokwi Simulator, Tinkercad Circuits, GitHub and Arduino communities)"]
+              ]
+            },
+          ]
+        },
+        {
+          num: "Phase 8", time: "6–8 weeks", title: "DevOps and Cloud Infrastructure", subs: [
+            {
+              name: "8.1 Docker and Kubernetes", tasks: [
+                ["Docker Fundamentals (images, containers, Dockerfiles, Docker Hub, Docker CLI, build and run containers)"],
+                ["Docker Compose & Multi-Container Applications (compose files, services, networks, application and database integration)"],
+                ["Docker Storage & Networking (volumes, bind mounts, persistent data, networks, ports and container communication)"],
+                ["Advanced Docker & Optimization (multi-stage builds, layer caching, image size reduction, resource management, security and best practices)"],
+                ["Cloud Deployment with Docker (deploy containerized applications to Google Cloud)"],
+                ["Kubernetes Fundamentals (architecture, clusters, nodes, pods, deployments, services, namespaces and ConfigMaps)"],
+                ["Kubernetes Deployment & Management (Minikube, kubectl, scaling, rolling updates, secrets, persistent volumes and health checks)"],
+                ["CI/CD & Monitoring (GitHub Actions, automated builds, image registries, deployment pipelines, Prometheus and Grafana)"],
+                ["Resources & Tools (Docker Desktop, Minikube, Docker Mastery on Udemy, Docker Deep Dive by Nigel Poulton, official documentation)"],
+                ["Projects & Practical Development (containerize your To-Do List API with PostgreSQL, configure volumes and Docker Compose, deploy it to Kubernetes with Minikube, and share the Dockerfile in a DevOps community)"]
+              ]
+            },
+            {
+              name: "8.2 Cloud Computing (AWS, GCP & Azure)", tasks: [
+                ["Cloud Computing Fundamentals (cloud concepts, IaaS/PaaS/SaaS, virtualization, containers, DNS, VPN, firewalls, VPCs, IAM)"],
+                ["Cloud Architecture & Operations (public/private/hybrid/multi-cloud, regions, availability zones, scalability, load balancing, high availability, monitoring, logging, metrics, CI/CD)"],
+                ["Cloud Accounts & CLI Tools (AWS, GCP and Azure accounts, free tiers, AWS CLI, gcloud CLI, Azure CLI, credentials, resource management and billing)"],
+                ["AWS Fundamentals & Core Services (IAM, Organizations, billing, EC2, Lambda, ECS, Fargate, S3, RDS, DynamoDB, API Gateway, VPC, Route 53, CloudFront, CloudWatch, CloudTrail, CodePipeline, CodeBuild)"],
+                ["GCP Fundamentals & Core Services (projects, folders, organizations, IAM, Cloud Shell, Compute Engine, Cloud Run, App Engine, Cloud Storage, Cloud SQL, Firestore, BigQuery, Cloud Functions, VPC, Load Balancing, Cloud CDN, Cloud Build)"],
+                ["Azure Fundamentals & Core Services (subscriptions, Resource Groups, Entra ID, RBAC, Azure Portal, CLI, PowerShell, VMs, App Service, Functions, AKS, Blob Storage, Azure SQL, Cosmos DB, VNet, Load Balancer, Azure DevOps)"],
+                ["Cloud Security & Certifications (IAM, least privilege, secrets, encryption, network security, cost management; AWS Cloud Practitioner/Solutions Architect, Google Cloud Digital Leader/Associate Cloud Engineer, AZ-900/AZ-104)"],
+                ["Infrastructure as Code & Multi-Cloud (Terraform, infrastructure provisioning, reusable modules, state management, AWS/GCP/Azure infrastructure automation)"],
+                ["Containers, Kubernetes & Observability (Docker, EKS, GKE, AKS, microservices, CloudWatch, X-Ray, Google Cloud Operations Suite, Azure Monitor, Application Insights)"],
+                ["Projects & Practical Development (deploy Node.js/.NET applications to EC2, Cloud Run and App Service; host static websites with S3/Cloud Storage; build serverless APIs with Lambda/API Gateway/DynamoDB; integrate PostgreSQL, CI/CD pipelines and Terraform; deploy a multi-tier application)"],
+                ["Resources & Community (AWS Skill Builder, Google Cloud Skills Boost, Microsoft Learn, official documentation, Qwiklabs labs, A Cloud Guru and cloud engineering communities)"],
+                ["Recommended order: Cloud fundamentals → AWS as your primary platform → GCP → Azure → Terraform and Kubernetes. Focus on practical projects before pursuing certifications"]
+              ]
+            },
+          ]
+        },
+        {
+          num: "Phase 9", time: "6–8 weeks", title: "Security", subs: [
+            {
+              name: "9.1 Cybersecurity Fundamentals", tasks: [
+                ["Core Security Principles (CIA triad, confidentiality, integrity, availability, authentication, authorization, accountability, least privilege)"],
+                ["Threat Modeling & Risk Assessment (attack surfaces, assets, threats, vulnerabilities, risk analysis, STRIDE, security requirements)"],
+                ["Cryptography & Secure Communication (symmetric/asymmetric encryption, hashing, salting, digital signatures, certificates, TLS/HTTPS, key management)"],
+                ["Web Security Fundamentals (OWASP Top 10, XSS, CSRF, SQL injection, SSRF, IDOR, path traversal, security misconfigurations)"],
+                ["Identity & Access Security (authentication, authorization, sessions, cookies, JWT, OAuth 2.0, OpenID Connect, MFA, RBAC)"],
+                ["Application & Network Security (firewalls, DNS security, CORS, CSP, HTTPS, secure headers, input validation, rate limiting)"],
+                ["Secure Development Practices (OWASP ASVS, dependency scanning, secrets management, secure configuration, logging, error handling, security testing)"],
+                ["Security Testing & Vulnerability Assessment (Burp Suite, OWASP ZAP, Nmap, vulnerability scanning, penetration-testing fundamentals in authorized labs)"],
+                ["Resources & Community (OWASP documentation, OWASP Juice Shop, PortSwigger Web Security Academy, TryHackMe, Hack The Box, security communities)"],
+                ["Projects & Practical Development (perform a threat model for your To-Do API, identify and fix common OWASP vulnerabilities, configure HTTPS and secure authentication, then write a report analyzing a documented data breach)"]
+              ]
+            },
+            {
+              name: "9.2 API Security Implementation", tasks: [
+                ["Authentication & Authorization (implement JWT access and refresh tokens, password hashing with bcrypt/Argon2, role-based access control, protected routes and token expiration)"],
+                ["API Security & Protection (Helmet, security headers, CORS configuration, rate limiting, request validation, input sanitization and secure error handling)"],
+                ["HTTPS & Secure Communication (TLS certificates, HTTPS configuration, secure cookies, environment variables and secrets management)"],
+                ["Database & Data Security (SQL injection prevention, Prisma parameterized queries, least-privilege database access and sensitive data protection)"],
+                ["Security Testing & Vulnerability Scanning (OWASP ZAP, Burp Suite basics, automated scans, vulnerability identification and remediation)"],
+                ["Secure API Development (apply security controls to your To-Do List API, protect endpoints, validate permissions and prevent common OWASP vulnerabilities)"],
+                ["Projects & Practical Development (secure and deploy your To-Do List API with JWT, HTTPS, Helmet, rate limiting, protected routes and database security; test it with OWASP ZAP and document the results)"],
+                ["Resources & Community (OWASP ZAP documentation, OWASP API Security Top 10, PortSwigger Web Security Academy, cybersecurity Discord communities; share your security implementation and receive feedback)"]
+              ]
+            },
+            {
+              name: "9.3 Advanced Cybersecurity & Security Auditing", tasks: [
+                ["Penetration Testing Fundamentals (reconnaissance, enumeration, vulnerability assessment, exploitation concepts, Metasploit, authorized testing environments)"],
+                ["Advanced Vulnerability Analysis (OWASP Top 10, privilege escalation concepts, insecure configurations, access control flaws, vulnerability prioritization)"],
+                ["Container & Infrastructure Security (Docker hardening, non-root users, minimal base images, image scanning, secrets management, network isolation, Kubernetes security basics)"],
+                ["Cloud Security (IAM hardening, least privilege, security groups, encryption, secrets management, cloud logging, infrastructure misconfigurations)"],
+                ["Security Auditing & Incident Response (security audits, log analysis, incident detection, evidence collection, remediation plans, vulnerability reports)"],
+                ["Bug Bounty & Responsible Disclosure (HackerOne, Bugcrowd, scope rules, vulnerability reporting, responsible disclosure and ethical testing)"],
+                ["Projects & Practical Development (conduct an authorized security audit of your To-Do List API and Docker environment, document vulnerabilities, prioritize risks, implement fixes and produce a final security report)"],
+                ["Resources & Community (TryHackMe, Hack The Box, Metasploit documentation, Docker security documentation, HackerOne and cybersecurity communities)"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 10", time: "6–8 weeks", title: "Testing and Software Architecture", subs: [
+
+            {
+              name: "10.1 Automated Testing -  Testing & Quality Assurance", tasks: [
+                ["Testing Fundamentals (testing pyramid, unit, integration, end-to-end testing, test isolation and best practices)"],
+                ["Unit Testing (Jest, test suites, assertions, mocks, spies, isolated function testing)"],
+                ["Test Coverage & Quality (coverage reports, statements, branches, functions, lines, edge cases)"],
+                ["Testing Frameworks & Resources (Jest, Vitest, NUnit, xUnit, JUnit 5, Mockito, Cypress, Selenium, Playwright, freeCodeCamp Testing with Jest, official documentation)"],
+                ["Mocking & Test Data (mocks, stubs, spies, fixtures, factories, test data management)"],
+                ["Integration & API Testing (Supertest, HTTP requests, endpoints, status codes, authentication, database integration)"],
+                ["Database Testing (isolated test databases, transactions, migrations, cleanup, Testcontainers)"],
+                ["End-to-End & Frontend Testing (Playwright, Cypress, React Testing Library, complete user workflows)"],
+                ["Test-Driven Development (TDD) (Red-Green-Refactor, writing tests before implementation, refactoring and regression testing)"],
+                ["CI/CD & Test Automation (GitHub Actions, automated test pipelines, test reports, quality gates, flaky test prevention)"],
+                ["Projects & Practical Development (expand your To-Do List API test suite, apply TDD to a new feature, implement unit/integration/E2E tests, improve coverage and automate execution with GitHub Actions)"]
+              ]
+            },
+            {
+              name: "10.2 Clean Architecture & Design Patterns", tasks: [
+                ["Software Design Principles (SOLID, DRY, KISS, YAGNI, separation of concerns, modularity, cohesion and coupling)"],
+                ["REST API Design & Best Practices (resource naming, HTTP methods, status codes, pagination, filtering, versioning, error handling and API standards)"],
+                ["Project Architecture & MVC (MVC, layered architecture, controllers, services, models, dependency injection and project organization)"],
+                ["Clean Architecture Fundamentals (domain, application/use cases, infrastructure, presentation, separation of layers and dependency rules)"],
+                ["Domain-Driven Design (DDD) (entities, value objects, aggregates, repositories, domain services, bounded contexts and ubiquitous language)"],
+                ["Data Modeling & DTOs (entities, input/output DTOs, validation, mapping, interfaces and data transfer between layers)"],
+                ["Design Patterns (Singleton, Factory, Strategy, Repository, Adapter, Observer, Decorator, Builder and Dependency Injection)"],
+                ["Dependency Inversion & Testing (interfaces, abstractions, dependency injection, repository abstraction, mocking and testable architecture)"],
+                ["Code Quality & API Documentation (Clean Code, ESLint, Prettier, Swagger/OpenAPI, Postman, code reviews and architecture diagrams)"],
+                ["Projects & Practical Development (refactor your To-Do List API using Clean Architecture, MVC, SOLID, DTOs, Repository and Strategy patterns; document the architecture and API, then discuss your design decisions in a software engineering community)"],
+                ["Resources & Community (Clean Code by Robert C. Martin, Clean Architecture by Robert C. Martin, Udemy Clean Code courses, Postman, Swagger documentation and software engineering communities)"],
+                ["Recommended order: SOLID principles → MVC and REST → Clean Architecture → DDD → Design Patterns → practical API refactoring"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 11", time: "4–6 weeks", title: "Advanced DevOps and Automation", subs: [
+            {
+              name: "11.1 CI/CD with GitHub Actions", tasks: [
+                ["CI/CD Fundamentals (continuous integration, continuous delivery/deployment, pipeline stages, workflows, runners, jobs, steps and triggers)"],
+                ["GitHub Actions Fundamentals (YAML workflows, events, actions, secrets, variables, artifacts, caching and environment configuration)"],
+                ["Automated Code Quality & Testing (ESLint, Prettier, unit tests, integration tests, build validation, coverage reports and quality gates)"],
+                ["Build & Deployment Pipelines (automated builds, Docker image creation, GitHub Container Registry, versioning and artifact management)"],
+                ["Staging & Production Deployment (deployment environments, approval gates, environment secrets, rollback strategies, release management and deployment automation)"],
+                ["Advanced Pipeline Practices (matrix builds, reusable workflows, dependency caching, concurrency, permissions, security scanning and supply chain protection)"],
+                ["Monitoring & Pipeline Status (workflow logs, failure notifications, execution reports, GitHub Actions status badges and README integration)"],
+                ["Projects & Practical Development (implement CI/CD for your To-Do List API with lint, tests, build, Docker image publishing and automated staging/production deployment; document and share the pipeline in a DevOps community)"]
+              ]
+            },
+            {
+              name: "11.2 Advanced DevOps & Infrastructure Automation", tasks: [
+                ["Kubernetes & Container Orchestration (clusters, pods, deployments, services, namespaces, ConfigMaps, Secrets, scaling and health checks)"],
+                ["Helm & Kubernetes Deployment (charts, templates, values, releases, upgrades, rollbacks and environment-specific configurations)"],
+                ["Infrastructure as Code with Terraform (providers, resources, variables, outputs, modules, state management, remote backends and infrastructure provisioning)"],
+                ["Cloud & Infrastructure Automation (AWS/GCP/Azure resources, networking, IAM, managed Kubernetes, automated provisioning and configuration management)"],
+                ["Monitoring & Observability (Prometheus, Grafana, metrics, dashboards, alerts, service health, resource utilization and application performance)"],
+                ["Centralized Logging & Troubleshooting (Grafana Loki, ELK Stack, log aggregation, structured logging, log queries and incident investigation)"],
+                ["Reliability & Production Operations (high availability, autoscaling, load balancing, backup, disaster recovery, SLI, SLO, SLA and incident response)"],
+                ["DevSecOps & Infrastructure Security (container scanning, vulnerability management, secrets, RBAC, network policies, least privilege and automated security checks)"],
+                ["Projects & Practical Development (deploy your To-Do List API to Kubernetes using Helm, provision infrastructure with Terraform, configure Prometheus/Grafana monitoring and centralized logging with Loki; document and share the architecture in a DevOps community)"],
+                ["Resources & Community (GitHub Actions documentation, Kubernetes documentation, Helm documentation, Terraform tutorials, Prometheus, Grafana, Grafana Loki, CNCF and DevOps communities)"],
+                ["Recommended learning order: GitHub Actions → automated deployment → Kubernetes → Helm → Terraform → monitoring and logging → production reliability"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 12", time: "8–10 weeks", title: "Emerging Technologies", subs: [
+            {
+              name: "12.1 Blockchain & Smart Contract Development", tasks: [
+                ["Blockchain Fundamentals (distributed ledgers, decentralization, blocks, transactions, nodes, consensus mechanisms, cryptographic hashing and public/private keys)"],
+                ["Ethereum & Web3 Fundamentals (Ethereum architecture, EVM, accounts, wallets, gas fees, transactions, testnets and Web3 ecosystem)"],
+                ["Solidity Programming (syntax, data types, functions, modifiers, events, mappings, structs, inheritance and error handling)"],
+                ["Smart Contract Development (contract deployment, interactions, access control, events, security vulnerabilities, reentrancy and gas optimization)"],
+                ["Development Tools & Testing (Remix IDE, Hardhat, Foundry, ethers.js, automated contract testing and debugging)"],
+                ["dApp Development (connect smart contracts to frontend applications, MetaMask, wallet authentication, Web3.js/ethers.js and decentralized interactions)"],
+                ["Projects & Practical Development (build a decentralized voting dApp with Solidity, deploy contracts to an Ethereum testnet, connect a frontend and test contract interactions)"],
+                ["Resources & Community (CryptoZombies, Solidity documentation, Ethereum documentation, Hardhat, Foundry, OpenZeppelin and blockchain developer communities)"]
+              ]
+            },
+            {
+              name: "12.2 Quantum Computing & Qiskit", tasks: [
+                ["Quantum Computing Fundamentals (classical vs. quantum computing, qubits, superposition, entanglement, measurement and quantum states)"],
+                ["Mathematics for Quantum Computing (complex numbers, vectors, matrices, linear algebra, probability and tensor products)"],
+                ["Quantum Gates & Circuits (Pauli gates, Hadamard, CNOT, rotation gates, circuit construction, measurement and quantum operations)"],
+                ["Quantum Algorithms (Deutsch-Jozsa, Grover's search, quantum Fourier transform and Shor's algorithm fundamentals)"],
+                ["Python & Qiskit Development (Qiskit SDK, quantum circuit creation, simulators, transpilation, execution and result analysis)"],
+                ["Quantum Simulation & Hardware (simulate quantum circuits, IBM Quantum Platform, quantum backends, noise models and hardware limitations)"],
+                ["Projects & Practical Development (implement and simulate Grover's search algorithm using Qiskit, visualize quantum circuits and analyze measurement results)"],
+                ["Resources & Community (Qiskit documentation, IBM Quantum Learning, Quantum Computing for Everyone, edX quantum computing courses and quantum computing communities)"],
+                ["Recommended learning order: Blockchain fundamentals → Solidity → Smart Contracts → dApps → Quantum fundamentals → Mathematics → Qiskit → Quantum algorithms"]
+              ]
+            },
+            {
+              name: "12.3 Virtual Reality (VR), OpenGL & WebGL", tasks: [
+                ["Computer Graphics Fundamentals (2D/3D graphics, vectors, matrices, transformations, projections and rendering pipeline)"],
+                ["OpenGL & GLSL (graphics pipeline, buffers, textures, shaders, lighting, materials and 3D rendering)"],
+                ["WebGL & Three.js (JavaScript, canvas, shaders, 3D scenes, cameras, animations, models and interactions)"],
+                ["Virtual Reality Fundamentals (VR headsets, stereoscopic rendering, tracking, controllers, spatial interaction and user experience)"],
+                ["VR Development & Frameworks (WebXR, OpenXR, Unity XR, Unreal Engine VR and cross-platform development)"],
+                ["Projects & Practical Development (create an interactive OpenGL scene, a 3D web experience with Three.js and a VR application with Unity or WebXR)"],
+                ["Resources & Community (LearnOpenGL, MDN WebGL, Three.js, WebXR, OpenXR and Unity Learn)"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 13", time: "6–8 weeks", title: "Career Preparation and Integration Projects", subs: [
+            {
+              name: "13.1 Career Skills & Professional Development", tasks: [
+                ["GitHub & Developer Portfolio (professional profile, repositories, README, contribution history, pinned projects, documentation and open-source contributions)"],
+                ["Technical Resume & LinkedIn (ATS-friendly resume, international CV, professional summary, technical skills, project descriptions, LinkedIn optimization)"],
+                ["Technical Interview Preparation (data structures, algorithms, Big-O, LeetCode, problem-solving, system design and coding challenges)"],
+                ["Behavioral & Communication Skills (STAR method, teamwork, technical communication, English interviews, presentations and collaboration)"],
+                ["Software Engineering Practices (Git workflows, pull requests, code reviews, documentation, Agile, Scrum, issue tracking and teamwork)"],
+                ["Professional English (technical vocabulary, writing documentation, meetings, interviews, presentations and client communication)"],
+                ["Mock Interviews & Assessments (Pramp, interviewing.io, technical challenges, mock interviews and feedback)"],
+                ["Projects & Practical Development (polish your To-Do List API into a professional portfolio project with tests, documentation, Docker, CI/CD and cloud deployment)"]
+              ]
+            },
+            {
+              name: "13.2 Integration Projects & Specialization", tasks: [
+                ["Full-Stack Web Development (React, Next.js, Node.js, TypeScript, PostgreSQL, Prisma, authentication, Docker, cloud and CI/CD)"],
+                ["AI Engineering & Machine Learning (Python, FastAPI, LLMs, LangChain, RAG, embeddings, vector databases, model integration and deployment)"],
+                ["Data Science & Analytics (Python, Pandas, NumPy, SQL, Power BI, machine learning, data visualization and dashboards)"],
+                ["Mobile Development (Flutter/Dart or React Native, REST APIs, authentication, local storage, notifications and app publishing)"],
+                ["Game Development (Unity/C#, Unreal Engine/C++, gameplay systems, 2D/3D environments, UI, physics and publishing)"],
+                ["Cybersecurity (secure APIs, penetration-testing labs, vulnerability assessment, OWASP, security auditing and DevSecOps)"],
+                ["Desktop Development (Electron, TypeScript, React, Node.js, SQLite, native integrations and application packaging)"],
+                ["Cloud & DevOps Engineering (AWS/GCP/Azure, Docker, Kubernetes, Terraform, GitHub Actions, monitoring and infrastructure automation)"],
+                ["Emerging Technologies (Solidity, Ethereum, smart contracts, Web3, Qiskit and quantum computing experiments)"],
+                ["Projects & Practical Development (complete at least 2–3 substantial projects in your chosen specialization, integrating frontend, backend, databases, testing, security and deployment where applicable)"]
+              ]
+            },
+            {
+              name: "13.3 Freelancing & International Career", tasks: [
+                ["Freelancing Fundamentals (freelance business models, service positioning, niche selection, pricing, project scope and client expectations)"],
+                ["Freelance Platforms (create professional profiles on Upwork, Fiverr, Freelancer and Contra)"],
+                ["Portfolio & Service Presentation (personal website, project demonstrations, case studies, GitHub, testimonials and service descriptions)"],
+                ["Proposals & Client Acquisition (write proposals, understand client requirements, create estimates, negotiate contracts and pitch technical solutions)"],
+                ["International Payments & Business (invoicing, payment platforms, exchange rates, contracts, taxes and financial organization)"],
+                ["Remote Work & Collaboration (async communication, time zones, Slack, Discord, Trello, Jira, Notion and remote teamwork)"],
+                ["Market Research & Positioning (identify high-demand skills, research international salaries, analyze competitors and define profitable services)"],
+                ["Projects & Practical Development (create Upwork/Fiverr profiles, publish your portfolio, write sample proposals and pitch your To-Do API or another finished project as a freelance service)"],
+                ["Resources & Community (Upwork Academy, Fiverr Learn, LinkedIn, Indie Hackers, GitHub, freelance communities and international developer networks)"]
+              ]
+            },
+            {
+              name: "13.4 Certifications & Technical Interviews", tasks: [
+                ["Cloud Certifications (AWS Certified Developer – Associate, AWS Solutions Architect – Associate, Google Associate Cloud Engineer, Microsoft Azure certifications)"],
+                ["Cybersecurity Certifications (CompTIA Security+, ISC2 Certified in Cybersecurity, practical security labs and vendor-specific certifications)"],
+                ["DevOps & Infrastructure Certifications (Terraform Associate, Kubernetes CKA/CKAD, cloud DevOps certifications)"],
+                ["Programming & Framework Assessments (technical coding challenges, language-specific assessments, backend and frontend interviews)"],
+                ["Algorithms & Data Structures (arrays, strings, linked lists, stacks, queues, hash maps, trees, graphs, sorting, searching and dynamic programming)"],
+                ["System Design Interviews (scalability, distributed systems, caching, databases, queues, load balancing, microservices and architecture decisions)"],
+                ["International Interview Preparation (English technical interviews, behavioral questions, live coding, take-home assignments and salary negotiation)"],
+                ["Professional Credentials & Portfolio (publish relevant certifications, project achievements, technical articles and contributions on LinkedIn and GitHub)"],
+                ["Certifications are optional and should follow your chosen career path. Prioritize practical experience and projects before collecting credentials"]
+              ]
+            },
+            {
+              name: "13.5 Professional Portfolio & Final Integration Projects", tasks: [
+                ["REST API & Backend Portfolio (Node.js, TypeScript, JWT, PostgreSQL, Prisma, validation, testing, Docker and cloud deployment)"],
+                ["Authentication & Authorization System (login, registration, JWT, refresh tokens, password hashing, RBAC, PostgreSQL/MongoDB and security testing)"],
+                ["Full-Stack Blog with Admin Panel (React, Node.js, TypeScript, MongoDB/PostgreSQL, authentication, dashboard and Docker)"],
+                ["Finance Management Dashboard (React, Node.js, Prisma, PostgreSQL, charts, authentication, Docker and Cloud Run)"],
+                ["E-commerce Platform (Next.js, Node.js, PostgreSQL, shopping cart, payments integration, authentication, admin panel, Docker and AWS)"],
+                ["SaaS Scheduling Platform (React, Node.js, TypeScript, MongoDB/PostgreSQL, multi-user accounts, scheduling, notifications, GCP and CI/CD)"],
+                ["AI-Powered Application (Python, FastAPI, LLMs, LangChain, RAG, vector database, authentication and cloud deployment)"],
+                ["Mobile & Desktop Application (Flutter or React Native; Electron, API integration, authentication, persistent storage and cross-platform builds)"],
+                ["Game & Blockchain Projects (publish a playable Unity/Unreal game and build a Solidity-based decentralized application)"],
+                ["Final Portfolio & Presentation (deploy your projects, write technical case studies, create architecture diagrams, record demonstrations, publish documentation and present your work at hackathons or developer communities)"]
+              ]
+            },
+            {
+              name: "13.6 Project Technology Reference", tasks: [
+                ["Use these stacks as starting points rather than treating every project as a separate mandatory assignment"],
+                ["REST API — Node.js + TypeScript + PostgreSQL + JWT"],
+                ["Authentication API — Node.js + TypeScript + Prisma + PostgreSQL/MongoDB"],
+                ["Containerized CRUD — React + Express + PostgreSQL + Prisma + Docker"],
+                ["Blog & Admin Panel — React + Node.js + MongoDB + Docker"],
+                ["Finance Dashboard — React + Node.js + Prisma + Cloud Run"],
+                ["E-commerce — Next.js + Node.js + PostgreSQL + Docker + AWS"],
+                ["SaaS Scheduling — React + Node.js + PostgreSQL + GCP + CI/CD"],
+                ["AI Recommendation System — Python + FastAPI + Scikit-learn + PostgreSQL"],
+                ["AI Chatbot — Python + LangChain + LLM API + Vector Database"],
+                ["Mobile Application — Flutter + Dart + REST API + PostgreSQL"],
+                ["Desktop Application — Electron + React + TypeScript + SQLite"],
+                ["3D Game — Unity + C# or Unreal Engine + C++"],
+                ["Cybersecurity Lab — Kali Linux + OWASP ZAP + Burp Suite + Docker"],
+                ["Cloud Infrastructure — AWS/GCP + Terraform + Kubernetes + GitHub Actions"],
+                ["Blockchain dApp — Solidity + Ethereum + Hardhat + React"]
+              ]
+            }
+          ]
+        },
+        {
+          num: "Phase 14", time: "Overview", title: "IT Careers (Superficial Overview)", tasks: [
+            ["Software Engineer (Web/Full-Stack): logic, DSA, frontend, backend, databases, architecture, testing, APIs, system design, Git, Docker"],
+            ["AI Engineer: math, Python, ML, deep learning, NLP, computer vision, LLMs, ethics, Docker"],
+            ["Mobile Engineer: app lifecycle, Android/iOS, cross-platform, APIs, databases, publishing"],
+            ["Game Engineer: math, Unity, Unreal, design patterns, multiplayer, performance"],
+            ["Data Engineer / Scientist / Analyst: SQL, Python, statistics, ETL, warehousing, visualization"],
+            ["DevOps Engineer: Git, CI/CD, Docker, Kubernetes, IaC, monitoring, cloud"],
+            ["Blockchain/Web3 Engineer: fundamentals, cryptography, Solidity, DApps, security"],
+            ["Cloud Engineer: IaaS/PaaS/SaaS, AWS/GCP/Azure, containers, IaC, observability"],
+            ["Cybersecurity Engineer: networking, cryptography, OWASP, pentesting, compliance"],
+            ["Systems Engineer: architecture, OS, low-level, compilers, virtualization"],
+            ["Network Engineer: LAN/WAN, routing, security protocols, SDN, cloud networking"],
+            ["Embedded/IoT Engineer: electronics, microcontrollers, C/C++, RTOS, IoT protocols"],
+            ["Research Engineer: advanced math, theory, algorithms, AI research"],
+            ["Desktop Engineer: Electron, Qt, .NET, system APIs, cross-platform"],
+            ["Quantum Computing Engineer: quantum mechanics, algorithms, Qiskit/Cirq"],
+            ["Virtual Reality Engineer: 3D graphics, Unity/Unreal VR, spatial audio"]
+          ]
+        }
+      ]
+    };
+    function norm(d) { d.phases.forEach(p => { if (p.tasks) p.tasks = p.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t); if (p.subs) p.subs.forEach(s => s.tasks = s.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t)) }); return d }
+    let D, edit = false;
+    const CONTENT_VERSION = 3;   // aumente este número sempre que mudar o DEF (qualquer fase)
+
+    // mantém o que você já marcou, comparando pelo texto da task
+    function mergeDone(fresh, old) {
+      const done = new Set();
+      const walk = (d, fn) => d.phases.forEach(p => {
+        (p.tasks || []).forEach(fn);
+        (p.subs || []).forEach(s => s.tasks.forEach(fn));
+      });
+      walk(old, t => { if (t.d) done.add(t.t) });
+      walk(fresh, t => { if (done.has(t.t)) t.d = true });
+      return fresh;
+    }
+
+    function load() {
+      try {
+        const r = localStorage.getItem(KEY);
+        if (r) {
+          const old = norm(JSON.parse(r));
+          if ((old.cv || 0) < CONTENT_VERSION) {
+            const fresh = mergeDone(norm(structuredClone(DEF)), old);
+            fresh.cv = CONTENT_VERSION;
+            localStorage.setItem(KEY, JSON.stringify(fresh));
+            return fresh;
+          }
+          return old;
+        }
+      } catch (e) { }
+      const fresh = norm(structuredClone(DEF));
+      fresh.cv = CONTENT_VERSION;
+      return fresh;
+    }
+    D = load();
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e };
+    const btn = (x, c, f) => { const b = el("button", c, x); b.onclick = e => { e.stopPropagation(); f() }; return b };
+    function save() {
+      try {
+        D.cv = CONTENT_VERSION;
+        localStorage.setItem(KEY, JSON.stringify(D));
+      } catch (e) { }
+    }
+    function commit() {
+      save();
+      render();
+    }
+    function modal(title, fields, ok) {
+      const ov = el("div", "ov"), m = el("div", "md"); m.append(el("h3", "", esc(title)));
+      const inp = {};
+      fields.forEach(f => {
+        m.append(el("label", "", esc(f.l))); let i;
+        if (f.t === "area") i = el("textarea"); else if (f.t === "sel") { i = el("select"); f.o.forEach(o => { const op = el("option", "", esc(o[1])); op.value = o[0]; i.append(op) }) } else i = el("input");
+        i.value = f.v == null ? "" : f.v; inp[f.k] = i; m.append(i)
+      });
+      const r = el("div", "row"), close = () => ov.remove();
+      r.append(btn("Cancel", "", close), btn("Save", "ok", () => { const v = {}; for (const k in inp) v[k] = inp[k].value; close(); ok(v) }));
+      m.append(r); ov.append(m); ov.onclick = e => { if (e.target === ov) close() }; document.body.append(ov); const f = m.querySelector("input,textarea"); if (f) f.focus()
+    }
+    function taskModal(t, arr) { modal(t ? "Edit task" : "New task", [{ k: "t", l: "Text", v: t && t.t }, { k: "d", l: "Status", t: "sel", v: t && t.d ? "1" : "0", o: [["0", "Pending"], ["1", "Done"]] }], v => { if (!v.t.trim()) return; const n = { t: v.t.trim(), d: v.d === "1" }; if (t) Object.assign(t, n); else arr.push(n); commit() }) }
+
+    /* ===== Reorder: drag & drop + arrows ===== */
+    let dragSrc = null;
+    function taskList(arr, box) {
+      arr.forEach((t, i) => {
+        const r = el("div", "task" + (t.d ? " done" : ""), `<span class="box">${t.d ? "✓" : ""}</span><span>${esc(t.t)}</span>`);
+        r.onclick = () => { t.d = !t.d; commit() };
+        if (edit) {
+          r.append(ctl(arr, i, () => taskModal(t, arr)));
+          r.draggable = true;
+          r.ondragstart = e => { dragSrc = { arr, i }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", ""); r.classList.add("drag") };
+          r.ondragend = () => { dragSrc = null; r.classList.remove("drag") };
+          r.ondragover = e => { if (!dragSrc) return; e.preventDefault(); const b = r.getBoundingClientRect(), bot = e.clientY > b.top + b.height / 2; r.classList.toggle("over-bot", bot); r.classList.toggle("over-top", !bot) };
+          r.ondragleave = () => r.classList.remove("over-top", "over-bot");
+          r.ondrop = e => { e.preventDefault(); if (!dragSrc) return; const bot = r.classList.contains("over-bot"); const item = dragSrc.arr[dragSrc.i]; dragSrc.arr.splice(dragSrc.i, 1); dragSrc = null; if (item === t) { commit(); return } const ti = arr.indexOf(t) + (bot ? 1 : 0); arr.splice(ti, 0, item); commit() };
+        }
+        box.append(r)
+      });
+      if (edit) box.append(btn("+ task", "add sm", () => taskModal(null, arr)))
+    }
+    function move(a, i, dir) { const j = i + dir; if (j < 0 || j >= a.length) return;[a[i], a[j]] = [a[j], a[i]]; commit() }
+    function ctl(a, i, ed) { const w = el("span", "ctl"); w.append(btn("↑", "", () => move(a, i, -1)), btn("↓", "", () => move(a, i, 1)), btn("✎", "", ed), btn("✕", "", () => { if (confirm("Delete this item?")) { a.splice(i, 1); commit() } })); return w }
+
+    function phaseBanner(p) {
+      const b = el("div", "phase-banner", `<span class="pbig">${esc(p.num)}</span><h2>${esc(p.title)}</h2><span class="ptime">${esc(p.time)}</span>`);
+      return b;
+    }
+
+    /* ===== BACKUP (modal texto, igual ao New Job) ===== */
+    function abrirBackup() {
+      const ov = el("div", "ov");
+      const m = el("div", "md");
+      m.style.maxWidth = "560px";
+      m.innerHTML = `<h3>Backup</h3>
+        <p style="color:var(--faint);font-size:.85rem;margin-bottom:10px">Copie o texto abaixo para guardar. Para restaurar, cole um backup e salve.</p>`;
+      const ta = el("textarea");
+      ta.style.minHeight = "240px";
+      ta.style.fontFamily = "monospace";
+      ta.style.fontSize = ".78rem";
+      ta.value = JSON.stringify(D);
+      m.append(ta);
+      const r = el("div", "row");
+      const close = () => ov.remove();
+      const salvar = btn("Salvar / Restaurar", "ok", () => {
+        try {
+          const x = JSON.parse(ta.value);
+          if (!x.phases || !x.nodes) throw 0;
+          D = norm(x);
+          commit();
+          close();
+        } catch (_) {
+          alert("JSON inválido!");
+        }
+      });
+      r.append(btn("Cancelar", "", close), salvar);
+      m.append(r);
+      ov.append(m);
+      ov.onclick = e => { if (e.target === ov) close() };
+      document.body.append(ov);
+      ta.focus();
+      ta.select();
+    }
+
+    function render() {
+      const H = D.hero, hb = $("#hero"); hb.innerHTML = `<div class="badge">${esc(H.badge)}</div><h1>${esc(H.name)}</h1><p>${esc(H.tag)}</p><div class="chips" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${H.chips.map(c => `<span class="tag">${esc(c)}</span>`).join("")}</div>`;
+      let n = 0, d = 0; D.phases.forEach(p => { if (p.tasks) p.tasks.forEach(t => { n++; if (t.d) d++ }); if (p.subs) p.subs.forEach(s => s.tasks.forEach(t => { n++; if (t.d) d++ })) }); const pc = n ? Math.round(d / n * 100) : 0;
+      const sb = $("#stats"); sb.innerHTML = "";
+      D.stats.forEach((s, i) => { const b = el("div", "stat", `<b>${s.auto ? pc + "%" : esc(s.v)}</b><span>${esc(s.l)}</span>`); sb.append(b) });
+
+      // map
+      const mg = $("#mapGrid"); mg.innerHTML = "";
+      D.nodes.forEach((nd, i) => {
+        const c = el("div", "node", `
+<div class="top"><span class="id">${esc(nd.id)}</span><span class="status ${nd.status}">${esc(nd.status)}</span></div>
+<div class="icon">${esc(nd.icon)}</div>
+<h3>${esc(nd.title)}</h3><p>${esc(nd.desc)}</p>
+<div class="tags">${nd.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`); mg.append(c)
+      });
+
+      // ===== PHASES =====
+      const pb = $("#phasesBox"); pb.innerHTML = "";
+      D.phases.forEach((p, i) => {
+        const block = el("div", "phase-block");
+        const head = phaseBanner(p);
+        if (edit) head.append(ctl(D.phases, i, () => { modal("Edit phase", [{ k: "num", l: "Phase number", v: p.num }, { k: "title", l: "Title", v: p.title }, { k: "time", l: "Time", v: p.time }], v => { Object.assign(p, v); commit() }) }));
+        block.append(head);
+        const total = (p.tasks ? p.tasks.length : 0) + (p.subs ? p.subs.reduce((a, s) => a + s.tasks.length, 0) : 0);
+        block.append(el("p", "phase-meta", `${total} tasks · ${p.subs ? p.subs.length : 0} sub-phases`));
+
+        const card = el("div", "phase-card");
+        if (p.tasks) { const box = el("div"); taskList(p.tasks, box); card.append(box) }
+        if (p.subs) {
+          p.subs.forEach((s, j) => {
+            const sh = el("div", "subphase", `${esc(s.name)}`);
+            if (edit) sh.append(ctl(p.subs, j, () => modal("Edit sub-phase", [{ k: "name", l: "Name", v: s.name }], v => { if (v.name.trim()) { s.name = v.name.trim(); commit() } })));
+            card.append(sh);
+            const box = el("div"); taskList(s.tasks, box); card.append(box);
+          })
+        }
+        block.append(card);
+        pb.append(block);
+      });
+
+      // tool
+      const tool = $("#tool"); tool.innerHTML = "";
+      if (edit) {
+        tool.append(btn("↺ Restore", "", () => { if (confirm("Restore original content? Your edits will be lost.")) { D = norm(structuredClone(DEF)); commit() } }));
+      }
+      tool.append(btn("💾 Backup", "", abrirBackup));
+      tool.append(btn(edit ? "✓ Done editing" : "✏️ Edit", edit ? "on" : "", () => { edit = !edit; render() }));
+    }
+    render();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Economia · Educação Financeira · Investimentos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%2312171d%22/><text x=%2250%22 y=%2278%22 font-size=%2280%22 text-anchor=%22middle%22>💰</text></svg>">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif
+    }
+
+    :root {
+      --bg-body: #f2f5f9;
+      --bg-card: #fff;
+      --primary-blue: #1e4a6f;
+      --primary-light: #2a6b9c;
+      --accent-green: #2b8c5e;
+      --accent-green-light: #3aa574;
+      --accent-red: #c0392b;
+      --gray-100: #f8fafc;
+      --gray-200: #e9eef3;
+      --gray-300: #d0dae3;
+      --gray-600: #4a5f6e;
+      --gray-800: #1e2f3a;
+      --shadow: 0 4px 12px rgba(0, 0, 0, .04), 0 1px 3px rgba(0, 0, 0, .06);
+      --radius: 16px
+    }
+
+    body {
+      background: var(--bg-body);
+      padding: 20px;
+      color: var(--gray-800);
+      line-height: 1.4
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, #1e4a6f, #2a6b9c);
+      color: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+      padding: 18px 28px
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .header-brand>i {
+      font-size: 2rem;
+      color: #f1c40f
+    }
+
+    .header-brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700
+    }
+
+    .header-brand p {
+      font-size: .8rem;
+      opacity: .85;
+      margin-top: 2px
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .header-nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      opacity: .85;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: .15s;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent
+    }
+
+    .header-nav a:hover {
+      opacity: 1;
+      border-bottom-color: #f1c40f
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .btn-backup {
+      background: rgba(255, 255, 255, .15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .35);
+      padding: 7px 14px;
+      border-radius: 40px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: .15s
+    }
+
+    .btn-backup:hover {
+      background: rgba(255, 255, 255, .28)
+    }
+
+    @media(max-width:700px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .header-nav {
+        gap: 12px
+      }
+
+      .header-nav a {
+        font-size: .78rem
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+      border: 1px solid var(--gray-200)
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .card-header h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .card-header h2 i {
+      color: var(--accent-green)
+    }
+
+    .btn {
+      background: var(--gray-100);
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: .85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: .15s;
+      border: 1px solid var(--gray-200);
+      color: var(--gray-800)
+    }
+
+    .btn:hover {
+      background: var(--gray-200)
+    }
+
+    .btn-primary {
+      background: var(--primary-blue);
+      border-color: var(--primary-blue);
+      color: #fff
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light)
+    }
+
+    .btn-success {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #fff
+    }
+
+    .btn-success:hover {
+      background: var(--accent-green-light)
+    }
+
+    .btn-danger {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: .75rem
+    }
+
+    .btn-icon {
+      background: transparent;
+      border: none;
+      padding: 6px 8px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--gray-600);
+      transition: .1s
+    }
+
+    .btn-icon:hover {
+      background: var(--gray-200);
+      color: var(--primary-blue)
+    }
+
+    .btn-icon.danger:hover {
+      background: #fde8e8;
+      color: var(--accent-red)
+    }
+
+    .btn-icon:disabled {
+      opacity: .25;
+      cursor: default;
+      pointer-events: none
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200)
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+      min-width: 600px
+    }
+
+    th {
+      background: var(--gray-100);
+      padding: 12px 10px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--gray-600);
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      border-bottom: 1px solid var(--gray-200)
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: middle
+    }
+
+    tr:last-child td {
+      border-bottom: none
+    }
+
+    tr:hover td {
+      background: var(--gray-100)
+    }
+
+    .valor {
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+      white-space: nowrap
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px
+    }
+
+    @media(max-width:1000px) {
+      .grid-2 {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .text-muted {
+      color: var(--gray-600);
+      font-size: .85rem
+    }
+
+    .mini-stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--gray-200)
+    }
+
+    .mini-stat:last-child {
+      border-bottom: none
+    }
+
+    .input-inline {
+      padding: 8px 10px;
+      border: 1px solid var(--gray-300);
+      border-radius: 8px;
+      font-size: .9rem;
+      background: #fff;
+      width: 100%
+    }
+
+    .input-inline:focus {
+      outline: 2px solid var(--primary-light);
+      border-color: transparent
+    }
+
+    .input-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 480px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .15)
+    }
+
+    .modal-box h3 {
+      margin-bottom: 16px;
+      color: var(--primary-blue)
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent-green);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+      font-weight: 500;
+      font-size: .9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .25s;
+      z-index: 2000;
+      pointer-events: none
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .toast.error {
+      background: var(--accent-red)
+    }
+
+    /* planilha anual */
+    .pl-params {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px
+    }
+
+    .pl-params label {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .pl-params input {
+      width: 130px
+    }
+
+    .pl-wrap {
+      overflow: auto;
+      max-height: 75vh;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px
+    }
+
+    #tblPlanilha {
+      min-width: 1350px;
+      font-size: .82rem
+    }
+
+    #tblPlanilha th,
+    #tblPlanilha td {
+      padding: 5px 6px;
+      white-space: nowrap
+    }
+
+    #tblPlanilha thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3
+    }
+
+    #tblPlanilha .c1 {
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 2;
+      min-width: 200px
+    }
+
+    #tblPlanilha thead .c1 {
+      z-index: 4;
+      background: var(--gray-100)
+    }
+
+    #tblPlanilha tr:hover td,
+    #tblPlanilha tr:hover td.c1 {
+      background: #fff
+    }
+
+    .pl-sec td {
+      background: var(--primary-blue) !important;
+      color: #fff;
+      font-weight: 700
+    }
+
+    .pl-sec .btn-icon {
+      color: #fff;
+      padding: 2px 6px;
+      font-size: .8rem
+    }
+
+    .pl-sec .btn-icon:hover {
+      background: rgba(255, 255, 255, .2);
+      color: #fff
+    }
+
+    .pl-tot td {
+      background: var(--gray-100) !important;
+      font-weight: 700
+    }
+
+    .pl-grand td {
+      background: #e3f1ea !important;
+      font-weight: 700
+    }
+
+    .pl-saldo td {
+      background: #fff6d6 !important;
+      font-weight: 800
+    }
+
+    .pl-cell {
+      width: 84px;
+      padding: 4px 6px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      text-align: right;
+      font-family: 'Courier New', monospace;
+      font-size: .82rem;
+      background: transparent
+    }
+
+    .pl-cell:hover {
+      border-color: var(--gray-300)
+    }
+
+    .pl-cell:focus {
+      outline: 2px solid var(--primary-light);
+      background: #fff
+    }
+
+    .pl-num {
+      text-align: right;
+      font-family: 'Courier New', monospace
+    }
+
+    .neg {
+      color: var(--accent-red)
+    }
+
+    .pos {
+      color: var(--accent-green)
+    }
+
+    /* cartões espelhados */
+    .linked-badge {
+      font-size: .65rem;
+      background: #e3f1ea;
+      color: var(--accent-green);
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+      vertical-align: middle;
+      margin-left: 4px
+    }
+
+    .row-linked td {
+      background: #f6fbf8 !important
+    }
+
+    /* fixos com data */
+    #tblFixosMeta,
+    #tblFixosAtual {
+      min-width: 720px
+    }
+
+    .donut {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      position: relative;
+      background: #e9eef3
+    }
+
+    .donut::after {
+      content: '';
+      position: absolute;
+      inset: 36px;
+      background: #fff;
+      border-radius: 50%
+    }
+
+    .donut span {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1;
+      font-weight: 700;
+      font-size: .85rem;
+      line-height: 1.25;
+      padding: 0 14px;
+      flex-direction: column
+    }
+
+    .bar {
+      height: 12px;
+      background: var(--gray-200);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .bar>i {
+      display: block;
+      height: 100%;
+      background: var(--accent-green)
+    }
+
+    .aviso {
+      color: var(--accent-red);
+      font-weight: 600;
+      font-size: .85rem;
+      margin: 8px 0
+    }
+
+    /* ===== distribuição ===== */
+    .dist-legenda {
+      font-size: .82rem;
+      color: var(--gray-600);
+      margin-bottom: 12px;
+      line-height: 1.5
+    }
+
+    .dist-legenda b {
+      color: var(--primary-blue)
+    }
+
+    .dist-origem {
+      font-size: .72rem;
+      color: var(--gray-600);
+      white-space: nowrap
+    }
+
+    .dist-tag {
+      display: inline-block;
+      font-size: .68rem;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: var(--gray-200);
+      color: var(--gray-600);
+      font-weight: 600
+    }
+
+    .dist-tag.calc {
+      background: #e3f1ea;
+      color: var(--accent-green)
+    }
+
+    .dist-tag.renda {
+      background: #e8eef6;
+      color: var(--primary-blue)
+    }
+
+    .dist-tag.plano {
+      background: #fff6d6;
+      color: #9a6a12
+    }
+
+    .dist-row-sobra td {
+      background: #fff6d6 !important;
+      font-weight: 700
+    }
+
+    .dist-row-sobra.neg td {
+      background: #fde8e8 !important;
+      color: var(--accent-red)
+    }
+
+    .dist-resumo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 4px
+    }
+
+    .dist-resumo .pill {
+      font-size: .78rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      font-weight: 600
+    }
+
+    .dist-resumo .pill.ok {
+      background: #e3f1ea;
+      border-color: #bfe0cf;
+      color: var(--accent-green)
+    }
+
+    .dist-resumo .pill.bad {
+      background: #fde8e8;
+      border-color: #f3c1c1;
+      color: var(--accent-red)
+    }
+
+    .dist-resumo .pill.plano {
+      background: #fff6d6;
+      border-color: #f0dca8;
+      color: #9a6a12
+    }
+
+    /* ===== relação da meta 50/30/10/10 ===== */
+    .meta-relacao {
+      margin-top: 16px;
+      border-top: 1px dashed var(--gray-200);
+      padding-top: 14px
+    }
+
+    .meta-relacao h3 {
+      font-size: 1rem;
+      color: var(--primary-blue);
+      margin-bottom: 4px
+    }
+
+    .meta-relacao p {
+      font-size: .8rem;
+      color: var(--gray-600);
+      margin-bottom: 10px
+    }
+
+    .meta-relacao table {
+      min-width: 520px
+    }
+
+    .meta-relacao .ok {
+      color: var(--accent-green);
+      font-weight: 700
+    }
+
+    .meta-relacao .bad {
+      color: var(--accent-red);
+      font-weight: 700
+    }
+    /* ===== Metas · Eu do Futuro ===== */
+    .fut-hero {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) 2fr;
+      gap: 16px;
+      margin-bottom: 14px
+    }
+
+    .fut-main {
+      background: linear-gradient(135deg, #1e4a6f, #2a6b9c);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px
+    }
+
+    .fut-main span {
+      font-size: .8rem;
+      opacity: .9;
+      font-weight: 600
+    }
+
+    .fut-main strong {
+      font-size: 2rem;
+      font-family: 'Courier New', monospace;
+      line-height: 1.1
+    }
+
+    .fut-main small {
+      font-size: .75rem;
+      opacity: .85
+    }
+
+    .fut-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px
+    }
+
+    .fut-stat {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .fut-stat label,
+    .fut-stat>span {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: .3px
+    }
+
+    .fut-stat strong {
+      font-family: 'Courier New', monospace;
+      font-size: 1.05rem
+    }
+
+    .fut-stat small {
+      font-size: .72rem;
+      color: var(--gray-600)
+    }
+
+    .fut-stat .input-inline {
+      padding: 5px 8px
+    }
+
+    #tblFuturo {
+      min-width: 560px
+    }
+
+    #tblFuturo input[type=checkbox] {
+      transform: scale(1.3);
+      cursor: pointer;
+      accent-color: var(--accent-green)
+    }
+
+    #tblFuturo tr.fut-off td {
+      opacity: .45
+    }
+
+    #tblFuturo tr.fut-off td.valor {
+      text-decoration: line-through
+    }
+
+    #tblFuturo tr.fut-off td:last-child {
+      opacity: 1
+    }
+
+    @media(max-width:800px) {
+      .fut-hero {
+        grid-template-columns: 1fr
+      }
+
+      .fut-main strong {
+        font-size: 1.7rem
+      }
+    }
+
+    /* ===== Porcentagem do salário (R$ ou %) ===== */
+    #tblPorcentagem {
+      min-width: 640px
+    }
+
+    #tblPorcentagem .pct-modo {
+      cursor: pointer;
+      margin-left: 8px;
+      user-select: none;
+      border: 1px solid transparent
+    }
+
+    #tblPorcentagem .pct-modo:hover {
+      border-color: var(--primary-light)
+    }
+
+    #tblPorcentagem .pl-cell {
+      border-color: var(--gray-200);
+      background: #fff
+    }
+
+    #tblPorcentagem .pl-sec td {
+      white-space: nowrap
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-brand"><i class="fas fa-coins"></i>
+          <div>
+            <h1>Economia &amp; Investimentos</h1>
+            <p>Educação financeira · Controle mensal</p>
+          </div>
+        </div>
+        <nav class="header-nav">
+          <a href="./Hub.html"><i class="fas fa-home"></i> Home</a>
+          <a href="#sec-controle"><i class="fas fa-wallet"></i> Controle</a>
+          <a href="#sec-planilha"><i class="fas fa-table"></i> Planilha</a>
+          <a href="#sec-fixos"><i class="fas fa-bullseye"></i> Fixos</a>
+          <a href="#sec-cartoes"><i class="fas fa-credit-card"></i> Cartões</a>
+          <a href="#sec-investimentos"><i class="fas fa-chart-pie"></i> Investimentos</a>
+          <a href="#sec-desejos"><i class="fas fa-gift"></i> Desejos</a>
+          <a href="#sec-dist"><i class="fas fa-chart-pie"></i> Distribuição</a>
+          <a href="#sec-porcentagem"><i class="fas fa-percent"></i> Porcentagem</a>
+          <a href="#sec-reserva"><i class="fas fa-life-ring"></i> Reserva</a>
+          <span class="header-actions">
+            <button class="btn-backup" id="btnBackup" title="Copiar ou colar os dados em texto"><i
+                class="fas fa-database"></i> Backup</button>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <div class="card" id="sec-controle">
+      <div class="card-header">
+        <h2><i class="fas fa-wallet"></i> Controle Financeiro Mensal</h2>
+        <div class="input-group">
+          <label>Salário:</label>
+          <input type="number" id="salarioInput" class="input-inline" style="width:130px" value="1700.00" step="0.01">
+          <button class="btn btn-primary btn-sm" id="btnAtualizarSalario"><i class="fas fa-sync-alt"></i>
+            Atualizar</button>
+          <button class="btn btn-danger btn-sm" id="btnResetar" title="Apagar todos os dados salvos"><i
+              class="fas fa-undo"></i> Resetar dados</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="mini-stat"><span>💰 Salário base</span> <strong id="salarioDisplay">R$ 840,00</strong></div>
+          <div class="mini-stat"><span>📋 Total Fixo (ideal)</span> <strong id="totalFixoMeta">R$ 818,00</strong></div>
+          <div class="mini-stat"><span>📋 Total Fixo (atual)</span> <strong id="totalFixoAtual">R$ 773,00</strong></div>
+          <div class="mini-stat"><span>💳 Limite cartões (ideal)</span> <strong id="limiteCartoesMeta">R$ 200,00</strong>
+          </div>
+        </div>
+        <div>
+          <div class="mini-stat"><span>📊 Distribuição do saldo</span> <strong id="saldoPosFixos">R$ 530,00</strong> →
+            investir</div>
+          <div class="mini-stat"><span>🍕 Lazer máximo recomendado</span> <strong>R$ 100,00</strong></div>
+          <div class="mini-stat"><span>✅ Saldo após fixos + cartões</span> <strong id="saldoFinalDisplay">R$
+              530,00</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="sec-planilha">
+      <div class="card-header">
+        <h2><i class="fas fa-table"></i> Controle Financeiro (Planilha)</h2>
+        <div class="input-group">
+          <button class="btn btn-success btn-sm" id="plAddSec"><i class="fas fa-plus"></i> Nova categoria</button>
+          <button class="btn btn-danger btn-sm" id="plReset" title="Zerar a planilha"><i class="fas fa-undo"></i>
+            Resetar planilha</button>
+        </div>
+      </div>
+      <div class="pl-params">
+        <label>Salário base<input type="number" step="0.01" class="input-inline" data-p="salario"></label>
+        <label>Meta investimentos/mês<input type="number" step="0.01" class="input-inline" data-p="invest"></label>
+        <label>Limite cartões/mês<input type="number" step="0.01" class="input-inline" data-p="cartoes"></label>
+        <label>Lazer máx/mês<input type="number" step="0.01" class="input-inline" data-p="lazer"></label>
+      </div>
+      <p class="text-muted" style="margin-bottom:10px">Clique em qualquer valor para editar. Use ➕ para adicionar linha,
+        ✏️ para renomear e 🗑️ para excluir. Tudo é salvo automaticamente.</p>
+      <div class="pl-wrap">
+        <table id="tblPlanilha"></table>
+      </div>
+    </div>
+
+    <div class="grid-2" id="sec-fixos">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-bullseye"></i> Gastos Fixos (Ideal)</h2><button class="btn btn-success btn-sm"
+            id="btnAddFixoMeta"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="tblFixosMeta">
+            <thead>
+              <tr>
+                <th>Despesa</th>
+                <th>Valor</th>
+                <th>Status</th>
+                <th>Obs</th>
+                <th>Data pag.</th>
+                <th style="width:105px">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;text-align:right;font-weight:600">TOTAL IDEAL: <span id="totalFixoMetaTbl">R$
+            818,00</span></div>
+
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-check-circle"></i> Gastos Fixos (Atual)</h2><button class="btn btn-success btn-sm"
+            id="btnAddFixoAtual"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="tblFixosAtual">
+            <thead>
+              <tr>
+                <th>Despesa</th>
+                <th>Valor</th>
+                <th>Status</th>
+                <th>Obs</th>
+                <th>Data pag.</th>
+                <th style="width:70px">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;text-align:right;font-weight:600">
+          <div style="display:flex;justify-content:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:6px">
+            <span style="font-weight:600;font-size:.85rem;color:var(--gray-600)">Dia 5: <strong id="subDia5"
+                style="color:var(--primary-blue);font-family:'Courier New',monospace">R$ 0,00</strong></span>
+            <span style="font-weight:600;font-size:.85rem;color:var(--gray-600)">Dia 20: <strong id="subDia20"
+                style="color:var(--primary-blue);font-family:'Courier New',monospace">R$ 0,00</strong></span>
+          </div>
+          TOTAL ATUAL: <span id="totalFixoAtualTbl">R$ 773,00</span>
+        </div>
+      </div>
+
+      <div class="card" id="sec-futuro" style="grid-column:1/-1">
+        <div class="card-header">
+          <h2><i class="fas fa-rocket"></i> Metas · Eu do Futuro</h2>
+          <div class="input-group">
+            <button class="btn btn-sm" id="btnFutToggle"><i class="fas fa-check-double"></i> Marcar / desmarcar todos</button>
+            <button class="btn btn-success btn-sm" id="btnAddFuturo"><i class="fas fa-plus"></i> Adicionar</button>
+          </div>
+        </div>
+        <div class="fut-hero">
+          <div class="fut-main">
+            <span>💰 Salário ideal (soma dos itens marcados)</span>
+            <strong id="futTotal">R$ 0,00</strong>
+            <small id="futContagem"></small>
+          </div>
+          <div class="fut-stats">
+            <div class="fut-stat"><label for="futSalarioMeta">Salário mínimo desejado (R$)</label><input type="number" step="0.01" class="input-inline" id="futSalarioMeta"><small id="futDifMeta"></small></div>
+            <div class="fut-stat"><label for="futGuardar">Guardar por mês (R$)</label><input type="number" step="0.01" class="input-inline" id="futGuardar"></div>
+            <div class="fut-stat"><span>Renda líquida necessária</span><strong id="futRenda"></strong><small>despesas marcadas + valor a guardar</small></div>
+            <div class="fut-stat"><span>Investimento sugerido (10% a 15%)</span><strong id="futInvest"></strong><small>sobre o salário desejado</small></div>
+            <div class="fut-stat"><span>Reserva de emergência (6 meses)</span><strong id="futReserva"></strong><small>6 × salário desejado</small></div>
+          </div>
+        </div>
+        <div class="dist-resumo" id="futResumo"></div>
+        <div class="table-wrapper">
+          <table id="tblFuturo">
+            <thead>
+              <tr>
+                <th style="width:50px">Incluir</th>
+                <th>Item</th>
+                <th>Tipo</th>
+                <th>Valor mensal</th>
+                <th style="width:140px">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="futBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;text-align:right;font-weight:600">TOTAL MARCADO: <span id="futTotalRodape">R$ 0,00</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2" id="sec-cartoes">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-credit-card"></i> Limite Mensal dos Cartões</h2><button class="btn btn-success btn-sm"
+            id="btnAddCartaoLimite"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="tblCartoesLimite">
+            <thead>
+              <tr>
+                <th>Cartão</th>
+                <th>Gasto Real</th>
+                <th>Status</th>
+                <th style="width:70px">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;text-align:right;font-weight:600">TOTAL CARTÕES: <span id="totalCartoesLimite">R$
+            365,00</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-calendar-alt"></i> Parcelas Futuras</h2>
+          <div class="input-group">
+            <button class="btn btn-success btn-sm" id="btnAddParcelaFutura"><i class="fas fa-plus"></i> Cartão</button>
+            <button class="btn btn-primary btn-sm" id="btnAddMesParcela"><i class="fas fa-calendar-plus"></i>
+              Mês</button>
+            <button class="btn btn-sm" id="btnDelMesParcela" title="Remover último mês"><i class="fas fa-minus"></i>
+              Mês</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table id="tblParcelasFuturas"></table>
+        </div>
+        <div style="margin-top:12px;text-align:right;font-weight:600">TOTAL GERAL: <span id="totalParcelaJun">R$
+            0,00</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2" id="sec-investimentos">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-chart-pie"></i> Plano de Investimentos (Fase 1)</h2><button
+            class="btn btn-success btn-sm" id="btnAddInvestimento"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="tblInvestimentos">
+            <thead>
+              <tr>
+                <th>Investimento</th>
+                <th>Valor Mensal</th>
+                <th>Prioridade</th>
+                <th>Meta</th>
+                <th style="width:70px">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;text-align:right;font-weight:600">TOTAL INVESTIMENTOS: <span
+            id="totalInvestimentos">R$ 530,00</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-flag-checkered"></i> Metas Financeiras</h2><button class="btn btn-success btn-sm"
+            id="btnAddMeta"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="tblMetas">
+            <thead>
+              <tr>
+                <th>Meta</th>
+                <th>Valor</th>
+                <th>Concluído?</th>
+                <th style="width:70px">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-pizza-slice"></i> Lazer / Gastos Variáveis</h2><button class="btn btn-success btn-sm"
+          id="btnAddLazer"><i class="fas fa-plus"></i> Adicionar</button>
+      </div>
+      <div class="table-wrapper">
+        <table id="tblLazer">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Valor</th>
+              <th>Observação</th>
+              <th style="width:70px">Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;text-align:right;font-weight:600">TOTAL LAZER: <span id="totalLazer">R$ 100,00</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-calendar-check"></i> Aportes Mensais</h2><button class="btn btn-success btn-sm"
+          id="btnAddAporte"><i class="fas fa-plus"></i> Adicionar</button>
+      </div>
+      <div class="table-wrapper">
+        <table id="tblAportes">
+          <thead>
+            <tr>
+              <th>Investimento</th>
+              <th>Jan</th>
+              <th>Fev</th>
+              <th>Mar</th>
+              <th>Abr</th>
+              <th>Mai</th>
+              <th>Jun</th>
+              <th>Jul</th>
+              <th>Ago</th>
+              <th>Set</th>
+              <th>Out</th>
+              <th>Nov</th>
+              <th>Dez</th>
+              <th>TOTAL</th>
+              <th style="width:70px">Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2" id="sec-desejos">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-file-invoice"></i> Controle de Dívidas</h2><button class="btn btn-success btn-sm"
+            id="btnAddDivida"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="tblDividas">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Valor Total</th>
+                <th>Valor Pago</th>
+                <th>Status</th>
+                <th>Obs</th>
+                <th style="width:70px">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-gift"></i> Lista de Compras Desejadas</h2><button class="btn btn-success btn-sm"
+            id="btnAddDesejo"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="tblDesejos">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Valor</th>
+                <th>Comprado?</th>
+                <th>Categoria</th>
+                <th>Obs</th>
+                <th>Prioridade</th>
+                <th style="width:70px">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DISTRIBUIÇÃO ===== -->
+    <div class="card" id="sec-dist">
+      <div class="card-header">
+        <h2><i class="fas fa-chart-pie"></i> Distribuição do Salário: Ideal × Atual</h2>
+        <div class="input-group"><label>Renda mensal:</label><input type="number" id="distRenda" class="input-inline"
+            style="width:130px" step="0.01"></div>
+      </div>
+      <div class="dist-legenda">
+        <b>Ideal</b>: você define os % abaixo. <b>Atual (realidade)</b>: calculado só com o que acontece de fato —
+        <span class="dist-tag">Gastos Fixos (Atual)</span> +
+        <span class="dist-tag">Limite dos Cartões</span> +
+        <span class="dist-tag">Lazer</span> = <b>gastos</b>.
+        A <b>sobra real</b> é <code>renda − gastos</code>; é ela que vira <b>investimento real</b> (se positiva) ou
+        <b>déficit</b> (se negativa).
+        O <span class="dist-tag plano">Plano de Investimentos</span> aparece só como <b>referência</b> — não entra no
+        cálculo.
+      </div>
+      <div class="grid-2" style="margin-bottom:16px">
+        <div style="text-align:center">
+          <h3 style="color:var(--primary-blue);margin-bottom:10px">🎯 Ideal</h3>
+          <div class="donut" id="donutIdeal"><span id="donutIdealC"></span></div>
+        </div>
+        <div style="text-align:center">
+          <h3 style="color:var(--primary-blue);margin-bottom:10px">📍 Atual</h3>
+          <div class="donut" id="donutAtual"><span id="donutAtualC"></span></div>
+        </div>
+      </div>
+      <div class="dist-resumo" id="distResumo"></div>
+      <div class="aviso" id="distAviso"></div>
+      <div class="table-wrapper">
+        <table id="tblDist">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Ideal %</th>
+              <th>Ideal R$</th>
+              <th>Atual R$</th>
+              <th>Atual %</th>
+              <th>Atual − Ideal</th>
+              <th>Vem de</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== PORCENTAGEM DO SALÁRIO ===== -->
+    <div class="card" id="sec-porcentagem">
+      <div class="card-header">
+        <h2><i class="fas fa-percent"></i> Porcentagem do Salário</h2>
+        <div class="input-group">
+          <label>Salário base:</label>
+          <input type="number" id="pctSalario" class="input-inline" style="width:130px" step="0.01">
+          <button class="btn btn-primary btn-sm" id="btnPctAplicar"><i class="fas fa-sync-alt"></i> Recalcular</button>
+          <button class="btn btn-success btn-sm" id="btnPctAddGrupo"><i class="fas fa-plus"></i> Grupo</button>
+          <button class="btn btn-success btn-sm" id="btnPctAddItem"><i class="fas fa-plus"></i> Item</button>
+          <button class="btn btn-danger btn-sm" id="btnPctReset"><i class="fas fa-undo"></i> Resetar</button>
+        </div>
+      </div>
+      <p class="text-muted" style="margin-bottom:10px">
+        Edite o <b>%</b> <u>ou</u> o <b>R$</b> de cada item — o outro é recalculado sobre o salário base.
+        Quem você digitou por último é o que fica "travado": o selo <b>R$ fixo</b> não muda quando o salário muda,
+        o selo <b>% salário</b> acompanha o salário (clique no selo para trocar).
+        Os grupos também têm % (soma dos itens). O total deve fechar em <b>100%</b>; a linha <b>Sobra</b> mostra
+        quanto falta ou excede, e o botão <b>=</b> joga a sobra em um item.
+      </p>
+      <p class="text-muted" style="margin-bottom:10px">
+        Categorias: Faculdade · Dentista · Wi-Fi · Luz · Esportes · Cabelo + internet móvel · Carrefour (pai) · Inter ·
+        Bradesco · Amazon · Lazer · Fundo de viagem · Renda fixa (Selic/CDB) · ETF internacional · FIIs · Ações.
+      </p>
+      <div class="table-wrapper">
+        <table id="tblPorcentagem">
+          <thead>
+            <tr>
+              <th>Categoria / Item</th>
+              <th style="width:110px">%</th>
+              <th style="width:130px">Valor (R$)</th>
+              <th style="width:130px">Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="dist-resumo" id="pctResumo"></div>
+      <div class="aviso" id="pctAviso"></div>
+    </div>
+
+    <div class="card" id="sec-reserva">
+      <div class="card-header">
+        <h2><i class="fas fa-life-ring"></i> Reserva de Emergência (6 e 12 meses)</h2>
+      </div>
+      <div class="pl-params">
+        <label>Base do custo de vida<select id="rsBase" class="input-inline" style="width:290px">
+            <option value="planilha">Média do Controle Financeiro</option>
+            <option value="atual">Gastos atuais (fixos + cartões + lazer)</option>
+            <option value="manual">Valor manual</option>
+          </select></label>
+        <label>Custo manual (R$)<input type="number" step="0.01" class="input-inline" id="rsManual"></label>
+        <label>Já guardado em Selic/CDB (R$)<input type="number" step="0.01" class="input-inline"
+            id="rsGuardado"></label>
+        <label>Aporte mensal p/ reserva (R$)<input type="number" step="0.01" class="input-inline" id="rsAporte"></label>
+      </div>
+      <div class="mini-stat"><span>Custo de vida mensal usado</span><strong id="rsCusto"></strong></div>
+      <div class="mini-stat"><span>Fonte</span><span id="rsFonte" class="text-muted"></span></div>
+      <div class="mini-stat" style="margin-bottom:16px"><span>Hoje sua reserva cobre</span><strong
+          id="rsCobre"></strong></div>
+      <div class="grid-2" id="rsCards"></div>
+    </div>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">Editar</h3>
+      <div id="modalFields"></div>
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">Cancelar</button>
+        <button class="btn btn-primary" id="modalConfirm">Salvar</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Salvo!</span></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const clone = o => JSON.parse(JSON.stringify(o));
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const MK = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const ML = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+    /* ============ DADOS PADRÃO ============ */
+    const STORAGE_KEY = 'financas_v1';
+    const espelho = (nome, link) => ({ despesa: nome, valor: 0, status: '💳 Espelhado', obs: 'Sincroniza com Limite Mensal', dataPag: '', cartaoLink: link, grupo: 'Dia 20' });
+
+    const fixosMetaBase = () => ([
+      { id: 1, despesa: 'Wi-Fi', valor: 78, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 5' },
+      { id: 2, despesa: 'Luz', valor: 100, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 5' },
+      { id: 3, despesa: 'Dentista', valor: 110, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 5' },
+      { id: 4, despesa: 'Faculdade (Estácio)', valor: 250, status: '✅ Fixo', obs: 'Verificar parcelas atrasadas', dataPag: '', grupo: 'Dia 20' },
+      { id: 5, despesa: 'Futebol / Peladas', valor: 30, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 20' },
+      { id: 6, despesa: 'Cartão do Pai (Carrefour)', valor: 250, status: '✅ Fixo', obs: 'Virou conta fixa', dataPag: '', grupo: 'Dia 20' },
+      { id: 7, despesa: 'Lazer', valor: 0, status: 'variável', obs: 'Comidas, shopping, restaurante', dataPag: '', grupo: 'Dia 20' },
+      { id: 8, despesa: 'Investimento', valor: 0, status: '📈 Investimento', obs: '', dataPag: '', grupo: 'Dia 20' },
+      { id: 9, despesa: 'Cartão Inter', valor: 0, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 20' },
+      { id: 10, despesa: 'Cartão Bradesco', valor: 0, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 20' },
+      { id: 11, despesa: 'Cartão Amazon', valor: 0, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 20' }
+    ]);
+
+    const fixosAtualBase = (valorPai) => ([
+      { id: 1, despesa: 'Wi-Fi', valor: 78, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 5' },
+      { id: 2, despesa: 'Luz', valor: 100, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 5' },
+      { id: 3, despesa: 'Dentista', valor: 110, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 5' },
+      { id: 4, despesa: 'Faculdade (Estácio)', valor: 250, status: '✅ Fixo', obs: 'Verificar parcelas atrasadas', dataPag: '', grupo: 'Dia 20' },
+      { id: 5, despesa: 'Futebol / Peladas', valor: 30, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 20' },
+      { id: 6, despesa: 'Cartão do Pai (Carrefour)', valor: valorPai, status: '✅ Fixo', obs: 'Virou conta fixa', dataPag: '', grupo: 'Dia 20' },
+      { id: 7, despesa: 'Lazer', valor: 0, status: 'variável', obs: 'Comidas, shopping, restaurante', dataPag: '', grupo: 'Dia 20' },
+      { id: 8, despesa: 'Investimento', valor: 0, status: '📈 Investimento', obs: '', dataPag: '', grupo: 'Dia 20' },
+      { id: 9, ...espelho('Cartão Inter', 'Inter') },
+      { id: 10, ...espelho('Cartão Bradesco', 'Bradesco') },
+      { id: 11, ...espelho('Cartão Amazon', 'Amazon') }
+    ]);
+
+    const DEFAULTS = {
+      salario: 840,
+      fixosMeta: fixosMetaBase(),
+      fixosAtual: fixosAtualBase(205),
+      cartoesLimite: [
+        { id: 1, cartao: 'Cartão Inter', gasto: 75, status: '' },
+        { id: 2, cartao: 'Cartão Bradesco', gasto: 177, status: '' },
+        { id: 3, cartao: 'Cartão Amazon', gasto: 113, status: '' }
+      ],
+      parcelasFuturas: [],
+      parcelasMeses: [],
+      parcelasV2: true,
+      futuro: {
+        salarioMeta: 5000, guardar: 1000,
+        itens: [
+          { id: 1, nome: 'Aluguel', grupo: 'Fixa', valor: 1000, ativo: true },
+          { id: 2, nome: 'Internet', grupo: 'Fixa', valor: 100, ativo: true },
+          { id: 3, nome: 'Plano de celular', grupo: 'Fixa', valor: 60, ativo: true },
+          { id: 4, nome: 'Plano de saúde', grupo: 'Fixa', valor: 300, ativo: true },
+          { id: 5, nome: 'Academia', grupo: 'Fixa', valor: 120, ativo: true },
+          { id: 6, nome: 'Parcela do carro', grupo: 'Fixa', valor: 350, ativo: true },
+          { id: 7, nome: 'Assinatura de streaming', grupo: 'Fixa', valor: 50, ativo: true },
+          { id: 8, nome: 'Mercado', grupo: 'Variável', valor: 1000, ativo: true },
+          { id: 9, nome: 'Energia elétrica', grupo: 'Variável', valor: 140, ativo: true },
+          { id: 10, nome: 'Gás', grupo: 'Variável', valor: 90, ativo: true },
+          { id: 11, nome: 'Gasolina', grupo: 'Variável', valor: 450, ativo: true },
+          { id: 12, nome: 'Cabelo e higiene pessoal', grupo: 'Variável', valor: 100, ativo: true },
+          { id: 13, nome: 'Seguro do carro', grupo: 'Variável', valor: 180, ativo: true },
+          { id: 14, nome: 'Manutenção do carro', grupo: 'Variável', valor: 120, ativo: true },
+          { id: 15, nome: 'IPVA e licenciamento', grupo: 'Variável', valor: 60, ativo: true },
+          { id: 16, nome: 'Cartão', grupo: 'Outros', valor: 0, ativo: true },
+          { id: 17, nome: 'Investimentos', grupo: 'Outros', valor: 0, ativo: true },
+          { id: 18, nome: 'Lazer (shopping, bar, restaurante)', grupo: 'Outros', valor: 0, ativo: true },
+          { id: 19, nome: 'Parcela da moto', grupo: 'Fixa', valor: 0, ativo: false }
+        ]
+      },
+      dist: { renda: 1600, pct: { fixos: 50, cartoes: 10, lazer: 10, invest: 30 } },
+      porcentagem: {
+        salario: 1700,
+        grupos: [
+          { id: 'g1', nome: 'Gastos fixos', itens: [
+            { id: 'i1', nome: 'Faculdade', modo: 'fixo', valor: 250 },
+            { id: 'i2', nome: 'Dentista', modo: 'fixo', valor: 120 },
+            { id: 'i3', nome: 'Wi-Fi', modo: 'fixo', valor: 105 },
+            { id: 'i4', nome: 'Luz', modo: 'fixo', valor: 100 },
+            { id: 'i5', nome: 'Esportes (domingo R$ 15 + quarta avulsa 2× R$ 20)', modo: 'fixo', valor: 55 },
+            { id: 'i6', nome: 'Cabelo + internet móvel', modo: 'fixo', valor: 60 }
+          ]},
+          { id: 'g2', nome: 'Cartões', itens: [
+            { id: 'i7', nome: 'Carrefour (pai)', modo: 'fixo', valor: 200 },
+            { id: 'i8', nome: 'Inter', modo: 'fixo', valor: 80 },
+            { id: 'i9', nome: 'Bradesco', modo: 'fixo', valor: 40 },
+            { id: 'i10', nome: 'Amazon', modo: 'fixo', valor: 30 }
+          ]},
+          { id: 'g3', nome: 'Lazer e viagem', itens: [
+            { id: 'i11', nome: 'Lazer (1–2 saídas/mês)', modo: 'pct', pct: 8.8 },
+            { id: 'i12', nome: 'Fundo de viagem', modo: 'pct', pct: 5.9 }
+          ]},
+          { id: 'g4', nome: 'Investimentos', itens: [
+            { id: 'i13', nome: 'Renda fixa (Selic/CDB)', modo: 'pct', pct: 11.7 },
+            { id: 'i14', nome: 'ETF internacional', modo: 'pct', pct: 6.5 },
+            { id: 'i15', nome: 'FIIs', modo: 'pct', pct: 3.5 },
+            { id: 'i16', nome: 'Ações', modo: 'pct', pct: 2.4 }
+          ]}
+        ]
+      },
+      reserva: { base: "planilha", manual: 1700, guardado: 0, aporte: 300 },
+      investimentos: [
+        { id: 1, nome: 'Tesouro Direto Selic', valor: 300, prioridade: '🥇 Alta', meta: 'R$ 5.000 (reserva emergência)' },
+        { id: 2, nome: 'S&P 500 (ETF)', valor: 100, prioridade: '🥈 Alta', meta: 'Crescimento LP' },
+        { id: 3, nome: 'Bitcoin', valor: 50, prioridade: '🥉 Média', meta: 'Máx 5% do patrimônio' },
+        { id: 4, nome: 'FIIs', valor: 50, prioridade: '4️⃣ Média', meta: 'Após reserva formada' },
+        { id: 5, nome: 'Ações individuais', valor: 30, prioridade: '5️⃣ Baixa', meta: 'Após reserva formada' }
+      ],
+      metas: [
+        { id: 1, nome: 'Home', valor: 0, concluido: true },
+        { id: 2, nome: 'R$ 5.000,00', valor: 5000, concluido: true },
+        { id: 3, nome: 'R$ 10.000,00', valor: 10000, concluido: true },
+        { id: 4, nome: 'R$ 15.000,00', valor: 15000, concluido: false },
+        { id: 5, nome: 'R$ 20.000,00', valor: 20000, concluido: false },
+        { id: 6, nome: 'R$ 25.000,00', valor: 25000, concluido: false },
+        { id: 7, nome: 'R$ 30.000,00', valor: 30000, concluido: false }
+      ],
+      lazer: [
+        { id: 1, categoria: 'Alimentação fora (açaí, churros, lanche)', valor: 50, obs: 'Controlar' },
+        { id: 2, categoria: 'Shopping / compras pessoais', valor: 30, obs: 'Evitar impulso' },
+        { id: 3, categoria: 'Passeios / viagens pequenas', valor: 20, obs: 'Planejar com antecedência' }
+      ],
+      aportes: [
+        { id: 1, investimento: 'Tesouro Selic', jan: 0, fev: 0, mar: 500, abr: 0, mai: 0, jun: 0, jul: 0, ago: 0, set: 0, out: 0, nov: 0, dez: 0 },
+        { id: 2, investimento: 'FIIs', jan: 9.7, fev: 0, mar: 0, abr: 0, mai: 0, jun: 0, jul: 0, ago: 0, set: 0, out: 0, nov: 0, dez: 0 },
+        { id: 3, investimento: 'Bitcoin', jan: 100, fev: 0, mar: 0, abr: 0, mai: 100, jun: 0, jul: 0, ago: 0, set: 0, out: 0, nov: 0, dez: 0 },
+        { id: 4, investimento: 'Dólar/ETF', jan: 52, fev: 0, mar: 1000, abr: 0, mai: 0, jun: 0, jul: 0, ago: 0, set: 0, out: 0, nov: 0, dez: 0 }
+      ],
+      dividas: [
+        { id: 1, item: 'Roupas', total: 1300, pago: 1300, status: '✅ PAGO', obs: '' },
+        { id: 2, item: 'TV', total: 2500, pago: 2500, status: '✅ PAGO', obs: '' },
+        { id: 3, item: 'Celular', total: 0, pago: 0, status: '✅ PAGO', obs: 'Valor não registrado' },
+        { id: 4, item: 'Xbox One', total: 1100, pago: 1100, status: '✅ PAGO', obs: '' }
+      ],
+      desejos: [
+        { id: 1, item: 'Mesa', valor: 200, comprado: true, categoria: 'Casa', obs: '', prioridade: '✅ Comprado' },
+        { id: 2, item: 'Fone (básico)', valor: 50, comprado: false, categoria: 'Tecnologia', obs: 'Qualquer bom com fio', prioridade: '🟡 Médio' },
+        { id: 3, item: 'Controle Xbox S/X', valor: 400, comprado: false, categoria: 'Games', obs: 'Series S tem desconto', prioridade: '🟠 Baixo' },
+        { id: 4, item: 'CNH', valor: 0, comprado: false, categoria: 'Documentos', obs: 'Finalizar processo', prioridade: '🔴 Alta' },
+        { id: 5, item: 'Passaporte', valor: 0, comprado: true, categoria: 'Documentos', obs: 'Necessário para viagem', prioridade: '✅ Comprado' },
+        { id: 6, item: 'Cadeira escritório', valor: 0, comprado: true, categoria: 'Casa', obs: 'Pesquisar ergonômica', prioridade: '🟡 Médio' }
+      ]
+    };
+    let S = clone(DEFAULTS);
+
+    /* ============ MIGRAÇÃO ============ */
+    function nextId(arr) { return arr.length ? Math.max(...arr.map(i => i.id)) + 1 : 1 }
+    function migrar() {
+      if (!S.parcelasV2) { S.parcelasFuturas = []; S.parcelasMeses = []; S.parcelasV2 = true }
+      if (!Array.isArray(S.parcelasMeses)) S.parcelasMeses = [];
+      S.cartoesLimite.forEach(c => { if ('limite' in c) { if (!c.gasto) c.gasto = c.limite; delete c.limite } });
+
+      const padrao = [['Cartão Inter', 'Inter'], ['Cartão Bradesco', 'Bradesco'], ['Cartão Amazon', 'Amazon']];
+
+      (S.fixosMeta || []).forEach(it => { if (!it.grupo) it.grupo = 'Dia 5'; });
+      (S.fixosAtual || []).forEach(it => { if (!it.grupo) it.grupo = it.cartaoLink ? 'Dia 20' : 'Dia 5'; });
+
+      if (!S.porcentagem) S.porcentagem = clone(DEFAULTS.porcentagem);
+      if (!S.porcentagem.grupos) S.porcentagem.grupos = clone(DEFAULTS.porcentagem.grupos);
+      if (S.porcentagem.salario === undefined) S.porcentagem.salario = DEFAULTS.porcentagem.salario;
+      S.porcentagem.grupos.forEach(g => g.itens.forEach(it => {
+        if (!it.modo) {
+          if (it.pct !== undefined) it.modo = 'pct';
+          else { it.modo = 'fixo'; it.valor = it.valor || 0; }
+        }
+        if (it.modo === 'fixo' && it.valor === undefined) it.valor = 0;
+        if (it.modo === 'pct' && it.pct === undefined) it.pct = 0;
+      }));
+
+      if (!Array.isArray(S.fixosAtual)) { S.fixosAtual = []; }
+      {
+        const vistos = new Set();
+        S.fixosAtual = S.fixosAtual.filter(it => { if (!it.cartaoLink) return true; if (vistos.has(it.cartaoLink)) return false; vistos.add(it.cartaoLink); return true });
+        padrao.forEach(([nome, link]) => {
+          if (!S.fixosAtual.some(it => it.cartaoLink && it.cartaoLink.toLowerCase() === link.toLowerCase()))
+            S.fixosAtual.push({ id: nextId(S.fixosAtual), ...espelho(nome, link) });
+        });
+        const temLazer = S.fixosAtual.some(it => (it.despesa || '').trim().toLowerCase() === 'lazer');
+        const temInvest = S.fixosAtual.some(it => (it.despesa || '').trim().toLowerCase() === 'investimento');
+        if (!temLazer) S.fixosAtual.push({ id: nextId(S.fixosAtual), despesa: 'Lazer', valor: 0, status: 'variável', obs: 'Comidas, shopping, restaurante', dataPag: '', grupo: 'Dia 20' });
+        if (!temInvest) S.fixosAtual.push({ id: nextId(S.fixosAtual), despesa: 'Investimento', valor: 0, status: '📈 Investimento', obs: '', dataPag: '', grupo: 'Dia 20' });
+        const esp = S.fixosAtual.filter(it => it.cartaoLink);
+        const naoEsp = S.fixosAtual.filter(it => !it.cartaoLink);
+        const lazer = naoEsp.filter(it => (it.despesa || '').trim().toLowerCase() === 'lazer');
+        const invest = naoEsp.filter(it => (it.despesa || '').trim().toLowerCase() === 'investimento');
+        const essenciais = naoEsp.filter(it => !['lazer', 'investimento'].includes((it.despesa || '').trim().toLowerCase()));
+        S.fixosAtual = [...essenciais, ...lazer, ...invest, ...esp];
+      }
+
+      if (!Array.isArray(S.fixosMeta)) { S.fixosMeta = []; }
+      {
+        S.fixosMeta.forEach(it => {
+          if (it.cartaoLink) {
+            it.cartaoLink = null;
+            if (!it.status || /espelh/i.test(it.status)) it.status = '✅ Fixo';
+            if (/sincroniza/i.test(it.obs || '')) it.obs = '';
+          }
+        });
+        const nomes = new Set();
+        S.fixosMeta = S.fixosMeta.filter(it => {
+          const n = (it.despesa || '').trim().toLowerCase();
+          if (!n.startsWith('cartão')) return true;
+          if (nomes.has(n)) return false;
+          nomes.add(n); return true;
+        });
+        padrao.forEach(([nome]) => {
+          if (!S.fixosMeta.some(it => (it.despesa || '').trim().toLowerCase() === nome.toLowerCase()))
+            S.fixosMeta.push({ id: nextId(S.fixosMeta), despesa: nome, valor: 0, status: '✅ Fixo', obs: '', dataPag: '', grupo: 'Dia 20' });
+        });
+        const temLazer = S.fixosMeta.some(it => (it.despesa || '').trim().toLowerCase() === 'lazer');
+        const temInvest = S.fixosMeta.some(it => (it.despesa || '').trim().toLowerCase() === 'investimento');
+        if (!temLazer) S.fixosMeta.push({ id: nextId(S.fixosMeta), despesa: 'Lazer', valor: 0, status: 'variável', obs: 'Comidas, shopping, restaurante', dataPag: '', grupo: 'Dia 20' });
+        if (!temInvest) S.fixosMeta.push({ id: nextId(S.fixosMeta), despesa: 'Investimento', valor: 0, status: '📈 Investimento', obs: '', dataPag: '', grupo: 'Dia 20' });
+        const cartoes = S.fixosMeta.filter(it => (it.despesa || '').trim().toLowerCase().startsWith('cartão'));
+        const naoCart = S.fixosMeta.filter(it => !(it.despesa || '').trim().toLowerCase().startsWith('cartão'));
+        const lazer = naoCart.filter(it => (it.despesa || '').trim().toLowerCase() === 'lazer');
+        const invest = naoCart.filter(it => (it.despesa || '').trim().toLowerCase() === 'investimento');
+        const essenciais = naoCart.filter(it => !['lazer', 'investimento'].includes((it.despesa || '').trim().toLowerCase()));
+        S.fixosMeta = [...essenciais, ...lazer, ...invest, ...cartoes];
+      }
+    }
+    function carregarDados() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); S = Object.assign(clone(DEFAULTS), raw ? JSON.parse(raw) : {}); if (raw && !JSON.parse(raw).parcelasV2) S.parcelasV2 = false }
+      catch (e) { console.error(e); S = clone(DEFAULTS) }
+      migrar();
+    }
+    function salvarDados() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); mostrarToast('Dados salvos!') }
+      catch (e) { console.error(e); mostrarToast('Erro ao salvar!', true) }
+    }
+
+    /* ============ UTILITÁRIOS ============ */
+    function formatBRL(v) { return 'R$ ' + Number(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') }
+    function mostrarToast(msg, isError = false) {
+      const t = $('toast'); $('toastMsg').textContent = msg; t.classList.toggle('error', isError);
+      t.querySelector('i').className = isError ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+      t.classList.add('show'); clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    /* ============ SINCRONIZAÇÃO CARTÕES ↔ GASTOS FIXOS ============ */
+    function sincronizarCartoesFixos() {
+      if (!S.cartoesLimite) return;
+      const porNome = {}, porIdx = [];
+      S.cartoesLimite.forEach((c, i) => {
+        const n = (c.cartao || '').replace(/^Cart[ãa]o\s*/i, '').trim().toLowerCase();
+        if (n) porNome[n] = c.gasto || 0; porIdx[i] = c.gasto || 0;
+      });
+      const ORDEM = ['Inter', 'Bradesco', 'Amazon'];
+      (S.fixosAtual || []).filter(it => it.cartaoLink).forEach((item, pos) => {
+        let v = porNome[item.cartaoLink.toLowerCase()];
+        if (v === undefined) { const i = ORDEM.indexOf(item.cartaoLink); v = porIdx[i >= 0 ? i : pos] }
+        item.valor = v !== undefined ? v : 0;
+      });
+    }
+
+    /* ============ TABELA GENÉRICA ============ */
+    function renderTable(tblId, data, cols, opts, onEdit, onDelete, onMove) {
+      const tbody = document.querySelector(`#${tblId} tbody`); if (!tbody) return;
+      tbody.innerHTML = '';
+      if (!data.length) {
+        const tr = document.createElement('tr'), td = document.createElement('td');
+        td.colSpan = cols.length + 1 + (opts.extra ? 1 : 0); td.style.cssText = 'text-align:center;color:var(--gray-600);padding:20px';
+        td.textContent = 'Nenhum registro. Clique em "Adicionar" para começar.'; tr.appendChild(td); tbody.appendChild(tr); return;
+      }
+      data.forEach((item, idx) => {
+        const tr = document.createElement('tr'), linked = !!item.cartaoLink;
+        if (linked) tr.classList.add('row-linked');
+        cols.forEach(col => {
+          const td = document.createElement('td'), v = item[col.key];
+          if (col.type === 'currency') { td.textContent = (opts.dash && !v) ? '—' : formatBRL(v || 0); td.classList.add('valor') }
+          else if (col.type === 'boolean') td.textContent = v ? '✅ Sim' : '⬜ Não';
+          else if (col.type === 'date') td.textContent = v ? v.split('-').reverse().join('/') : '—';
+          else td.textContent = v || '';
+          if (linked && col.key === 'despesa') {
+            const b = document.createElement('span'); b.className = 'linked-badge'; b.textContent = '🔗';
+            b.title = 'Valor sincronizado com Limite Mensal dos Cartões'; td.appendChild(b);
+          }
+          tr.appendChild(td);
+        });
+        if (opts.extra) { const td = document.createElement('td'); td.textContent = formatBRL(opts.extra(item)); td.classList.add('valor'); td.style.cssText = 'font-weight:700;color:var(--accent-green)'; tr.appendChild(td) }
+        const ac = document.createElement('td'); ac.style.whiteSpace = 'nowrap';
+        const be = document.createElement('button'); be.className = 'btn-icon'; be.title = 'Editar'; be.innerHTML = '<i class="fas fa-pen"></i>'; be.onclick = () => onEdit(item);
+        const bd = document.createElement('button'); bd.className = 'btn-icon danger'; bd.title = 'Excluir'; bd.innerHTML = '<i class="fas fa-trash"></i>';
+        bd.onclick = () => { if (confirm('Excluir este item?')) onDelete(item) };
+        if (opts.reorder && onMove) {
+          const bu = document.createElement('button'); bu.className = 'btn-icon'; bu.title = 'Subir';
+          bu.innerHTML = '<i class="fas fa-arrow-up"></i>'; bu.disabled = idx === 0; bu.onclick = () => onMove(item, -1);
+          const bn = document.createElement('button'); bn.className = 'btn-icon'; bn.title = 'Descer';
+          bn.innerHTML = '<i class="fas fa-arrow-down"></i>'; bn.disabled = idx === data.length - 1; bn.onclick = () => onMove(item, 1);
+          ac.append(bu, bn);
+        }
+        ac.append(be, bd); tr.appendChild(ac); tbody.appendChild(tr);
+      });
+    }
+
+    /* ============ TABELA AGRUPADA (Dia 5 / Dia 20) ============ */
+    function renderTableAgrupado(tblId, data, cols, opts, onEdit, onDelete, onMove) {
+      const tbody = document.querySelector(`#${tblId} tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const GRUPOS = ['Dia 5', 'Dia 20'];
+      const ordem = [...GRUPOS, 'Outros'];
+      let sub5 = 0, sub20 = 0;
+
+      ordem.forEach(g => {
+        const itens = g === 'Outros'
+          ? data.filter(i => !GRUPOS.includes(i.grupo))
+          : data.filter(i => i.grupo === g);
+
+        if (g === 'Outros' && !itens.length) return;
+
+        const trSec = document.createElement('tr');
+        trSec.className = 'pl-sec';
+        const tdSec = document.createElement('td');
+        tdSec.colSpan = cols.length + 1 + (opts.extra ? 1 : 0);
+        tdSec.textContent = '▸ ' + g;
+        trSec.appendChild(tdSec);
+        tbody.appendChild(trSec);
+
+        if (!itens.length) {
+          const trEmpty = document.createElement('tr');
+          const tdEmpty = document.createElement('td');
+          tdEmpty.colSpan = cols.length + 1 + (opts.extra ? 1 : 0);
+          tdEmpty.style.cssText = 'text-align:center;color:var(--gray-600);padding:14px;font-size:.85rem';
+          tdEmpty.textContent = 'Nenhum item neste grupo. Edite um gasto e defina "Grupo: ' + g + '".';
+          trEmpty.appendChild(tdEmpty);
+          tbody.appendChild(trEmpty);
+        } else {
+          itens.forEach((item, idx) => {
+            const tr = document.createElement('tr');
+            if (item.cartaoLink) tr.classList.add('row-linked');
+            cols.forEach(col => {
+              const td = document.createElement('td'), v = item[col.key];
+              if (col.type === 'currency') { td.textContent = formatBRL(v || 0); td.classList.add('valor'); }
+              else if (col.type === 'boolean') td.textContent = v ? '✅ Sim' : '⬜ Não';
+              else if (col.type === 'date') td.textContent = v ? v.split('-').reverse().join('/') : '—';
+              else td.textContent = v || '';
+              if (item.cartaoLink && col.key === 'despesa') {
+                const b = document.createElement('span'); b.className = 'linked-badge'; b.textContent = '🔗';
+                b.title = 'Valor sincronizado com Limite Mensal dos Cartões'; td.appendChild(b);
+              }
+              tr.appendChild(td);
+            });
+            if (opts.extra) {
+              const td = document.createElement('td'); td.textContent = formatBRL(opts.extra(item));
+              td.classList.add('valor'); td.style.cssText = 'font-weight:700;color:var(--accent-green)';
+              tr.appendChild(td);
+            }
+            const ac = document.createElement('td'); ac.style.whiteSpace = 'nowrap';
+            const be = document.createElement('button'); be.className = 'btn-icon'; be.title = 'Editar';
+            be.innerHTML = '<i class="fas fa-pen"></i>'; be.onclick = () => onEdit(item);
+            const bd = document.createElement('button'); bd.className = 'btn-icon danger'; bd.title = 'Excluir';
+            bd.innerHTML = '<i class="fas fa-trash"></i>';
+            bd.onclick = () => { if (confirm('Excluir este item?')) onDelete(item); };
+            if (opts.reorder && onMove) {
+              const bu = document.createElement('button'); bu.className = 'btn-icon'; bu.title = 'Subir';
+              bu.innerHTML = '<i class="fas fa-arrow-up"></i>'; bu.disabled = idx === 0;
+              bu.onclick = () => onMove(item, -1);
+              const bn = document.createElement('button'); bn.className = 'btn-icon'; bn.title = 'Descer';
+              bn.innerHTML = '<i class="fas fa-arrow-down"></i>'; bn.disabled = idx === itens.length - 1;
+              bn.onclick = () => onMove(item, 1);
+              ac.append(bu, bn);
+            }
+            ac.append(be, bd); tr.appendChild(ac); tbody.appendChild(tr);
+          });
+        }
+
+        const subtotal = itens.reduce((s, i) => s + (i.valor || 0), 0);
+        if (g === 'Dia 5') sub5 = subtotal;
+        if (g === 'Dia 20') sub20 = subtotal;
+
+        const trTot = document.createElement('tr');
+        trTot.className = 'pl-tot';
+        const tdT = document.createElement('td');
+        tdT.colSpan = cols.length;
+        tdT.style.textAlign = 'right';
+        tdT.textContent = 'SUBTOTAL ' + g + ':';
+        const tdV = document.createElement('td');
+        tdV.className = 'valor';
+        tdV.textContent = formatBRL(subtotal);
+        const tdA = document.createElement('td');
+        trTot.append(tdT, tdV, tdA);
+        tbody.appendChild(trTot);
+      });
+
+      const e5 = $('subDia5'), e20 = $('subDia20');
+      if (e5) e5.textContent = formatBRL(sub5);
+      if (e20) e20.textContent = formatBRL(sub20);
+    }
+
+    /* ============ MODAL ============ */
+    let modalCallback = null;
+    const modalOverlay = $('modalOverlay');
+    function openModal(title, fields, values, callback) {
+      $('modalTitle').textContent = title;
+      const box = $('modalFields'); box.innerHTML = '';
+      fields.forEach(f => {
+        const wrap = document.createElement('div'); wrap.style.marginBottom = '10px';
+        const label = document.createElement('label'); label.textContent = f.label;
+        label.style.cssText = 'display:block;font-size:.85rem;font-weight:600;margin-bottom:4px;color:var(--gray-600)';
+        wrap.appendChild(label);
+        const input = document.createElement(f.type === 'select' ? 'select' : 'input');
+        if (f.type === 'checkbox') { input.type = 'checkbox'; input.style.transform = 'scale(1.3)' }
+        else if (f.type === 'select') {
+          input.className = 'input-inline';
+          (f.options || []).forEach(o => {
+            const op = document.createElement('option'); op.value = o.value; op.textContent = o.label; input.appendChild(op);
+          });
+        }
+        else { input.className = 'input-inline'; input.type = f.type || 'text'; if (f.type === 'number') input.step = '0.01' }
+        input.id = 'modal_field_' + f.key;
+        if (f.disabled) { input.disabled = true; input.style.opacity = '.55'; input.style.background = '#f2f2f2' }
+        if (values && values[f.key] !== undefined) { if (f.type === 'checkbox') input.checked = !!values[f.key]; else input.value = values[f.key] }
+        wrap.appendChild(input); box.appendChild(wrap);
+      });
+      modalCallback = callback; modalOverlay.classList.remove('hidden');
+      setTimeout(() => { const first = box.querySelector('input:not([disabled])'); if (first) first.focus() }, 50);
+    }
+    function closeModal() { modalOverlay.classList.add('hidden'); modalCallback = null }
+    $('modalCancel').onclick = closeModal;
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal() });
+    document.addEventListener('keydown', e => {
+      if (modalOverlay.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Enter') $('modalConfirm').click();
+    });
+    $('modalConfirm').onclick = () => {
+      if (!modalCallback) return;
+      const result = {};
+      $('modalFields').querySelectorAll('[id^="modal_field_"]').forEach(inp => {
+        const key = inp.id.replace('modal_field_', ''); if (inp.disabled) return;
+        result[key] = inp.type === 'checkbox' ? inp.checked : inp.type === 'number' ? (parseFloat(inp.value) || 0) : inp.value;
+      });
+      const cb = modalCallback; closeModal(); cb(result);
+    };
+
+    /* ============ RESUMO / SALÁRIO ============ */
+    const TOTAIS = [['fixosMeta', 'valor', 'totalFixoMetaTbl'], ['fixosAtual', 'valor', 'totalFixoAtualTbl'], ['cartoesLimite', 'gasto', 'totalCartoesLimite'], ['investimentos', 'valor', 'totalInvestimentos'], ['lazer', 'valor', 'totalLazer']];
+    const sum = (arr, k) => arr.reduce((s, i) => s + (i[k] || 0), 0);
+    function atualizarResumo() {
+      sincronizarCartoesFixos();
+      $('salarioDisplay').textContent = formatBRL(S.salario);
+      TOTAIS.forEach(([k, f, id]) => $(id).textContent = formatBRL(sum(S[k], f)));
+      const tMeta = sum(S.fixosMeta, 'valor'), tAtual = sum(S.fixosAtual, 'valor'), cartMeta = 200;
+      $('totalFixoMeta').textContent = formatBRL(tMeta);
+      $('totalFixoAtual').textContent = formatBRL(tAtual);
+      $('limiteCartoesMeta').textContent = formatBRL(cartMeta);
+      const investir = S.salario - tAtual - cartMeta;
+      $('saldoPosFixos').textContent = formatBRL(Math.max(0, investir));
+      const sf = $('saldoFinalDisplay'); sf.textContent = formatBRL(investir);
+      sf.style.color = investir >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+      renderMetaRelacao();
+      renderDist(); renderReserva();
+    }
+    $('btnAtualizarSalario').onclick = () => {
+      const v = parseFloat($('salarioInput').value);
+      if (isNaN(v) || v < 0) return mostrarToast('Salário inválido!', true);
+      S.salario = v; atualizarResumo(); salvarDados();
+    };
+    $('btnResetar').onclick = () => {
+      if (!confirm('Tem certeza? Todos os dados salvos serão apagados e os valores padrão restaurados.')) return;
+      localStorage.removeItem(STORAGE_KEY); S = clone(DEFAULTS); migrar(); renderTudo(); mostrarToast('Dados resetados.');
+    };
+
+    /* ============ RELAÇÃO DA META 50/30/10/10 ============ */
+    function classificarMeta(item) {
+      const d = (item.despesa || '').trim().toLowerCase();
+      const s = (item.status || '').trim().toLowerCase();
+      if (d === 'investimento' || s.includes('investimento')) return 'invest';
+      if (d === 'lazer' || s.includes('variável') || s.includes('variavel') || s.includes('comidas')) return 'lazer';
+      if (d.startsWith('cartão') || d.startsWith('cartao')) return 'cartoes';
+      return 'fixos';
+    }
+    function renderMetaRelacao() {
+      const tbody = document.querySelector('#tblMetaRelacao tbody'); if (!tbody) return;
+      const salario = S.salario || 0;
+      const grupos = { fixos: 0, lazer: 0, invest: 0, cartoes: 0 };
+      (S.fixosMeta || []).forEach(it => { grupos[classificarMeta(it)] += (it.valor || 0); });
+      const linhas = [
+        ['Gastos Fixos (essenciais)', 50, grupos.fixos, 'fixos'],
+        ['Lazer / variáveis', 30, grupos.lazer, 'lazer'],
+        ['Investimento', 10, grupos.invest, 'invest'],
+        ['Cartões', 10, grupos.cartoes, 'cartoes']
+      ];
+      tbody.innerHTML = linhas.map(([nome, pct, atual]) => {
+        const ideal = salario * pct / 100;
+        const dif = atual - ideal;
+        const bom = dif <= 0;
+        const cls = bom ? 'ok' : 'bad';
+        const sinal = dif > 0 ? '+' : '';
+        return `<tr>
+          <td>${nome}</td>
+          <td>${pct}%</td>
+          <td class="valor">${formatBRL(ideal)}</td>
+          <td class="valor">${formatBRL(atual)}</td>
+          <td class="${cls}">${sinal}${formatBRL(dif)} ${bom ? '✅' : '⚠️'}</td>
+        </tr>`;
+      }).join('') + (() => {
+        const totalIdeal = salario, totalAtual = grupos.fixos + grupos.lazer + grupos.invest + grupos.cartoes;
+        const dif = totalAtual - totalIdeal;
+        const bom = dif <= 0;
+        return `<tr style="background:var(--gray-100);font-weight:700">
+          <td>TOTAL</td>
+          <td>100%</td>
+          <td class="valor">${formatBRL(totalIdeal)}</td>
+          <td class="valor">${formatBRL(totalAtual)}</td>
+          <td class="${bom ? 'ok' : 'bad'}">${dif > 0 ? '+' : ''}${formatBRL(dif)} ${bom ? '✅' : '⚠️'}</td>
+        </tr>`;
+      })();
+    }
+
+    /* ============ CRUD GENÉRICO ============ */
+    const T = (key, label) => ({ key, label });
+    const N = (key, label) => ({ key, label, type: 'number' });
+    const C = (key, label) => ({ key, label, type: 'checkbox' });
+    const D = (key, label) => ({ key, label, type: 'date' });
+    const fixoFields = [T('despesa', 'Despesa'), N('valor', 'Valor'), T('status', 'Status'), T('obs', 'Observação'), D('dataPag', 'Data pagamento'), T('grupo', 'Grupo (Dia 5 / Dia 20)')];
+
+    const CRUDS = [
+      { key: 'fixosMeta', tbl: 'tblFixosMeta', btn: 'btnAddFixoMeta', nome: 'Gasto Fixo (Ideal)', f: fixoFields, empty: { status: '✅ Fixo', grupo: 'Dia 5' }, reorder: true },
+      { key: 'fixosAtual', tbl: 'tblFixosAtual', btn: 'btnAddFixoAtual', nome: 'Gasto Fixo (Atual)', f: fixoFields, empty: { status: '✅ Fixo', grupo: 'Dia 5' }, reorder: true, agrupado: true },
+      { key: 'cartoesLimite', tbl: 'tblCartoesLimite', btn: 'btnAddCartaoLimite', nome: 'Cartão', f: [T('cartao', 'Cartão'), N('gasto', 'Gasto Real'), T('status', 'Status')] },
+      { key: 'investimentos', tbl: 'tblInvestimentos', btn: 'btnAddInvestimento', nome: 'Investimento', f: [T('nome', 'Investimento'), N('valor', 'Valor Mensal'), T('prioridade', 'Prioridade'), T('meta', 'Meta')] },
+      { key: 'metas', tbl: 'tblMetas', btn: 'btnAddMeta', nome: 'Meta', f: [T('nome', 'Nome da Meta'), N('valor', 'Valor'), C('concluido', 'Concluído?')] },
+      { key: 'lazer', tbl: 'tblLazer', btn: 'btnAddLazer', nome: 'Lazer', f: [T('categoria', 'Categoria'), N('valor', 'Valor'), T('obs', 'Observação')] },
+      { key: 'aportes', tbl: 'tblAportes', btn: 'btnAddAporte', nome: 'Aporte', dash: true, f: [T('investimento', 'Investimento'), ...MK.map((m, i) => N(m, ML[i]))], extra: it => MK.reduce((s, m) => s + (it[m] || 0), 0) },
+      { key: 'dividas', tbl: 'tblDividas', btn: 'btnAddDivida', nome: 'Dívida', f: [T('item', 'Item'), N('total', 'Valor Total'), N('pago', 'Valor Pago'), T('status', 'Status'), T('obs', 'Observação')], empty: { status: '⏳ Em aberto' } },
+      { key: 'desejos', tbl: 'tblDesejos', btn: 'btnAddDesejo', nome: 'Desejo', f: [T('item', 'Item'), N('valor', 'Valor'), C('comprado', 'Comprado?'), T('categoria', 'Categoria'), T('obs', 'Observação'), T('prioridade', 'Prioridade')] }
+    ];
+    CRUDS.forEach(c => {
+      const cols = c.f.map(f => ({ key: f.key, type: f.type === 'number' ? 'currency' : f.type === 'checkbox' ? 'boolean' : f.type === 'date' ? 'date' : 'text' }));
+      const empty = Object.assign({}, ...c.f.map(f => ({ [f.key]: f.type === 'number' ? 0 : f.type === 'checkbox' ? false : '' })), c.empty || {});
+      c.render = () => {
+        sincronizarCartoesFixos();
+        if (c.agrupado) {
+          renderTableAgrupado(c.tbl, S[c.key], cols, c, edit, del, move);
+        } else {
+          renderTable(c.tbl, S[c.key], cols, c, edit, del, move);
+        }
+        atualizarResumo();
+      };
+      const move = (item, dir) => {
+        const arr = S[c.key], i = arr.findIndex(x => x.id === item.id), j = i + dir;
+        if (i < 0 || j < 0 || j >= arr.length) return;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+        S.ordemManual = true;
+        c.render(); salvarDados();
+      };
+      const edit = item => {
+        const fields = c.f.map(f => item.cartaoLink && f.key === 'valor' ? { ...f, disabled: true, label: f.label + ' (sincronizado)' } : f);
+        openModal('Editar ' + c.nome, fields, item, d => { Object.assign(item, d); if (item.cartaoLink) sincronizarCartoesFixos(); c.render(); salvarDados() });
+      };
+      const del = item => {
+        if (item.cartaoLink && !confirm(`"${item.despesa}" é um cartão espelhado. Excluir mesmo assim? Ele voltará na próxima sincronização.`)) return;
+        S[c.key] = S[c.key].filter(i => i.id !== item.id); c.render(); salvarDados();
+      };
+      $(c.btn).onclick = () => openModal('Novo ' + c.nome, c.f, empty, d => { d.id = nextId(S[c.key]); S[c.key].push(d); c.render(); salvarDados() });
+    });
+
+    /* ============ PARCELAS FUTURAS ============ */
+    function renderParcelas() {
+      const meses = S.parcelasMeses, rows = S.parcelasFuturas, t = $('tblParcelasFuturas');
+      if (!meses.length && !rows.length) {
+        t.innerHTML = '<tbody><tr><td style="text-align:center;padding:20px;color:var(--gray-600)">Use "+ Mês" e "+ Cartão" para começar.</td></tr></tbody>';
+        $('totalParcelaJun').textContent = formatBRL(0); return;
+      }
+      let h = '<thead><tr><th>Cartão</th>' + meses.map(m => `<th>${ML[MK.indexOf(m)]}</th>`).join('') + '<th>Total</th><th style="width:70px">Ações</th></tr></thead><tbody>';
+      rows.forEach(r => {
+        const tot = meses.reduce((s, m) => s + (r.v[m] || 0), 0);
+        h += `<tr><td>${esc(r.cartao)}</td>` + meses.map(m => `<td class="valor">${r.v[m] ? formatBRL(r.v[m]) : '—'}</td>`).join('') +
+          `<td class="valor">${formatBRL(tot)}</td><td style="white-space:nowrap"><button class="btn-icon" data-pe="${r.id}" title="Editar"><i class="fas fa-pen"></i></button><button class="btn-icon danger" data-pd="${r.id}" title="Excluir"><i class="fas fa-trash"></i></button></td></tr>`;
+      });
+      const totM = meses.map(m => rows.reduce((s, r) => s + (r.v[m] || 0), 0)), geral = totM.reduce((a, b) => a + b, 0);
+      h += '<tr class="pl-tot"><td>TOTAL MÊS</td>' + totM.map(v => `<td class="valor">${formatBRL(v)}</td>`).join('') + `<td class="valor">${formatBRL(geral)}</td><td></td></tr></tbody>`;
+      t.innerHTML = h; $('totalParcelaJun').textContent = formatBRL(geral);
+    }
+    function parcelaModal(r) {
+      const campos = [T('cartao', 'Cartão'), ...S.parcelasMeses.map(m => N(m, ML[MK.indexOf(m)]))];
+      openModal(r.id ? 'Editar parcela' : 'Nova parcela', campos, { cartao: r.cartao, ...r.v }, d => {
+        const { cartao, ...v } = d;
+        if (r.id) { r.cartao = cartao; r.v = v } else S.parcelasFuturas.push({ id: nextId(S.parcelasFuturas), cartao, v });
+        renderParcelas(); salvarDados();
+      });
+    }
+    $('btnAddParcelaFutura').onclick = () => parcelaModal({ cartao: '', v: {} });
+    $('btnAddMesParcela').onclick = () => {
+      const prox = MK.find(m => !S.parcelasMeses.includes(m));
+      if (!prox) return mostrarToast('Já tem os 12 meses.', true);
+      S.parcelasMeses.push(prox); renderParcelas(); salvarDados();
+    };
+    $('btnDelMesParcela').onclick = () => {
+      const m = S.parcelasMeses[S.parcelasMeses.length - 1];
+      if (!m || !confirm(`Remover ${ML[MK.indexOf(m)]} e seus valores?`)) return;
+      S.parcelasMeses.pop(); S.parcelasFuturas.forEach(r => delete r.v[m]); renderParcelas(); salvarDados();
+    };
+    $('tblParcelasFuturas').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const id = +(b.dataset.pe || b.dataset.pd), r = S.parcelasFuturas.find(x => x.id === id);
+      if (b.dataset.pe) parcelaModal(r);
+      else if (confirm('Excluir este cartão?')) { S.parcelasFuturas = S.parcelasFuturas.filter(x => x.id !== id); renderParcelas(); salvarDados() }
+    });
+
+    /* ============ PLANILHA ANUAL ============ */
+    const PL_KEY = 'planilha_2026_v1';
+    function plPadrao() {
+      const sec = (nome, receita, linhas) => ({ id: uid(), nome, receita, rows: linhas.map(n => ({ id: uid(), nome: n, v: Array(12).fill(0) })) });
+      return {
+        params: { salario: 1600, invest: 530, cartoes: 200, lazer: 100 }, secoes: [
+          sec('RECEITA', true, ['Salário 5º dia útil', 'Salário dia 20']),
+          sec('GASTOS FIXOS', false, ['Wi-Fi', 'Dentista / Saúde', 'Luz', 'Faculdade', 'Internet', 'Carro / CNH']),
+          sec('CARTÕES DE CRÉDITO', false, ['Cartão Bradesco', 'Cartão Inter', 'Cartão Amazon', 'Cartão Pai']),
+          sec('GASTOS VARIÁVEIS', false, ['Esportes', 'Cabelo', 'Alimentação / Lazer', 'Compras / Shopping', 'Viagens', 'Família / Outros']),
+          sec('INVESTIMENTOS', false, ['Investimentos'])
+        ]
+      };
+    }
+    let PL = plPadrao();
+    function plCarregar() {
+      try { const raw = localStorage.getItem(PL_KEY); if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.secoes)) PL = Object.assign(plPadrao(), p) } }
+      catch (e) { console.error(e) }
+    }
+    function plSalvar(msg) {
+      try { localStorage.setItem(PL_KEY, JSON.stringify(PL)); if (msg) mostrarToast('Planilha salva!') }
+      catch (e) { mostrarToast('Erro ao salvar planilha!', true) }
+    }
+    function plRender() {
+      const t = $('tblPlanilha'), nCols = 15;
+      let h = '<thead><tr><th class="c1">Categoria</th>' + ML.map(m => `<th>${m}</th>`).join('') + '<th>TOTAL</th><th>Ações</th></tr></thead><tbody>';
+      PL.secoes.forEach(s => {
+        h += `<tr class="pl-sec"><td class="c1" colspan="${nCols}">▸ ${esc(s.nome)}
+      <button class="btn-icon" data-act="addRow" data-s="${s.id}" title="Adicionar linha"><i class="fas fa-plus"></i></button>
+      <button class="btn-icon" data-act="editSec" data-s="${s.id}" title="Editar categoria"><i class="fas fa-pen"></i></button>
+      <button class="btn-icon" data-act="delSec" data-s="${s.id}" title="Excluir categoria"><i class="fas fa-trash"></i></button></td></tr>`;
+        s.rows.forEach(r => {
+          h += `<tr><td class="c1">${esc(r.nome)}</td>` +
+            r.v.map((v, m) => `<td><input class="pl-cell" type="number" step="0.01" placeholder="0" value="${v || ''}" data-s="${s.id}" data-r="${r.id}" data-m="${m}"></td>`).join('') +
+            `<td class="pl-num" data-rt="${r.id}"></td><td style="white-space:nowrap"><button class="btn-icon" data-act="editRow" data-s="${s.id}" data-r="${r.id}" title="Renomear"><i class="fas fa-pen"></i></button><button class="btn-icon danger" data-act="delRow" data-s="${s.id}" data-r="${r.id}" title="Excluir"><i class="fas fa-trash"></i></button></td></tr>`;
+        });
+        h += `<tr class="pl-tot"><td class="c1">TOTAL ${esc(s.nome)}</td>` + ML.map((_, m) => `<td class="pl-num" data-st="${s.id}:${m}"></td>`).join('') + `<td class="pl-num" data-st="${s.id}:T"></td><td></td></tr>`;
+      });
+      const linha = (cls, nome, p) => `<tr class="${cls}"><td class="c1">${nome}</td>` + ML.map((_, m) => `<td class="pl-num" id="${p}-${m}"></td>`).join('') + `<td class="pl-num" id="${p}-T"></td><td></td></tr>`;
+      h += linha('pl-grand', 'TOTAL RECEITA', 'plR') + linha('pl-grand', 'TOTAL GASTOS', 'plG') + linha('pl-saldo', 'SALDO (Receita − Gastos)', 'plS') + '</tbody>';
+      t.innerHTML = h; plTotais();
+    }
+    function plTotais() {
+      const rec = Array(12).fill(0), gas = Array(12).fill(0);
+      const set = (el, v) => { if (el) el.textContent = formatBRL(v) };
+      PL.secoes.forEach(s => {
+        const ms = Array(12).fill(0);
+        s.rows.forEach(r => { r.v.forEach((v, m) => ms[m] += v || 0); set(document.querySelector(`[data-rt="${r.id}"]`), r.v.reduce((a, b) => a + (b || 0), 0)) });
+        ms.forEach((v, m) => { set(document.querySelector(`[data-st="${s.id}:${m}"]`), v); (s.receita ? rec : gas)[m] += v });
+        set(document.querySelector(`[data-st="${s.id}:T"]`), ms.reduce((a, b) => a + b, 0));
+      });
+      const colorir = (el, v) => { el.classList.toggle('neg', v < 0); el.classList.toggle('pos', v > 0) };
+      for (let m = 0; m < 12; m++) { set($('plR-' + m), rec[m]); set($('plG-' + m), gas[m]); const sd = rec[m] - gas[m]; set($('plS-' + m), sd); colorir($('plS-' + m), sd) }
+      const R = rec.reduce((a, b) => a + b, 0), G = gas.reduce((a, b) => a + b, 0);
+      set($('plR-T'), R); set($('plG-T'), G); set($('plS-T'), R - G); colorir($('plS-T'), R - G);
+      renderReserva();
+    }
+    const achaSec = id => PL.secoes.find(s => s.id === id);
+    $('tblPlanilha').addEventListener('input', e => {
+      const el = e.target; if (!el.classList.contains('pl-cell')) return;
+      const r = achaSec(el.dataset.s)?.rows.find(r => r.id === el.dataset.r); if (!r) return;
+      r.v[+el.dataset.m] = parseFloat(el.value) || 0; plTotais();
+      clearTimeout(plRender._t); plRender._t = setTimeout(() => plSalvar(true), 600);
+    });
+    $('tblPlanilha').addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const s = achaSec(b.dataset.s), r = s && s.rows.find(r => r.id === b.dataset.r), act = b.dataset.act;
+      if (act === 'addRow') openModal('Nova linha em ' + s.nome, [T('nome', 'Nome')], { nome: '' }, d => {
+        if (!d.nome.trim()) return; s.rows.push({ id: uid(), nome: d.nome.trim(), v: Array(12).fill(0) }); plRender(); plSalvar(true);
+      });
+      if (act === 'editRow') openModal('Renomear linha', [T('nome', 'Nome')], r, d => { r.nome = d.nome.trim() || r.nome; plRender(); plSalvar(true) });
+      if (act === 'delRow' && confirm(`Excluir a linha "${r.nome}"?`)) { s.rows = s.rows.filter(x => x.id !== r.id); plRender(); plSalvar(true) }
+      if (act === 'editSec') openModal('Editar categoria', [T('nome', 'Nome'), C('receita', 'É receita? (senão, conta como gasto)')], s, d => {
+        s.nome = d.nome.trim() || s.nome; s.receita = d.receita; plRender(); plSalvar(true);
+      });
+      if (act === 'delSec' && confirm(`Excluir a categoria "${s.nome}" e todas as suas linhas?`)) { PL.secoes = PL.secoes.filter(x => x.id !== s.id); plRender(); plSalvar(true) }
+    });
+    $('plAddSec').onclick = () => openModal('Nova categoria', [T('nome', 'Nome da categoria'), C('receita', 'É receita? (senão, conta como gasto)')], { nome: '', receita: false }, d => {
+      if (!d.nome.trim()) return; PL.secoes.push({ id: uid(), nome: d.nome.trim().toUpperCase(), receita: d.receita, rows: [] }); plRender(); plSalvar(true);
+    });
+    $('plReset').onclick = () => {
+      if (!confirm('Resetar a planilha? Todos os valores e alterações serão apagados e ela voltará zerada, com as categorias padrão.')) return;
+      localStorage.removeItem(PL_KEY); PL = plPadrao(); plParams(); plRender(); mostrarToast('Planilha resetada.');
+    };
+    function plParams() {
+      document.querySelectorAll('[data-p]').forEach(i => {
+        i.value = PL.params[i.dataset.p];
+        i.onchange = () => { PL.params[i.dataset.p] = parseFloat(i.value) || 0; plSalvar(true) };
+      });
+    }
+
+    /* ============ DISTRIBUIÇÃO DO SALÁRIO ============ */
+    const DIST = [
+      ['fixos', 'Gastos fixos', '#1e4a6f', 'Gastos Fixos (Atual)'],
+      ['cartoes', 'Cartões', '#c0392b', 'Limite dos Cartões'],
+      ['lazer', 'Lazer / variáveis', '#f0b400', 'Lazer'],
+      ['invest', 'Investimento real', '#2b8c5e', 'Sobra real (se positiva)']
+    ];
+    let _salvaT; const salvarSuave = () => { clearTimeout(_salvaT); _salvaT = setTimeout(salvarDados, 600) };
+
+    function initDist() {
+      $('tblDist').querySelector('tbody').innerHTML = DIST.map(([k, n, c, origem]) => `
+        <tr>
+          <td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-right:6px"></i>${n}</td>
+          <td><input type="number" step="1" min="0" class="input-inline" style="width:80px" id="dIdP-${k}"> %</td>
+          <td class="valor" id="dIdR-${k}"></td>
+          <td class="valor" id="dAtR-${k}"></td>
+          <td id="dAtP-${k}"></td>
+          <td class="valor" id="dDif-${k}"></td>
+          <td class="dist-origem"><span class="dist-tag">${origem}</span></td>
+        </tr>`).join('') + `
+        <tr class="dist-row-sobra" id="distRowSobra">
+          <td><b>💵 Sobra / Déficit</b></td>
+          <td><span class="dist-tag renda">100% − soma</span></td>
+          <td class="valor" id="dIdR-sobra"></td>
+          <td class="valor" id="dAtR-sobra"></td>
+          <td id="dAtP-sobra"></td>
+          <td class="valor" id="dDif-sobra"></td>
+          <td class="dist-origem"><span class="dist-tag calc">renda − gastos</span></td>
+        </tr>`;
+
+      $('distRenda').oninput = e => { S.dist.renda = parseFloat(e.target.value) || 0; renderDist(); salvarSuave() };
+      DIST.forEach(([k]) => $('dIdP-' + k).oninput = e => { S.dist.pct[k] = parseFloat(e.target.value) || 0; renderDist(); salvarSuave() });
+      Object.entries({ rsBase: 'base', rsManual: 'manual', rsGuardado: 'guardado', rsAporte: 'aporte' }).forEach(([id, k]) => $(id).oninput = e => { S.reserva[k] = k === 'base' ? e.target.value : (parseFloat(e.target.value) || 0); renderReserva(); salvarSuave() });
+    }
+    function setDistInputs() {
+      $('distRenda').value = S.dist.renda;
+      DIST.forEach(([k]) => $('dIdP-' + k).value = S.dist.pct[k]);
+      $('rsBase').value = S.reserva.base; $('rsManual').value = S.reserva.manual; $('rsGuardado').value = S.reserva.guardado; $('rsAporte').value = S.reserva.aporte;
+    }
+    function conic(vals, tot) {
+      if (tot <= 0) return '#e9eef3';
+      let a = 0;
+      return 'conic-gradient(' + vals.map((v, i) => {
+        const st = a; a += Math.max(0, v) / tot * 100;
+        return `${DIST[i][2]} ${st}% ${a}%`;
+      }).join(',') + ')';
+    }
+    function renderDist() {
+      if (!$('dIdR-fixos')) return;
+      const renda = S.dist.renda || 0, p = S.dist.pct;
+      const ks = DIST.map(d => d[0]);
+
+      const at = {
+        fixos: sum(S.fixosAtual.filter(i => !i.cartaoLink), 'valor'),
+        cartoes: sum(S.cartoesLimite, 'gasto'),
+        lazer: sum(S.lazer, 'valor')
+      };
+      const gastos = at.fixos + at.cartoes + at.lazer;
+      const sobraAt = renda - gastos;
+      const investReal = Math.max(0, sobraAt);
+      at.invest = investReal;
+
+      const pSoma = p.fixos + p.cartoes + p.lazer + p.invest;
+      const idP = { ...p, sobra: Math.max(0, 100 - pSoma) };
+      const id = {};
+      ks.forEach(k => id[k] = renda * idP[k] / 100);
+      id.sobra = renda - id.fixos - id.cartoes - id.lazer - id.invest;
+
+      ks.forEach(k => {
+        $('dIdR-' + k).textContent = formatBRL(id[k]);
+        $('dAtR-' + k).textContent = formatBRL(at[k]);
+        $('dAtP-' + k).textContent = renda ? (at[k] / renda * 100).toFixed(1) + ' %' : '—';
+        const df = at[k] - id[k];
+        const bom = (k === 'invest') ? df >= 0 : df <= 0;
+        const el = $('dDif-' + k);
+        el.textContent = (df > 0 ? '+' : '') + formatBRL(df);
+        el.className = 'valor ' + (bom ? 'pos' : 'neg');
+      });
+
+      $('dIdR-sobra').textContent = formatBRL(id.sobra);
+      $('dAtR-sobra').textContent = formatBRL(sobraAt);
+      $('dAtP-sobra').textContent = renda ? (sobraAt / renda * 100).toFixed(1) + ' %' : '—';
+      const dfS = sobraAt - id.sobra;
+      $('dDif-sobra').textContent = (dfS > 0 ? '+' : '') + formatBRL(dfS);
+      $('dDif-sobra').className = 'valor ' + (dfS >= 0 ? 'pos' : 'neg');
+      const rowS = $('distRowSobra');
+      rowS.classList.toggle('neg', sobraAt < 0);
+
+      $('donutIdeal').style.background = conic(ks.map(k => id[k]), renda);
+      const atualVals = [at.fixos, at.cartoes, at.lazer, at.invest];
+      $('donutAtual').style.background = conic(atualVals, renda);
+      $('donutIdealC').innerHTML = 'Ideal<br>' + formatBRL(renda);
+      $('donutAtualC').innerHTML = 'Atual<br>' + formatBRL(renda);
+
+      const planoInvest = sum(S.investimentos, 'valor');
+      const res = $('distResumo');
+      res.innerHTML = `
+        <span class="pill">Gastos: <b>${formatBRL(gastos)}</b></span>
+        <span class="pill ${sobraAt >= 0 ? 'ok' : 'bad'}">${sobraAt >= 0 ? 'Sobra real' : 'Déficit'}: <b>${formatBRL(sobraAt)}</b></span>
+        <span class="pill ${investReal > 0 ? 'ok' : ''}">Investimento real: <b>${formatBRL(investReal)}</b></span>
+        <span class="pill plano">Plano de investimento (ref.): <b>${formatBRL(planoInvest)}</b></span>`;
+
+      if (sobraAt < 0) {
+        $('distAviso').textContent = `⚠️ Seus gastos (${formatBRL(gastos)}) passam da renda (${formatBRL(renda)}) em ${formatBRL(-sobraAt)}. Investimento real = R$ 0.`;
+      } else if (pSoma > 100) {
+        $('distAviso').textContent = '⚠️ Os percentuais ideais somam mais de 100%.';
+      } else {
+        $('distAviso').textContent = '';
+      }
+    }
+
+    /* ============ PORCENTAGEM DO SALÁRIO (edita por % OU por R$) ============ */
+    /* Cada item guarda o "modo" que ficou travado:
+         modo 'fixo' → vale o R$ (não muda com o salário; % é calculado)
+         modo 'pct'  → vale o %  (acompanha o salário; R$ é calculado)
+       Editar o campo R$ trava em 'fixo'; editar o campo % trava em 'pct'. */
+    const PCT_TOL = 0.5; // tolerância (R$) para considerar que "fechou" em 100%
+    const r2 = v => Math.round((v + Number.EPSILON) * 100) / 100;
+    let pctRefs = null;
+
+    function pctSalarioBase() { return S.porcentagem.salario || 0 }
+    function pctValor(it) { return it.modo === 'pct' ? pctSalarioBase() * (it.pct || 0) / 100 : (it.valor || 0) }
+    function pctPerc(it) { const s = pctSalarioBase(); return it.modo === 'pct' ? (it.pct || 0) : (s ? (it.valor || 0) / s * 100 : 0) }
+
+    function pctTotais() {
+      const P = S.porcentagem, salario = pctSalarioBase();
+      let totalFixo = 0, totalPct = 0;
+      P.grupos.forEach(g => g.itens.forEach(i => { const v = pctValor(i); if (i.modo === 'pct') totalPct += v; else totalFixo += v; }));
+      const totalGeral = totalFixo + totalPct;
+      const somaPct = salario ? totalGeral / salario * 100 : 0;
+      const sobra = salario - totalGeral;
+      return { salario, totalFixo, totalPct, totalGeral, somaPct, sobra };
+    }
+
+    function pctMkInput(step, w) {
+      const i = document.createElement('input');
+      i.type = 'number'; i.step = step; i.min = '0'; i.className = 'pl-cell'; i.style.width = w + 'px';
+      return i;
+    }
+    function pctMkBtn(cls, title, icon, fn) {
+      const b = document.createElement('button');
+      b.className = 'btn-icon' + cls; b.title = title; b.innerHTML = '<i class="fas ' + icon + '"></i>'; b.onclick = fn;
+      return b;
+    }
+
+    /* Monta a tabela (só quando a estrutura muda: adicionar/remover/renomear) */
+    function pctRender() {
+      const P = S.porcentagem, tb = document.querySelector('#tblPorcentagem tbody');
+      if (!tb) return;
+      tb.innerHTML = '';
+      pctRefs = { itens: [], grupos: [] };
+
+      P.grupos.forEach(g => {
+        const trSec = document.createElement('tr'); trSec.className = 'pl-sec';
+        const tdSec = document.createElement('td'); tdSec.colSpan = 4;
+        const lbl = document.createElement('span');
+        tdSec.appendChild(lbl);
+        tdSec.append(
+          pctMkBtn('', 'Adicionar item neste grupo', 'fa-plus', () => pctAddItem(g.id)),
+          pctMkBtn('', 'Renomear grupo', 'fa-pen', () => pctEditGrupo(g.id)),
+          pctMkBtn('', 'Excluir grupo', 'fa-trash', () => pctDelGrupo(g.id))
+        );
+        trSec.appendChild(tdSec); tb.appendChild(trSec);
+
+        if (!g.itens.length) {
+          const trE = document.createElement('tr'), tdE = document.createElement('td');
+          tdE.colSpan = 4; tdE.style.cssText = 'text-align:center;color:var(--gray-600);padding:12px;font-size:.85rem';
+          tdE.textContent = 'Grupo vazio. Use o ➕ do grupo para adicionar um item.';
+          trE.appendChild(tdE); tb.appendChild(trE);
+        }
+
+        g.itens.forEach(it => {
+          const tr = document.createElement('tr');
+          const tdN = document.createElement('td');
+          const nm = document.createElement('span'); nm.textContent = it.nome;
+          const tag = document.createElement('span');
+          tag.title = 'Clique para trocar entre "R$ fixo" e "% do salário"';
+          tag.onclick = () => pctToggleModo(it);
+          tdN.append(nm, tag); tr.appendChild(tdN);
+
+          const tdP = document.createElement('td'), inpP = pctMkInput('0.01', 80);
+          inpP.oninput = () => { it.modo = 'pct'; it.pct = parseFloat(inpP.value) || 0; pctAtualizar(); salvarSuave(); };
+          tdP.appendChild(inpP); tr.appendChild(tdP);
+
+          const tdV = document.createElement('td'), inpV = pctMkInput('0.01', 100);
+          inpV.oninput = () => { it.modo = 'fixo'; it.valor = parseFloat(inpV.value) || 0; pctAtualizar(); salvarSuave(); };
+          tdV.appendChild(inpV); tr.appendChild(tdV);
+
+          const ac = document.createElement('td'); ac.style.whiteSpace = 'nowrap';
+          ac.append(
+            pctMkBtn('', 'Usar a sobra neste item (fecha em 100%)', 'fa-equals', () => pctUsarSobra(it)),
+            pctMkBtn('', 'Editar', 'fa-pen', () => pctEditItem(g.id, it.id)),
+            pctMkBtn(' danger', 'Excluir', 'fa-trash', () => pctDelItem(g.id, it.id))
+          );
+          tr.appendChild(ac); tb.appendChild(tr);
+          pctRefs.itens.push({ it, inpP, inpV, tag });
+        });
+
+        const trTot = document.createElement('tr'); trTot.className = 'pl-tot';
+        const tdT = document.createElement('td'); tdT.style.textAlign = 'right'; tdT.textContent = 'SUBTOTAL ' + g.nome + ':';
+        const tdP = document.createElement('td'); tdP.className = 'valor';
+        const tdV = document.createElement('td'); tdV.className = 'valor';
+        trTot.append(tdT, tdP, tdV, document.createElement('td')); tb.appendChild(trTot);
+        pctRefs.grupos.push({ g, lbl, tdP, tdV });
+      });
+
+      const trG = document.createElement('tr'); trG.className = 'pl-grand';
+      const tdG1 = document.createElement('td'); tdG1.style.textAlign = 'right'; tdG1.textContent = 'TOTAL GERAL:';
+      const tdG2 = document.createElement('td'); tdG2.className = 'valor';
+      const tdG3 = document.createElement('td'); tdG3.className = 'valor';
+      trG.append(tdG1, tdG2, tdG3, document.createElement('td')); tb.appendChild(trG);
+
+      const trS = document.createElement('tr'); trS.className = 'dist-row-sobra';
+      const tdS1 = document.createElement('td'); tdS1.style.textAlign = 'right';
+      const tdS2 = document.createElement('td'); tdS2.className = 'valor';
+      const tdS3 = document.createElement('td'); tdS3.className = 'valor';
+      trS.append(tdS1, tdS2, tdS3, document.createElement('td')); tb.appendChild(trS);
+
+      pctRefs.total = { tdP: tdG2, tdV: tdG3 };
+      pctRefs.sobra = { tr: trS, lbl: tdS1, tdP: tdS2, tdV: tdS3 };
+      pctAtualizar();
+    }
+
+    /* Atualiza só os números (não recria inputs → o foco não se perde ao digitar) */
+    function pctAtualizar() {
+      if (!pctRefs) return pctRender();
+      const foco = document.activeElement;
+      const salario = pctSalarioBase();
+
+      pctRefs.itens.forEach(({ it, inpP, inpV, tag }) => {
+        if (inpP !== foco) inpP.value = it.modo === 'pct' ? (it.pct || 0) : pctPerc(it).toFixed(2);
+        if (inpV !== foco) inpV.value = it.modo === 'fixo' ? (it.valor || 0) : pctValor(it).toFixed(2);
+        tag.className = 'dist-tag pct-modo' + (it.modo === 'pct' ? ' renda' : '');
+        tag.textContent = it.modo === 'pct' ? '% salário' : 'R$ fixo';
+        inpP.style.opacity = it.modo === 'pct' ? '1' : '.65';
+        inpV.style.opacity = it.modo === 'fixo' ? '1' : '.65';
+      });
+
+      pctRefs.grupos.forEach(({ g, lbl, tdP, tdV }) => {
+        const somaR = g.itens.reduce((s, i) => s + pctValor(i), 0);
+        const somaP = salario ? somaR / salario * 100 : 0;
+        lbl.textContent = '▸ ' + g.nome + ' (' + somaP.toFixed(1) + '%) ';
+        tdP.textContent = somaP.toFixed(1) + '%';
+        tdV.textContent = formatBRL(somaR);
+      });
+
+      const { totalFixo, totalPct, totalGeral, somaPct, sobra } = pctTotais();
+      pctRefs.total.tdP.textContent = somaPct.toFixed(1) + '%';
+      pctRefs.total.tdV.textContent = formatBRL(totalGeral);
+
+      const fechou = Math.abs(sobra) <= PCT_TOL;
+      const S_ = pctRefs.sobra;
+      S_.tr.classList.toggle('neg', sobra < -PCT_TOL);
+      S_.lbl.textContent = sobra < -PCT_TOL ? '⚠️ EXCEDE O SALÁRIO:' : fechou ? '✅ FECHOU EM 100%:' : '💵 SOBRA (ainda não alocada):';
+      S_.tdP.textContent = (salario ? sobra / salario * 100 : 0).toFixed(1) + '%';
+      S_.tdV.textContent = formatBRL(sobra);
+
+      const pctFixos = salario ? totalFixo / salario * 100 : 0;
+      const pctPcts = salario ? totalPct / salario * 100 : 0;
+      $('pctResumo').innerHTML = `
+        <span class="pill">Salário base: <b>${formatBRL(salario)}</b></span>
+        <span class="pill">R$ fixos: <b>${formatBRL(totalFixo)}</b> (${pctFixos.toFixed(1)}%)</span>
+        <span class="pill">% do salário: <b>${formatBRL(totalPct)}</b> (${pctPcts.toFixed(1)}%)</span>
+        <span class="pill ${fechou ? 'ok' : 'bad'}">Soma total: <b>${somaPct.toFixed(1)}%</b></span>
+        <span class="pill">Total em R$: <b>${formatBRL(totalGeral)}</b></span>
+        <span class="pill ${sobra < -PCT_TOL ? 'bad' : fechou ? 'ok' : 'plano'}">${sobra < -PCT_TOL ? 'Excede' : 'Sobra'}: <b>${formatBRL(Math.abs(sobra))}</b></span>`;
+
+      const av = $('pctAviso');
+      if (!salario) av.textContent = '⚠️ Informe o salário base para calcular as porcentagens.';
+      else if (fechou) av.textContent = '';
+      else if (sobra > 0) av.textContent = `⚠️ Faltam ${formatBRL(sobra)} (${(100 - somaPct).toFixed(1)}%) para fechar 100%. Use o botão = em um item para jogar a sobra nele.`;
+      else av.textContent = `⚠️ Passou ${formatBRL(-sobra)} (${(somaPct - 100).toFixed(1)}%) do salário. Reduza algum item ou use o botão = para compensar.`;
+    }
+
+    /* Troca o item entre "R$ fixo" e "% do salário" mantendo o valor atual */
+    function pctToggleModo(it) {
+      if (it.modo === 'pct') { it.valor = r2(pctValor(it)); it.modo = 'fixo'; }
+      else { it.pct = Math.round(pctPerc(it) * 100) / 100; it.modo = 'pct'; }
+      pctAtualizar(); salvarSuave();
+    }
+
+    /* Joga a sobra (ou o excesso) neste item, fechando em 100% */
+    function pctUsarSobra(it) {
+      const { sobra, salario } = pctTotais();
+      if (Math.abs(sobra) < 0.005) return mostrarToast('Já está fechando em 100%.');
+      const novo = Math.max(0, pctValor(it) + sobra);
+      if (it.modo === 'pct') it.pct = salario ? Math.round(novo / salario * 1e6) / 1e4 : 0;
+      else it.valor = r2(novo);
+      pctAtualizar(); salvarDados();
+    }
+
+    function pctAddGrupo() {
+      openModal('Novo grupo', [T('nome', 'Nome do grupo')], { nome: '' }, d => {
+        if (!d.nome.trim()) return;
+        S.porcentagem.grupos.push({ id: uid(), nome: d.nome.trim(), itens: [] });
+        pctRender(); salvarDados();
+      });
+    }
+    function pctEditGrupo(gid) {
+      const g = S.porcentagem.grupos.find(x => x.id === gid); if (!g) return;
+      openModal('Renomear grupo', [T('nome', 'Nome do grupo')], g, d => {
+        g.nome = d.nome.trim() || g.nome; pctRender(); salvarDados();
+      });
+    }
+    function pctDelGrupo(gid) {
+      const g = S.porcentagem.grupos.find(x => x.id === gid); if (!g) return;
+      if (!confirm(`Excluir o grupo "${g.nome}" e todos os seus itens?`)) return;
+      S.porcentagem.grupos = S.porcentagem.grupos.filter(x => x.id !== gid);
+      pctRender(); salvarDados();
+    }
+    function pctCamposItem() {
+      return [
+        T('nome', 'Nome'),
+        { key: 'grupo', label: 'Grupo', type: 'select', options: S.porcentagem.grupos.map(g => ({ value: g.id, label: g.nome })) },
+        { key: 'modo', label: 'Travar em', type: 'select', options: [
+          { value: 'fixo', label: 'R$ fixo (não muda com o salário)' },
+          { value: 'pct', label: '% do salário (acompanha o salário)' }
+        ] },
+        N('valor', 'Valor R$ (usado se "R$ fixo")'),
+        N('pct', '% do salário (usado se "% do salário")')
+      ];
+    }
+    function pctAddItem(gid) {
+      if (!S.porcentagem.grupos.length) return mostrarToast('Crie um grupo primeiro.', true);
+      const alvo = S.porcentagem.grupos.find(x => x.id === gid) || S.porcentagem.grupos[0];
+      openModal('Novo item', pctCamposItem(), { nome: '', grupo: alvo.id, modo: 'fixo', valor: 0, pct: 0 }, d => {
+        if (!d.nome.trim()) return;
+        const g = S.porcentagem.grupos.find(x => x.id === d.grupo) || alvo;
+        const modo = d.modo === 'pct' ? 'pct' : 'fixo';
+        const item = { id: uid(), nome: d.nome.trim(), modo, valor: modo === 'fixo' ? d.valor : 0, pct: modo === 'pct' ? d.pct : 0 };
+        g.itens.push(item);
+        pctRender(); salvarDados();
+      });
+    }
+    function pctEditItem(gid, iid) {
+      const g = S.porcentagem.grupos.find(x => x.id === gid); if (!g) return;
+      const it = g.itens.find(x => x.id === iid); if (!it) return;
+      openModal('Editar item', pctCamposItem(), {
+        nome: it.nome, grupo: gid, modo: it.modo || 'fixo',
+        valor: r2(pctValor(it)), pct: Math.round(pctPerc(it) * 100) / 100
+      }, d => {
+        it.nome = d.nome.trim() || it.nome;
+        it.modo = d.modo === 'pct' ? 'pct' : 'fixo';
+        if (it.modo === 'fixo') it.valor = d.valor; else it.pct = d.pct;
+        if (d.grupo && d.grupo !== gid) {
+          const novo = S.porcentagem.grupos.find(x => x.id === d.grupo);
+          if (novo) { g.itens = g.itens.filter(x => x.id !== it.id); novo.itens.push(it); }
+        }
+        pctRender(); salvarDados();
+      });
+    }
+    function pctDelItem(gid, iid) {
+      const g = S.porcentagem.grupos.find(x => x.id === gid); if (!g) return;
+      const it = g.itens.find(x => x.id === iid); if (!it) return;
+      if (!confirm(`Excluir "${it.nome}"?`)) return;
+      g.itens = g.itens.filter(x => x.id !== iid);
+      pctRender(); salvarDados();
+    }
+
+    function initPorcentagem() {
+      $('pctSalario').value = S.porcentagem.salario;
+      $('pctSalario').oninput = e => { S.porcentagem.salario = parseFloat(e.target.value) || 0; pctAtualizar(); salvarSuave() };
+      $('btnPctAplicar').onclick = () => { pctRender(); salvarDados(); mostrarToast('Porcentagens recalculadas!') };
+      $('btnPctAddGrupo').onclick = pctAddGrupo;
+      $('btnPctAddItem').onclick = () => pctAddItem();
+      $('btnPctReset').onclick = () => {
+        if (!confirm('Resetar a tabela de porcentagens para o padrão?')) return;
+        S.porcentagem = clone(DEFAULTS.porcentagem);
+        $('pctSalario').value = S.porcentagem.salario;
+        pctRender(); salvarDados(); mostrarToast('Porcentagens resetadas.');
+      };
+    }
+
+    function plCustoMedio() {
+      const tot = Array(12).fill(0);
+      PL.secoes.filter(s => !s.receita && !/INVEST/i.test(s.nome)).forEach(s => s.rows.forEach(r => r.v.forEach((v, m) => tot[m] += v || 0)));
+      const ms = tot.filter(v => v > 0); return { media: ms.length ? ms.reduce((a, b) => a + b, 0) / ms.length : 0, meses: ms.length };
+    }
+    function renderReserva() {
+      if (!$('rsCards')) return;
+      const r = S.reserva, pm = plCustoMedio();
+      const atual = sum(S.fixosAtual.filter(i => !i.cartaoLink), 'valor') + sum(S.cartoesLimite, 'gasto') + sum(S.lazer, 'valor');
+      const custo = r.base === 'manual' ? r.manual : r.base === 'atual' ? atual : pm.media;
+      $('rsCusto').textContent = formatBRL(custo);
+      $('rsFonte').textContent = r.base === 'manual' ? 'valor digitado' : r.base === 'atual' ? 'Gastos Fixos (Atual) + cartões + lazer' : `média de ${pm.meses} mês(es) com gastos na planilha  (sem investimentos)`;
+      $('rsCobre').textContent = custo ? (r.guardado / custo).toFixed(1) + ' meses' : '—';
+      $('rsCards').innerHTML = [6, 12].map(m => {
+        const meta = custo * m, falta = Math.max(0, meta - r.guardado), pct = meta ? Math.min(100, r.guardado / meta * 100) : 0;
+        const prazo = falta === 0 ? '✅ Meta atingida' : r.aporte > 0 ? `~${Math.ceil(falta / r.aporte)} meses` : 'informe o aporte';
+        return `<div class="card" style="box-shadow:none;border:1px solid var(--gray-200)"><div class="card-header" style="margin-bottom:8px"><h2 style="font-size:1rem"><i class="fas fa-shield-alt"></i> ${m} meses</h2></div>
+      <div class="mini-stat"><span>Meta</span><strong>${formatBRL(meta)}</strong></div>
+      <div class="mini-stat"><span>Falta</span><strong>${formatBRL(falta)}</strong></div>
+      <div class="mini-stat"><span>Prazo estimado</span><strong>${prazo}</strong></div>
+      <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>
+      <div class="text-muted" style="text-align:right;margin-top:4px">${pct.toFixed(1)}%</div></div>`;
+      }).join('');
+    }
+
+    /* ============ BACKUP ============ */
+    function abrirBackup() {
+      const ov = document.createElement('div');
+      ov.className = 'modal-overlay';
+      ov.innerHTML = `
+        <div class="modal-box" style="max-width:560px">
+          <h3>Backup</h3>
+          <p class="text-muted" style="margin-bottom:10px">Copie o texto abaixo para guardar. Para restaurar, cole um backup e salve.</p>
+          <textarea id="bkTexto" class="input-inline" style="min-height:220px;font-family:monospace;font-size:.78rem"></textarea>
+          <div class="modal-actions">
+            <button class="btn" id="bkCancelar">Cancelar</button>
+            <button class="btn btn-primary" id="bkSalvar">Salvar / Restaurar</button>
+          </div>
+        </div>`;
+      document.body.appendChild(ov);
+      const ta = ov.querySelector('#bkTexto');
+      ta.value = JSON.stringify({ financas: S, planilha: PL });
+      ov.querySelector('#bkCancelar').onclick = () => ov.remove();
+      ov.onclick = e => { if (e.target === ov) ov.remove(); };
+      ov.querySelector('#bkSalvar').onclick = () => {
+        try {
+          const x = JSON.parse(ta.value);
+          if (x.financas) { S = Object.assign(clone(DEFAULTS), x.financas); migrar(); }
+          if (x.planilha && Array.isArray(x.planilha.secoes)) PL = Object.assign(plPadrao(), x.planilha);
+          salvarDados(); plSalvar();
+          renderTudo(); plParams(); plRender();
+          ov.remove();
+          mostrarToast('Backup restaurado!');
+        } catch (_) { mostrarToast('JSON inválido!', true); }
+      };
+    }
+    $('btnBackup').onclick = abrirBackup;
+
+    /* ============ METAS · EU DO FUTURO ============ */
+    function initFuturo() {
+      $('futSalarioMeta').oninput = e => { S.futuro.salarioMeta = parseFloat(e.target.value) || 0; renderFuturo(); salvarSuave() };
+      $('futGuardar').oninput = e => { S.futuro.guardar = parseFloat(e.target.value) || 0; renderFuturo(); salvarSuave() };
+      $('btnFutToggle').onclick = () => {
+        const it = S.futuro.itens, todos = it.length && it.every(i => i.ativo);
+        it.forEach(i => i.ativo = !todos); renderFuturo(); salvarDados();
+      };
+      const campos = [T('nome', 'Item'), T('grupo', 'Tipo (Fixa / Variável / Outros)'), N('valor', 'Valor mensal'), C('ativo', 'Incluir na soma?')];
+      $('btnAddFuturo').onclick = () => openModal('Novo item', campos, { nome: '', grupo: 'Fixa', valor: 0, ativo: true }, d => {
+        if (!d.nome.trim()) return; d.nome = d.nome.trim(); d.id = nextId(S.futuro.itens); S.futuro.itens.push(d); renderFuturo(); salvarDados();
+      });
+      initFuturo.campos = campos;
+    }
+    function setFuturoInputs() {
+      $('futSalarioMeta').value = S.futuro.salarioMeta; $('futGuardar').value = S.futuro.guardar;
+    }
+    function moverFuturo(item, dir) {
+      const arr = S.futuro.itens, i = arr.findIndex(x => x.id === item.id), j = i + dir;
+      if (i < 0 || j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]]; renderFuturo(); salvarDados();
+    }
+    function renderFuturo() {
+      const F = S.futuro; if (!F || !$('futBody')) return;
+      const itens = F.itens, ativos = itens.filter(i => i.ativo);
+      const total = sum(ativos, 'valor');
+      const fixa = sum(ativos.filter(i => i.grupo === 'Fixa'), 'valor');
+      const vari = sum(ativos.filter(i => i.grupo === 'Variável'), 'valor');
+      const outros = total - fixa - vari;
+
+      $('futTotal').textContent = formatBRL(total);
+      $('futTotalRodape').textContent = formatBRL(total);
+      $('futContagem').textContent = ativos.length + ' de ' + itens.length + ' itens marcados';
+      $('futRenda').textContent = formatBRL(total + (F.guardar || 0));
+      $('futInvest').textContent = formatBRL(F.salarioMeta * 0.10) + ' a ' + formatBRL(F.salarioMeta * 0.15);
+      $('futReserva').textContent = formatBRL(F.salarioMeta * 6);
+      const dif = F.salarioMeta - total, d = $('futDifMeta');
+      d.textContent = dif >= 0 ? 'Sobram ' + formatBRL(dif) + ' em relação às despesas marcadas' : 'Faltam ' + formatBRL(-dif) + ' em relação às despesas marcadas';
+      d.style.color = dif >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+      $('futResumo').innerHTML = '<span class="pill">Fixas: <b>' + formatBRL(fixa) + '</b></span>' +
+        '<span class="pill">Variáveis: <b>' + formatBRL(vari) + '</b></span>' +
+        '<span class="pill">Outros: <b>' + formatBRL(outros) + '</b></span>';
+
+      const tb = $('futBody'); tb.innerHTML = '';
+      if (!itens.length) {
+        const tr = document.createElement('tr'), td = document.createElement('td');
+        td.colSpan = 5; td.style.cssText = 'text-align:center;color:var(--gray-600);padding:20px';
+        td.textContent = 'Nenhum item. Clique em "Adicionar" para começar.'; tr.appendChild(td); tb.appendChild(tr); return;
+      }
+      itens.forEach((item, idx) => {
+        const tr = document.createElement('tr'); if (!item.ativo) tr.classList.add('fut-off');
+        const tdC = document.createElement('td'), cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.checked = !!item.ativo; cb.title = 'Incluir na soma';
+        cb.onchange = () => { item.ativo = cb.checked; renderFuturo(); salvarSuave() };
+        tdC.appendChild(cb); tr.appendChild(tdC);
+        const tdN = document.createElement('td'); tdN.textContent = item.nome || ''; tr.appendChild(tdN);
+        const tdG = document.createElement('td'); tdG.textContent = item.grupo || ''; tr.appendChild(tdG);
+        const tdV = document.createElement('td'); tdV.className = 'valor'; tdV.textContent = formatBRL(item.valor || 0); tr.appendChild(tdV);
+        const ac = document.createElement('td'); ac.style.whiteSpace = 'nowrap';
+        const mk = (cls, title, icon, fn, dis) => { const b = document.createElement('button'); b.className = 'btn-icon' + cls; b.title = title; b.innerHTML = '<i class="fas ' + icon + '"></i>'; b.disabled = !!dis; b.onclick = fn; return b };
+        ac.append(
+          mk('', 'Subir', 'fa-arrow-up', () => moverFuturo(item, -1), idx === 0),
+          mk('', 'Descer', 'fa-arrow-down', () => moverFuturo(item, 1), idx === itens.length - 1),
+          mk('', 'Editar', 'fa-pen', () => openModal('Editar item', initFuturo.campos, item, d => { Object.assign(item, d); renderFuturo(); salvarDados() })),
+          mk(' danger', 'Excluir', 'fa-trash', () => { if (confirm('Excluir este item?')) { S.futuro.itens = S.futuro.itens.filter(x => x.id !== item.id); renderFuturo(); salvarDados() } })
+        );
+        tr.appendChild(ac); tb.appendChild(tr);
+      });
+    }
+
+    /* ============ INIT ============ */
+    function renderTudo() {
+      $('salarioInput').value = S.salario;
+      CRUDS.forEach(c => c.render());
+      renderParcelas(); plParams(); plRender(); setDistInputs(); atualizarResumo(); setFuturoInputs(); renderFuturo();
+      $('pctSalario').value = S.porcentagem.salario;
+      pctRender();
+    }
+    carregarDados(); plCarregar(); initDist(); initFuturo(); initPorcentagem(); renderTudo();
+  </script>
+</body>
+
+</html>

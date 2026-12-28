@@ -1,0 +1,16 @@
+How does the Blockchain actually work?
+--------------------------------------
+
+1. **Blocks**: Each block contains data (like transactions), a timestamp, and a reference (hash) to the previous block.
+
+2. **Hashing**: Each block is hashed. Changing any data in a block changes its hash, making tampering obvious.
+
+3. **Chain**: Blocks are linked together in a chain using hashes. Each block points to the previous block's hash.
+
+4. **Decentralization**: The blockchain is stored across many computers (nodes). All nodes have a copy.
+
+5. **Consensus**: New blocks are added through consensus mechanisms (like Proof of Work), ensuring agreement across nodes.
+
+6. **Immutability**: Once a block is added, altering it would require changing all subsequent blocks on all nodes, making tampering nearly impossible.
+
+Summary: Blockchain is a secure, decentralized ledger where data is stored in linked blocks, verified by consensus, and protected by cryptography.

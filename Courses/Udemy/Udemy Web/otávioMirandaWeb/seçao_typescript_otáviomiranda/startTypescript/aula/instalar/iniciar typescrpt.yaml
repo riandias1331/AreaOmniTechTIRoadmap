@@ -1,0 +1,44 @@
+name: Install TypeScript
+
+steps:
+  - name: Update package list
+    run: sudo apt-get update
+
+  - name: Install Node.js
+    run: sudo apt-get install -y nodejs
+
+  - name: Install npm
+    run: sudo apt-get install -y npm
+
+  - name: Install TypeScript
+    run: npm install -g typescript
+
+  - name: Verify TypeScript installation
+    run: tsc --version
+
+  -name: tsc -- init
+    run: tsc --init
+  - name: Create src directory
+    run: mkdir src
+  - name: Create index.ts
+    run: echo 'console.log("Hello, TypeScript!");' > src/index.ts
+  - name: Compile TypeScript files
+    run: tsc src/index.ts --outDir dist
+  - name: Run compiled JavaScript
+    run: node dist/index.js
+  - name: Create package.json 
+
+  - name: Create tsconfig.json
+    run: |
+      echo '{
+        "compilerOptions": {
+          "target": "ES6",
+          "module": "commonjs",
+          "strict": true,
+          "esModuleInterop": true,
+          "forceConsistentCasingInFileNames": true,
+          "outDir": "./dist",
+          "rootDir": "./src",
+          "skipLibCheck": true
+        }
+      }' > tsconfig.json

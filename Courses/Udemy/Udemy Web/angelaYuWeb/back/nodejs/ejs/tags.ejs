@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EJS Tags Example</title>
+</head>
+<body>
+    <h1>Welcome to EJS</h1>
+
+    <% // This is a scriptlet tag, used for logic %>
+    <% if (user) { %>
+        <p>Hello, <%= user.name %>!</p>
+    <% } else { %>
+        <p>Hello, Guest!</p>
+    <% } %>
+
+    <% // Loop example %>
+    <ul>
+        <% items.forEach(function(item) { %>
+            <li><%= item %></li>
+        <% }); %>
+    </ul>
+</body>
+</html>
+
+<%# This is a comment and will not be rendered in the HTML %>
+<%# Example of a comment in EJS %>
+
+<% // Example of rendering a variable %>
+<p>Rendered variable: <%= someVariable %></p>
+
+<% // Example of using console.log for debugging (will not render in HTML) %>
+<% console.log("Debugging someVariable:", someVariable); %>
+
+<% // Example of raw EJS code that will not be executed %>
+<p>Raw EJS code: &lt;% someRawCode %&gt;</p>
+
+<% // Example of including another EJS file %>
+<%- include('partials/footer') %>

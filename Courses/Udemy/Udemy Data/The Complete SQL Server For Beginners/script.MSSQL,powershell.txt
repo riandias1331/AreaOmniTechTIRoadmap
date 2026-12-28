@@ -1,0 +1,110 @@
+# Rode este script no diretório:
+# E:\USER\Documents\RIANMG\AreaTI\learn\Courses\Udemy\Udemy Data\The Complete SQL Server For Beginners
+
+# ==============================
+# 1. Criação de pastas principais por seção
+# ==============================
+
+$sections = @(
+    "Section02-Databases-Users-Auth",
+    "Section03-Tables-Constraints-Keys",
+    "Section04-Queries-Select-Where",
+    "Section05-Advanced-Queries-Union-Case-Subqueries",
+    "Section06-Aggregation-GroupBy-Having",
+    "Section07-DML-Insert-Update-Delete",
+    "Section08-String-Functions",
+    "Section09-Date-Math-Functions",
+    "Section10-Joins-Views",
+    "Section11-Stored-Procedures",
+    "Section12-Extras-Questions-NewFeatures"
+)
+
+foreach ($sec in $sections) {
+    if (-not (Test-Path $sec)) {
+        New-Item -ItemType Directory -Name $sec | Out-Null
+        Write-Host "Criada pasta: $sec" -ForegroundColor Green
+    }
+}
+
+# ==============================
+# 2. Arquivos comuns em cada seção relevante
+# ==============================
+
+# Section 03 - Tables, Constraints, Keys (onde você está agora)
+$section03Files = @(
+    "21-tables-basics.sql",
+    "22-data-types.sql",
+    "23-constraints.sql",
+    "24-drop-truncate.sql",
+    "25-exercise-employees-jobs.sql",
+    "26-column-properties.sql",
+    "27-primary-keys.sql",
+    "28-foreign-keys.sql",
+    "29-exercise-edit-country.sql",
+    "30-exercise-previous-experience.sql",
+    "31-import-export-notes.sql",
+    "32-import-wizard-notes.sql",
+    "33-exercise-status-table.sql",
+    "34-erd-notes.sql",
+    "35-section-summary.sql"
+)
+
+$pathSection03 = "Section03-Tables-Constraints-Keys"
+
+foreach ($file in $section03Files) {
+    $fullPath = Join-Path $pathSection03 $file
+    if (-not (Test-Path $fullPath)) {
+        New-Item -ItemType File -Path $fullPath -Force | Out-Null
+        Write-Host "Criado arquivo: $fullPath" -ForegroundColor Cyan
+    }
+}
+
+# Section 04 - Queries básicas
+$section04Files = @(
+    "37-select-basic.sql",
+    "38-exercise-adventureworks-select.sql",
+    "39-where-clause.sql",
+    "40-exercise-where-conditions.sql",
+    "41-order-by.sql",
+    "42-create-table-from-existing.sql",
+    "43-exercise-create-from-table.sql",
+    "44-and-or-not-isnull.sql",
+    "45-exercise-and-or-not.sql",
+    "46-like-wildcards.sql",
+    "47-exercise-like.sql",
+    "48-advanced-like.sql",
+    "49-in-operator.sql",
+    "50-between.sql",
+    "51-exercise-between.sql"
+)
+
+$pathSection04 = "Section04-Queries-Select-Where"
+
+foreach ($file in $section04Files) {
+    $fullPath = Join-Path $pathSection04 $file
+    if (-not (Test-Path $fullPath)) {
+        New-Item -ItemType File -Path $fullPath -Force | Out-Null
+    }
+}
+
+# Arquivos gerais úteis na raiz do curso
+$rootFiles = @(
+    "00-course-notes.md",
+    "01-connection-string.txt",
+    "99-final-challenges.sql",
+    "adventureworks-install-notes.sql"
+)
+
+foreach ($file in $rootFiles) {
+    if (-not (Test-Path $file)) {
+        New-Item -ItemType File -Path $file -Force | Out-Null
+        Write-Host "Criado na raiz: $file" -ForegroundColor Yellow
+    }
+}
+
+Write-Host "`nEstrutura criada!" -ForegroundColor Green
+Write-Host "Agora você pode:"
+Write-Host "  cd Section03-Tables-Constraints-Keys"
+Write-Host "  code .     (ou abra no VS Code / Notepad++)`n"
+
+Write-Host "Boa sorte no curso! 🚀" -ForegroundColor Magenta

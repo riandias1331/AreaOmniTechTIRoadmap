@@ -1,0 +1,37 @@
+1. Introdução ao Blockchain
+Temos falado sobre aplicativos criados com base no blockchain, mas o que é exatamente o blockchain e como essa tecnologia funciona? A maneira mais fácil de pensar sobre isso é que o blockchain é apenas um livro-razão, ou seja, um registro de transações.
+
+2. O Livro-Razão e Seus Problemas
+Imagine que fui almoçar com meu amigo Jack e ele pagou a conta. Eu poderia anotar: "Jack deu US$ 10 para Angela almoçar e agora Angela deve US$ 10 ao Jack". Esse é o início do meu livro de registro. Se eu comprar um café para Helena, anoto: "Angela dá US$ 5 a Helena". Assim, o livro-razão registra quem deve a quem e quanto. Porém, há dois problemas: todos precisam concordar com as transações e confiar em quem guarda o livro-razão, pois ele pode ser alterado.
+
+3. Imutabilidade e Criptografia
+Para evitar alterações, precisamos tornar o histórico das transações imutável. Uma forma de fazer isso é usando criptografia. Um exemplo simples é a Cifra de César, onde as letras são deslocadas por um número fixo. Porém, se alguém souber o método, pode descriptografar a mensagem facilmente.
+
+4. Limitações da Criptografia
+A criptografia tradicional permite ir e voltar entre a mensagem original e a cifrada, o que pode ser uma vulnerabilidade. Se alguém descobrir o método, pode alterar o livro-razão.
+
+5. Hashing no Blockchain
+O blockchain usa hashing, que é semelhante à criptografia, mas com diferenças importantes. Um hash é uma função matemática que transforma uma mensagem em um código de tamanho fixo. Não importa o tamanho da mensagem, o hash sempre terá o mesmo número de caracteres. Além disso, não é possível reverter o hash para descobrir a mensagem original facilmente.
+
+6. Exemplo de Hashing
+Usando o algoritmo SHA-256, qualquer mensagem pode ser transformada em um hash de 64 caracteres. Alterar qualquer parte da mensagem muda completamente o hash.
+
+7. Funções Unidirecionais
+Hashing é uma função unidirecional: é fácil calcular o hash a partir dos dados, mas quase impossível voltar do hash para os dados originais, especialmente com números grandes.
+
+8. Aplicação no Blockchain
+No blockchain, cada bloco contém dados (por exemplo, "Angela deve US$ 10 a Jack"), um nonce (número aleatório) e o hash do bloco anterior. Para que um bloco seja válido, seu hash deve atender a certos requisitos (por exemplo, começar com três zeros). O nonce é ajustado até que o hash atenda ao requisito.
+
+9. Encadeamento dos Blocos
+Cada bloco leva em consideração o hash do bloco anterior, formando uma cadeia. Se um bloco for alterado, todos os blocos seguintes se tornam inválidos, garantindo a imutabilidade do registro.
+
+10. Blockchain Distribuído
+O blockchain é distribuído entre vários computadores (nós). Todos têm uma cópia idêntica da cadeia. Se alguém tentar alterar um bloco, sua cadeia ficará diferente das demais, e a rede identificará a tentativa de fraude.
+
+11. Contratos Inteligentes e Ethereum
+Além de registrar transações, o blockchain pode armazenar código, criando contratos inteligentes. Por exemplo, um contrato pode transferir fundos automaticamente quando uma meta é atingida, sem depender de uma empresa intermediária.
+
+12. Conclusão
+O blockchain garante a integridade dos dados por meio de hashing, encadeamento de blocos e distribuição em rede. Com contratos inteligentes, é possível criar aplicativos descentralizados que executam ações automaticamente com base em regras pré-definidas.
+
+Neste módulo, você aprenderá a criar esses aplicativos descentralizados e a utilizar contratos inteligentes no blockchain.

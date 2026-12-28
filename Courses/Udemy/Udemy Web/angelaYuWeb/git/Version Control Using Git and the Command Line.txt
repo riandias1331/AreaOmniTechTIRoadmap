@@ -1,0 +1,64 @@
+##Version Control Using Git and the Command Line
+git init
+git add .
+git commit -m "Initial commit"
+
+##GitHub and Remote Repositories
+git remote add origin <repository-url>
+git push -u origin master
+
+##git ignore
+Create a .gitignore file to specify files and folders to ignore
+ Example:
+node_modules/
+.DS_Store
+*.log
+.env
+
+Add and commit the .gitignore file
+git add .gitignore
+git commit -m "Add .gitignore file"
+
+
+###Branching and Merging
+
+# Create a new branch
+git branch <branch-name>
+# List all branches and show the current branch
+git branch
+
+# Switch to the branch
+git checkout <branch-name>
+
+# Create and switch to a new branch
+git checkout -b <branch-name>
+
+# Merge a branch into the current branch
+git merge <branch-name>
+
+# Delete a branch
+git branch -d <branch-name>
+
+
+### Fucking and pull request
+# Um pull request é uma solicitação para que alterações feitas
+     em um branch sejam revisadas e mescladas ao repositório principal.
+
+# Fork a repository on GitHub using the website interface.
+
+# Clone the forked repository to your local machine
+git clone <forked-repository-url>
+
+# Add the original repository as an upstream remote
+git remote add upstream <original-repository-url>
+
+# Fetch changes from the original repository
+git fetch upstream
+
+# Merge changes from upstream into your local branch
+git merge upstream/master
+
+# Push your changes to your forked repository
+git push origin <branch-name>
+
+# Create a pull request on GitHub to propose your changes to the original repository.

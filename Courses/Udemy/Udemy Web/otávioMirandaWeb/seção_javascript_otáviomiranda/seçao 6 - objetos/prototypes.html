@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+        // Construtora -> molde
+        function Pessoa(nome, sobrenome) {
+            this.nome = nome
+            this.sobrenome = sobrenome
+            this.nomeCompleto = () => this.nome + ' ', this.sobrenome
+        }
+
+        Pessoa.prototype.estouaqui = ' hahahaha'
+
+        // instancia
+        const pessoa1 = new Pessoa('Luiz', 'O.') // pessoa = funçao construtora
+        const data = new Date()
+        console.dir(pessoa1)
+        console.dir(pessoa2)
+    </script>
+
+
+</body>
+
+</html>

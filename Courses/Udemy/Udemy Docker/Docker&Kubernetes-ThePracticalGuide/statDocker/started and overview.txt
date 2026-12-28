@@ -1,0 +1,17 @@
+##Fundation
+image and containers
+data e volumes in containers
+containers e network
+
+##real life
+multi-containers
+using docker compose
+ultility containers
+deploy docker container
+
+
+##kubernets
+introduction e basics
+data e volumes
+networking
+deploy

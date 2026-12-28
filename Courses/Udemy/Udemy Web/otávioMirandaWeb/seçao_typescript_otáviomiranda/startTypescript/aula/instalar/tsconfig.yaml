@@ -1,0 +1,51 @@
+// {
+
+//     "compilerOptions": {
+//         /* Básico */
+//         "target": "es6", // Define o padrão ECMAScript para ES6
+//         "module": "commonjs", // Usa o sistema de módulos CommonJS
+//         "strict": true, // Ativa verificações estritas de tipo,
+//         "lib": ["es6", "dom"], // Inclui bibliotecas padrão (ex.: ES6 e DOM)
+
+//         /* Interoperabilidade */
+//         "esModuleInterop": true, // Permite interoperabilidade com módulos ES
+//         "allowSyntheticDefaultImports": true, // Permite importações padrão em módulos sem exportação padrão
+
+//         /* Controle de saída */
+//         "outDir": "./dist", // Diretório de saída para arquivos compilados
+//         "rootDir": "./src", // Diretório raiz dos arquivos de entrada
+//         "sourceMap": true, // Gera arquivos .map para depuração
+//         "declaration": true, // Gera arquivos .d.ts para tipos
+//         "declarationMap": true, // Gera mapas para arquivos de declaração
+
+//         /* Otimizações */
+//         "removeComments": true, // Remove comentários no código compilado
+//         "noEmitOnError": true, // Não gera saída se houver erros
+
+//         /* Checagem de tipos */
+//         "skipLibCheck": true, // Ignora checagem de tipos em arquivos de definição
+//         "forceConsistentCasingInFileNames": true, // Garante consistência em nomes de arquivos
+//         "noImplicitAny": true, // Erro para variáveis com tipo `any` implícito
+//         "strictNullChecks": true, // Garante que valores nulos/indefinidos sejam tratados explicitamente
+
+//         /* Configurações avançadas */
+//         "resolveJsonModule": true, // Permite importação de arquivos JSON
+//         "isolatedModules": true, // Garante que cada arquivo seja tratado como um módulo independente
+//         "useUnknownInCatchVariables": false, // Define o tipo padrão de variáveis em blocos catch como `any`
+
+//         /* Não estritamente necessário */
+//         // "moduleResolution": "node", // Resolve módulos no estilo Node.js
+//         // "lib": ["es6", "dom"], // Inclui bibliotecas padrão (ex.: ES6 e DOM)
+//         // "incremental": true, // Habilita compilações incrementais
+//         // "emitDecoratorMetadata": true, // Emite metadados para decoradores
+//         // "experimentalDecorators": true, // Habilita suporte a decoradores experimentais
+//         // "downlevelIteration": true, // Suporte para iteração em ES5/ES3
+//         // "noUnusedLocals": true, // Erro para variáveis locais não utilizadas
+//         // "noUnusedParameters": true, // Erro para parâmetros não utilizados
+//         // "allowJs": true, // Permite compilar arquivos .js
+//         // "checkJs": true, // Habilita checagem de tipo em arquivos .js
+//     }
+    
+//     "include": ["src"], // Inclui arquivos na pasta src
+//     "exclude": ["node_modules", "dist"] // Exclui node_modules e dist
+// }

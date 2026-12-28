@@ -1,0 +1,30 @@
+##Imagens e contêineres no Docker são conceitos 
+fundamentais para a virtualização de aplicações. 
+Aqui está um resumo das diferenças entre eles:
+
+##Imagem Docker: É um arquivo imutável que contém o 
+código-fonte, bibliotecas, dependências e 
+ferramentas necessárias para executar uma aplicação.
+ As imagens servem como um modelo para criar 
+ contêineres e podem ser armazenadas localmente ou 
+ em registros como o Docker Hub2.
+
+##Contêiner Docker: É uma instância em execução de 
+uma imagem. Ele fornece um ambiente isolado para a 
+aplicação, garantindo que ela funcione da mesma 
+forma em qualquer sistema. Os contêineres podem 
+ser iniciados, parados e removidos conforme 
+necessário2.
+
+
+Docker:
+image = templete for containers
+containers - the running 'unit softwares', multiple containers
+
+
+#######
+
+##One image, multiple container
+image: Nodejs code e envirroment
+container: running Nodejs app
+container: running App nodejs

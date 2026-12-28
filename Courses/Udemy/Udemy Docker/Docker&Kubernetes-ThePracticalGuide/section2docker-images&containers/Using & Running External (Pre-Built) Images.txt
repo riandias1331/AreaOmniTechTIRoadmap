@@ -1,0 +1,4 @@
+// login docker hub
+
+docker run node
+// usa a imagem do nodejs no odcker hub

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timert</title>
+    <style>
+         body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+        }
+
+        main {
+            padding-top: 20px;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            width: 600px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        h1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        form{
+            display: flex;
+            flex-direction: row;
+        }
+        .tarefas li{
+            display: flex;
+            justify-content: space-between;
+        }
+
+    </style>
+</head>
+<body>
+    
+     <main>
+
+        <h1 id="title">lista de tarefas</h1>
+
+        <div class="container">
+
+            <p action="">
+                <input type="text" name="" id="input-tarefas">
+                <button id="btn-tarefas">add tarefa</button>
+            </p>
+
+            <ul class="tarefas"></ul>
+        </div>
+
+
+     </main>
+
+
+     <script>
+
+        const inputTarefas = document.querySelector('#input-tarefas')
+        const btntarefas = document.querySelector('#btn-tarefas')
+        const tarefas = document.querySelector('.tarefas')
+     
+        function criaLI(){
+            const li = document.createElement('li')
+            return li
+        }
+        
+        
+        function criaTarefa(textoInput){
+           const li = criaLI()
+           li.innerText = textoInput
+           tarefas.appendChild(li)
+           limpaInput()
+           botaoApagar(li)
+        }
+        
+        inputTarefas.addEventListener('keypress', function(event){
+            if(event.keyCode === 13){
+                criaTarefa(inputTarefas.value)
+            }
+        })
+
+        function limpaInput(){
+            inputTarefas.value = ''
+            inputTarefas.focus()
+        }
+
+        function botaoApagar(li){
+            li.innerText += ''
+            const botaoApagar = document.createElement('button')
+            botaoApagar.innerText = 'Apagar'
+            li.appendChild(botaoApagar)
+            botaoApagar.classList = 'apagar'
+
+        }
+
+        btntarefas.addEventListener('click', function(e){
+            if (!inputTarefas.value) return
+                criaTarefa(inputTarefas.value)
+
+            
+            console.log(inputTarefas.value)
+        })
+        
+        document.addEventListener('click', function (e){
+            const el = e.target
+
+            if(el.classList.constains('Apagar')){
+               el.parentElement.remove()
+            }
+        })
+
+        function salvarTarefas(){
+            
+        }
+
+     </script>
+</body>
+</html>

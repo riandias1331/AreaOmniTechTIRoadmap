@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timert</title>
+    <style>
+         body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+        }
+
+        main {
+            padding-top: 20px;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            width: 600px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        h1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    
+     <main>
+
+         <h1>meu timer</h1>
+          <p id="relogio">00 : 00: 00</p>
+          <p>
+            <button id="iniciar">Start</button>
+            <button id="pausar">Pause</button>
+            <button id="reset">reset</button>
+          </p>
+
+
+
+     </main>
+
+
+     <script>
+        const relogio = document.getElementById('relogio')
+        const iniciar = document.getElementById('iniciar')
+        const pausar = document.getElementById('pausar')
+        const reset = document.getElementById('reset')
+
+        function gettimeonsecund(secunds){
+            const data = new Date(secunds * 1000)
+            return data.toLocaleDateString('pt-br', {
+                hour12: false
+            })
+
+        }
+        console.log(gettimeonsecund(10))
+        
+        iniciar.addEventListener('click', function(event){
+            relogio.innerHTML = 'Iniciar'
+        })
+        pausar.addEventListener('click', function(event){
+            alert('vbvyfy2')
+        })
+        reset.addEventListener('click', function(event){
+            alert('vbvyfy3')
+        })
+
+     </script>
+</body>
+</html>

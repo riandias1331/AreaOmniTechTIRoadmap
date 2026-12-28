@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+        }
+
+        main {
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            width: 600px;
+        }
+
+        h1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h1 id="h1">Date</h1>
+    </main>
+
+
+
+    <script>
+        const data = new Date()
+        const elemntOne = document.getElementById('h1')
+
+        h1.innerHTML = data.toString()
+
+        function getdiasemanatexto(diaSemana) {
+            switch (diaSemana){
+                case 0:
+                    diaSemanaText = "Domingo"
+                    break
+
+                case 1:
+                    diaSemanaText = "Segunda"
+                 break
+
+                case 2:
+                    diaSemanaText = "Terça"
+                    break
+
+                case 3:
+                    diaSemanaText = "Quarta"
+                    break
+
+                case 4:
+                    diaSemanaText = "Quinta"
+                    break
+
+                case 5:
+                    diaSemanaText = "Sexta"
+                    break
+
+                case 6:
+                    diaSemanaText = "Sabado"
+                    break
+
+                default:
+                    diaSemanaText = ''
+                    break
+
+            }
+            
+
+
+        }
+    </script>
+</body>
+
+</html>

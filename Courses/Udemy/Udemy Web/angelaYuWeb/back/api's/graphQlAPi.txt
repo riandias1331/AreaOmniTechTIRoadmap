@@ -1,0 +1,81 @@
+GraphQL é uma linguagem de consulta para APIs desenvolvida pelo Facebook. Diferente do REST, onde cada endpoint retorna um conjunto fixo de dados, no GraphQL o cliente pode especificar exatamente quais dados deseja receber. Isso reduz o número de requisições e evita o overfetching (receber mais dados do que o necessário).
+
+Principais características do GraphQL:
+- Consulta flexível: O cliente define a estrutura da resposta.
+- Tipagem forte: O schema define os tipos de dados disponíveis.
+- Uma única URL: Todas as operações (queries, mutations, subscriptions) são feitas por um único endpoint.
+- Documentação automática: O schema serve como documentação viva da API.
+
+Exemplo de consulta GraphQL:
+query {
+    user(id: "1") {
+        name
+        email
+    }
+}
+
+Essa consulta retorna apenas o nome e o email do usuário com id 1.
+
+Para implementar GraphQL em Node.js, pode-se usar bibliotecas como Apollo Server ou express-graphql.
+
+GraphQL API (Graph Query Language Application Programming Interface)
+
+A GraphQL API is a flexible interface for querying and manipulating data, allowing clients to specify exactly what data they need. It operates over a single endpoint and uses a strongly-typed schema.
+
+Key Concepts:
+- Schema: Defines types, queries, mutations, and relationships.
+- Query: Read data (similar to GET in REST).
+- Mutation: Modify data (similar to POST, PUT, PATCH, DELETE in REST).
+- Subscription: Real-time updates.
+- Resolver: Function that resolves a field’s value.
+
+Example Operations for a "users" resource:
+- Query all users:
+    query {
+        users {
+            id
+            name
+            email
+        }
+    }
+- Query a specific user:
+    query {
+        user(id: "1") {
+            id
+            name
+            email
+        }
+    }
+- Create a new user:
+    mutation {
+        createUser(input: {name: "Alice", email: "alice@example.com"}) {
+            id
+            name
+            email
+        }
+    }
+
+Error Handling:
+- GraphQL returns errors in a standardized "errors" field in the response.
+- HTTP status is usually 200 OK, even for errors.
+
+GraphQL Best Practices:
+- Design a clear and well-documented schema.
+- Use meaningful type and field names.
+- Implement proper validation and authorization in resolvers.
+- Support pagination, filtering, and sorting in queries.
+- Use fragments to avoid duplication in queries.
+
+Example JSON Response:
+{
+    "data": {
+        "user": {
+            "id": "1",
+            "name": "Alice",
+            "email": "alice@example.com"
+        }
+    }
+}
+
+Summary:
+A GraphQL API provides a powerful and efficient way for clients to interact with data, enabling precise queries and reducing over- or under-fetching, all through a single endpoint and a strongly-typed schema.

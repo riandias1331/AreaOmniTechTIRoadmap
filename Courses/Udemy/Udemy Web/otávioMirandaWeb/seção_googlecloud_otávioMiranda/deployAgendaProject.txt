@@ -1,0 +1,185 @@
+Computer Engine
+Instância de vm
+
+
+
+
+Google Cloud - Instância de VM
+
+1. Preparação do Git Bash
+
+- Criar chave SSH:
+  ssh-keygen
+  - Pressione Enter para salvar no caminho padrão.
+  - Opcional: Digite uma senha para a chave. Pressione Enter duas vezes para não configurar uma senha, caso o PC seja de uso pessoal.
+
+- Iniciar o SSH Agent (necessário a cada reinício do PC):
+  - Windows: 
+    eval $(ssh-agent)
+    - Resposta esperada: Agent pid <número>
+  - Linux:
+    - Use o comando padrão de inicialização do SSH Agent.
+
+- Adicionar a chave ao SSH Agent:
+  ssh-add ~/.ssh/id_rsa
+  - Resposta esperada: Identity added: /caminho/para/.ssh/id_rsa
+
+2. Acessar a pasta de chaves SSH
+- Abrir a pasta SSH:
+  - No Windows:
+    start ~/.ssh
+  - Localize os arquivos:
+    - id_rsa: chave privada.
+    - id_rsa.pub: chave pública (abra e copie o conteúdo para configurar na instância de VM).
+
+3. Conectar ao Servidor
+
+- Obtenha o IP (coloque estático) do servidor no Google Cloud Console na página da instância de VM.
+- Conecte-se ao servidor:
+  ssh <ip-do-servidor>
+  - Exemplo: ssh 11.122.212.222
+  - Se solicitado, digite yes para continuar a conexão.
+
+
+User@pastadocurso:~$
+
+
+
+4. Após Conectar ao Servidor
+
+- Atualize o servidor:
+  sudo apt update
+  sudo apt upgrade
+
+5. Verificar Informações do Servidor
+
+- Testar conexão (opcional):
+  ping <ip-do-servidor>
+- Listar diretórios e arquivos:
+  ls
+
+6. 
+- nano .gitignore =  cria um arquivo .gitignore
+
+
+Próximos Passos para Deploy na VM do Google Cloud
+
+sudo apt update
+sudo apt install git -y
+
+
+
+
+1. Instalar Dependências Necessárias
+   - Dependendo da aplicação, instale o ambiente necessário. Exemplos:
+     - Node.js:
+       curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+       sudo apt install -y nodejs
+     - Python:
+       sudo apt install python3 python3-pip
+     - Banco de dados (ex.: MongoDB, PostgreSQL):
+       - Consulte a documentação oficial para instalar a versão adequada.
+
+2. Clonar ou Transferir a Aplicação
+   - Se o código estiver no GitHub:
+     git clone <link-do-repositorio>
+   - Alternativamente, você pode usar SCP (Secure Copy) para transferir arquivos do seu computador local para a VM:
+     scp -i ~/.ssh/id_rsa -r /caminho/para/sua/aplicacao user@ip-do-servidor:/caminho/na/vm
+
+3. Configurar Variáveis de Ambiente
+   - Configure as variáveis de ambiente diretamente no shell ou em um arquivo .env para que sua aplicação possa acessá-las:
+     export VARIAVEL_EXEMPLO=valor
+   - Ou, crie um arquivo .env com as variáveis e carregue-as com o dotenv na aplicação.
+
+4. Instalar Dependências da Aplicação
+   - Navegue até o diretório do projeto:
+     cd /caminho/para/seu/projeto
+   - Instale as dependências:
+     - Node.js:
+       npm install
+     - Python:
+       pip install -r requirements.txt
+
+5. Executar a Aplicação
+   - Para testar o funcionamento inicial:
+     - Node.js:
+       node app.js  # ou npm start dependendo do seu script
+     - Python (exemplo com Flask/Django):
+       flask run  # ou python manage.py runserver para Django
+   - Acesse o IP da VM para garantir que a aplicação está funcionando como esperado.
+
+6. Configurar o Servidor como um Serviço (Opcional)
+   - Para manter a aplicação rodando em segundo plano, use um gerenciador de processos:
+     - PM2 (Node.js):
+       npm install -g pm2
+       pm2 start app.js
+       pm2 save
+     - Systemd (para serviços Linux):
+       Crie um arquivo de serviço .service para garantir que a aplicação inicie automaticamente após reinicializações.
+
+7. Configurar o Firewall para Permitir Acesso Externo
+   - No Google Cloud, vá para Firewall Rules e adicione regras para permitir o acesso às portas necessárias (ex.: 80 para HTTP, 443 para HTTPS).
+   - Configure o firewall na VM se necessário:
+     sudo ufw allow 80
+     sudo ufw allow 443
+
+8. Configurar um Proxy Reverso com Nginx (Opcional)
+   - Instale o Nginx:
+     sudo apt install nginx
+   - Configure o Nginx como proxy para direcionar o tráfego externo para a porta interna da aplicação.
+     - Exemplo de configuração:
+       server {
+           listen 80;
+           server_name seu_dominio.com;
+
+           location / {
+               proxy_pass http://localhost:3000;
+               proxy_http_version 1.1;
+               proxy_set_header Upgrade $http_upgrade;
+               proxy_set_header Connection 'upgrade';
+               proxy_set_header Host $host;
+               proxy_cache_bypass $http_upgrade;
+           }
+       }
+   - Reinicie o Nginx para aplicar as configurações:
+     sudo systemctl restart nginx
+
+9. Configurar HTTPS (SSL)
+   - Use Certbot para configurar um certificado SSL gratuito:
+     sudo apt install certbot python3-certbot-nginx
+     sudo certbot --nginx -d seu_dominio.com
+
+Esses passos cobrem o processo básico de deploy, deixando sua aplicação rodando de forma estável e acessível externamente com HTTPS.
+
+
+
+
+
+reiniciar:
+
+User@Rian-Desktop MINGW64 /e/USER/Documents/RIANMG/AreaTI/Projects/TempCode/agenda_mern (main)
+$ eval $(ssh-agent)
+Agent pid 2039
+
+User@Rian-Desktop MINGW64 /e/USER/Documents/RIANMG/AreaTI/Projects/TempCode/agenda_mern (main)
+$ ssh-add ~/.ssh/id_ed25519
+Identity added: /c/Users/User/.ssh/id_ed25519 (User@Rian-Desktop)
+
+User@Rian-Desktop MINGW64 /e/USER/Documents/RIANMG/AreaTI/Projects/TempCode/agenda_mern (main)
+$ ssh 34.39.132.36
+Welcome to Ubuntu 25.10 (GNU/Linux 6.17.0-1002-gcp x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+This system has been minimized by removing packages and content that are
+not required on a system that users do not log into.
+
+To restore this content, you can run the 'unminimize' command.
+
+0 updates can be applied immediately.
+
+*** System restart required ***
+Last login: Sun Nov  2 13:23:49 2025 from 179.67.10.225
+User@mernagenda-instance-cursoudemyotavio:~$

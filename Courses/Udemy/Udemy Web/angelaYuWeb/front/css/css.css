@@ -1,0 +1,315 @@
+/* Cores */
+body {
+    background-color: white;
+    color: black;
+}
+
+/* Exemplo com cor vermelha */
+h1 {
+    color: red; /* título principal em vermelho */
+}
+
+/* Tamanhos de texto */
+p {
+    font-size: 16px; /* tamanho padrão */
+}
+
+h1 {
+    font-size: 32px;
+}
+
+/* Altura e largura */
+img {
+    width: 300px;
+    height: auto;
+}
+
+/* Flexbox para layout responsivo */
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Grid layout */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Estilo de botão */
+button {
+    background-color: blue;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+
+.selector, h1{
+    color: green; /* seletor e título em verde */
+}
+
+
+/* // css position */
+/* Exemplo de position */
+.box {
+    position: relative;
+    top: 20px;
+    left: 30px;
+    width: 100px;
+    height: 100px;
+    background-color: orange;
+}
+
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #333;
+    color: #fff;
+    padding: 10px;
+}
+
+.absolute-element {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 80px;
+    height: 80px;
+    background: purple;
+}
+
+/* Exemplo de display: block 
+    O elemento ocupa toda a largura disponível e começa em uma nova linha */
+.display-block {
+     display: block;
+}
+
+/* Exemplo de display: inline 
+    O elemento não quebra linha e só ocupa o espaço necessário ao seu conteúdo */
+.display-inline {
+     display: inline;
+}
+
+/* Exemplo de display: inline-block 
+    O elemento não quebra linha, mas aceita largura e altura definidas */
+.display-inline-block {
+     display: inline-block;
+}
+
+/* Exemplo de display: none 
+    O elemento não é exibido na página, como se não existisse no layout */
+.display-none {
+     display: none;
+}
+
+/* Exemplo de display: flex 
+    O elemento se torna um flex container e seus filhos são flex items */
+.display-flex {
+     display: flex;
+}
+/* Exemplo de flex-direction */
+.flex-row {
+    flex-direction: row;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.flex-row-reverse {
+    flex-direction: row-reverse;
+}
+
+.flex-column-reverse {
+    flex-direction: column-reverse;
+}
+
+
+/* Exemplo de float 
+    O elemento flutua à esquerda ou à direita e o conteúdo seguinte flui ao redor dele */
+.float-left {
+     float: left;
+}
+
+.float-right {
+     float: right;
+}
+
+.clearfix::after {
+     content: "";
+     display: table;
+     clear: both;
+}
+
+/* Responsividade básica */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    img {
+        width: 100%;
+        max-width: 300px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    p {
+        font-size: 14px;
+    }
+}
+
+/* Media Queries: adaptam o layout para diferentes tamanhos de tela */
+
+/* Para telas pequenas (até 600px) */
+@media (max-width: 600px) {
+    body {
+        background-color: #f0f0f0; /* muda o fundo para cinza claro */
+    }
+    h1 {
+        font-size: 18px; /* título menor */
+    }
+    .container, .grid {
+        padding: 10px; /* adiciona espaçamento */
+    }
+    button {
+        width: 100%; /* botão ocupa toda a largura */
+        font-size: 14px;
+    }
+}
+
+/* Para telas médias (entre 601px e 1200px) */
+@media (min-width: 601px) and (max-width: 1200px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+    }
+    h1 {
+        font-size: 28px;
+    }
+}
+
+/* Para telas grandes (acima de 1200px) */
+@media (min-width: 1201px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 colunas */
+    }
+    h1 {
+        font-size: 36px;
+    }
+}
+
+/* Explicação:
+   - @media permite definir estilos diferentes para tamanhos de tela específicos.
+   - max-width: aplica estilos até o valor definido.
+   - min-width: aplica estilos a partir do valor definido.
+   - Pode combinar min-width e max-width para faixas específicas.
+   - Útil para tornar o site responsivo e melhorar a experiência em dispositivos móveis, tablets e desktops.
+*/
+
+/* Exemplo de display: grid 
+    O elemento se torna um grid container e seus filhos são grid items.
+    Permite organizar o layout em linhas e colunas facilmente. */
+.display-grid {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr); /* 3 colunas de tamanho igual */
+     gap: 16px; /* espaçamento entre os itens */
+}
+
+/* Explicação:
+    - display: grid transforma o elemento em um grid container.
+    - grid-template-columns define o número e tamanho das colunas.
+    - gap adiciona espaçamento entre linhas e colunas.
+    - Os filhos do container podem ser posicionados em áreas específicas do grid.
+*/
+
+/* Bootstrap-like utilitários e explicações */
+
+/* Container centralizado e responsivo */
+.bootstrap-container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 15px;
+    padding-left: 15px;
+    max-width: 1140px; /* largura máxima para desktops grandes */
+}
+/* Explicação:
+   - O container centraliza o conteúdo e limita a largura máxima.
+   - O padding adiciona espaçamento interno nas laterais.
+*/
+
+/* Sistema de colunas flexíveis */
+.bootstrap-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+.bootstrap-col {
+    flex: 1 0 0%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+/* Explicação:
+   - .bootstrap-row usa flexbox para organizar colunas lado a lado.
+   - .bootstrap-col ocupa espaço igual e tem espaçamento interno.
+*/
+
+/* Botão primário */
+.bootstrap-btn-primary {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.bootstrap-btn-primary:hover {
+    background-color: #0056b3;
+}
+/* Explicação:
+   - Estilo de botão azul, com efeito hover.
+   - border-radius arredonda as bordas.
+   - transition suaviza a mudança de cor.
+*/
+
+/* Alertas */
+.bootstrap-alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px 20px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    border: 1px solid #c3e6cb;
+}
+.bootstrap-alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px 20px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    border: 1px solid #f5c6cb;
+}
+/* Explicação:
+   - Alertas coloridos para mensagens de sucesso ou erro.
+   - margin-bottom separa do conteúdo seguinte.
+*/
+
+/* Utilitários de espaçamento */
+.bootstrap-mt-3 { margin-top: 1rem; }
+.bootstrap-mb-3 { margin-bottom: 1rem; }
+.bootstrap-p-3 { padding: 1rem; }
+/* Explicação:
+   - Classes rápidas para adicionar espaçamento.
+   - mt = margin-top, mb = margin-bottom, p = padding.
+*/

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Construct function</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 50%;
+
+        }
+
+        .calculadora {
+            margin: 50px;
+            font-size: 20px;
+
+
+        }
+
+        input {
+            margin-top: 30px;
+            width: 212px;
+
+        }
+
+        button {
+            width: 100%;
+            height: 50px;
+            cursor: pointer;
+            padding: 12px;
+            font-size: 1em;
+            border: none;
+            padding: 20px;
+
+        }
+
+        button:hover {
+            background-color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="calculadora">
+            <h1>Calculadora</h1>
+
+
+            <table>
+                <tr>
+                    <td colspan="4"><input type="text" class="display"></td>
+                </tr>
+                <tr>
+                    <td><button class="btn-clean">C</button> </td>
+                    <td><button class="btn-num">(</button> </td>
+                    <td><button class="btn-num">)</button> </td>
+                    <td> <button class="btn-num">/</button></td>
+                </tr>
+                <tr>
+                    <td> <button class="btn-num">7</button></td>
+                    <td> <button class="btn-num">8</button></td>
+                    <td> <button class="btn-num">9</button></td>
+                    <td> <button class="btn-num">*</button></td>
+                </tr>
+                <tr>
+                    <td> <button class="btn-num">4</button></td>
+                    <td> <button class="btn-num">5</button></td>
+                    <td> <button class="btn-num">6</button></td>
+                    <td> <button class="btn-num">+</button></td>
+                </tr>
+                <tr>
+                    <td> <button class="btn-num">1</button></td>
+                    <td> <button class="btn-num">2</button></td>
+                    <td> <button class="btn-num">3</button></td>
+                    <td> <button class="btn-num">-</button></td>
+                </tr>
+                <tr>
+                    <td> <button class="btn-num">.</button></td>
+                    <td> <button class="btn-num">0</button></td>
+                    <td> <button class="btn-del">&laquo;</button></td>
+                    <td> <button class="eq">=</button></td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+    
+    
+    <script>
+        function calculadora(){
+            this.display.querySelector('.display')
+
+            this.inicia = () =>{
+                
+            }
+        }
+        const calculadora = new calculadora()
+    </script>
+</body>
+
+</html>

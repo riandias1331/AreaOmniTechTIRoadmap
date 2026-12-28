@@ -1,0 +1,27 @@
+internet:
+  dns:
+    primary: 8.8.8.8
+    secondary: 8.8.4.4
+  ip:
+    address: 192.168.1.100
+    subnet: 255.255.255.0
+    gateway: 192.168.1.1
+  proxy:
+    http: http://proxy.example.com:8080
+    https: https://proxy.example.com:8443
+  firewall:
+    enabled: true
+    rules:
+      - name: allow_http
+        port: 80
+        protocol: tcp
+        action: allow
+      - name: allow_https
+        port: 443
+        protocol: tcp
+        action: allow
+  vpn:
+    enabled: false
+    server: vpn.example.com
+    port: 1194
+    protocol: udp

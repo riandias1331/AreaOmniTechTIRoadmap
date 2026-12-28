@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h1>Ola, mundo</h1>
+        <a href="/Cursos/UDEMY/Udemy JavaScript/aulas JavaScript/seçao 8 - JS assincrono/testexmlHttprequest .html">pagina 1</a>
+        
+        <div class="resultado"></div>
+    </main>
+
+    <script>
+
+        const request = obj => {
+            const xhr = new XMLHttpRequest()
+            xhr.open(obj.method, obj,url,true) //'get', 'U'// url, True(assincrono ou sincrono)
+            xhr.send(null) // vamos usar get, esse dado nao e importante entao
+
+            xhr.addEventListener('load', () => {
+                if(xhr.status <= 200 && xhr.status < 300){
+                    obj.sucess(xhr.responseText)
+                }else{
+                    obj.error(xhr.statusText);
+                }
+            })
+        }
+
+        document.addEventListener('click', e => {
+            const el = e.target
+            const tag = el.tagname.toLowerCase()
+
+            if(tag === 'a'){
+                e.preventDefault()
+                carregapagina(el)
+            }
+        })
+
+        function carregapagina(el){
+            const href = e.getAtribute('href')
+            console.log(href)
+        }
+
+
+    </script>
+
+</body>
+
+</html>

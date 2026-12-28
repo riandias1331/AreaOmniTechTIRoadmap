@@ -1,0 +1,85 @@
+Commands:
+gcloud config list project
+gcloud config configurations list
+gcloud config configurations activate my-default-configuration
+gcloud config list
+gcloud config configurations describe my-second-configuration
+gcloud compute instances list
+gcloud compute instances create
+gcloud compute instances create my-first-instance-from-gcloud
+gcloud compute instances describe my-first-instance-from-gcloud
+gcloud compute instances delete my-first-instance-from-gcloud
+gcloud compute zones list
+gcloud compute regions list
+gcloud compute machine-types list
+ 
+gcloud compute machine-types list --filter zone:asia-southeast2-b
+gcloud compute machine-types list --filter "zone:(asia-southeast2-b asia-southeast2-c)"
+gcloud compute zones list --filter=region:us-west2
+gcloud compute zones list --sort-by=region
+gcloud compute zones list --sort-by=~region
+gcloud compute zones list --uri
+gcloud compute regions describe us-west4
+ 
+gcloud compute instance-templates list
+gcloud compute instance-templates create instance-template-from-command-line
+gcloud compute instance-templates delete instance-template-from-command-line
+gcloud compute instance-templates describe my-instance-template-with-custom-image
+
+
+
+##
+
+
+🛠️ Resumo e Explicação de Comandos Essenciais do gcloud
+Os comandos listados são fundamentais para um Associate Cloud Engineer, pois cobrem a gestão de configurações, administração de VMs (Compute Engine) e consulta de metadados (zonas, regiões, tipos de máquina) no Google Cloud Platform.
+
+1. Comandos de Configuração (gcloud config)
+Estes comandos gerenciam as propriedades ativas do ambiente gcloud (como projeto, conta e zona padrão).
+
+Comando	Função
+gcloud config list project	Lista apenas a propriedade project da configuração ativa.
+gcloud config configurations list	Lista todas as configurações salvas no seu ambiente gcloud.
+gcloud config configurations activate my-default-configuration	Ativa uma configuração de ambiente salva (como projeto, conta e zona padrão) pelo nome especificado.
+gcloud config list	Lista todas as propriedades da configuração ativa no momento (projeto, zona, conta, etc.).
+gcloud config configurations describe my-second-configuration	Exibe os detalhes completos de uma configuração salva específica.
+
+Export to Sheets
+
+2. Comandos de Gerenciamento de Instâncias (gcloud compute instances)
+Estes comandos são usados para interagir diretamente com as Máquinas Virtuais (VMs) do Compute Engine.
+
+Comando	Função
+gcloud compute instances list	Lista todas as instâncias de VM no projeto atual.
+gcloud compute instances create	Comando base para criar uma nova VM (requer argumentos para nome, imagem, tipo de máquina, zona, etc.).
+gcloud compute instances create my-first-instance-from-gcloud	Cria uma VM com o nome especificado, usando as configurações padrão (imagem, tipo de máquina, zona) do projeto/configuração ativa.
+gcloud compute instances describe my-first-instance-from-gcloud	Exibe os metadados e detalhes completos da VM especificada.
+gcloud compute instances delete my-first-instance-from-gcloud	Exclui (deleta) a instância de VM especificada.
+
+Export to Sheets
+
+3. Comandos de Consulta de Metadados (gcloud compute zones/regions/machine-types)
+Estes comandos são usados para buscar informações sobre a infraestrutura do GCP.
+
+Comando	Função
+gcloud compute zones list	Lista todas as zonas disponíveis no GCP.
+gcloud compute regions list	Lista todas as regiões disponíveis no GCP.
+gcloud compute machine-types list	Lista todos os tipos de máquinas disponíveis (e em quais zonas).
+gcloud compute machine-types list --filter zone:asia-southeast2-b	Lista apenas os tipos de máquina disponíveis na zona asia-southeast2-b.
+gcloud compute machine-types list --filter "zone:(asia-southeast2-b asia-southeast2-c)"	Lista os tipos de máquina disponíveis em pelo menos uma das duas zonas especificadas.
+gcloud compute zones list --filter=region:us-west2	Lista todas as zonas que pertencem à região us-west2.
+gcloud compute zones list --sort-by=region	Lista todas as zonas ordenadas pelo campo REGION (ordem crescente).
+gcloud compute zones list --sort-by=~region	Lista todas as zonas ordenadas pelo campo REGION (ordem decrescente, usando o til ~).
+gcloud compute zones list --uri	Lista todas as zonas, exibindo o resultado apenas como um URI (Uniform Resource Identifier) em vez de uma tabela.
+gcloud compute regions describe us-west4	Exibe os detalhes completos e metadados da região us-west4.
+
+Export to Sheets
+
+4. Comandos de Modelos de Instância (gcloud compute instance-templates)
+Modelos de Instância são configurações de VM salvas que podem ser usadas para criar grupos de instâncias (Instance Groups).
+
+Comando	Função
+gcloud compute instance-templates list	Lista todos os modelos de instância no projeto.
+gcloud compute instance-templates create instance-template-from-command-line	Cria um novo modelo de instância com o nome especificado, baseado nas configurações padrão ou fornecidas.
+gcloud compute instance-templates delete instance-template-from-command-line	Exclui o modelo de instância especificado.
+gcloud compute instance-templates describe my-instance-template-with-custom-image	Exibe os detalhes completos e configurações de um modelo de instância específico.

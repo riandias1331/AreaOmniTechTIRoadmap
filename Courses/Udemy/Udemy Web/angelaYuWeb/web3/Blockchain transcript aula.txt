@@ -1,0 +1,651 @@
+Temos falado sobre todos esses aplicativos que são construídos no blockchain, mas o que exatamente é
+
+O blockchain e como funciona a tecnologia?
+
+Agora, a maneira mais fácil de pensar sobre isso é que o blockchain é apenas um Ledger.
+
+Agora, o que é um livro-razão?
+
+Bem, digamos que fui almoçar com meu amigo Jack e ele pagou a conta.
+
+Bem, eu poderia pegar um bloco de notas e dizer, bem, Jack deu a Angela US $ 10 pelo almoço, e agora Angela deve
+
+Jack $ 10.
+
+Portanto, este é o começo do meu livro.
+
+Agora, então decido comprar um café para Helena.
+
+Então Angela dá a Helena $ 5.
+
+E enquanto continuo este livro, é basicamente apenas um registro de quem deve a quem, qual quantia e apenas
+
+um monte de dados.
+
+Agora, mais tarde, quando eu quiser descobrir, bem, quanto devo a Jack, então posso olhar para isso
+
+e eu pude ver: "Oh, eu devo a ele $ 10".
+
+Mas há dois problemas,
+
+primeiro, Jack, Helena e eu precisamos concordar sobre quais transações devem ir para o livro-razão.
+
+E segundo, temos que confiar na pessoa que está segurando o livro-razão que ela não vai apenas
+
+modificar as transações que já registramos.
+
+E se pudéssemos simplesmente modificar esse livro-razão?
+
+Eu poderia simplesmente ir lá e adicionar um zero, e agora, de repente, estou recebendo $ 100 em vez de $ 10.
+
+Esse tipo de adulteração de dados torna esses tipos de livros em papel inúteis de usar,
+
+e se tivéssemos isso na Internet, teria os mesmos problemas.
+
+O que precisamos é tornar o histórico das transações neste livro-razão imutável, basicamente bloqueá-lo
+
+então não pode mais ser alterado novamente.
+
+Como fazemos isso?
+
+Bem, poderíamos fazer isso com criptografia.
+
+E a versão mais simples é a Cifra de César.
+
+Então, quando Júlio César queria se comunicar com seus generais e queria ter certeza de que as mensagens
+
+não foi interceptado por terceiros,
+
+ele transformou sua mensagem em uma cifra.
+
+Isso significa que se alguém conseguisse, não seria capaz de resolver a menos que soubesse como
+
+foi criptografado.
+
+E essa era uma forma muito simples de criptografia.
+
+Tudo o que fez foi deslocar as letras da mensagem por um número pré-especificado de caracteres,
+
+então talvez A se torne E e B se torne F, etc.
+
+Agora, se você quiser experimentar a cifra de César por si mesmo, pode dar uma olhada nesta cifra de César
+
+demo, que vou vincular nos Recursos do curso.
+
+Agora, aqui você pode inserir algum texto simples e, se clicar em Criptografar, verá que há uma mudança
+
+quantidade.
+
+Então, o que ele vai fazer é pegar cada letra e aumentá-la em 4.
+
+Assim, um E se torna um I, um L se torna um P, etc.
+
+Mas você pode ver, olhando para o texto cifrado, que há um padrão aqui, certo?
+
+Porque com os L's duplos, são dois P's, e então com os dois U's em Julius, os dois
+
+ser codificado para Y.
+
+E se você soubesse qual cifra estava sendo usada, você poderia simplesmente passar por todos os turnos, você sabe,
+
+de 1 a 26, e você acabará descobrindo como descriptografar essa mensagem.
+
+Então, se você clicar em Descriptografar, poderá ver que ele volta para Olá, Julius.
+
+Agora, a única coisa que você precisa saber é qual é o número do turno para descobrir como
+
+descriptografar uma mensagem.
+
+Então, aqui eles têm uma mensagem de exemplo e, se você tentar Descriptografar, verá que ainda não está funcionando.
+
+E você altera o número do turno de 1 para 2 para 3 até que finalmente chegue ao número do turno certo
+
+e você descobrirá qual é a mensagem.
+
+Experimente você mesmo.
+
+A cifra de César é um meio de criptografia, mas existem muitos, muitos tipos diferentes de criptografia,
+
+mas o que todos eles fazem é pegar uma mensagem e você a criptografa e pode transformá-la em uma cifra, que
+
+será difícil de ler para qualquer ser humano normal
+
+e você disfarça o significado da mensagem.
+
+Agora, a principal coisa sobre criptografia, porém, é que você pode realmente ir para frente e para trás,
+
+o que significa que você pode usar a mesma criptografia
+
+Contanto que você conheça os componentes da criptografia, você pode decifrá-la e receber a mensagem de volta
+
+fora.
+
+Então, isso significa que, por outro lado, o general romano será capaz de ler o que Júlio César quis dizer
+
+Envie-o sabendo qual forma de criptografia foi usada.
+
+E isso torna a criptografia um pouco menos segura, porque se houver um método para poder fazer backup
+
+os dados originais descriptografando a cifra, então sua cifra pode ser quebrada, como no caso
+
+da famosa criptografia do enigma alemão na Segunda Guerra Mundial.
+
+Portanto, se nosso livro-razão foi protegido usando criptografia, sempre há uma maneira de
+
+descriptografá-lo, o que significa que ainda podemos alterar o livro-razão ilicitamente.
+
+Então, em vez de usar criptografia, o blockchain realmente usa algo chamado Hashing, que é muito
+
+semelhante à criptografia
+
+com algumas diferenças notáveis.
+
+Agora, o que é hashing?
+
+Bem, é basicamente uma fórmula matemática que permite transformar uma mensagem em um código Hash passando
+
+a mensagem por meio da função Hash.
+
+Mas, ao contrário da criptografia, um hash é um monte de bobagens,
+
+Mas se você usar a mesma função de hash, não importa qual mensagem você coloque, você sempre obterá uma saída
+
+com o mesmo número de caracteres.
+
+Então, se você fez hash 123, poderá obter esse resultado principal.
+
+E se você fez hash em abc, poderá obter esse resultado inferior.
+
+Mas ambos têm o mesmo número de caracteres.
+
+Então, vamos experimentar um algoritmo de hash nós mesmos.
+
+Agora, novamente, nos recursos do curso, você verá um link para esta demonstração.
+
+E aqui temos o algoritmo de hash SHA-256, que é um dos algoritmos de hash mais populares
+
+ali.
+
+E você pode ver aqui que você pode digitar qualquer tipo de mensagem nesta caixa, e ela formulará um hash,
+
+E muda toda vez que você digita alguma coisa.
+
+Então você pode tipo de espaço,
+
+isso vai mudar.
+
+Você pode digitar números, isso vai mudar.
+
+Você pode colocar toda a Guerra e Paz nesta caixa de mensagem, e ela ainda gerará um hash com
+
+64 caracteres.
+
+E se você estiver interessado, você pode ver abaixo aqui o código-fonte de como o SHA-256 é
+
+Implementado.
+
+Mas como é possível que possamos transformar uma entrada em um hash e ser completamente incapazes de descobrir o quê?
+
+a entrada original é do hash?
+
+Bem, um exemplo realmente simplificado de uma função hash é calcular os fatores de um número.
+
+Por exemplo, 2 vezes 4 é 8, então 2 e 4 são
+
+os fatores de 8, porque eu posso dividir 8 por 4 e ele vai se dividir de forma limpa e eu posso dividir
+
+8 por 2, e também se dividirá de forma limpa sem resto.
+
+Então, seguir em frente é muito fácil.
+
+2 vezes 4 é 8, super fácil.
+
+Agora, se eu pedisse para você descobrir quais são os fatores de 8, que seriam 1, 2, 4 e 8, isso é
+
+um pouco mais difícil.
+
+Mas e se eu pedisse para calcular os fatores de 57?
+
+A menos que você já saiba o que são, você tem que passar por todos os números.
+
+Portanto, será 57 dividido por 2,
+
+57 dividido por 3.
+
+Agora, aqui você descobriria que os fatores de 57 são 3 e 19 porque podem ser divididos de forma limpa
+
+em 3 e em 19.
+
+Mas e se eu perguntasse a você, existem outros?
+
+Bem, você não pode ter certeza a menos que realmente continue.
+
+Então você poderia dizer 57 dividido por 4,
+
+Isso não divide de forma limpa porque há um resto.
+
+Então você faz 57 dividido por 5 e assim por diante.
+
+Então, essencialmente, quando estamos multiplicando dois números, é quase como criar o hash de
+
+a mensagem.
+
+E então o resultado final que obtemos é o hash.
+
+Mas se você quiser ir do hash para voltar à mensagem original, terá que usar força bruta
+
+ela.
+
+Você teria que dividi-lo por cada número de 1 a 57 para descobrir todos os seus fatores, que
+
+para os humanos leva muito tempo e para os computadores, consome muita energia e poder de computação, especialmente
+
+quando você está lidando com números muito, muito grandes.
+
+Você já viu como encontrar os fatores de 57 era muito mais difícil do que encontrar os fatores de 8.
+
+Agora, a criptografia do mundo real usa números com centenas de dígitos.
+
+Por exemplo, em 2019, os pesquisadores levaram 900 anos de poder de computação para encontrar os fatores de um número
+
+com 240 dígitos.
+
+Portanto, essa é a base subjacente da criptografia; Avançar é muito rápido e fácil, muito
+
+fácil de calcular.
+
+Mas voltar é quase impossível usando o poder de computação atual que a maioria das pessoas tem acesso
+
+Para.
+
+Então, como isso se aplica ao blockchain?
+
+Lembre-se de que nosso problema com o livro-razão era que queríamos ter certeza de que ninguém poderia mudar nosso histórico
+
+de transações.
+
+Deixe-me mostrar como o livro-razão do Bitcoin resolve esse problema.
+
+Usando o que sabemos sobre funções unidirecionais, agora podemos pegar todos os dados da transação e criar um hash.
+
+Algumas pessoas muito inteligentes descobriram que você pode codificar um monte de coisas e fazer o hash de tudo
+
+junto.
+
+Então, por exemplo, eu poderia escrever uma mensagem e escrever em qual data ela foi escrita.
+
+Portanto, 1º de janeiro de 2023,
+
+e também poderia dizer que sou a pessoa que escreveu que meu nome é Angela.
+
+Eu poderia juntar todas essas informações e isso criará um hash para mim.
+
+Portanto, é essencialmente assim que um bloco no blockchain é formado.
+
+Temos um dado, então digamos que Angela deva US$ 10 a Jack.
+
+Esta é a nossa informação.
+
+Esses são os nossos dados que queremos codificar em um bloco.
+
+Agora, para adicionar isso ao bloco, teremos que gerar um hash, e o hash se torna
+
+o identificador desse bloco.
+
+É como a impressão digital desse bloco.
+
+Como você pode saber que este bloco é realmente este bloco?
+
+Bem, você pode olhar para a minha impressão digital, e provavelmente é diferente da sua porque somos únicos
+
+povo.
+
+E você pode olhar para esse bloco e provavelmente será diferente de outro bloco porque terá
+
+um hash diferente.
+
+Agora, para que um bloco seja adicionado ao blockchain, ele deve atender a algum requisito predeterminado.
+
+E esse requisito pode ser, por exemplo, que o hash tenha que começar com três zeros.
+
+Agora você pode ver que, quando começo a digitar, o hash continua mudando
+
+E às vezes você pode ver que obtemos apenas por acaso, um zero para aparecer.
+
+Ou, neste caso, dois ainda melhores
+
+zeros para aparecer.
+
+Mas se quisermos um hash que tenha que começar com três zeros, teremos que continuar modificando
+
+nossos dados, que não é o que queremos.
+
+Queremos que nossos dados estejam limpos, ou podemos modificar essa coisa, que é conhecida como nonce.
+
+Portanto, o nonce é basicamente um número.
+
+Portanto, podemos começar de 1 e você pode ver a mudança de hash porque o nonce está sendo combinado com o
+
+dados para produzir o hash.
+
+Agora 1 produz um hash que começa com 4,
+
+então isso não funciona.
+
+Bem, 2, podemos tentar 3, podemos tentar 4, podemos tentar 5.
+
+E podemos continuar analisando esses números até encontrarmos um nonce que crie um hash que comece com
+
+um zero,
+
+Mas isso não é suficiente para que nosso bloco seja adicionado à cadeia.
+
+Precisamos que seja três zeros para começar.
+
+Então você pode continuar mudando esse nonce para 7 para 8 para 9 até um bom tempo.
+
+Confie em mim, eu tentei, para encontrar um hash que começa com três zeros.
+
+Ou você pode simplesmente usar o computador e fazer isso por você, para forçar o nonce até que ele encontre de
+
+1 todo o caminho, aumentando em 1 de cada vez, até encontrar o número certo
+
+Isso vai criar um hash com três zeros.
+
+E você pode fazer isso simplesmente clicando no botão da mina neste site.
+
+Demorou 0,1 segundos para o meu navegador descobrir, e descobriu que 3885 é o nonce que
+
+Para codificar esses dados, preciso ter um hash com três zeros para começar.
+
+Portanto, isso torna esse bloco válido.
+
+E você pode ver que ficou verde porque satisfaz os requisitos do blockchain para ter três
+
+zeros para começar.
+
+Agora, se eu tivesse um blockchain com dificuldade um pouco maior, bem, posso mudar isso
+
+a quatro zero para começar ou cinco zeros para começar.
+
+Então, ele terá que iterar por todos os nonces até encontrar um número quando combinado
+
+com este dado específico produzirá um hash com cinco zeros para começar.
+
+E você pode ver que quando eu clico no meu, vai demorar um pouco mais, 0,6 segundos antes de encontrar
+
+o nonce correto, que por acaso é 53.792.
+
+Mas o importante é que o nonce só funciona para produzir esse hash com cinco zeros para essa peça
+
+de dados.
+
+Assim que eu alterar esse dado, digamos que Jack decidiu que eu realmente devia a ele um pouco mais
+
+dinheiro e ele entra e altera sorrateiramente esses dados,
+
+bem, agora se tornou inválido porque você pode ver que o hash não começa mais com cinco zeros,
+
+E isso me diz que este bloco foi modificado e não é um dado válido.
+
+Então, o que estamos fazendo com nosso livro-razão é pegar os dados que queremos adicionar ao livro-razão,
+
+E estamos colocando em cada um desses blocos fazendo o hash dos dados com um nonce.
+
+Então é daí que vem o bloco no blockchain.
+
+Mas e a parte da corrente?
+
+Então, se formos para a próxima guia desta demonstração, você pode ver que temos um monte de blocos aqui, cinco
+
+no total e em cada um dos blocos,
+
+Para criar o hash, ele leva em consideração o hash do bloco anterior.
+
+É assim que eles estão acorrentados.
+
+Então, aqui você verá que o hash do primeiro bloco, que é chamado de bloco Gênesis, porque
+
+realmente não tem nenhum bloco anterior anexado a ele.
+
+Então, são apenas 64 zeros neste caso.
+
+Bem, isso tem um hash, no entanto.
+
+E digamos que decidimos colocar os dados que
+
+Angela deve a Jack $ 10.
+
+Agora, para que esse bloco seja válido, ele precisa ter um nonce que combine os dados com o
+
+valor de hash anterior, que neste caso é zero,
+
+para criar um hash que comece com cinco zeros para que possamos clicar em Mine e fazer nosso computador funcionar
+
+fora. Ali
+
+Encontrou-se o nonce: 53.792.
+
+E com esse nonce, nossos dados e o hash anterior, todas essas coisas combinadas criam um hash
+
+com cinco zeros para começar.
+
+Portanto, este é agora um bloco válido que entrou na cadeia.
+
+Agora, no próximo quarteirão, digamos que eu decida ...
+
+Decido dar a Jenny $ 5 e quero registrar isso no meu livro-razão blockchain.
+
+Aí estão meus dados,
+
+E agora você pode ver que isso será encadeado ao bloco anterior porque agora tem o anterior
+
+hash do bloco nesta seção.
+
+E isso mais isso mais isso será combinado para criar esse hash. Quando qualquer uma dessas coisas muda,
+
+então, por exemplo, se eu alterar os dados, se eu alterar o nonce, e não posso, mas se eu alterei o
+
+hash anterior, ele também mudará o hash aqui.
+
+Então, essas três coisas juntas criam o hash.
+
+Agora, se eu for em frente e minerá-lo, você pode ver que ele descobrirá um nonce para satisfazer minha exigência,
+
+que são cinco zeros para começar.
+
+Agora, aqui está a parte interessante.
+
+Se eu decidir voltar no tempo e alterar algo no livro-razão.
+
+Então, digamos que, em vez de eu dever $ 10 a Jack, eu decido mudá-lo sorrateiramente para Jack realmente deve
+
+me $ 10,
+
+você pode ver o que é feito é invalidado
+
+não apenas este bloco, ele o tornou vermelho porque não começa com zero,
+
+também é invalidado a cada bloqueio subsequente.
+
+Então, como esse bloco depende deste e a função hash anterior mudou, o que significa que isso
+
+mudou
+
+E porque dissemos que essas três coisas juntas criam o hash final, ele não começa mais com
+
+cinco zeros.
+
+Então, isso significa que não posso alterar esses dados sem que as pessoas saibam disso.
+
+E se eu mudar os dados de volta para o formulário original, você pode ver que tudo fica verde porque isso
+
+é o estado original do livro-razão.
+
+E é assim que o livro-razão permanece imutável.
+
+Não podemos mudar nada que entra no blockchain, caso contrário, isso invalidará todos os nossos
+
+hashes e não vai mais satisfazer os requisitos.
+
+Então, como você pode imaginar, se você tivesse mais dados e minerasse cada dado
+
+até que você tenha toda essa cadeia que está toda ligada uma à outra
+
+porque para criar o hash de cada bloco, ele leva em consideração o hash do bloco anterior e
+
+sempre que os dados do bloco anterior forem alterados,
+
+Isso mudará o hash e, assim, invalidará todos os blocos subsequentes.
+
+Então é assim que podemos ter segurança em nosso blockchain.
+
+Agora temos um livro-razão onde toda vez que você altera qualquer coisa em um bloco anterior, ele vai
+
+invalidar todos os blocos subsequentes.
+
+E para torná-lo válido, temos que reminerar cada um desses blocos que, dependendo
+
+no nível de dificuldade, eu nem mesmo defini tão alto, vai levar muito tempo porque estamos
+
+Vou ter que passar por cada um deles.
+
+E, na realidade, em cadeias como Bitcoin ou Ethereum, seria literalmente impossível com o atual
+
+poder de computação para poder passar por cada um dos blocos e minerá-los novamente.
+
+E você pode ver, mesmo neste caso, que é muito simples, meu Chrome já está me dizendo isso
+
+está pendurado e não está funcionando, e eu deveria desligá-lo.
+
+Portanto, é assim que garantimos a integridade do blockchain.
+
+Mas o blockchain na verdade vai um passo além para garantir que os dados armazenados sejam
+
+absolutamente correto e não foi adulterado,
+
+E esta é a parte distribuída do blockchain.
+
+Isso remonta ao primeiro problema sobre o qual falamos,
+
+como Jack, Helena e eu concordamos sobre o que está no livro-razão?
+
+Então, vou tornar isso um pouco mais fácil no meu computador e abandonar a exigência de precisar apenas de quatro
+
+Zeros.
+
+Então você pode ver aqui, eu tenho um blockchain distribuído.
+
+Então, eu tenho três pessoas com três computadores: Peer A, Peer B e Peer C.
+
+E o que acontece é que toda vez que um novo minerador se junta ao blockchain, ele recebe uma cópia completa do
+
+o blockchain.
+
+Portanto, o blockchain dessa pessoa tem os mesmos dados que o blockchain dessa pessoa.
+
+E você pode ver porque se você olhar para o hash, eles são todos completamente idênticos.
+
+Então, agora, o que isso significa é que três pessoas têm o mesmo blockchain que possuem.
+
+Agora, se essa primeira pessoa, o Peer A, decidir: "Oh, vou ser um pouco atrevido e vou
+
+para alterar os dados aqui, vou dizer que, você sabe, neste bloco, na verdade, algo
+
+mais aconteceu.
+
+Então você pode ver que eles invalidaram todos os seus bloqueios subsequentes.
+
+Agora, eles poderiam minerar novamente cada um desses blocos para torná-lo válido novamente.
+
+Agora, porque eu defini a dificuldade bem baixa.
+
+Isso foi relativamente rápido de fazer.
+
+Mas agora eles não combinam mais com os outros blocos.
+
+Você pode ver que este é... começa com quatro zeros, mas depois é 347e.
+
+Mas para os outros dois, eles têm a88f, a88f.
+
+E é assim que a rede pode dizer que esse Peer A se tornou um mau jogador.
+
+Eles estão tentando mexer com o sistema porque seus hashes não combinam com os de mais ninguém.
+
+Portanto, ao distribuir o blockchain em vários computadores, agora temos outra maneira de garantir a integridade
+
+de nossos dados para garantir que nossos dados estejam absolutamente corretos e que ninguém os adulterou.
+
+E é aqui que entra o poder do blockchain, porque agora temos um sistema de confiança distribuído
+
+livro-razão.
+
+Não temos que confiar em ninguém.
+
+Não precisamos acreditar que, você sabe, o PayPal está armazenando meu dinheiro e eles estão se certificando de que
+
+todas as transações estão corretas.
+
+Bem, na verdade, temos blockchain, que codifica todas essas transações.
+
+E por causa da tecnologia subjacente, a natureza distribuída dela, a parte do blockchain, isso significa
+
+que não precisamos nos importar com quem está armazenando essas cópias do blockchain.
+
+Podemos confiar na tecnologia de que nosso livro-razão é sempre, sempre será preciso e ninguém é
+
+Vou ser capaz de adulterá-lo.
+
+Agora, isso é ótimo
+
+E essa tecnologia até este ponto que descrevemos já nos permite ter criptomoedas
+
+como Bitcoin,
+
+mas a verdadeira cereja do bolo aconteceu quando o Ethereum foi conceituado.
+
+Agora, o verdadeiro avanço aqui é que eles perceberam que não apenas podemos armazenar dados dentro de cada um deles
+
+blocos, quem deve dinheiro a quem ou quem tem quanto dinheiro,
+
+Podemos criar o que é chamado de contratos inteligentes armazenando código nos blocos.
+
+Então, de volta à nossa demonstração de blockchain, poderíamos ter código, por exemplo, se estivéssemos executando um Kickstarter,
+
+ou um tipo de crowdfunding de aplicativo descentralizado Web3, então poderíamos ter o código que diz: Bem,
+
+se o valor total fosse maior que, não sei, qualquer meta que eles definissem, então talvez US $ 5.000,
+
+Bem, então, nesse caso, esse código será executado e transferiremos o dinheiro.
+
+Então, digamos que Angela tenha uma conta e receba esses $ 5.000.
+
+Vamos aumentar a conta de Angela em 5000.
+
+Portanto, esse código é colocado no bloco, o que criará um hash, o que significa que ele pode
+
+nunca mais ser alterado.
+
+E então um usuário pode vir e executar esse código
+
+e a transação resultante em que Angela recebe US$ 5.000 será salva na blockchain Ethereum.
+
+Então, agora, em vez de ter uma empresa de crowdfunding como o Kickstarter, que vai depositar os fundos ou
+
+que vai se certificar de que você sabe que o dinheiro assim que a meta for atingida, seja transferido para o projeto
+
+proprietário
+
+Bem, na verdade, temos tudo isso encapsulado em algumas linhas de código.
+
+Então, quando alguém decide arrecadar algum dinheiro e atinge seu objetivo, nosso código de
+
+O bloco é ativado automaticamente e transfere o dinheiro para o destinatário.
+
+E é aqui que entra a verdadeira parte alucinante do blockchain.
+
+E é exatamente isso que vamos aprender neste módulo, como criar esses aplicativos descentralizados
+
+e fazer com que nossos aplicativos façam as coisas automaticamente com base no código armazenado no blockchain.
+
+

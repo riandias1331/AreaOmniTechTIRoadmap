@@ -1,0 +1,58 @@
+{
+  // Nome do seu projeto/pacote
+  "name": "meu-projeto",
+
+  // Versão do seu projeto (semântica: MAJOR.MINOR.PATCH)
+  "version": "1.0.0",
+
+  // Uma breve descrição do seu projeto
+  "description": "Um exemplo de package.json com explicações.",
+
+  // Ponto de entrada da aplicação (geralmente o arquivo principal)
+  "main": "index.js",
+
+  // Scripts personalizados que podem ser executados com `npm run`
+  "scripts": {
+    // Executa o arquivo principal
+    "start": "node index.js",
+
+    // Exemplo de script para desenvolvimento (como usar com nodemon)
+    "dev": "nodemon index.js",
+
+    // Executa testes (caso você tenha uma suíte de testes)
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+
+  // Palavras-chave para facilitar a busca pelo seu projeto
+  "keywords": ["exemplo", "node", "package"],
+
+  // Autor do projeto
+  "author": "Seu Nome",
+
+  // Licença de uso (ex: MIT, ISC, GPL, etc.)
+  "license": "MIT",
+
+  // Dependências necessárias para o funcionamento da aplicação
+  "dependencies": {
+    // Exemplo: Express é usado para criar servidores HTTP
+    "express": "^4.18.2"
+  },
+
+  // Dependências usadas somente durante o desenvolvimento
+  "devDependencies": {
+    // Exemplo: Nodemon reinicia o servidor automaticamente ao salvar arquivos
+    "nodemon": "^3.0.1"
+  },
+
+  // Configurações específicas de ambientes ou ferramentas
+  "engines": {
+    // Requer Node.js 18 ou superior para rodar
+    "node": ">=18.0.0"
+  },
+
+  // Campos personalizados opcionais (pode ser usado por frameworks ou ferramentas)
+  "config": {
+    // Exemplo: uma porta personalizada
+    "port": "3000"
+  }
+}

@@ -1,0 +1,25 @@
+##Api
+
+An API (Application Programming Interface) is a set of rules
+and protocols that allows different software applications to 
+communicate with each other. It defines how requests and responses
+should be formatted and handled.
+
+
+### Tipos de APIs
+
+Existem diferentes estilos de APIs, sendo os mais comuns:
+
+- **REST (Representational State Transfer):**
+    Utiliza métodos HTTP (GET, POST, PUT, DELETE) para manipular recursos. É amplamente usado por sua simplicidade e por ser baseado em padrões da web.
+
+- **GraphQL:**
+    Permite que o cliente especifique exatamente quais dados precisa, reduzindo o tráfego de dados. É flexível e eficiente para aplicações complexas.
+
+- **SOAP (Simple Object Access Protocol):**
+    Baseado em XML, é mais rígido e usado em sistemas corporativos que exigem segurança e transações complexas.
+
+- **gRPC:**
+    Utiliza HTTP/2 e Protobuf para comunicação eficiente entre serviços, sendo muito usado em microsserviços.
+
+Cada tipo de API tem suas vantagens e é escolhido conforme a necessidade do projeto.

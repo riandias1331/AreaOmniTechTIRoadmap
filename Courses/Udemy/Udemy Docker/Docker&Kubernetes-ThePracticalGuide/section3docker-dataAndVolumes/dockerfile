@@ -1,0 +1,79 @@
+############################
+# 1️⃣ STAGE: build
+############################
+FROM python:3.11-slim AS builder
+
+# Argumentos de build (podem ser alterados no docker build)
+ARG APP_ENV=production
+ARG APP_USER=appuser
+
+# Variáveis de ambiente
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    APP_ENV=${APP_ENV}
+
+# Diretório de trabalho
+WORKDIR /app
+
+# Dependências do sistema
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copia apenas o requirements para aproveitar cache
+COPY requirements.txt .
+
+# Cria ambiente virtual
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Instala dependências
+RUN pip install --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
+
+############################
+# 2️⃣ STAGE: runtime
+############################
+FROM python:3.11-slim
+
+# Argumentos novamente (cada stage é isolado)
+ARG APP_USER=appuser
+ARG APP_UID=1001
+
+# Variáveis de ambiente
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/opt/venv/bin:$PATH"
+
+# Cria usuário não-root (segurança)
+RUN useradd -m -u ${APP_UID} ${APP_USER}
+
+# Diretório de trabalho
+WORKDIR /app
+
+# Copia ambiente virtual do stage builder
+COPY --from=builder /opt/venv /opt/venv
+
+# Copia código da aplicação
+COPY app/ ./app
+
+# Cria diretórios que serão volumes
+RUN mkdir /app/data /app/logs \
+    && chown -R ${APP_USER}:${APP_USER} /app
+
+# Volumes (dados persistentes)
+VOLUME ["/app/data", "/app/logs"]
+
+# Porta exposta
+EXPOSE 8000
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
+  CMD curl -f http://localhost:8000/health || exit 1
+
+# Usuário final
+USER ${APP_USER}
+
+# Comando principal
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

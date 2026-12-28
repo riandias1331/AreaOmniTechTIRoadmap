@@ -1,0 +1,1 @@
+const example = (a) => console.log(a)

@@ -1,0 +1,61 @@
+*{
+    padding: 0;
+    margin: 0
+}
+
+body{
+    font-family: 'Open Sans', sans-serif;
+}
+
+h1,h2,h3,h4,h5,h6{
+    font-family: 'Montserrat', sans-serif;
+}
+
+h1{
+    font-family: 6rem;
+    text-transform: uppercase;
+}
+
+h2{
+    font-family: 5.5rem;
+    
+}
+
+h3{
+    font-family: 5rem;
+    ;
+}
+
+h4{
+    font-family: 4.5rem;
+    
+}
+
+h5{
+    font-family: 4rem;
+    
+}
+
+h6{
+    font-family: 3.5rem;
+   
+}
+
+.main-bg{
+    background-image: url('./main-bg\ udemyhtml.svg');
+    background-size: cover;
+    background-position: center center;
+    color: white;
+}
+.white-bg{
+background: white;
+}
+
+.main-content{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section{
+    min-height: 100vh;
+}

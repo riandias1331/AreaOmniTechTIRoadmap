@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página EJS</title>
+</head>
+<body>
+  <h1>Bem-vindo, <%= nome %>!</h1>
+  <p>Você tem <%= idade %> anos.</p>
+
+  <h2>Frutas:</h2>
+  <ul>
+    <% for (let fruta of frutas) { %>
+      <li><%= fruta %></li>
+    <% } %>
+  </ul>
+
+  <% if (idade >= 18) { %>
+    <p>Você é maior de idade.</p>
+  <% } else { %>
+    <p>Você é menor de idade.</p>
+  <% } %>
+
+  
+</body>
+</html>

@@ -1,0 +1,14 @@
+//English
+Web3 refers to the next generation of the internet that is decentralized and 
+built on blockchain technology. Unlike Web2, which relies on centralized servers and platforms,
+Web3 enables peer-to-peer interactions, user ownership of data, and decentralized applications 
+(dApps). Key features include cryptocurrencies, smart contracts, and decentralized finance
+(DeFi).
+
+
+//português
+Web3 refere-se à próxima geração da internet que é descentralizada e 
+construída sobre a tecnologia blockchain. Diferente do Web2, que depende de servidores e plataformas
+centralizadas,o Web3 permite interações ponto a ponto, propriedade dos dados pelo usuário e aplicações 
+descentralizadas (dApps). As principais características incluem criptomoedas, 
+contratos inteligentes e finanças descentralizadas (DeFi).

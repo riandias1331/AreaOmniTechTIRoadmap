@@ -1,0 +1,39 @@
+name: Install ESLint
+npm i @typescript-eslint/eslint-plugin @typescript-eslint/parser -D
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v2
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Install ESLint
+      run: npm install eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin --save-dev
+
+    - name: Create .eslintrc.js
+      run: |
+        echo "module.exports = {
+          parser: '@typescript-eslint/parser',
+          extends: [
+            'eslint:recommended',
+            'plugin:@typescript-eslint/recommended'
+          ],
+          parserOptions: {
+            ecmaVersion: 2020,
+            sourceType: 'module'
+          },
+          rules: {
+            // Add your custom rules here
+          }
+        };" > .eslintrc.js

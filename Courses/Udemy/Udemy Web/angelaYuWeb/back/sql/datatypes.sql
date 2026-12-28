@@ -1,0 +1,23 @@
+
+-- Nome	Aliases	Descrição
+-- INTEGER	INT, INT4	Tipo de dado numérico inteiro de 4 bytes.
+-- BIGINT	INT8	Tipo de dado numérico inteiro de 8 bytes.
+-- SMALLINT	INT2	Tipo de dado numérico inteiro de 2 bytes.
+-- DECIMAL	NUMERIC	Armazena valores numéricos de precisão arbitrária.
+-- REAL	FLOAT4	Tipo de dado de ponto flutuante de precisão simples.
+-- DOUBLE PRECISION	FLOAT8	Tipo de dado de ponto flutuante de precisão dupla.
+-- BOOLEAN	BOOL	Armazena valores booleanos (TRUE ou FALSE).
+-- CHARACTER	CHAR	Tipo de dado de caracteres com comprimento fixo.
+-- CHARACTER VARYING	VARCHAR	Tipo de dado de caracteres com comprimento variável.
+-- TEXT	-	Tipo de dado de texto de comprimento variável.
+-- DATE	-	Armazena datas (ano, mês, dia).
+-- TIMESTAMP	-	Armazena data e hora sem fuso horário.
+-- TIMESTAMPTZ	-	Armazena data e hora com fuso horário.
+-- TIME	-	Armazena apenas a hora do dia.
+-- INTERVAL	-	Armazena períodos de tempo.
+-- BYTEA	-	Armazena dados binários em formato de byte.
+-- UUID	-	Tipo de identificador único universal.
+-- JSON	-	Tipo de dado para armazenar JSON estruturado.
+-- JSONB	-	Variante binária do JSON, otimizada para pesquisa e indexação.
+-- ARRAY	-	Tipo que permite armazenar arrays de elementos.
+-- ENUM	-	Tipo que permite definir conjuntos de valores enumerados.

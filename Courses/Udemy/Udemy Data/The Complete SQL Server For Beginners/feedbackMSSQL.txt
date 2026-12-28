@@ -1,0 +1,209 @@
+1. Qual nota eu daria para o curso?
+Nota realista: 7.8 a 8.2 / 10
+(dependendo do seu nível inicial e objetivo)
+Pontos fortes:
+
+Muito bem estruturado para iniciantes absolutos
+Progressão lógica (começa do básico e vai subindo devagar)
+Muitos exercícios práticos no AdventureWorks (o que é excelente)
+Aborda SQL Server de forma mais completa que a maioria dos cursos "SQL para iniciantes"
+
+Pontos fracos:
+
+Algumas partes são bem longas e repetitivas (especialmente nas funções de string e data)
+Foca muito em SQL Server clássico (T-SQL), às vezes ignora boas práticas modernas de 2023–2025
+Quase não fala de performance/indexes/planos de execução (coisas que mais aparecem no dia a dia real)
+O final (stored procedures, views) é bom, mas superficial para nível intermediário
+
+Resumo: É um excelente curso de entrada (talvez o melhor da Udemy nessa categoria), mas não é "o único que você precisa na vida".
+2. Tem muita coisa de SQL, devo focar em tudo?
+Não, não precisa dominar 100% do conteúdo.
+O curso tem cerca de 130–140 aulas. Você pode (e deve) priorizar bastante.
+Foco obrigatório (80–90% do que realmente importa no mercado):
+
+Data Types (escolher o tipo certo é muito importante)
+Constraints (NOT NULL, UNIQUE, CHECK, DEFAULT)
+Primary Key & Foreign Key (muito importante entender bem)
+CREATE/ALTER/DROP TABLE
+SELECT básico + WHERE + ORDER BY
+JOINs (INNER, LEFT, RIGHT – o mais usado no dia a dia)
+GROUP BY + HAVING + agregações (COUNT, SUM, AVG, MIN/MAX)
+INSERT, UPDATE, DELETE (CRUD)
+Subqueries simples
+CASE WHEN
+Views básicas
+Stored Procedures básicas (criar e usar com parâmetros)
+
+Pode dar uma passada mais leve ou pular (depois você volta se precisar):
+
+Muitas variações de funções de string (REVERSE, REPLICATE, STUFF, etc.)
+Funções de data muito detalhadas (DATENAME, DATEPART em todos os formatos)
+Todos os detalhes de CREATE DATABASE, usuários, schemas, permissões (só precisa saber o básico)
+IMPORT/EXPORT wizard (pouco usado por profissionais hoje)
+UNION/INTERSECT/EXCEPT (raramente usados no dia a dia)
+RIGHT OUTER JOIN (quase ninguém usa, LEFT + UNION ALL cobre 99%)
+
+3. Vou usar tudo isso no mercado de trabalho?
+Não. Você vai usar ~35–45% disso no dia a dia.
+O que realmente aparece muito (90%+ dos jobs júnior/middle):
+
+SELECT com joins (múltiplos, inclusive com aliases)
+WHERE com AND/OR/LIKE/BETWEEN/IN/IS NULL
+GROUP BY + agregações + HAVING
+CRUD básico (INSERT/UPDATE/DELETE com WHERE)
+Entender e criar chaves primárias/estrangeiras
+Usar e às vezes criar views simples
+Stored Procedures simples (principalmente ler e executar, menos criar do zero)
+Saber diferença entre tipos de dados (int vs bigint, varchar vs nvarchar, datetime2 vs datetime)
+Subqueries correlacionadas básicas
+CASE WHEN
+
+O que aparece pouco ou quase nunca no dia a dia comum (salvo casos específicos):
+
+Funções exóticas de string/data
+Triggers
+Hierarquia de CTE recursiva
+PIVOT/UNPIVOT
+Full/Right outer join
+XML/JSON nativo avançado
+Spatial data, FILESTREAM, etc.
+
+4. Devo focar apenas nas coisas "usadas"?
+Sim, principalmente no começo.
+Minha recomendação prática para quem está começando em 2025:
+Fase 1 – Até conseguir emprego júnior (prioridade máxima)
+Foque nestas 8–10 áreas (em ordem de importância):
+
+SELECT + WHERE + ORDER BY + TOP
+JOINs (INNER + LEFT principalmente)
+GROUP BY + agregações + HAVING
+CRUD (INSERT/UPDATE/DELETE)
+Chaves primárias e estrangeiras (criar e entender)
+Tipos de dados + quando usar cada um
+CASE WHEN
+Views (ler e usar)
+Stored Procedures (executar e entender parâmetros)
+Subqueries básicas
+
+Fase 2 – Depois que já estiver trabalhando
+Volte ao curso e estude:
+
+Índices (o que é clustered/non-clustered)
+Performance básica (sargable queries, evitar funções em colunas no WHERE)
+Window functions (ROW_NUMBER, RANK, SUM OVER)
+CTEs
+MERGE
+Transactions básicas
+
+Resumo bem direto:
+Curso nota 8.0/10 para iniciantes
+Mas não precisa fazer 100% dele
+Foque nos 40% mais importantes que eu listei acima
+Com isso você já consegue se virar muito bem como júnior
+O resto vem com o tempo e necessidade real do dia a dia.
+
+
+
+Prioridade Alta – Faça com atenção, pratique e revise (≈ 60–70% do valor do curso)
+Essas seções e aulas são essenciais e aparecem muito no dia a dia:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SeçãoAulas que você deve fazer com atençãoPor que é importante?Nível de prioridade321 a 28 + 35 (resumo)Tabelas, tipos de dados, constraints, PK/FK★★★★★ (obrigatório)437, 39, 41, 44, 46, 49, 50SELECT básico, WHERE, ORDER BY, operadores, LIKE, IN, BETWEEN★★★★★557 (UNION), 60 (CASE), 63 (Subqueries), 64 (exercício)CASE WHEN e subqueries simples são muito usados★★★★☆667–68, 70–73Agregações (COUNT, SUM, AVG, MIN/MAX), GROUP BY + HAVING★★★★★ (muito cobrado)777–83INSERT, UPDATE, DELETE (CRUD completo) + exercícios★★★★★887, 88, 91, 92, 95, 97, 98UPPER/LOWER, CONCAT, SUBSTRING, LEN, CHARINDEX, TRIM, COALESCE★★★★☆ (útil para limpeza de dados)9101, 103, 105, 106GETDATE, DATEADD, DATEDIFF, ROUND/CEILING/FLOOR★★★★☆ (datas são muito comuns)10110–112, 115–116, 117, 120Todos os INNER/LEFT JOIN + múltiplos joins + Views básicas★★★★★ (o coração do SQL)11124–129, 131Criar e usar Stored Procedures (com parâmetros)★★★★☆ (bom para jobs, mas muitas empresas já usam ORMs)
+Prioridade Média – Faça uma passada rápida, pratique o básico (≈ 20% do valor)
+Você pode assistir em 1.5x ou pular partes repetitivas:
+
+Seção 2: 14, 15, 16 (criar banco, usuários, schemas) → só o básico
+Seção 4: 42–43 (create table from existing)
+Seção 5: 54 (DISTINCT), 59 (INTERSECT/EXCEPT – pode pular)
+Seção 8: 89, 90, 93, 94 (exercícios específicos de email e gender – faça se sobrar tempo)
+Seção 9: 104 (DATENAME), 107 (ABS, RAND, SIGN – menos úteis)
+Seção 10: 118–119 (modificar views e criar pelo SSMS) → só veja o vídeo
+Seção 11: 130 (delete SP), 132–133 (resumos) → leitura rápida
+
+Prioridade Baixa – Pode pular ou ver só se tiver muito tempo (≈ 10–15% do curso)
+Essas partes são legais para conhecimento geral, mas aparecem pouco no dia a dia:
+
+Seção 3: 29–34 (alter country, previous experience, import wizard, ERD)
+Seção 4: 45, 47, 48, 51 (exercícios repetitivos de operadores)
+Seção 5: 55–56 (percent, rule of 1000), 58 (exercício union), 62
+Seção 6: 69 (exercício budget – opcional)
+Seção 7: 76 (overview DML/DDL), 84 (generate scripts)
+Seção 8: 96 (REPLICATE), 99 (resumo)
+Seção 9: 102, 108
+Seção 12: Questões (134–136) → faça como revisão no final, não no começo
+
+Resumo da sua trilha ideal (ordem sugerida)
+
+Seção 3 (tabelas, tipos, constraints, PK/FK)
+Seção 4 (SELECT + filtros)
+Seção 10 (JOINs – faça logo depois do SELECT)
+Seção 6 (GROUP BY + agregações)
+Seção 7 (CRUD)
+Seção 5 (CASE + subqueries básicas)
+Seção 8 (funções string mais usadas)
+Seção 9 (funções data mais usadas)
+Seção 11 (stored procedures básicas)
+Volte para revisão + exercícios das seções 3, 6, 7, 10

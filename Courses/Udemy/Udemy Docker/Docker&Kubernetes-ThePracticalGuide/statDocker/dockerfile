@@ -1,0 +1,43 @@
+# Node.js
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --production
+COPY . .
+CMD ["node", "index.js"]
+
+// 
+
+# Python
+FROM python:3.11-alpine
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["python", "app.py"]
+
+// 
+
+# Java (OpenJDK)
+FROM openjdk:17-jdk-alpine
+WORKDIR /app
+COPY . .
+RUN javac Main.java
+CMD ["java", "Main"]
+
+// 
+
+# Go
+FROM golang:1.21-alpine
+WORKDIR /app
+COPY . .
+RUN go build -o app .
+CMD ["./app"]
+
+// 
+
+# .NET
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY . .
+ENTRYPOINT ["dotnet", "YourApp.dll"]

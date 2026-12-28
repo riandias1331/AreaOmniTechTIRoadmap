@@ -1,0 +1,153 @@
+REST API (Representational State Transfer Application Programming Interface)
+
+A REST API is a set of rules that allows programs to communicate with each other using HTTP requests. It is stateless and uses standard HTTP methods.
+
+Key Concepts:
+- Resource: Data or object (e.g., user, post, product)
+- Endpoint: URL that represents a resource (e.g., /users)
+- HTTP Methods:
+    - GET: Retrieve data
+    - POST: Create new data
+    - PUT: Update existing data
+    - PATCH: Partially update data
+    - DELETE: Remove data
+
+Example Endpoints for a "users" resource:
+- GET /users           → List all users
+- GET /users/{id}      → Get a specific user
+- POST /users          → Create a new user
+- PUT /users/{id}      → Update a user
+- PATCH /users/{id}    → Partially update a user
+- DELETE /users/{id}   → Delete a user
+
+HTTP Status Codes:
+- 200 OK: Success
+- 201 Created: Resource created
+- 204 No Content: Success, no data returned
+- 400 Bad Request: Invalid input
+- 401 Unauthorized: Authentication required
+- 404 Not Found: Resource not found
+- 500 Internal Server Error: Server error
+
+REST API Best Practices:
+- Use nouns for endpoints (/products, /orders)
+- Use plural names for collections
+- Use HTTP status codes correctly
+- Support filtering, sorting, and pagination
+- Use JSON as the default data format
+
+Example JSON Response:
+{
+    "id": 1,
+    "name": "Alice",
+    "email": "alice@example.com"
+}
+
+Summary:
+A REST API provides a simple, scalable way for applications to interact over the web using HTTP and standard conventions.
+
+Additional Concepts:
+
+Query Parameters:
+- Used to filter, sort, or paginate data in a request.
+- Placed after a "?" in the URL.
+- Example: GET /users?role=admin&page=2
+
+Request Body:
+- Contains data sent by the client, usually in POST, PUT, or PATCH requests.
+- Typically formatted as JSON.
+- Example:
+    {
+            "name": "Bob",
+            "email": "bob@example.com"
+    }
+
+Request and Response:
+- Request: The message sent by the client to the server, including method, URL, headers, query params, and body.
+- Response: The message sent by the server back to the client, including status code, headers, and body (data or error message).
+
+Example Request:
+POST /users
+Content-Type: application/json
+
+{
+        "name": "Charlie",
+        "email": "charlie@example.com"
+}
+
+Example Response:
+Status: 201 Created
+Content-Type: application/json
+
+{
+        "id": 2,
+        "name": "Charlie",
+        "email": "charlie@example.com"
+}
+
+#json
+
+JSON (JavaScript Object Notation)
+
+JSON is a lightweight data-interchange format that is easy for humans to read and write, and easy for machines to parse and generate. It is commonly used to transmit data between a server and a web application as text.
+
+Key Features:
+- Text-based and language-independent
+- Uses key-value pairs
+- Supports data types: string, number, boolean, array, object, null
+
+Basic Syntax:
+- Data is in name/value pairs: "name": "value"
+- Data is separated by commas
+- Curly braces {} hold objects
+- Square brackets [] hold arrays
+
+Example JSON Object:
+{
+    "name": "Alice",
+    "age": 30,
+    "isAdmin": false,
+    "skills": ["JavaScript", "Python"],
+    "address": {
+        "city": "New York",
+        "zip": "10001"
+    }
+}
+
+Usage in REST APIs:
+- JSON is the most common format for request and response bodies in REST APIs.
+- Clients send data as JSON in POST, PUT, or PATCH requests.
+- Servers respond with JSON data.
+
+Advantages:
+- Human-readable and easy to debug
+- Supported by most programming languages
+- Lightweight and efficient for data exchange
+
+#json
+
+{
+    "resource": "users",
+    "endpoints": [
+        { "method": "GET", "path": "/users", "description": "List all users" },
+        { "method": "GET", "path": "/users/{id}", "description": "Get a specific user" },
+        { "method": "POST", "path": "/users", "description": "Create a new user" },
+        { "method": "PUT", "path": "/users/{id}", "description": "Update a user" },
+        { "method": "PATCH", "path": "/users/{id}", "description": "Partially update a user" },
+        { "method": "DELETE", "path": "/users/{id}", "description": "Delete a user" }
+    ],
+    "statusCodes": [
+        { "code": 200, "message": "OK" },
+        { "code": 201, "message": "Created" },
+        { "code": 204, "message": "No Content" },
+        { "code": 400, "message": "Bad Request" },
+        { "code": 401, "message": "Unauthorized" },
+        { "code": 404, "message": "Not Found" },
+        { "code": 500, "message": "Internal Server Error" }
+    ],
+    "exampleUser": {
+        "id": 1,
+        "name": "Alice",
+        "email": "alice@example.com"
+    }
+}

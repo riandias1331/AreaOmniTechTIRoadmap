@@ -641,6 +641,55 @@
     .task.over-bot {
       box-shadow: 0 2px 0 var(--accent)
     }
+
+    /* ===== SEPARAÇÕES (lista compacta) ===== */
+    .sep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .sep-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .sep-item .sn {
+      font-size: .72rem;
+      font-weight: 800;
+      color: #0b0d10;
+      background: var(--gold);
+      padding: 3px 10px;
+      border-radius: 10px;
+      letter-spacing: .04em
+    }
+
+    .sep-item .sem {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--gold)
+    }
+
+    .sep-item .rm {
+      font-size: .8rem;
+      color: var(--dim);
+      margin-left: auto
+    }
+
+    .sep-item .pp {
+      font-size: .7rem;
+      color: var(--faint);
+      background: #1a2129;
+      border: 1px solid #2d3640;
+      padding: 2px 8px;
+      border-radius: 10px
+    }
   </style>
 </head>
 
@@ -648,7 +697,7 @@
   <nav>
     <div class="wrap">
       <a class="back" href="./Hub.html">← Hub</a>
-      <a href="#map">Map</a><a href="#superfaculdade">Superfaculdade</a><a href="#phases">Roadmap</a>
+      <a href="#map">Map</a><a href="#separacoes">Separações</a><a href="#superfaculdade">Superfaculdade</a><a href="#phases">Roadmap</a>
     </div>
   </nav>
   <div class="wrap">
@@ -658,6 +707,11 @@
       <h2>🗺️ Map</h2>
       <p class="sub">All 17 nodes of the AreaTIOmnitech roadmap.</p>
       <div class="map-grid" id="mapGrid"></div>
+    </section>
+    <section id="separacoes">
+      <h2>📚 Separações (Roadmap + SF)</h2>
+      <p class="sub">10 separações fixas — cada uma junta um semestre da Superfaculdade com as phases do Roadmap.</p>
+      <div class="sep-list" id="sepList"></div>
     </section>
     <section id="superfaculdade">
       <h2>🎓 Superfaculdade</h2>
@@ -799,6 +853,18 @@
             ["Projeto de Conclusão Final (Startup Tech: Web + Mobile + IA + Cloud + Blockchain + Security)"]
           ]
         }
+      ],
+      separacoes: [
+        { n: 1, sem: "1º Sem. — Fundamentos de TI e Matemática", rm: "Phase 0 + Phase 1 (parte 1: 1.0–1.2)", pp: "1–32" },
+        { n: 2, sem: "2º Sem. — Bases da Programação", rm: "Phase 1 (parte 2: 1.3–1.6) + Phase 2 (parte 1: 2.1)", pp: "33–64" },
+        { n: 3, sem: "3º Sem. — Estruturas e Web", rm: "Phase 2 (2.1.1–2.2) + Phase 3 + Phase 5 (parte 1)", pp: "65–96" },
+        { n: 4, sem: "4º Sem. — Software e Sistemas", rm: "Phase 4 (4.0–4.1) + Phase 5 (parte 2)", pp: "97–128" },
+        { n: 5, sem: "5º Sem. — Mobile & Cloud Foundations", rm: "Phase 4 (4.2–4.5) + Phase 6 (6.1) + Phase 8 (Cloud I)", pp: "129–160" },
+        { n: 6, sem: "6º Sem. — IA e Mobile II", rm: "Phase 6 (6.2) + Phase 7 (7.1) + Phase 8 (Docker/K8s)", pp: "161–192" },
+        { n: 7, sem: "7º Sem. — Avançado + Mobile III", rm: "Phase 7 (7.2–7.3) + Phase 8 (Cloud II/III) + Phase 9 (9.1)", pp: "193–224" },
+        { n: 8, sem: "8º Sem. — Cloud, IA e Games", rm: "Phase 9 (9.2–9.3) + Phase 10 + Phase 11 (11.1)", pp: "225–256" },
+        { n: 9, sem: "9º Sem. — Especializações e Projeto Final I", rm: "Phase 11 (11.2) + Phase 12 (12.1) + Phase 13 (13.1–13.2)", pp: "257–288" },
+        { n: 10, sem: "10º Sem. — Mastery & Projeto Final II", rm: "Phase 12 (12.2–12.3) + Phase 13 (13.3–13.6) + Phase 14", pp: "289–320" }
       ],
       phases: [
         {
@@ -1533,11 +1599,14 @@
         }
       ]
     };
-    function norm(d) { d.phases.forEach(p => { if (p.tasks) p.tasks = p.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t); if (p.subs) p.subs.forEach(s => s.tasks = s.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t)) }); if (d.faculdade) d.faculdade.forEach(s => s.tasks = s.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t)); return d }
+    function norm(d) {
+      d.phases.forEach(p => { if (p.tasks) p.tasks = p.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t); if (p.subs) p.subs.forEach(s => s.tasks = s.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t)) });
+      if (d.faculdade) d.faculdade.forEach(s => s.tasks = s.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t));
+      return d
+    }
     let D, edit = false;
-    const CONTENT_VERSION = 4;   // aumente este número sempre que mudar o DEF (qualquer fase)
+    const CONTENT_VERSION = 4;
 
-    // mantém o que você já marcou, comparando pelo texto da task
     function mergeDone(fresh, old) {
       const done = new Set();
       const walk = (d, fn) => {
@@ -1599,7 +1668,6 @@
     }
     function taskModal(t, arr) { modal(t ? "Edit task" : "New task", [{ k: "t", l: "Text", v: t && t.t }, { k: "d", l: "Status", t: "sel", v: t && t.d ? "1" : "0", o: [["0", "Pending"], ["1", "Done"]] }], v => { if (!v.t.trim()) return; const n = { t: v.t.trim(), d: v.d === "1" }; if (t) Object.assign(t, n); else arr.push(n); commit() }) }
 
-    /* ===== Reorder: drag & drop + arrows ===== */
     let dragSrc = null;
     function taskList(arr, box) {
       arr.forEach((t, i) => {
@@ -1626,7 +1694,6 @@
       return b;
     }
 
-    /* ===== BACKUP (modal texto, igual ao New Job) ===== */
     function abrirBackup() {
       const ov = el("div", "ov");
       const m = el("div", "md");
@@ -1667,7 +1734,6 @@
       const sb = $("#stats"); sb.innerHTML = "";
       D.stats.forEach((s, i) => { const b = el("div", "stat", `<b>${s.auto ? pc + "%" : esc(s.v)}</b><span>${esc(s.l)}</span>`); sb.append(b) });
 
-      // map
       const mg = $("#mapGrid"); mg.innerHTML = "";
       D.nodes.forEach((nd, i) => {
         const c = el("div", "node", `
@@ -1675,6 +1741,13 @@
 <div class="icon">${esc(nd.icon)}</div>
 <h3>${esc(nd.title)}</h3><p>${esc(nd.desc)}</p>
 <div class="tags">${nd.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`); mg.append(c)
+      });
+
+      // ===== SEPARAÇÕES (lista compacta) =====
+      const sl = $("#sepList"); sl.innerHTML = "";
+      (D.separacoes || []).forEach(sep => {
+        const it = el("div", "sep-item", `<span class="sn">${esc(sep.n)}</span><span class="sem">${esc(sep.sem)}</span><span class="rm">${esc(sep.rm)}</span><span class="pp">pág. ${esc(sep.pp)}</span>`);
+        sl.append(it);
       });
 
       // ===== SUPERFACULDADE =====
@@ -1715,7 +1788,6 @@
         pb.append(block);
       });
 
-      // tool
       const tool = $("#tool"); tool.innerHTML = "";
       if (edit) {
         tool.append(btn("↺ Restore", "", () => { if (confirm("Restore original content? Your edits will be lost.")) { D = norm(structuredClone(DEF)); commit() } }));

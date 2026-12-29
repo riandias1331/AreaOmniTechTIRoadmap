@@ -648,7 +648,7 @@
   <nav>
     <div class="wrap">
       <a class="back" href="./Hub.html">← Hub</a>
-      <a href="#map">Map</a><a href="#phases">Roadmap</a>
+      <a href="#map">Map</a><a href="#superfaculdade">Superfaculdade</a><a href="#phases">Roadmap</a>
     </div>
   </nav>
   <div class="wrap">
@@ -658,6 +658,11 @@
       <h2>🗺️ Map</h2>
       <p class="sub">All 17 nodes of the AreaTIOmnitech roadmap.</p>
       <div class="map-grid" id="mapGrid"></div>
+    </section>
+    <section id="superfaculdade">
+      <h2>🎓 Superfaculdade</h2>
+      <p class="sub">Currículo completo da Faculdade AreaTi — 10 semestres, do zero ao projeto final.</p>
+      <div id="facBox"></div>
     </section>
     <section id="phases">
       <h2>✅ Roadmap</h2>
@@ -693,6 +698,107 @@
         { id: "E3", status: "queued", icon: "▶", title: "Games", desc: "Unity + C# — 2D platformers, FPS prototypes and physics.", tags: ["Unity", "C#"] },
         { id: "F1", status: "queued", icon: "▢", title: "Desktop", desc: "Electron and Tauri for cross-platform desktop applications.", tags: ["Electron", "Tauri"] },
         { id: "F2", status: "explore", icon: "★", title: "Career", desc: "Portfolio, resume, LinkedIn, mock interviews and freelancing.", tags: ["GitHub", "LinkedIn", "Portfolio"] }
+      ],
+      faculdade: [
+        {
+          num: "1º Semestre", title: "Fundamentos de TI e Matemática", tasks: [
+            ["Introdução à Computação e História da TI"],
+            ["Lógica de Programação (Python/JavaScript)"],
+            ["Matemática Discreta"],
+            ["Álgebra Linear I"],
+            ["Inglês Técnico e Comunicação Científica"],
+            ["Fundamentos de Hardware e Sistemas Operacionais"]
+          ]
+        },
+        {
+          num: "2º Semestre", title: "Bases da Programação", tasks: [
+            ["Programação Orientada a Objetos (Java ou TypeScript)"],
+            ["Algoritmos e Estruturas de Dados I"],
+            ["Cálculo I e II"],
+            ["Álgebra Linear II"],
+            ["Redes de Computadores I (Modelo OSI, TCP/IP)"],
+            ["Ética, Legislação e Sociedade Digital"]
+          ]
+        },
+        {
+          num: "3º Semestre", title: "Estruturas e Web", tasks: [
+            ["Algoritmos e Estruturas de Dados II"],
+            ["Banco de Dados Relacional (SQL + Normalização)"],
+            ["Engenharia de Software I (Requisitos, UML, Metodologias Ágeis)"],
+            ["Probabilidade e Estatística I"],
+            ["Redes de Computadores II (Segurança, Roteamento)"],
+            ["Desenvolvimento Web I (HTML, CSS, JavaScript, Node.js básico)"]
+          ]
+        },
+        {
+          num: "4º Semestre", title: "Software e Sistemas", tasks: [
+            ["Banco de Dados NoSQL (MongoDB, Redis)"],
+            ["Engenharia de Software II (Padrões de Projeto, Testes, TDD)"],
+            ["Sistemas Operacionais Avançados (Processos, Concorrência)"],
+            ["Probabilidade e Estatística II"],
+            ["Desenvolvimento Web II (Node.js avançado, APIs REST, MVC)"],
+            ["Programação Funcional (Haskell/Scala ou JS/TS avançado)"]
+          ]
+        },
+        {
+          num: "5º Semestre", title: "Mobile & Cloud Foundations", tasks: [
+            ["Ciência de Dados I (Python para Data Science, Pandas, NumPy)"],
+            ["Visualização de Dados e Data Analyst (Excel, Power BI)"],
+            ["Desenvolvimento Mobile I (Fundamentos – React Native ou Flutter, SQLite, APIs)"],
+            ["Cloud Computing I (AWS, GCP, Azure fundamentos)"],
+            ["Engenharia de Software III (DevOps, GitHub Actions, Docker básico)"]
+          ]
+        },
+        {
+          num: "6º Semestre", title: "Inteligência Artificial e Mobile II", tasks: [
+            ["Inteligência Artificial I (Agentes, Busca, Introdução ao ML)"],
+            ["Machine Learning I (Supervisionado, Scikit-learn)"],
+            ["Desenvolvimento Mobile II (Push Notifications, Offline First, Autenticação com APIs)"],
+            ["Big Data (Hadoop, Spark, Data Lakes)"],
+            ["Cloud Computing II (Docker avançado, Kubernetes básico, Serverless)"],
+            ["Data Science II (Modelagem preditiva, Estatística aplicada)"]
+          ]
+        },
+        {
+          num: "7º Semestre", title: "Avançado + Mobile III", tasks: [
+            ["Segurança da Informação I (Criptografia, Autenticação, Pentest básico)"],
+            ["Inteligência Artificial II (Redes Neurais, Deep Learning)"],
+            ["Desenvolvimento Mobile III (Integração com Microservices, Cloud e publicação nas lojas)"],
+            ["Blockchain e Criptomoedas (Ethereum, Smart Contracts, Web3)"],
+            ["Computação Paralela e Distribuída"],
+            ["Desenvolvimento de Games I (Unity/Unreal fundamentos)"]
+          ]
+        },
+        {
+          num: "8º Semestre", title: "Cloud, IA e Games", tasks: [
+            ["CyberSecurity II (Forense Digital, Ethical Hacking, Defesa Cibernética)"],
+            ["Data Science III (Deep Learning aplicado, NLP, Computer Vision)"],
+            ["Cloud Computing III (Kubernetes avançado, Multi-cloud, FinOps, Observabilidade)"],
+            ["Engenharia de Software IV (Arquitetura de Software, Microservices, Clean Architecture)"],
+            ["Desenvolvimento de Games II (Física, Multiplayer, AI em Games)"],
+            ["Empreendedorismo em TI e Gestão de Startups"]
+          ]
+        },
+        {
+          num: "9º Semestre", title: "Especializações e Projeto Final I", tasks: [
+            ["Tópicos Avançados em Mobile IV (Performance, Arquiteturas MVVM/MVI, testes automatizados)"],
+            ["Inteligência Artificial III (IA Generativa, LLMs, Transformers)"],
+            ["Data Engineering (ETL, Data Warehouses, MLOps)"],
+            ["Blockchain Avançado (DAOs, DeFi, Web3)"],
+            ["Cloud Native Applications (Kubernetes + Microservices + Serverless combinados)"],
+            ["Projeto Integrador I (Desenvolvimento de uma plataforma SaaS completa: Web + Mobile + Cloud)"]
+          ]
+        },
+        {
+          num: "10º Semestre", title: "Mastery & Projeto Final II", tasks: [
+            ["CyberSecurity III (Red Teams, Blue Teams, Zero Trust, Cloud Security)"],
+            ["Computação Quântica aplicada à Criptografia e IA"],
+            ["Realidade Virtual e Aumentada (VR/AR em Games e Apps)"],
+            ["Tópicos Avançados em Cloud (Edge Computing, IoT, 5G)"],
+            ["Tópicos Avançados em Data Science (AutoML, Reinforcement Learning)"],
+            ["Projeto de Conclusão Final (Startup Tech: Web + Mobile + IA + Cloud + Blockchain + Security)"]
+          ]
+        }
       ],
       phases: [
         {
@@ -1427,17 +1533,20 @@
         }
       ]
     };
-    function norm(d) { d.phases.forEach(p => { if (p.tasks) p.tasks = p.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t); if (p.subs) p.subs.forEach(s => s.tasks = s.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t)) }); return d }
+    function norm(d) { d.phases.forEach(p => { if (p.tasks) p.tasks = p.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t); if (p.subs) p.subs.forEach(s => s.tasks = s.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t)) }); if (d.faculdade) d.faculdade.forEach(s => s.tasks = s.tasks.map(t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t)); return d }
     let D, edit = false;
-    const CONTENT_VERSION = 3;   // aumente este número sempre que mudar o DEF (qualquer fase)
+    const CONTENT_VERSION = 4;   // aumente este número sempre que mudar o DEF (qualquer fase)
 
     // mantém o que você já marcou, comparando pelo texto da task
     function mergeDone(fresh, old) {
       const done = new Set();
-      const walk = (d, fn) => d.phases.forEach(p => {
-        (p.tasks || []).forEach(fn);
-        (p.subs || []).forEach(s => s.tasks.forEach(fn));
-      });
+      const walk = (d, fn) => {
+        d.phases.forEach(p => {
+          (p.tasks || []).forEach(fn);
+          (p.subs || []).forEach(s => s.tasks.forEach(fn));
+        });
+        (d.faculdade || []).forEach(s => s.tasks.forEach(fn));
+      };
       walk(old, t => { if (t.d) done.add(t.t) });
       walk(fresh, t => { if (done.has(t.t)) t.d = true });
       return fresh;
@@ -1566,6 +1675,20 @@
 <div class="icon">${esc(nd.icon)}</div>
 <h3>${esc(nd.title)}</h3><p>${esc(nd.desc)}</p>
 <div class="tags">${nd.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`); mg.append(c)
+      });
+
+      // ===== SUPERFACULDADE =====
+      const fb = $("#facBox"); fb.innerHTML = "";
+      (D.faculdade || []).forEach((s, i) => {
+        const block = el("div", "phase-block");
+        const head = el("div", "phase-banner", `<span class="pbig">${esc(s.num)}</span><h2>${esc(s.title)}</h2>`);
+        if (edit) head.append(ctl(D.faculdade, i, () => { modal("Edit semester", [{ k: "num", l: "Semester", v: s.num }, { k: "title", l: "Title", v: s.title }], v => { Object.assign(s, v); commit() }) }));
+        block.append(head);
+        block.append(el("p", "phase-meta", `${s.tasks.length} disciplinas`));
+        const card = el("div", "phase-card");
+        const box = el("div"); taskList(s.tasks, box); card.append(box);
+        block.append(card);
+        fb.append(block);
       });
 
       // ===== PHASES =====

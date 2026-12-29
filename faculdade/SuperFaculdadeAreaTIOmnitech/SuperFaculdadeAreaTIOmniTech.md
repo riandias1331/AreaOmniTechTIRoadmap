@@ -91,7 +91,7 @@
 
 ## **9º Semestre – Especializações e Projeto Final I**
 
-- Tópicos Avançados em Mobile (Performance, Arquiteturas MVVM/MVI, testes automatizados)
+- Tópicos Avançados em Mobile iv (Performance, Arquiteturas MVVM/MVI, testes automatizados)
 - Inteligência Artificial III (IA Generativa, LLMs, Transformers)
 - Data Engineering (ETL, Data Warehouses, MLOps)
 - Blockchain Avançado (DAOs, DeFi, Web3)

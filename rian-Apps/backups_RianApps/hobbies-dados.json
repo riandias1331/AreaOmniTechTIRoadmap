@@ -1,6 +1,6 @@
 {
  "hero": {
-  "badge": "🎨 Hobbies · Games, Carros, Esportes & Tech",
+  "badge": "🎨 Hobbies · Games, Carros, Esportes & Tech, Cinema",
   "name": "Hobbies",
   "tag": "O que eu faço por prazer: games, carros, esportes, tecnologia e jogos de mesa. Aqui é o meu lado fora do trabalho.",
   "chips": [
@@ -8,6 +8,7 @@
    "Carros",
    "Esportes",
    "Tecnologia",
+   "Cinema",
    "Xadrez",
    "Poker"
   ]
@@ -28,6 +29,10 @@
   {
    "v": "🧠",
    "l": "Xadrez & Poker"
+  },
+  {
+   "v": "🎬",
+   "l": "Cinema"
   }
  ],
  "cs": {
@@ -275,10 +280,18 @@
      "e": "🏐",
      "t": "Outros",
      "l": [
+      "Futsal",
+      "Fut7",
+      "Futvôlei",
+      "Futmesa",
       "Vôlei",
       "Tênis",
       "Surfe"
-     ]
+     ],
+     "p": "",
+     "u": "",
+     "c": [],
+     "cc": ""
     }
    ]
   },

@@ -498,6 +498,67 @@
       outline: 2px solid var(--ac);
       outline-offset: 1px
     }
+
+    /* Checklist do Projeto Homem */
+    .anual-mes {
+      border-bottom: 1px solid var(--bd);
+      padding: 10px 0
+    }
+
+    .anual-mes:last-child {
+      border-bottom: 0
+    }
+
+    .anual-mes>header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px
+    }
+
+    .anual-mes h3 {
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .anual-mes .foco {
+      font-size: 12px;
+      color: var(--mu)
+    }
+
+    .anual-tarefas {
+      display: grid;
+      gap: 4px;
+      margin-left: 4px
+    }
+
+    .anual-tarefas label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px 0
+    }
+
+    .anual-tarefas input {
+      accent-color: var(--ok);
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      flex-shrink: 0
+    }
+
+    .anual-tarefas .done span {
+      text-decoration: line-through;
+      color: var(--mu)
+    }
+
+    .anual-prog {
+      font-size: 11px;
+      color: var(--mu);
+      margin-left: auto
+    }
   </style>
 </head>
 
@@ -564,7 +625,23 @@
       esp: { t: 'Esportes', d: ['⚽ Futsal', '⚽ Futebol', '⚽ Fut7', '🏀 Basquete', '🏐 Futvolei', '🥊 Boxe', '🥋 Jiu-jitsu', '🏎️ F1', '🏄 Surf'] },
       die: { t: '🍽️ Dieta para hipertrofia — 60 kg → 80 kg', f: ['Refeição · Item', 'Observação'], d: ['🎯 Meta|2.800–3.000 kcal/dia · 100–130 g proteína · ganhar 20 kg (60 → 80 kg)', '☕ Café da manhã|4 ovos · 300 g banana · 30 g leite em pó · 50 g aveia · ~850 kcal', '🍖 Almoço|300 g arroz cozido · 200 g proteína (frango, carne bovina com gordura, porco ou peixe) · 100 g feijão · verduras e legumes · ~800 kcal', '🥪 Lanche|2 bananas · 2 ovos · 2 fatias de pão · 15 g pasta de amendoim · ~450 kcal', '🍽️ Jantar|250 g arroz cozido · 200 g proteína (frango, boi, porco ou peixe) · 100 g feijão · verduras e legumes · ~750 kcal', '🥤 Shake hipercalórico com whey|300 ml leite integral · 2 bananas · 50 g aveia · 30 g farinha de arroz · 30 g Neston · 30 g pasta de amendoim · 30 g whey · 5 g cacau · ~900 kcal', '🥤 Shake econômico sem whey|400 ml leite integral · 1 banana · 30 g aveia · 20 g amendoim · 30 g Mucilon · 20 g Farinha Láctea · 20 g leite em pó · ~700 kcal', '💧 Água com sal integral + bicarbonato|Ao longo do dia'] },
       sup: { t: 'Supermercado', sc: 'm', f: ['Item', 'Observação'], d: ['🥩 Carne vermelha (1–2 kg)', '🍗 Frango (1 kg)', '🥓 Bacon (500 g)', '🥚 Ovos (30 unidades)', '🧀 Queijo (500 g)', '🧈 Manteiga (500 g)', '🐟 Sardinha / peixe (500 g)', '💧 Sal integral', '🥤 Bicarbonato de sódio', '☕ Café (500 g)'] },
-      plan: { t: 'Planner de foco · TI + Empreender (folga)', sc: 'd', cols: ['Horário', 'Atividade', 'Tempo', '✓'], d: [] }
+      plan: { t: 'Planner de foco · TI + Empreender (folga)', sc: 'd', cols: ['Horário', 'Atividade', 'Tempo', '✓'], d: [] },
+      anual: {
+        t: '📅 Projeto Homem — 12 meses', d: [
+          ['Janeiro', '🧠 Inteligência e estratégia', ['Xadrez e poker', 'Memória e raciocínio lógico', 'Leitura diária', 'Participar de um torneio de xadrez']],
+          ['Fevereiro', '🍳 Cozinha e independência', ['Aprender 10 receitas', 'Preparar carnes, ovos, arroz e feijão', 'Aprender a fazer churrasco', 'Preparar um jantar completo', 'Fazer compras e organizar alimentos']],
+          ['Março', '🥋 Lutas e defesa pessoal', ['Jiu-jitsu', 'Boxe e Muay Thai', 'Defesa pessoal', 'Aprender quedas e defesas', 'Prevenção de conflitos']],
+          ['Abril', '🏐 Esportes e coordenação', ['Futevôlei', 'Futebol e vôlei', 'Mobilidade e equilíbrio', 'Aprender a dançar', 'Participar de uma partida']],
+          ['Maio', '🏊 Sobrevivência e primeiros socorros', ['Aprender a nadar', 'Flutuação', 'Primeiros socorros e RCP', 'Segurança aquática', 'Noções de sobrevivência']],
+          ['Junho', '🔧 Habilidades manuais e mecânica', ['Montar um móvel', 'Aprender marcenaria básica', 'Usar furadeira e parafusadeira', 'Trocar pneu de carro', 'Verificar óleo e bateria', 'Fazer pequenos reparos domésticos']],
+          ['Julho', '💰 Dinheiro e negócios', ['Educação financeira', 'Empreendedorismo e vendas', 'Negociação', 'Investimentos', 'Organizar uma viagem econômica', 'Planejar orçamento e roteiro']],
+          ['Agosto', '🎤 Comunicação e socialização', ['Oratória', 'Networking', 'Aprender etiqueta social', 'Fazer amizades', 'Aprender a dançar', 'Fazer uma apresentação', 'Ir a um restaurante sozinho']],
+          ['Setembro', '🏕️ Aventura e natureza', ['Fazer uma trilha', 'Aprender camping', 'Montar barraca', 'Aprender orientação por bússola', 'Aprender pesca', 'Planejar uma viagem']],
+          ['Outubro', '🌎 Idiomas e cultura', ['Inglês e espanhol', 'Geografia mundial', 'História geral', 'Conhecer culturas diferentes', 'Fotografia', 'Cinema e música']],
+          ['Novembro', '👔 Imagem pessoal e postura', ['Aprender a se vestir bem', 'Combinar cores e roupas', 'Dar nó em gravata', 'Passar roupas', 'Cuidados com cabelo, barba e pele', 'Aprender a escolher perfumes', 'Etiqueta em restaurantes e eventos']],
+          ['Dezembro', '🎯 Maturidade e liderança', ['Desenvolver disciplina e autocontrole', 'Aprender resolução de conflitos', 'Aprender a cuidar da casa', 'Aprender a dirigir', 'Fazer um churrasco com amigos', 'Organizar uma viagem', 'Avaliar a evolução de 2027 e planejar 2028']]
+        ]
+      }
     };
     TAR.forEach((a, i) => DEF['tar' + i] = { t: 'Tarefas de hoje · ' + DN[i], sc: 'd', d: a });
     const Q = ['Cumpri o Top 3 da semana?', 'TI: criei, publiquei ou apliquei para vaga?', 'Empreendedorismo: fiz alguma oferta real?', 'Onde procrastinei e qual foi o gatilho?', 'Treino: quantos dias dos possíveis? (de 6)', 'Sono: média da semana?', '3 mudanças para a semana que vem (máx.)', 'Top 3 da próxima semana', 'Nota do mês (0–10), só na revisão mensal'];
@@ -573,9 +650,9 @@
     const KEY = 'rian-painel-v6';
     let S = null, warned = false;
     try { S = JSON.parse(localStorage.getItem(KEY)) } catch (e) { }
-    S = Object.assign({ L: {}, k: {}, h: {}, rev: {}, n: '', d21: [], th: '', planH: 4, planEdited: false }, S || {});
+    S = Object.assign({ L: {}, k: {}, h: {}, rev: {}, n: '', d21: [], th: '', planH: 4, planEdited: false, anual: {} }, S || {});
     function sv() { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { if (!warned) { warned = true; toast('Armazenamento indisponível: os dados não serão salvos') } } }
-    function getL(k) { return S.L[k] || (S.L[k] = DEF[k].d.map((s, i) => ({ id: k + i, c: s.split('|') }))) }
+    function getL(k) { return S.L[k] || (S.L[k] = DEF[k].d.map((s, i) => ({ id: k + i, c: Array.isArray(s) ? s : s.split('|') }))) }
     function per(sc) { const d = NOW(); if (sc == 'd') return dk(d); if (sc == 'm') return dk(d).slice(0, 7); if (sc == 'w') { d.setDate(d.getDate() - (d.getDay() + 6) % 7); return 'w' + dk(d) } return 'p' }
     const ckd = (k, id) => !!S.k[per(DEF[k].sc) + ':' + id];
     function rec() { const L = getL('hab'), n = L.filter(i => ckd('hab', i.id)).length; S.h[dk(NOW())] = L.length ? Math.round(n / L.length * 100) : 0 }
@@ -606,16 +683,11 @@
       const sumBreak = PLAN_BASE.filter(x => x[2] === 'break').reduce((a, x) => a + x[1], 0);
       const sumCore = PLAN_BASE.filter(x => x[2] === 'core').reduce((a, x) => a + x[1], 0);
       const sumAll = sumBase + sumBreak + sumCore;
-
-      // Se o total for menor que a soma mínima, escala tudo proporcionalmente.
       const globalScale = total < sumAll ? total / sumAll : 1;
-
-      // Para tempos maiores, mantém base e pausas fixos e escala só o core.
       const fixed = sumBase + sumBreak;
       const coreTarget = total > sumAll ? Math.max(total - fixed, sumCore) : sumCore * globalScale;
       const coreScale = sumCore ? coreTarget / sumCore : 1;
       const breakScale = total > sumAll ? Math.max(1, coreTarget / sumCore) : globalScale;
-
       const out = [];
       let acc = 0;
       PLAN_BASE.forEach(([nome, min, tipo]) => {
@@ -625,10 +697,7 @@
         else m = Math.round(min * globalScale);
         if (m < 1) m = 1;
         const ini = acc, fim = acc + m;
-        out.push([
-          `${p2(Math.floor(ini / 60))}:${p2(ini % 60)}–${p2(Math.floor(fim / 60))}:${p2(fim % 60)}`,
-          nome, m + ' min', ''
-        ]);
+        out.push([`${p2(Math.floor(ini / 60))}:${p2(ini % 60)}–${p2(Math.floor(fim / 60))}:${p2(fim % 60)}`, nome, m + ' min', '']);
         acc = fim;
       });
       return out;
@@ -655,13 +724,34 @@
       return h + (extra || '') + '</section>';
     }
 
-    /* ---------- TEMPORIZADOR POR LINHA ---------- */
-    let rowTimers = {}; // id -> { end, dur, interval, done }
-    function parseMin(str) {
-      const m = /(\d+)\s*min/i.exec(String(str || ''));
-      return m ? +m[1] : 0;
+    /* ---------- CHECKLIST ANUAL (Projeto Homem) ---------- */
+    function anualState() { if (!S.anual) S.anual = {}; return S.anual }
+    function anualDone(mes, tarefa) { const A = anualState(); return !!A[mes + '::' + tarefa] }
+    function renderAnual() {
+      const L = getL('anual');
+      const A = anualState();
+      let h = '<section class="cd" data-s="anual"><header><h2>📅 Projeto Homem — 12 meses</h2><span class="bg">' + Object.keys(A).filter(x => A[x]).length + ' ✓</span><span class="sp"></span><button class="ib" data-a="rst" title="Restaurar padrão">↺</button></header>';
+      h += '<p class="mu sm">Marque cada tarefa concluída. O progresso fica salvo no backup.</p>';
+      L.forEach(it => {
+        const mes = it.c[0], foco = it.c[1], tarefas = it.c[2] || [];
+        const total = tarefas.length, done = tarefas.filter(t => anualDone(mes, t)).length;
+        h += `<div class="anual-mes" data-s="anual" data-id="${it.id}">
+          <header><h3>${esc(mes)}</h3><span class="foco">${esc(foco)}</span><span class="anual-prog">${done}/${total}</span></header>
+          <div class="anual-tarefas">`;
+        tarefas.forEach(t => {
+          const c = anualDone(mes, t);
+          h += `<label class="${c ? 'done' : ''}"><input type="checkbox" data-anual-mes="${esc(mes)}" data-anual-t="${esc(t)}" ${c ? 'checked' : ''}><span>${esc(t)}</span></label>`;
+        });
+        h += '</div></div>';
+      });
+      h += '</section>';
+      return h;
     }
-    function rowFmt(left) { return p2(Math.floor(left / 60)) + ':' + p2(left % 60); }
+
+    /* ---------- TEMPORIZADOR POR LINHA ---------- */
+    let rowTimers = {};
+    function parseMin(str) { const m = /(\d+)\s*min/i.exec(String(str || '')); return m ? +m[1] : 0 }
+    function rowFmt(left) { return p2(Math.floor(left / 60)) + ':' + p2(left % 60) }
     function rowTimersTick() {
       let changed = false;
       Object.keys(rowTimers).forEach(id => {
@@ -687,18 +777,14 @@
     }
     function rowTimerStart(id, dur, end) {
       if (rowTimers[id]) clearInterval(rowTimers[id].interval);
-      const rt = { end: end, dur: dur, interval: setInterval(rowTimersTick, 500), running: true };
-      rowTimers[id] = rt;
+      rowTimers[id] = { end: end, dur: dur, interval: setInterval(rowTimersTick, 500), running: true };
       rowTimersTick();
     }
     function rowTimerStop(id) {
-      const rt = rowTimers[id];
-      if (!rt) return;
+      const rt = rowTimers[id]; if (!rt) return;
       clearInterval(rt.interval); rt.end = 0; rt.running = false;
-      const el = document.querySelector(`[data-row-timer="${id}"]`);
-      if (el) el.textContent = '';
-      const btn = document.querySelector(`[data-a="rowtg"][data-rowid="${id}"]`);
-      if (btn) btn.textContent = '▶';
+      const el = document.querySelector(`[data-row-timer="${id}"]`); if (el) el.textContent = '';
+      const btn = document.querySelector(`[data-a="rowtg"][data-rowid="${id}"]`); if (btn) btn.textContent = '▶';
     }
     function renderRowTimerCell(it) {
       const rt = rowTimers[it.id];
@@ -722,7 +808,13 @@
       const w = NOW().getDay(), r = RT || (w == 0 ? 'rdm' : w == 6 ? 'rsb' : 'rss');
       return `<div class="seg">${[['rss', 'Seg–Sex'], ['rsb', 'Sábado'], ['rdm', 'Domingo']].map(x => `<button class="bt${x[0] == r ? ' on' : ''}" data-a="seg" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="g">${card(r)}</div>`;
     }
-    const pPlano = () => `<div class="g">${card('sem')}${card('pri')}</div><h2 style="margin:22px 0 4px;font-size:16px">✏️ Tarefas por dia (fonte das “Tarefas de hoje”)</h2><p class="mu sm">Edite aqui e muda automaticamente na aba Hoje.</p><div class="g">${[1, 2, 3, 4, 5, 6, 0].map(i => card('tar' + i, '', 1)).join('')}</div>`;
+    const pPlano = () => `<div class="g">${card('sem')}${card('pri')}</div>
+      <h2 style="margin:22px 0 4px;font-size:16px">📅 Projeto Homem — 12 meses</h2>
+      <p class="mu sm">Checklist anual de evolução. Marque cada tarefa concluída.</p>
+      ${renderAnual()}
+      <h2 style="margin:22px 0 4px;font-size:16px">✏️ Tarefas por dia (fonte das “Tarefas de hoje”)</h2>
+      <p class="mu sm">Edite aqui e muda automaticamente na aba Hoje.</p>
+      <div class="g">${[1, 2, 3, 4, 5, 6, 0].map(i => card('tar' + i, '', 1)).join('')}</div>`;
     const pTreino = () => `<div class="g">${card('tre')}${card('up')}${card('lo')}${card('ppl')}${card('ul')}${card('esp')}</div>`;
     const pEstudos = () => `<div class="g">${card('est')}</div>`;
     const pDieta = () => `<div class="g">${card('die')}${card('sup')}</div>`;
@@ -731,12 +823,8 @@
     function pFoco() {
       ensurePlan();
       const hours = [1, 2, 4, 6, 8];
-      const sel = `<div class="seg">${hours.map(h =>
-        `<button class="bt${S.planH == h ? ' on' : ''}" data-a="ph" data-v="${h}">${h}h</button>`
-      ).join('')}<button class="bt" data-a="prst" title="Recalcular">↺ Recalcular</button></div>`;
-      const days = `<div class="dys">${Array.from({ length: 21 }, (_, i) =>
-        `<button class="dy${S.d21.includes(i) ? ' on' : ''}" data-a="d21" data-i="${i}">${i + 1}</button>`
-      ).join('')}</div><div class="pr"><i style="width:${S.d21.length / 21 * 100}%"></i></div>`;
+      const sel = `<div class="seg">${hours.map(h => `<button class="bt${S.planH == h ? ' on' : ''}" data-a="ph" data-v="${h}">${h}h</button>`).join('')}<button class="bt" data-a="prst" title="Recalcular">↺ Recalcular</button></div>`;
+      const days = `<div class="dys">${Array.from({ length: 21 }, (_, i) => `<button class="dy${S.d21.includes(i) ? ' on' : ''}" data-a="d21" data-i="${i}">${i + 1}</button>`).join('')}</div><div class="pr"><i style="width:${S.d21.length / 21 * 100}%"></i></div>`;
       return `<div class="g">
         <section class="cd" data-s="plan"><header><h2>Planner de foco · TI + Empreender (folga)</h2><span class="bg">${S.planH}h</span><span class="sp"></span><button class="bt" data-a="add">＋ Adicionar</button><button class="ib" data-a="rst" title="Recalcular padrão">↺</button></header>
           ${sel}
@@ -815,13 +903,10 @@
         const rid = b.dataset.rowid;
         const rtt = rowTimers[rid];
         if (rtt && rtt.running) {
-          clearInterval(rtt.interval);
-          rtt.running = false;
-          rtt.remaining = Math.max(0, Math.round((rtt.end - Date.now()) / 1000));
-          rtt.end = 0;
+          clearInterval(rtt.interval); rtt.running = false;
+          rtt.remaining = Math.max(0, Math.round((rtt.end - Date.now()) / 1000)); rtt.end = 0;
           b.textContent = '▶';
-          const el = document.querySelector(`[data-row-timer="${rid}"]`);
-          if (el) el.textContent = '';
+          const el = document.querySelector(`[data-row-timer="${rid}"]`); if (el) el.textContent = '';
         } else {
           let leftSec = (rtt && rtt.remaining) ? rtt.remaining : parseMin(it.c[2]) * 60;
           if (!leftSec) return;
@@ -839,7 +924,7 @@
       if (a == 'add') openM('Novo item · ' + D.t, D.cols || D.f || ['Texto'], [], v => { if (!v[0].trim()) return; getL(k).push({ id: k + Date.now(), c: v.map(x => x.trim()) }); if (k === 'plan') S.planEdited = true; show() });
       else if (a == 'ed') openM('Editar item', D.cols || D.f || ['Texto'], it.c, v => { if (!v[0].trim()) return; it.c = v.map(x => x.trim()); if (k === 'plan') S.planEdited = true; show() });
       else if (a == 'del') { const L = getL(k), i = L.indexOf(it); L.splice(i, 1); if (k === 'plan') S.planEdited = true; show(); toast('Item excluído', () => { L.splice(i, 0, it); show() }) }
-      else if (a == 'rst') openM('Restaurar padrão', [], [], () => { delete S.L[k]; if (k === 'plan') S.planEdited = false; show() }, 'Restaurar', 'Isso desfaz edições, exclusões e itens adicionados em “' + D.t + '”.');
+      else if (a == 'rst') openM('Restaurar padrão', [], [], () => { delete S.L[k]; if (k === 'plan') S.planEdited = false; if (k === 'anual') S.anual = {}; show() }, 'Restaurar', 'Isso desfaz edições, exclusões e itens adicionados em “' + D.t + '”.');
       else if (a == 'seg') { RT = b.dataset.v; show() }
       else if (a == 'd21') { const i = +b.dataset.i; S.d21 = S.d21.includes(i) ? S.d21.filter(x => x !== i) : [...S.d21, i]; show() }
       else if (a == 'rvc') openM('Limpar revisão', [], [], () => { S.rev = {}; show() }, 'Limpar', 'Apaga as respostas da revisão semanal.');
@@ -849,9 +934,18 @@
       else if (a == 'ph') { S.planH = +b.dataset.v; S.planEdited = false; ensurePlan(); show() }
       else if (a == 'prst') { S.planEdited = false; ensurePlan(); show(); toast('Planner recalculado') }
       else if (a == 'th') { const r = document.documentElement, dark = (r.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) == 'dark'; S.th = dark ? 'light' : 'dark'; r.dataset.theme = S.th; sv() }
-      else if (a == 'bk') openM('Backup', ['#Copie este texto para guardar seus dados. Para restaurar, cole um backup aqui e clique em Importar.'], [JSON.stringify(S)], v => { try { const o = JSON.parse(v[0]); if (!o || typeof o != 'object') throw 0; S = Object.assign({ L: {}, k: {}, h: {}, rev: {}, n: '', d21: [], th: '', planH: 4, planEdited: false }, o); show(); toast('Backup importado') } catch (x) { toast('Texto de backup inválido') } }, 'Importar');
+      else if (a == 'bk') openM('Backup', ['#Copie este texto para guardar seus dados. Para restaurar, cole um backup aqui e clique em Importar.'], [JSON.stringify(S)], v => { try { const o = JSON.parse(v[0]); if (!o || typeof o != 'object') throw 0; S = Object.assign({ L: {}, k: {}, h: {}, rev: {}, n: '', d21: [], th: '', planH: 4, planEdited: false, anual: {} }, o); show(); toast('Backup importado') } catch (x) { toast('Texto de backup inválido') } }, 'Importar');
     });
     document.addEventListener('change', e => {
+      const ac = e.target.closest('[data-anual-mes]');
+      if (ac) {
+        const mes = ac.dataset.anualMes, t = ac.dataset.anualT;
+        if (!S.anual) S.anual = {};
+        const key = mes + '::' + t;
+        if (ac.checked) S.anual[key] = 1; else delete S.anual[key];
+        sv(); show();
+        return;
+      }
       const c = e.target.closest('[data-ck]'); if (!c) return;
       const r = c.closest('[data-id]'); S.k[per(DEF[r.dataset.s].sc) + ':' + r.dataset.id] = c.checked ? 1 : 0; show();
     });

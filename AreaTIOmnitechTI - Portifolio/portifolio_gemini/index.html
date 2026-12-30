@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AreaTIOmnitech — Engineering the Future. Building Digital Solutions.</title>
+  <meta name="description" content="Desenvolvimento de software, inteligência artificial, ciência de dados, cloud computing, cibersegurança e soluções digitais. Conheça a AreaTIOmnitech e a Regidsoft." />
+  <meta property="og:title" content="AreaTIOmnitech — Engenharia de Software & Inovação" />
+  <meta property="og:description" content="Portfólio técnico, soluções comerciais, unidade Regidsoft e solicitação de projetos via WhatsApp." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #090b10;
+      --bg-secondary: #0f131c;
+      --accent: #38bdf8;
+      --accent-strong: #2563eb;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: #f3f4f6;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.9; }
+    }
+    .animate-pulse-line { animation: pulseLine 3.6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .animate-fade-up, .animate-pulse-line { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#090B10] text-slate-100 selection:bg-sky-500 selection:text-slate-950 overflow-x-hidden">
+
+  <!-- ================================================================== -->
+  <!-- 3.1 HEADER                                                         -->
+  <!-- ================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 transition-all duration-300 bg-[#090B10]/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+      <!-- Logo AreaTIOmnitech -->
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500/20 to-blue-600/20 border border-sky-400/40 flex items-center justify-center text-sky-400 group-hover:border-sky-400 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-display font-bold tracking-tight text-base sm:text-lg text-white block">AreaTIOmnitech</span>
+          <span class="font-mono text-[10px] tracking-widest uppercase text-sky-400">Systems & AI</span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav aria-label="Navegação principal" class="hidden xl:flex items-center gap-6 text-xs font-medium text-slate-400">
+        <a href="#inicio" data-nav="inicio" class="nav-link hover:text-white transition-colors py-1">Início</a>
+        <a href="#sobre" data-nav="sobre" class="nav-link hover:text-white transition-colors py-1">Sobre</a>
+        <a href="#areas" data-nav="areas" class="nav-link hover:text-white transition-colors py-1">Áreas de atuação</a>
+        <a href="#projetos" data-nav="projetos" class="nav-link hover:text-white transition-colors py-1">Projetos</a>
+        <a href="#servicos" data-nav="servicos" class="nav-link hover:text-white transition-colors py-1">Serviços</a>
+        <a href="#regidsoft" data-nav="regidsoft" class="nav-link hover:text-white transition-colors py-1">Regidsoft</a>
+        <a href="#contato" data-nav="contato" class="nav-link hover:text-white transition-colors py-1">Contato</a>
+      </nav>
+
+      <!-- CTA + Menu Mobile -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#contato" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm transition-colors">
+          Vamos conversar
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-slate-700" aria-label="Abrir menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#0D1018] border-b border-slate-800 px-5 py-5 space-y-3">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block py-1.5 text-sm text-slate-200 hover:text-sky-400">Início</a>
+      <a href="#sobre" onclick="toggleMobileMenu()" class="block py-1.5 text-sm text-slate-200 hover:text-sky-400">Sobre</a>
+      <a href="#areas" onclick="toggleMobileMenu()" class="block py-1.5 text-sm text-slate-200 hover:text-sky-400">Áreas de atuação</a>
+      <a href="#projetos" onclick="toggleMobileMenu()" class="block py-1.5 text-sm text-slate-200 hover:text-sky-400">Projetos</a>
+      <a href="#servicos" onclick="toggleMobileMenu()" class="block py-1.5 text-sm text-slate-200 hover:text-sky-400">Serviços</a>
+      <a href="#regidsoft" onclick="toggleMobileMenu()" class="block py-1.5 text-sm text-slate-200 hover:text-sky-400">Regidsoft</a>
+      <a href="#contato" onclick="toggleMobileMenu()" class="block py-1.5 text-sm text-slate-200 hover:text-sky-400">Contato</a>
+      <a href="#contato" onclick="toggleMobileMenu()" class="mt-2 w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-sky-500 text-slate-950 font-semibold text-sm">
+        Vamos conversar
+      </a>
+    </div>
+  </header>
+
+  <!-- ================================================================== -->
+  <!-- 3.2 HERO SECTION                                                   -->
+  <!-- ================================================================== -->
+  <section id="inicio" class="scroll-mt-20 relative pt-16 pb-24 lg:pt-24 lg:pb-32 tech-grid overflow-hidden border-b border-slate-800/70">
+    <div class="absolute -top-24 right-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 animate-fade-up">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-sky-500/30 text-sky-300 text-xs font-mono mb-6">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          Engineering the Future. Building Digital Solutions.
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-5">
+          Construindo o futuro através da tecnologia.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
+          Desenvolvimento de software, inteligência artificial e soluções tecnológicas para transformar ideias em produtos digitais.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 mb-10">
+          <a href="#projetos" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-colors">
+            Explorar projetos
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#servicos" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-medium text-sm transition-colors">
+            Conhecer soluções
+          </a>
+          <a href="#freelancer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-transparent hover:bg-slate-900/70 border border-sky-500/40 text-sky-300 font-medium text-sm transition-colors">
+            Iniciar um projeto
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-800/80 text-xs text-slate-400">
+          <div>
+            <span class="font-mono text-white font-semibold block text-sm">Full Stack</span>
+            Web, Mobile & Desktop
+          </div>
+          <div>
+            <span class="font-mono text-white font-semibold block text-sm">AI & RAG</span>
+            Agentes & Automação
+          </div>
+          <div>
+            <span class="font-mono text-white font-semibold block text-sm">Data & BI</span>
+            Pipelines & Analytics
+          </div>
+          <div>
+            <span class="font-mono text-white font-semibold block text-sm">Cloud & Sec</span>
+            DevOps & AppSec
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualização Técnica / Código & Grafo -->
+      <div class="lg:col-span-5 animate-fade-up">
+        <div class="rounded-2xl bg-[#0E131D] border border-slate-800 shadow-2xl overflow-hidden">
+          <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/70"></span>
+            </div>
+            <span class="font-mono text-[11px] text-slate-400">omnitech.pipeline.ts</span>
+          </div>
+
+          <pre class="p-5 font-mono text-xs leading-relaxed text-slate-300 overflow-x-auto"><code><span class="text-sky-400">export const</span> omnitechCore = {
+  brand: <span class="text-emerald-300">'AreaTIOmnitech'</span>,
+  unit: <span class="text-emerald-300">'Regidsoft'</span>,
+  domains: [<span class="text-emerald-300">'ai-rag'</span>, <span class="text-emerald-300">'data'</span>, <span class="text-emerald-300">'cloud'</span>, <span class="text-emerald-300">'sec'</span>],
+  architecture: <span class="text-emerald-300">'Clean + Event-Driven'</span>,
+  status: <span class="text-cyan-300">'ready_for_scale'</span>,
+};</code></pre>
+
+          <div class="px-5 pb-5">
+            <div class="rounded-xl bg-[#090C12] border border-slate-800/90 p-4">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3">
+                <span>TELEMETRIA DE ARQUITETURA</span>
+                <span class="text-sky-400 animate-pulse-line">● ONLINE</span>
+              </div>
+              <svg viewBox="0 0 360 84" class="w-full h-20">
+                <line x1="30" y1="42" x2="130" y2="20" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5" />
+                <line x1="30" y1="42" x2="130" y2="64" stroke="#818cf8" stroke-opacity="0.5" stroke-width="1.5" />
+                <line x1="130" y1="20" x2="245" y2="42" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.5" />
+                <line x1="130" y1="64" x2="245" y2="42" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.5" />
+                <line x1="245" y1="42" x2="330" y2="42" stroke="#38bdf8" stroke-width="2" />
+                <circle cx="30" cy="42" r="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+                <circle cx="130" cy="20" r="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+                <circle cx="130" cy="64" r="6" fill="#0f172a" stroke="#818cf8" stroke-width="2" />
+                <circle cx="245" cy="42" r="8" fill="#0284c7" stroke="#bae6fd" stroke-width="2" />
+                <circle cx="330" cy="42" r="6" fill="#0f172a" stroke="#22d3ee" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 3.3 SOBRE A AREATIOMNITECH                                          -->
+  <!-- ================================================================== -->
+  <section id="sobre" class="scroll-mt-20 py-20 lg:py-28 border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-14">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Sobre a Marca</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 mb-5">Technology Beyond Limits.</h2>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            A AreaTIOmnitech é uma iniciativa dedicada ao desenvolvimento de soluções tecnológicas, explorando diferentes áreas da engenharia de software e inovação digital. Nosso objetivo é transformar conhecimento técnico em produtos, aplicações e soluções que resolvam problemas reais.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+          <div class="p-5 rounded-xl bg-[#0F131C] border border-slate-800">
+            <h3 class="text-sm font-semibold text-sky-400 uppercase tracking-wider mb-1">Missão</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Projetar e entregar software confiável, escalável e orientado a problemas reais com rigor de engenharia.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#0F131C] border border-slate-800">
+            <h3 class="text-sm font-semibold text-sky-400 uppercase tracking-wider mb-1">Visão</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Consolidar um ecossistema tecnológico que una portfólio técnico, produtos próprios e a unidade Regidsoft.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#0F131C] border border-slate-800">
+            <h3 class="text-sm font-semibold text-sky-400 uppercase tracking-wider mb-1">Valores</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Transparência técnica, segurança por padrão, arquitetura limpa, aprendizado contínuo e foco em execução.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilares -->
+      <div id="pillars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 4. ÁREAS DE ATUAÇÃO                                                -->
+  <!-- ================================================================== -->
+  <section id="areas" class="scroll-mt-20 py-20 lg:py-28 bg-[#0C0F16] border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Especialidades</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Áreas de Atuação</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Cobertura multidisciplinar do código à infraestrutura, conectando arquitetura, dados, IA e segurança.
+        </p>
+      </div>
+
+      <div id="areas-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 5. PORTFÓLIO DE PROJETOS                                           -->
+  <!-- ================================================================== -->
+  <section id="projetos" class="scroll-mt-20 py-20 lg:py-28 border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Portfólio Técnico</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Projetos & Soluções</h2>
+        </div>
+        <p class="text-xs text-slate-400 max-w-md">
+          Projetos demonstrativos e protótipos técnicos identificados com transparência. Clique em um card para inspecionar arquitetura e escopo.
+        </p>
+      </div>
+
+      <!-- Filtros -->
+      <div id="project-filters" class="flex items-center gap-2 overflow-x-auto pb-3 mb-10 scrollbar-hide"></div>
+
+      <!-- Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 6. SERVIÇOS E SOLUÇÕES COMERCIAIS                                  -->
+  <!-- ================================================================== -->
+  <section id="servicos" class="scroll-mt-20 py-20 lg:py-28 bg-[#0C0F16] border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Soluções Comerciais</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 mb-3">Transformamos desafios em soluções digitais.</h2>
+        <p class="text-slate-400 text-sm sm:text-base">Escopos sob medida para empresas, startups e operações que precisam ganhar velocidade e confiabilidade.</p>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 7. FREELANCER E AQUISIÇÃO DE CLIENTES                              -->
+  <!-- ================================================================== -->
+  <section id="freelancer" class="scroll-mt-20 py-20 lg:py-28 border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Freelancer & Parcerias</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 mb-4">Your Idea. Our Engineering.</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+          Contrate engenharia de software sob demanda para MVPs, automações com IA, APIs, dashboards ou modernização de sistemas.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
+          <a id="link-upwork" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-[#0F131C] border border-slate-800 hover:border-sky-500/50 text-xs font-medium text-slate-200 flex items-center justify-between">
+            Upwork <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400"></i>
+          </a>
+          <a id="link-fiverr" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-[#0F131C] border border-slate-800 hover:border-sky-500/50 text-xs font-medium text-slate-200 flex items-center justify-between">
+            Fiverr <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400"></i>
+          </a>
+          <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-[#0F131C] border border-slate-800 hover:border-sky-500/50 text-xs font-medium text-slate-200 flex items-center justify-between">
+            LinkedIn <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400"></i>
+          </a>
+          <a id="link-github" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-[#0F131C] border border-slate-800 hover:border-sky-500/50 text-xs font-medium text-slate-200 flex items-center justify-between">
+            GitHub <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400"></i>
+          </a>
+          <a id="link-whatsapp-free" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-[#0F131C] border border-slate-800 hover:border-emerald-500/50 text-xs font-medium text-slate-200 flex items-center justify-between">
+            WhatsApp <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+          </a>
+          <a id="link-email-free" href="#" class="px-4 py-3 rounded-xl bg-[#0F131C] border border-slate-800 hover:border-sky-500/50 text-xs font-medium text-slate-200 flex items-center justify-between">
+            E-mail <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-400"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[#0F131C] border border-slate-800 rounded-2xl p-6 sm:p-8">
+        <h3 class="font-display text-xl font-bold text-white mb-1">Solicitar Orçamento de Projeto</h3>
+        <p class="text-xs text-slate-400 mb-6">Gera uma mensagem estruturada pronta para envio no WhatsApp.</p>
+
+        <form onsubmit="submitFreelancerQuote(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-slate-300 block mb-1.5">Seu nome *</label>
+              <input id="free-name" type="text" required placeholder="Nome ou empresa" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-300 block mb-1.5">Tipo de projeto *</label>
+              <select id="free-type" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500">
+                <option value="Desenvolvimento Web / Full Stack">Desenvolvimento Web / Full Stack</option>
+                <option value="Inteligência Artificial / RAG">Inteligência Artificial / RAG</option>
+                <option value="Dados & Business Intelligence">Dados & Business Intelligence</option>
+                <option value="Cloud Computing & DevOps">Cloud Computing & DevOps</option>
+                <option value="Mobile / Desktop">Mobile / Desktop</option>
+                <option value="Consultoria & Segurança">Consultoria & Segurança</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-slate-300 block mb-1.5">Orçamento estimado (opcional)</label>
+              <input id="free-budget" type="text" placeholder="Ex: R$ 5.000 - R$ 12.000" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-300 block mb-1.5">Prazo desejado</label>
+              <input id="free-deadline" type="text" placeholder="Ex: 4 a 6 semanas" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-300 block mb-1.5">Descrição da necessidade *</label>
+            <textarea id="free-desc" rows="3" required placeholder="Descreva o objetivo, integrações e requisitos principais..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500 resize-none"></textarea>
+          </div>
+
+          <div id="free-feedback" class="hidden text-xs px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"></div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Solicitar orçamento via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 8. REGIDSOFT — UNIDADE DE NEGÓCIOS                                 -->
+  <!-- ================================================================== -->
+  <section id="regidsoft" class="scroll-mt-20 py-20 lg:py-28 bg-[#0C0F16] border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-[#101726] via-[#0E131D] to-[#090B10] border border-sky-500/25 p-8 sm:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-300 font-display font-bold text-lg">
+                R
+              </div>
+              <div>
+                <span class="font-display font-bold text-xl text-white block leading-none">Regidsoft</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-sky-400">Unidade de Negócios • AreaTIOmnitech</span>
+              </div>
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
+              Regidsoft — Digital Solutions. Real Impact.
+            </h2>
+
+            <p class="text-slate-300 text-base leading-relaxed mb-6">
+              A Regidsoft representa a iniciativa de desenvolvimento de soluções digitais e produtos tecnológicos voltados às necessidades de pessoas e empresas.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-200">Software sob demanda</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-200">Sistemas empresariais</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-200">Desenvolvimento web</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-200">Aplicações SaaS</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-200">Automação empresarial</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-200">Inteligência artificial</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-200">Consultoria tecnológica</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-200">Produtos digitais</span>
+            </div>
+
+            <a href="#contato" onclick="prefillContactInterest('Regidsoft — Soluções Comerciais')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-colors">
+              Falar com a Regidsoft
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-[#090B10]/80 border border-slate-800">
+              <span class="font-mono text-[11px] text-sky-400">PRODUTOS & PLATAFORMAS</span>
+              <h3 class="text-base font-semibold text-white mt-1">Arquitetura Pronta para SaaS</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Base modular para painéis administrativos, automações e futura migração para domínio próprio (ex.: regidsoft.com).</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#090B10]/80 border border-slate-800">
+              <span class="font-mono text-[11px] text-cyan-400">PROJETOS SOB MEDIDA</span>
+              <h3 class="text-base font-semibold text-white mt-1">Operações & Eficiência</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Integração de APIs, fluxos automatizados e sistemas internos sem burocracia excessiva.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 9. STACK TECNOLÓGICA                                               -->
+  <!-- ================================================================== -->
+  <section id="stack" class="scroll-mt-20 py-20 lg:py-28 border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Ecossistema</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Stack Tecnológica</h2>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs font-mono text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Dominado</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-400"></span> Em projetos</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-500"></span> Em estudo</span>
+        </div>
+      </div>
+
+      <div id="stack-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 10. PROCESSO DE DESENVOLVIMENTO                                    -->
+  <!-- ================================================================== -->
+  <section id="processo" class="scroll-mt-20 py-20 lg:py-28 bg-[#0C0F16] border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Metodologia</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Processo de Desenvolvimento</h2>
+      </div>
+
+      <div id="process-timeline" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 11. BLOG E CONTEÚDO TECNOLÓGICO                                    -->
+  <!-- ================================================================== -->
+  <section id="blog" class="scroll-mt-20 py-20 lg:py-28 border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Knowledge Base</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Blog & Conteúdo Tecnológico</h2>
+        </div>
+        <div id="blog-filters" class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide"></div>
+      </div>
+
+      <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 12. CONTATO                                                        -->
+  <!-- ================================================================== -->
+  <section id="contato" class="scroll-mt-20 py-20 lg:py-28 bg-[#0C0F16]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Contato</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 mb-4">Let's Build Something Great.</h2>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+          Envie os detalhes do seu projeto, dúvida técnica ou proposta comercial. Encaminhamento direto via WhatsApp ou e-mail.
+        </p>
+
+        <div class="space-y-3 text-sm">
+          <a id="contact-wa" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-[#0F131C] border border-slate-800 hover:border-emerald-500/50 text-slate-200">
+            <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
+            <div>
+              <span class="font-semibold block">WhatsApp Comercial</span>
+              <span id="contact-wa-display" class="text-xs text-slate-400"></span>
+            </div>
+          </a>
+          <a id="contact-mail" href="#" class="flex items-center gap-3 p-4 rounded-xl bg-[#0F131C] border border-slate-800 hover:border-sky-500/50 text-slate-200">
+            <i data-lucide="mail" class="w-5 h-5 text-sky-400"></i>
+            <div>
+              <span class="font-semibold block">E-mail Profissional</span>
+              <span id="contact-mail-display" class="text-xs text-slate-400"></span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[#0F131C] border border-slate-800 rounded-2xl p-6 sm:p-8">
+        <form onsubmit="submitContactForm(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-slate-300 block mb-1.5">Nome *</label>
+              <input id="c-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-300 block mb-1.5">E-mail *</label>
+              <input id="c-email" type="email" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-slate-300 block mb-1.5">Telefone *</label>
+              <input id="c-phone" type="tel" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-300 block mb-1.5">Empresa (opcional)</label>
+              <input id="c-company" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-300 block mb-1.5">Tipo de projeto *</label>
+            <select id="c-type" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500">
+              <option value="Projeto Sob Medida">Projeto Sob Medida</option>
+              <option value="Regidsoft — Soluções Comerciais">Regidsoft — Soluções Comerciais</option>
+              <option value="Inteligência Artificial & Automação">Inteligência Artificial & Automação</option>
+              <option value="Dados, Cloud ou Segurança">Dados, Cloud ou Segurança</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-300 block mb-1.5">Descrição *</label>
+            <textarea id="c-desc" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#090B10] border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-500 resize-none"></textarea>
+          </div>
+
+          <div id="contact-feedback" class="hidden text-xs px-3.5 py-2.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-200"></div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="submit" class="flex-1 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Enviar via WhatsApp
+            </button>
+            <button type="button" onclick="submitContactEmail()" class="flex-1 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              Enviar por E-mail
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- 13. FOOTER                                                         -->
+  <!-- ================================================================== -->
+  <footer class="bg-[#06080C] border-t border-slate-800/80 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80 text-sm">
+        <div>
+          <span class="font-display font-bold text-lg text-white block mb-2">AreaTIOmnitech</span>
+          <p class="text-slate-400 text-xs leading-relaxed mb-4">
+            Engenharia de software, IA, dados, cloud e cibersegurança. Base tecnológica conectada à unidade Regidsoft.
+          </p>
+          <p class="font-mono text-xs text-sky-400">Engineering Ideas. Building Solutions.</p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white text-xs uppercase tracking-wider mb-3">Navegação</h4>
+          <ul class="space-y-2 text-slate-400 text-xs">
+            <li><a href="#sobre" class="hover:text-white">Sobre</a></li>
+            <li><a href="#areas" class="hover:text-white">Áreas de atuação</a></li>
+            <li><a href="#projetos" class="hover:text-white">Projetos</a></li>
+            <li><a href="#servicos" class="hover:text-white">Serviços</a></li>
+            <li><a href="#regidsoft" class="hover:text-white">Regidsoft</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white text-xs uppercase tracking-wider mb-3">Canais</h4>
+          <ul class="space-y-2 text-slate-400 text-xs">
+            <li><a id="footer-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-white">LinkedIn</a></li>
+            <li><a id="footer-github" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub</a></li>
+            <li><a id="footer-instagram" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram</a></li>
+            <li><a id="footer-email" href="#" class="hover:text-white"></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white text-xs uppercase tracking-wider mb-3">Frentes Principais</h4>
+          <ul class="space-y-2 text-slate-400 text-xs">
+            <li>Full Stack & APIs REST</li>
+            <li>RAG, Agentes & Automação</li>
+            <li>Data Engineering & BI</li>
+            <li>Cloud, DevOps & AppSec</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p id="footer-copy"></p>
+        <p>AreaTIOmnitech & Regidsoft</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================== -->
+  <!-- MODAL DE DETALHES (PROJETOS & ARTIGOS)                             -->
+  <!-- ================================================================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeDetailModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-2xl bg-[#0F131C] border border-slate-700 rounded-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <span id="modal-tag" class="font-mono text-xs uppercase text-sky-400"></span>
+        <button onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white" aria-label="Fechar">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- DADOS E LÓGICA                                                     -->
+  <!-- ================================================================== -->
+  <script>
+    const BRAND_CONFIG = {
+      name: 'AreaTIOmnitech',
+      whatsappNumber: '5531999999999', // Edite para o número oficial (DDI + DDD + Número)
+      whatsappDisplay: '(31) 99999-9999',
+      email: 'contato@areatiomnitech.com',
+      linkedin: 'https://linkedin.com',
+      github: 'https://github.com',
+      instagram: 'https://instagram.com',
+      upwork: 'https://upwork.com',
+      fiverr: 'https://fiverr.com',
+    };
+
+    const PILLARS = [
+      'Engenharia de software',
+      'Inovação tecnológica',
+      'Inteligência artificial',
+      'Desenvolvimento de produtos',
+      'Automação',
+      'Segurança e infraestrutura',
+      'Empreendedorismo tecnológico',
+      'Arquitetura escalável',
+    ];
+
+    const AREAS = [
+      { title: 'Web Development', desc: 'Aplicações web modernas, escaláveis e responsivas.', tech: ['React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Docker'], items: ['Sistemas web', 'Dashboards', 'APIs REST', 'SaaS'] },
+      { title: 'Data Science & Data Engineering', desc: 'Transformação de dados em informações estratégicas.', tech: ['Python', 'Pandas', 'SQL', 'Spark', 'ETL/ELT', 'Power BI'], items: ['Pipelines', 'BI', 'Modelagem preditiva'] },
+      { title: 'Artificial Intelligence', desc: 'Desenvolvimento e integração de soluções inteligentes.', tech: ['Python', 'LLMs', 'LangChain', 'RAG', 'PyTorch', 'Vector DB'], items: ['Chatbots', 'Agentes', 'Análise documental'] },
+      { title: 'Cloud Computing & DevOps', desc: 'Infraestrutura moderna, escalabilidade e automação.', tech: ['AWS', 'GCP', 'Azure', 'Kubernetes', 'Terraform', 'CI/CD'], items: ['IaC', 'Deploy', 'Monitoramento'] },
+      { title: 'Cybersecurity', desc: 'Segurança de aplicações, infraestrutura e dados.', tech: ['OWASP Top 10', 'Linux Hardening', 'Wireshark', 'Burp Suite', 'SIEM'], items: ['AppSec', 'IAM', 'Auditoria autorizada'] },
+      { title: 'Desktop Development', desc: 'Aplicações desktop multiplataforma e empresariais.', tech: ['Electron', 'Tauri', 'C# / .NET', 'Java', 'Python', 'Qt'], items: ['Produtividade', 'Automação local'] },
+      { title: 'Mobile Development', desc: 'Aplicativos nativos e multiplataforma integrados a APIs.', tech: ['React Native', 'Flutter', 'Kotlin', 'Swift'], items: ['Android', 'iOS', 'Apps corporativos'] },
+      { title: 'Software Architecture', desc: 'Sistemas organizados, testáveis e sustentáveis.', tech: ['Clean Arch', 'SOLID', 'DDD', 'Microservices', 'Event-Driven'], items: ['System Design', 'API Design'] },
+    ];
+
+    const PROJECT_CATEGORIES = [
+      'Todos',
+      'Full Stack Development',
+      'Backend Engineering',
+      'Artificial Intelligence',
+      'Data Science',
+      'Cloud & DevOps',
+      'Cybersecurity',
+      'Desktop Applications',
+      'Mobile Applications',
+    ];
+
+    const PROJECTS = [
+      { id: 'p1', name: 'Sistema Full Stack de Gestão Empresarial', cat: 'Full Stack Development', status: 'Protótipo / Demo', problem: 'Centralizar cadastros, pedidos e permissões em um único painel.', stack: ['React', 'TypeScript', 'NestJS', 'PostgreSQL'], features: ['RBAC', 'Auditoria de ações', 'Relatórios CSV'], arch: 'Modular monolith com separação de domínio e API REST.' },
+      { id: 'p2', name: 'Dashboard de Análise de Dados', cat: 'Data Science', status: 'Demonstração', problem: 'Consolidar métricas operacionais dispersas em indicadores visuais.', stack: ['Python', 'Pandas', 'SQL', 'Power BI'], features: ['ETL agendado', 'KPIs em tempo real', 'Alertas'], arch: 'Camada de staging SQL + agregações analíticas.' },
+      { id: 'p3', name: 'Assistente Inteligente com RAG', cat: 'Artificial Intelligence', status: 'Protótipo Técnico', problem: 'Responder consultas técnicas baseadas em documentação interna.', stack: ['Python', 'LangChain', 'Vector DB', 'LLMs'], features: ['Chunking semântico', 'Citações de fonte', 'Fallback seguro'], arch: 'Pipeline híbrido de recuperação vetorial com controle de contexto.' },
+      { id: 'p4', name: 'API REST com Autenticação e Autorização', cat: 'Backend Engineering', status: 'Demo', problem: 'Padronizar segurança de endpoints, tokens e rate limiting.', stack: ['Node.js', 'TypeScript', 'Redis', 'Docker'], features: ['JWT + Refresh', 'Rate limit', 'OpenAPI'], arch: 'Clean Architecture com middlewares de validação.' },
+      { id: 'p5', name: 'Infraestrutura Cloud com CI/CD', cat: 'Cloud & DevOps', status: 'Laboratório / Demo', problem: 'Automatizar build, testes e deploy reproduzível.', stack: ['Terraform', 'GitHub Actions', 'Docker', 'Nginx'], features: ['IaC versionada', 'Rollbacks', 'Health checks'], arch: 'Ambientes isolados por variável e pipeline declarativo.' },
+      { id: 'p6', name: 'Sistema de Monitoramento de Segurança', cat: 'Cybersecurity', status: 'Protótipo', problem: 'Detectar anomalias de acesso e falhas de configuração.', stack: ['Linux', 'SIEM', 'Python', 'OWASP'], features: ['Análise de logs', 'Checklist OWASP', 'Relatórios'], arch: 'Coleta centralizada com regras de severidade.' },
+      { id: 'p7', name: 'Aplicação Desktop de Produtividade', cat: 'Desktop Applications', status: 'Demo', problem: 'Executar rotinas locais e atalhos com baixa latência.', stack: ['Tauri', 'Rust/TS', 'SQLite'], features: ['Modo offline', 'Busca rápida', 'Exportação'], arch: 'Core nativo leve conectado a sincronização opcional.' },
+      { id: 'p8', name: 'Aplicativo Mobile Integrado a uma API', cat: 'Mobile Applications', status: 'Protótipo', problem: 'Oferecer fluxo mobile fluido com cache local.', stack: ['React Native', 'TypeScript', 'REST API'], features: ['Push notifications', 'Cache offline', 'Biometria'], arch: 'Camada de serviços tipada com retry automático.' },
+      { id: 'p9', name: 'Plataforma SaaS com Painel Administrativo', cat: 'Full Stack Development', status: 'Demonstração', problem: 'Estruturar multi-tenancy e gestão de planos.', stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'], features: ['Multi-tenant', 'Billing hooks', 'Logs'], arch: 'Isolamento lógico por organização e guardas de rota.' },
+      { id: 'p10', name: 'Sistema de Automação Empresarial com IA', cat: 'Artificial Intelligence', status: 'Protótipo', problem: 'Reduzir triagem manual de chamados e documentos.', stack: ['Python', 'Webhooks', 'LLMs', 'Docker'], features: ['Classificação', 'Extração JSON', 'Fila de revisão'], arch: 'Event-driven workers com validação humana no loop.' },
+    ];
+
+    const COMMERCIAL_SERVICES = [
+      { title: 'Desenvolvimento Web', desc: 'Websites, landing pages, sistemas personalizados, e-commerce e aplicações Full Stack.', benefits: ['SEO técnico', 'Performance', 'Código escalável'], tech: ['React', 'Next.js', 'Node.js', 'PostgreSQL'] },
+      { title: 'Automação e Inteligência Artificial', desc: 'Automação de processos, chatbots, assistentes virtuais, RAG e integração de APIs.', benefits: ['Redução de trabalho manual', 'Respostas consistentes', 'Integrações'], tech: ['Python', 'LLMs', 'Webhooks', 'Vector DB'] },
+      { title: 'Dados e Business Intelligence', desc: 'Dashboards, relatórios automatizados, organização de dados e BI.', benefits: ['Decisão baseada em dados', 'ETL confiável', 'Visibilidade'], tech: ['Python', 'SQL', 'Power BI', 'ETL'] },
+      { title: 'Infraestrutura e Cloud', desc: 'Deploy, servidores, Docker, CI/CD e arquitetura em nuvem.', benefits: ['Alta disponibilidade', 'Padronização', 'Segurança'], tech: ['Docker', 'AWS/GCP', 'Terraform', 'GitHub Actions'] },
+      { title: 'Consultoria e Soluções Digitais', desc: 'Análise de necessidades, MVPs, modernização de sistemas e arquitetura.', benefits: ['Clareza de escopo', 'Risco reduzido', 'Roadmap'], tech: ['System Design', 'Clean Arch', 'Code Review'] },
+    ];
+
+    const STACK_GROUPS = [
+      { cat: 'Frontend', level: 'Dominado', items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS'] },
+      { cat: 'Backend & DB', level: 'Em projetos', items: ['Node.js', 'Express', 'NestJS', 'PostgreSQL', 'MongoDB', 'Redis', 'Prisma'] },
+      { cat: 'AI & Data Science', level: 'Em projetos', items: ['Python', 'Pandas', 'NumPy', 'LangChain', 'RAG', 'PyTorch', 'Power BI'] },
+      { cat: 'Cloud, DevOps & Sec', level: 'Em estudo', items: ['Docker', 'Kubernetes', 'Terraform', 'AWS', 'Linux', 'OWASP Top 10'] },
+      { cat: 'Mobile & Desktop', level: 'Em projetos', items: ['React Native', 'Flutter', 'Kotlin', 'Electron', 'Tauri', 'C# / .NET'] },
+      { cat: 'Linguagens & Tooling', level: 'Dominado', items: ['TypeScript', 'Python', 'SQL', 'Git', 'GitHub', 'ESLint', 'Prettier'] },
+    ];
+
+    const PROCESS_STEPS = [
+      { num: '01', name: 'Discovery', desc: 'Entendimento do problema e requisitos.' },
+      { num: '02', name: 'Planning', desc: 'Planejamento e definição de escopo.' },
+      { num: '03', name: 'Architecture', desc: 'Estruturação técnica e dados.' },
+      { num: '04', name: 'Development', desc: 'Implementação modular e limpa.' },
+      { num: '05', name: 'Testing', desc: 'Testes, segurança e validação.' },
+      { num: '06', name: 'Deployment', desc: 'Publicação e observabilidade.' },
+      { num: '07', name: 'Maintenance', desc: 'Evolução contínua e suporte.' },
+    ];
+
+    const BLOG_CATEGORIES = ['Todos', 'Software Engineering', 'Artificial Intelligence', 'Data Science', 'Cloud Computing', 'Cybersecurity'];
+
+    const ARTICLES = [
+      { id: 'a1', title: 'Arquitetura RAG na Prática: Chunking, Contexto e Confiabilidade', cat: 'Artificial Intelligence', date: 'Dez 2026', read: '6 min', summary: 'Como reduzir alucinações em assistentes corporativos combinando recuperação semântica e validação.', content: 'Sistemas RAG eficientes dependem mais da qualidade da indexação e do controle de contexto do que apenas do tamanho do modelo. Priorize metadados, filtros por permissão e avaliação contínua.' },
+      { id: 'a2', title: 'Clean Architecture em APIs TypeScript para Times em Crescimento', cat: 'Software Engineering', date: 'Nov 2026', read: '5 min', summary: 'Separando regras de negócio de frameworks para manter testes rápidos e manuteníveis.', content: 'Isolar casos de uso, contratos e repositórios evita acoplamento excessivo a ORMs ou provedores HTTP, facilitando refatorações e evolução do produto.' },
+      { id: 'a3', title: 'Fundamentos de AppSec: OWASP Top 10 no Ciclo de CI/CD', cat: 'Cybersecurity', date: 'Nov 2026', read: '7 min', summary: 'Checklist prático de autenticação, validação de entrada e gestão de segredos.', content: 'Segurança deve ser tratada desde o desenho da API: princípio do menor privilégio, rotação de credenciais, headers adequados e revisão de dependências.' },
+    ];
+
+    let activeProjectCat = 'Todos';
+    let activeBlogCat = 'Todos';
+
+    function initConfigLinks() {
+      const waBase = `https://wa.me/${BRAND_CONFIG.whatsappNumber}`;
+      document.getElementById('link-upwork').href = BRAND_CONFIG.upwork;
+      document.getElementById('link-fiverr').href = BRAND_CONFIG.fiverr;
+      document.getElementById('link-linkedin').href = BRAND_CONFIG.linkedin;
+      document.getElementById('link-github').href = BRAND_CONFIG.github;
+      document.getElementById('link-whatsapp-free').href = `${waBase}?text=${encodeURIComponent('Olá! Gostaria de falar sobre um projeto freelancer.')}`;
+      document.getElementById('link-email-free').href = `mailto:${BRAND_CONFIG.email}`;
+
+      document.getElementById('contact-wa').href = `${waBase}?text=${encodeURIComponent('Olá! Vim pelo site da AreaTIOmnitech.')}`;
+      document.getElementById('contact-wa-display').textContent = BRAND_CONFIG.whatsappDisplay;
+      document.getElementById('contact-mail').href = `mailto:${BRAND_CONFIG.email}`;
+      document.getElementById('contact-mail-display').textContent = BRAND_CONFIG.email;
+
+      document.getElementById('footer-linkedin').href = BRAND_CONFIG.linkedin;
+      document.getElementById('footer-github').href = BRAND_CONFIG.github;
+      document.getElementById('footer-instagram').href = BRAND_CONFIG.instagram;
+      document.getElementById('footer-email').href = `mailto:${BRAND_CONFIG.email}`;
+      document.getElementById('footer-email').textContent = BRAND_CONFIG.email;
+      document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${BRAND_CONFIG.name}. Todos os direitos reservados.`;
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function renderPillars() {
+      document.getElementById('pillars-grid').innerHTML = PILLARS.map((p, idx) => `
+        <div class="p-4 rounded-xl bg-[#0F131C] border border-slate-800/90 flex items-center gap-3">
+          <span class="font-mono text-xs text-sky-400">0${idx + 1}</span>
+          <span class="text-sm font-medium text-slate-200">${p}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAreas() {
+      document.getElementById('areas-grid').innerHTML = AREAS.map(a => `
+        <article class="p-6 rounded-2xl bg-[#0F131C] border border-slate-800 hover:border-sky-500/40 transition-colors flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">${a.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">${a.desc}</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${a.tech.map(t => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[10px] text-sky-300">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
+            ${a.items.join(' • ')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderProjectFilters() {
+      document.getElementById('project-filters').innerHTML = PROJECT_CATEGORIES.map(cat => `
+        <button onclick="setProjectCategory('${cat}')" class="px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+          activeProjectCat === cat
+            ? 'bg-sky-500 text-slate-950 font-semibold'
+            : 'bg-[#0F131C] text-slate-300 border border-slate-800 hover:border-slate-700'
+        }">${cat}</button>
+      `).join('');
+    }
+
+    function setProjectCategory(cat) {
+      activeProjectCat = cat;
+      renderProjectFilters();
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const list = activeProjectCat === 'Todos' ? PROJECTS : PROJECTS.filter(p => p.cat === activeProjectCat);
+      document.getElementById('projects-grid').innerHTML = list.map(p => `
+        <article class="p-6 rounded-2xl bg-[#0F131C] border border-slate-800 hover:border-sky-500/40 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[10px] uppercase text-sky-400">${p.cat}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] text-slate-300">${p.status}</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">${p.name}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">${p.problem}</p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${p.stack.map(s => `<span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 font-mono text-[10px]">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-slate-800/80 text-xs">
+            <button onclick="openProjectModal('${p.id}')" class="text-sky-400 hover:underline font-medium">Detalhes técnicos</button>
+            <a href="${BRAND_CONFIG.github}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white inline-flex items-center gap-1">
+              GitHub <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-tag').textContent = `${p.cat} • ${p.status}`;
+      document.getElementById('modal-body').innerHTML = `
+        <h3 class="font-display text-2xl font-bold text-white">${p.name}</h3>
+        <p><strong class="text-white">Problema resolvido:</strong> ${p.problem}</p>
+        <p><strong class="text-white">Arquitetura & decisões:</strong> ${p.arch}</p>
+        <div>
+          <strong class="text-white block mb-1.5">Funcionalidades:</strong>
+          <ul class="list-disc list-inside text-slate-300 space-y-1">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-2">
+          ${p.stack.map(s => `<span class="px-2.5 py-1 rounded bg-slate-800 font-mono text-xs text-sky-300">${s}</span>`).join('')}
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function renderServices() {
+      document.getElementById('services-grid').innerHTML = COMMERCIAL_SERVICES.map(s => `
+        <article class="p-6 rounded-2xl bg-[#0F131C] border border-slate-800 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">${s.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">${s.desc}</p>
+            <ul class="space-y-1 text-xs text-slate-300 mb-5">
+              ${s.benefits.map(b => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>${b}</li>`).join('')}
+            </ul>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              ${s.tech.map(t => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[10px] text-slate-300">${t}</span>`).join('')}
+            </div>
+          </div>
+          <a href="#freelancer" onclick="selectFreelancerService('${s.title}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-sky-500 border border-slate-700 hover:border-sky-500 text-white hover:text-slate-950 text-xs font-semibold text-center transition-colors">
+            Solicitar orçamento
+          </a>
+        </article>
+      `).join('');
+    }
+
+    function selectFreelancerService(title) {
+      const select = document.getElementById('free-type');
+      if (!select) return;
+      if (title.includes('Web')) select.value = 'Desenvolvimento Web / Full Stack';
+      else if (title.includes('Automação')) select.value = 'Inteligência Artificial / RAG';
+      else if (title.includes('Dados')) select.value = 'Dados & Business Intelligence';
+      else if (title.includes('Infraestrutura')) select.value = 'Cloud Computing & DevOps';
+      else select.value = 'Consultoria & Segurança';
+    }
+
+    function renderStack() {
+      document.getElementById('stack-grid').innerHTML = STACK_GROUPS.map(g => `
+        <div class="p-5 rounded-2xl bg-[#0F131C] border border-slate-800">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-white text-sm">${g.cat}</h3>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-300">${g.level}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${g.items.map(i => `<span class="px-2.5 py-1 rounded bg-[#090B10] border border-slate-800 text-xs text-slate-300">${i}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderProcess() {
+      document.getElementById('process-timeline').innerHTML = PROCESS_STEPS.map(s => `
+        <div class="p-4 rounded-xl bg-[#0F131C] border border-slate-800">
+          <span class="font-mono text-xs text-sky-400 font-semibold">${s.num}</span>
+          <h3 class="font-display text-sm font-bold text-white mt-1 mb-1">${s.name}</h3>
+          <p class="text-[11px] text-slate-400 leading-relaxed">${s.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderBlogFilters() {
+      document.getElementById('blog-filters').innerHTML = BLOG_CATEGORIES.map(cat => `
+        <button onclick="setBlogCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors ${
+          activeBlogCat === cat
+            ? 'bg-sky-500 text-slate-950 font-semibold'
+            : 'bg-[#0F131C] text-slate-300 border border-slate-800'
+        }">${cat}</button>
+      `).join('');
+    }
+
+    function setBlogCategory(cat) {
+      activeBlogCat = cat;
+      renderBlogFilters();
+      renderBlog();
+    }
+
+    function renderBlog() {
+      const list = activeBlogCat === 'Todos' ? ARTICLES : ARTICLES.filter(a => a.cat === activeBlogCat);
+      document.getElementById('blog-grid').innerHTML = list.map(a => `
+        <article class="p-6 rounded-2xl bg-[#0F131C] border border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+              <span class="text-sky-400">${a.cat}</span>
+              <span>${a.date} • ${a.read}</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">${a.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-5">${a.summary}</p>
+          </div>
+          <button onclick="openArticleModal('${a.id}')" class="text-xs font-semibold text-sky-400 hover:underline text-left">Ler artigo →</button>
+        </article>
+      `).join('');
+    }
+
+    function openArticleModal(id) {
+      const a = ARTICLES.find(item => item.id === id);
+      if (!a) return;
+      document.getElementById('modal-tag').textContent = `${a.cat} • ${a.date} • ${a.read}`;
+      document.getElementById('modal-body').innerHTML = `
+        <h3 class="font-display text-2xl font-bold text-white">${a.title}</h3>
+        <p class="leading-relaxed">${a.content}</p>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function prefillContactInterest(type) {
+      const select = document.getElementById('c-type');
+      if (select) select.value = type;
+    }
+
+    function submitFreelancerQuote(e) {
+      e.preventDefault();
+      const name = document.getElementById('free-name').value.trim();
+      const type = document.getElementById('free-type').value;
+      const budget = document.getElementById('free-budget').value.trim() || 'A combinar';
+      const deadline = document.getElementById('free-deadline').value.trim() || 'A combinar';
+      const desc = document.getElementById('free-desc').value.trim();
+
+      const msg = [
+        'Olá! Gostaria de solicitar um orçamento via AreaTIOmnitech:',
+        `Cliente: ${name}`,
+        `Tipo de projeto: ${type}`,
+        `Orçamento estimado: ${budget}`,
+        `Prazo desejado: ${deadline}`,
+        `Descrição: ${desc}`,
+      ].join('\n');
+
+      const fb = document.getElementById('free-feedback');
+      fb.textContent = 'Mensagem preparada! Abrindo WhatsApp...';
+      fb.classList.remove('hidden');
+
+      window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function buildContactMessage() {
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const company = document.getElementById('c-company').value.trim();
+      const type = document.getElementById('c-type').value;
+      const desc = document.getElementById('c-desc').value.trim();
+
+      return [
+        'Contato — AreaTIOmnitech',
+        `Nome: ${name}`,
+        `E-mail: ${email}`,
+        `Telefone: ${phone}`,
+        company ? `Empresa: ${company}` : null,
+        `Tipo de projeto: ${type}`,
+        `Descrição: ${desc}`,
+      ].filter(Boolean).join('\n');
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      const msg = buildContactMessage();
+      const fb = document.getElementById('contact-feedback');
+      fb.textContent = 'Solicitação validada. Abrindo WhatsApp...';
+      fb.classList.remove('hidden');
+      window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function submitContactEmail() {
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const desc = document.getElementById('c-desc').value.trim();
+      if (!name || !email || !desc) {
+        const fb = document.getElementById('contact-feedback');
+        fb.textContent = 'Preencha Nome, E-mail e Descrição antes de enviar por e-mail.';
+        fb.classList.remove('hidden');
+        return;
+      }
+      const subject = encodeURIComponent(`Contato AreaTIOmnitech — ${name}`);
+      const body = encodeURIComponent(buildContactMessage());
+      window.location.href = `mailto:${BRAND_CONFIG.email}?subject=${subject}&body=${body}`;
+    }
+
+    // Indicador de seção ativa no scroll
+    function setupActiveNav() {
+      const sections = document.querySelectorAll('section[id]');
+      const links = document.querySelectorAll('.nav-link');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              links.forEach((l) => {
+                const match = l.getAttribute('data-nav') === id;
+                l.classList.toggle('text-sky-400', match);
+                l.classList.toggle('font-semibold', match);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+      sections.forEach((s) => observer.observe(s));
+    }
+
+    // Inicialização
+    initConfigLinks();
+    renderPillars();
+    renderAreas();
+    renderProjectFilters();
+    renderProjects();
+    renderServices();
+    renderStack();
+    renderProcess();
+    renderBlogFilters();
+    renderBlog();
+    setupActiveNav();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

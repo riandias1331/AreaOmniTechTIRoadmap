@@ -146,6 +146,39 @@
      ],
      "c": [],
      "cc": ""
+    },
+    {
+     "e": "🏎️",
+     "t": "EA & Rockstar",
+     "l": [
+      "FIFA / EA FC",
+      "Need for Speed",
+      "Battlefield",
+      "GTA (Rockstar)",
+      "Red Dead Redemption"
+     ]
+    },
+    {
+     "e": "🔫",
+     "t": "FPS & Ação",
+     "l": [
+      "Call of Duty (COD)",
+      "Mortal Kombat",
+      "Resident Evil (Leon S. Kennedy)",
+      "Battlefield",
+      "Halo"
+     ]
+    },
+    {
+     "e": "🕹️",
+     "t": "Retro & Clássicos",
+     "l": [
+      "PS2 (clássicos)",
+      "Xbox 360 (clássicos)",
+      "Mortal Kombat clássico",
+      "GTA San Andreas",
+      "God of War original"
+     ]
     }
    ]
   },
@@ -236,8 +269,13 @@
       "Futebol de campo",
       "Futsal",
       "Fut7",
-      "Galo (Atlético-MG)"
-     ]
+      "Galo (Atlético-MG)",
+      "Seleção Brasileira"
+     ],
+     "p": "",
+     "u": "",
+     "c": [],
+     "cc": ""
     },
     {
      "e": "🏀",
@@ -435,6 +473,313 @@
       "Damas",
       "Gamão",
       "Jogos de tabuleiro"
+     ]
+    }
+   ]
+  },
+  "cinema": {
+   "t": "Cinema",
+   "s": "Filmes que marcaram: ação, comédia, ficção, guerra, esportes e mais.",
+   "cards": [
+    {
+     "e": "💣",
+     "t": "Ação Pura / Personagem Imbatível",
+     "l": [
+      "Rambo (1, 2, 3 e 4)",
+      "Gladiador",
+      "Ninja Assassin",
+      "Os Mercenários (1, 2 e 3)",
+      "Velozes e Furiosos",
+      "Fogo Contra Fogo"
+     ]
+    },
+    {
+     "e": "😎",
+     "t": "Ação + Comédia",
+     "l": [
+      "Operação Fortune ✅",
+      "Alerta Vermelho",
+      "Bad Boys",
+      "Policial em Apuros",
+      "Espião e Meio",
+      "Anjos da Lei (1 e 2)",
+      "Dupla Explosiva",
+      "Free Guy",
+      "Esquadrão Classe A"
+     ]
+    },
+    {
+     "e": "🤖",
+     "t": "Ficção Científica / Ação",
+     "l": [
+      "Star Wars: Episódio III",
+      "Transformers",
+      "Transformers 3",
+      "Jurassic Park",
+      "Jurassic World (2015)",
+      "Godzilla vs Kong",
+      "Matrix",
+      "Exterminador do Futuro 2",
+      "Predador",
+      "Aliens: O Resgate",
+      "Robocop"
+     ]
+    },
+    {
+     "e": "⚔️",
+     "t": "Guerra",
+     "l": [
+      "O Resgate do Soldado Ryan",
+      "Bastardos Inglórios",
+      "Corações de Ferro",
+      "Até o Último Homem"
+     ]
+    },
+    {
+     "e": "🥊",
+     "t": "Luta / Artes Marciais",
+     "l": [
+      "Rocky",
+      "Creed",
+      "O Grande Mestre (Ip Man)",
+      "Karate Kid (1984)",
+      "Operação Dragão",
+      "O Grande Dragão Branco"
+     ]
+    },
+    {
+     "e": "😂",
+     "t": "Comédia",
+     "l": [
+      "Gente Grande",
+      "Todo Mundo em Pânico",
+      "As Branquelas",
+      "Debi & Lóide",
+      "Corra que a Polícia Vem Aí",
+      "Vizinhança do Barulho",
+      "Hora do Rush",
+      "Vovó… Zona",
+      "Superbad – É Hoje",
+      "Pelas Garotos e Pela Glória",
+      "O Pequenino",
+      "Jumanji: Próxima Fase"
+     ]
+    },
+    {
+     "e": "⚽",
+     "t": "Esportes / Superação",
+     "l": [
+      "Rocky IV",
+      "Creed",
+      "Um Sonho Possível",
+      "F1",
+      "Space Jam",
+      "Desafiando Gigantes",
+      "Carruagens de Fogo",
+      "Ford vs Ferrari",
+      "Lamborghini"
+     ]
+    },
+    {
+     "e": "🚗",
+     "t": "Carros / Ação Sobre Rodas",
+     "l": [
+      "Velozes e Furiosos",
+      "Nascido para Correr",
+      "Need for Speed",
+      "Mad Max: Estrada da Fúria"
+     ]
+    },
+    {
+     "e": "🏴‍☠️",
+     "t": "Aventura Piratas",
+     "l": [
+      "Piratas do Caribe"
+     ]
+    },
+    {
+     "e": "🤠",
+     "t": "Velho Oeste",
+     "l": [
+      "Três Homens em Conflito (+ Trilogia Ouro)",
+      "Django Livre",
+      "Era Uma Vez no Oeste",
+      "Imperdoáveis"
+     ]
+    },
+    {
+     "e": "🎭",
+     "t": "Drama",
+     "l": [
+      "Um Sonho de Liberdade",
+      "Forrest Gump",
+      "À Espera de um Milagre",
+      "O Poderoso Chefão I e II",
+      "Clube da Luta",
+      "O Lobo de Wall Street"
+     ]
+    },
+    {
+     "e": "🧠",
+     "t": "Suspense / Thriller",
+     "l": [
+      "Seven",
+      "O Iluminado",
+      "Corra!",
+      "Nós",
+      "Clube da Luta"
+     ]
+    },
+    {
+     "e": "😱",
+     "t": "Terror",
+     "l": [
+      "Halloween (1978)",
+      "A Hora do Pesadelo",
+      "Jason",
+      "Invocação do Mal"
+     ]
+    },
+    {
+     "e": "🚀",
+     "t": "Ficção Científica (Puro)",
+     "l": [
+      "Blade Runner (1982)",
+      "De Volta para o Futuro",
+      "Interestelar",
+      "Duna (2021)",
+      "2001: Uma Odisseia no Espaço",
+      "Planeta dos Macacos"
+     ]
+    },
+    {
+     "e": "🕵️",
+     "t": "Policial / Crime",
+     "l": [
+      "Cidade de Deus",
+      "Tropa de Elite",
+      "Swat",
+      "Bad Boys",
+      "Policial em Apuros",
+      "Tira da Pesada"
+     ]
+    },
+    {
+     "e": "🗡️",
+     "t": "Fantasia / Aventura Épica",
+     "l": [
+      "O Senhor dos Anéis: A Sociedade do Anel",
+      "Harry Potter e o Prisioneiro de Azkaban",
+      "As Crônicas de Nárnia"
+     ]
+    },
+    {
+     "e": "💻",
+     "t": "Tecnologia / Internet / Inovação",
+     "l": [
+      "Os Estagiários (Google)",
+      "A Rede Social (Facebook)",
+      "Piratas do Vale do Silício (Apple x Microsoft)",
+      "Steve Jobs (2015)",
+      "Jobs (2013)"
+     ]
+    },
+    {
+     "e": "🎬",
+     "t": "Animações (Cinema)",
+     "l": [
+      "Kung Fu Panda",
+      "Shrek 2",
+      "Gato de Botas 2",
+      "Rango",
+      "Madagascar",
+      "Toy Story 3",
+      "Carros",
+      "Como Treinar o Seu Dragão",
+      "Hotel Transilvânia",
+      "Minions",
+      "Meu Malvado Favorito 1",
+      "A Era do Gelo (1, 2 e 3)",
+      "Os Sem-Floresta",
+      "O Bicho Vai Pegar",
+      "Rio",
+      "Valente",
+      "Monstros S.A.",
+      "Rei Leão",
+      "Croods",
+      "Megamente",
+      "Os Incríveis"
+     ]
+    },
+    {
+     "e": "📺",
+     "t": "Séries (Live Action)",
+     "l": [
+      "Suits",
+      "Brooklyn Nine-Nine",
+      "Peaky Blinders",
+      "Um Maluco no Pedaço",
+      "Todo Mundo Odeia o Chris",
+      "Cobra Kai",
+      "Kenan e Kel",
+      "Mr. Bean"
+     ]
+    },
+    {
+     "e": "📺",
+     "t": "Séries (Animação)",
+     "l": [
+      "Rick and Morty",
+      "South Park",
+      "Family Guy",
+      "Futurama"
+     ]
+    },
+    {
+     "e": "🏠",
+     "t": "Sitcoms & Clássicos",
+     "l": [
+      "A Patroa e as Crianças (My Wife and Kids)",
+      "Chaves (El Chavo)",
+      "Chapolin",
+      "Kenan e Kel",
+      "Um Maluco no Pedaço",
+      "Todo Mundo Odeia o Chris",
+      "Mr. Bean",
+      "Brooklyn Nine-Nine"
+     ]
+    },
+    {
+     "e": "📼",
+     "t": "Desenhos Raiz (Clássicos)",
+     "l": [
+      "Pica-Pau (Woody Woodpecker)",
+      "Mickey, Donald e Pateta",
+      "Pernalonga (Looney Tunes)",
+      "Faísca e Fumaça (Wacky Races)",
+      "Scooby-Doo",
+      "Tom e Jerry",
+      "Pernalonga & Coiote",
+      "Papa-Léguas",
+      "Os Flintstones",
+      "Os Jetsons",
+      "Popeye",
+      "Batman: A Série Animada",
+      "He-Man",
+      "Thundercats",
+      "Os Simpsons",
+      "Corrida Maluca"
+     ]
+    },
+    {
+     "e": "🍥",
+     "t": "Animes",
+     "l": [
+      "Cavaleiros do Zodíaco (CDZ)",
+      "Naruto",
+      "Dragon Ball (DB, Z, Super)",
+      "Yu Yu Hakusho",
+      "Pokémon"
      ]
     }
    ]

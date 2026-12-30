@@ -598,7 +598,13 @@
                         L("🗡️", "Fantasia / Aventura Épica", null, ["O Senhor dos Anéis: A Sociedade do Anel", "Harry Potter e o Prisioneiro de Azkaban", "As Crônicas de Nárnia"]),
                         L("💻", "Tecnologia / Internet / Inovação", null, ["Os Estagiários (Google)", "A Rede Social (Facebook)", "Piratas do Vale do Silício (Apple x Microsoft)", "Steve Jobs (2015)", "Jobs (2013)"]),
                         L("🎬", "Animações (Cinema)", null, ["Kung Fu Panda", "Shrek 2", "Gato de Botas 2", "Rango", "Madagascar", "Toy Story 3", "Carros", "Como Treinar o Seu Dragão", "Hotel Transilvânia", "Minions", "Meu Malvado Favorito 1", "A Era do Gelo (1, 2 e 3)", "Os Sem-Floresta", "O Bicho Vai Pegar", "Rio", "Valente", "Monstros S.A.", "Rei Leão", "Croods", "Megamente", "Os Incríveis"]),
-                        L("📺", "Séries (Live Action)", null, ["Suits", "Brooklyn Nine-Nine", "Peaky Blinders", "Um Maluco no Pedaço", "Todo Mundo Odeia o Chris", "Cobra Kai", "Kenan e Kel", "Mr. Bean"])]
+                        L("📺", "Séries (Live Action)", null, ["Suits", "Peaky Blinders", "Cobra Kai", "Game of Thrones", "The Walking Dead", "Prison Break", "Supernatural", "The Mentalist", "Mr. Bean", "Brooklyn Nine-Nine"]),
+                        L("📺", "Séries (Animação)", null, ["Rick and Morty", "South Park", "Family Guy", "Futurama"]),
+                        L("🏠", "Sitcoms & Clássicos", null, ["A Patroa e as Crianças (My Wife and Kids)", "Chaves (El Chavo)", "Chapolin", "Kenan e Kel", "Um Maluco no Pedaço", "Todo Mundo Odeia o Chris", "Mr. Bean", "Brooklyn Nine-Nine"]),
+                        L("📼", "Desenhos Raiz (Clássicos)", null, ["Pica-Pau (Woody Woodpecker)", "Mickey, Donald e Pateta", "Pernalonga (Looney Tunes)", "Faísca e Fumaça (Wacky Races)", "Scooby-Doo", "Tom e Jerry", "Pernalonga & Coiote", "Papa-Léguas", "Os Flintstones", "Os Jetsons", "Popeye", "Batman: A Série Animada", "He-Man", "Thundercats", "Os Simpsons", "Corrida Maluca"]),
+                        L("🍥", "Animes", null, ["Cavaleiros do Zodíaco (CDZ)", "Naruto", "Dragon Ball (DB, Z, Super)", "Yu Yu Hakusho", "Pokémon"]),
+
+                    ]
                 }
             },
             ck: {
@@ -617,10 +623,41 @@
             }
         };
         const TK = t => Array.isArray(t) ? { t: t[0], d: !!t[1] } : t;
-        function norm(d) { Object.values(d.ck).forEach(s => s.groups.forEach(g => g.tasks = g.tasks.map(TK))); d.tl.years.forEach(y => y.tasks = y.tasks.map(TK)); return d }
+function mergeCS(base, saved) {
+    const out = structuredClone(base);
+    if (saved && typeof saved === "object") {
+        for (const k in saved) {
+            if (out[k] && Array.isArray(saved[k].cards)) {
+                const savedCards = saved[k].cards;
+                const baseCards = out[k].cards || [];
+                const titles = new Set(savedCards.map(c => c.t));
+                const merged = savedCards.concat(baseCards.filter(c => !titles.has(c.t)));
+                out[k] = Object.assign({}, out[k], saved[k], { cards: merged });
+            } else if (saved[k]) {
+                out[k] = saved[k];
+            }
+        }
+    }
+    return out;
+}
+        function norm(d) {
+            d.cs = mergeCS(DEF.cs, d.cs);
+            Object.values(d.ck).forEach(s => s.groups.forEach(g => g.tasks = g.tasks.map(TK)));
+            d.tl.years.forEach(y => y.tasks = y.tasks.map(TK));
+            return d;
+        }
         for (const k in DEF.cs) DEF.cs[k].cards.forEach(c => { for (const f in c) if (c[f] == null) delete c[f] });
         let D, edit = false;
-        function load() { try { const r = localStorage.getItem(KEY); if (r) return norm(JSON.parse(r)) } catch (e) { } return norm(structuredClone(DEF)) }
+        function load() {
+            try {
+                const r = localStorage.getItem(KEY);
+                if (r) {
+                    const x = JSON.parse(r);
+                    if (x && x.ck && x.tl) return norm(x);
+                }
+            } catch (e) { }
+            return norm(structuredClone(DEF));
+        }
         D = load();
         const $ = s => document.querySelector(s);
         const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -655,7 +692,7 @@
                 v => { const n = { e: v.e, t: v.t, p: v.p, u: v.u.trim(), l: lines(v.l), c: csv(v.c), cc: v.cc }; if (c) Object.assign(c, n); else arr.push(n); commit() })
         }
         function cardSection(id) {
-            const sec = D.cs[id], box = $("#" + id); if (!sec || !box) return; box.innerHTML = ""; box.append(secHead(sec)); const g = el("div", "grid");
+            const sec = D.cs[id], box = $("#" + id); if (!sec || !box) { console.warn("Seção ausente:", id, { sec: !!sec, box: !!box }); return; } box.innerHTML = ""; box.append(secHead(sec)); const g = el("div", "grid");
             sec.cards.forEach((c, i) => {
                 const d = el("div", "card", `<div class="e">${esc(c.e)}</div><h3>${c.u && /^https?:/.test(c.u) ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)} ↗</a>` : esc(c.t)}</h3>` + (c.p ? `<p>${esc(c.p)}</p>` : "") + (c.l && c.l.length ? `<ul>${c.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") + (c.c && c.c.length ? `<div class="chips l">${c.c.map(x => `<span class="chip ${c.cc || ""}">${esc(x)}</span>`).join("")}</div>` : ""));
                 if (edit) d.prepend(ctl(sec.cards, i, () => cardModal(c))); g.append(d)

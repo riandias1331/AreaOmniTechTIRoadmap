@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRASA & BLEND — Hamburgueria Artesanal</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-sans { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+
+    html { scroll-behavior: smooth; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-slide-in {
+      animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up, .animate-slide-in { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0D0D0D] text-[#F5F2EB] font-sans selection:bg-[#D95B26] selection:text-white overflow-x-hidden">
+
+  <!-- ================================================================== -->
+  <!-- HEADER                                                             -->
+  <!-- ================================================================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent py-5">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <!-- Logo -->
+      <button onclick="scrollToSection('inicio')" class="flex items-center gap-2.5 group text-left" aria-label="Ir para o início">
+        <div class="w-9 h-9 rounded-full bg-[#D95B26] flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-105">
+          <i data-lucide="flame" class="w-5 h-5"></i>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span id="brand-name-header" class="font-bold tracking-wider text-base sm:text-lg text-[#F5F2EB]">BRASA & BLEND</span>
+          <span id="brand-tagline-header" class="text-[10px] tracking-[0.22em] uppercase text-[#C9BFA9]">Artesanal de verdade</span>
+        </div>
+      </button>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#C9BFA9]">
+        <a href="#inicio" class="hover:text-[#F5F2EB] transition-colors">Início</a>
+        <a href="#cardapio" class="hover:text-[#F5F2EB] transition-colors">Cardápio</a>
+        <a href="#sobre" class="hover:text-[#F5F2EB] transition-colors">Sobre</a>
+        <a href="#contato" class="hover:text-[#F5F2EB] transition-colors">Contato</a>
+      </nav>
+
+      <!-- Ações -->
+      <div class="flex items-center gap-3">
+        <button onclick="openCart()" class="relative p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[#F5F2EB] transition-all" aria-label="Abrir carrinho">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="header-cart-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#D95B26] text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="scrollToSection('cardapio')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D95B26] hover:bg-[#c24d1c] text-white text-sm font-semibold transition-all duration-200 active:scale-95">
+          Peça agora
+        </button>
+
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-full bg-white/5 border border-white/10 text-[#F5F2EB]" aria-label="Menu">
+          <i data-lucide="menu" id="mobile-menu-icon" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#141414] border-b border-white/10 px-6 py-5 flex flex-col gap-4 animate-fade-up">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="text-left text-base font-medium text-[#F5F2EB] py-1">Início</a>
+      <a href="#cardapio" onclick="toggleMobileMenu()" class="text-left text-base font-medium text-[#F5F2EB] py-1">Cardápio</a>
+      <a href="#sobre" onclick="toggleMobileMenu()" class="text-left text-base font-medium text-[#F5F2EB] py-1">Sobre</a>
+      <a href="#contato" onclick="toggleMobileMenu()" class="text-left text-base font-medium text-[#F5F2EB] py-1">Contato</a>
+      <a href="#cardapio" onclick="toggleMobileMenu()" class="mt-2 w-full py-3 rounded-full bg-[#D95B26] text-white font-semibold text-center">Peça agora</a>
+    </div>
+  </header>
+
+  <!-- ================================================================== -->
+  <!-- HERO SECTION                                                       -->
+  <!-- ================================================================== -->
+  <section id="inicio" class="scroll-mt-20 relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1800&q=85"
+        alt="Hambúrguer artesanal grelhado na brasa"
+        class="w-full h-full object-cover object-center opacity-50"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0D0D0D] via-[#0D0D0D]/80 to-[#0D0D0D]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0D0D0D] via-transparent to-[#0D0D0D]/40"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-2xl animate-fade-up">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 rounded-full bg-[#D95B26] animate-pulse"></span>
+          <span class="text-xs font-medium tracking-widest uppercase text-[#E5DAC5]">
+            Blend Angus Fresco • Brasa de Carvão
+          </span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight text-[#F5F2EB] mb-6">
+          O sabor que merece sua próxima mordida.
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#C9BFA9] leading-relaxed mb-9 max-w-xl">
+          Carne moída diariamente, pães de fermentação natural e molhos feitos na casa. Peça online e receba seu hambúrguer quente, direto da grelha para o seu WhatsApp.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <button onclick="scrollToSection('cardapio')" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#D95B26] hover:bg-[#c24d1c] text-white font-semibold text-base transition-all duration-200 active:scale-95">
+            Ver cardápio
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+
+          <a id="hero-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/20 text-[#F5F2EB] font-semibold text-base transition-all duration-200">
+            <i data-lucide="message-circle" class="w-5 h-5 text-[#D95B26]"></i>
+            Peça pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- CARDÁPIO                                                           -->
+  <!-- ================================================================== -->
+  <section id="cardapio" class="scroll-mt-20 py-20 sm:py-28 bg-[#0D0D0D]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#D95B26]">Nosso Cardápio</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-[#F5F2EB] mt-2">Feito na hora, para você.</h2>
+        </div>
+        <p class="text-[#C9BFA9] max-w-md text-sm sm:text-base">
+          Escolha seus favoritos, adicione ao pedido e finalize tudo em segundos direto no nosso WhatsApp.
+        </p>
+      </div>
+
+      <!-- Filtros de Categoria -->
+      <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-10 scrollbar-hide"></div>
+
+      <!-- Grade de Produtos -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- SOBRE                                                              -->
+  <!-- ================================================================== -->
+  <section id="sobre" class="scroll-mt-20 py-20 sm:py-28 bg-[#121212] border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl overflow-hidden aspect-[4/5] bg-[#1C1C1C]">
+            <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=85" alt="Preparo artesanal do hambúrguer" class="w-full h-full object-cover" />
+          </div>
+          <div class="rounded-2xl overflow-hidden aspect-[4/5] bg-[#1C1C1C] mt-8">
+            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=85" alt="Ambiente acolhedor e moderno da hamburgueria" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <div>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#D95B26]">Nossa História</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-[#F5F2EB] mt-2 mb-6 leading-tight">
+            Respeito ao fogo, obsessão pelo ingrediente.
+          </h2>
+          <p class="text-[#C9BFA9] leading-relaxed mb-5 text-base">
+            A <strong class="text-[#F5F2EB]" id="brand-name-about">BRASA & BLEND</strong> nasceu com um propósito simples: resgatar o sabor autêntico do hambúrguer feito sem atalhos. Cada disco é moído diariamente com cortes nobres de Angus e grelhado no calor intenso da brasa.
+          </p>
+          <p class="text-[#C9BFA9] leading-relaxed mb-9 text-base">
+            Do pão brioche amanteigado aos molhos autorais que descansam por 24 horas antes de ir para a cozinha, cada detalhe foi pensado para entregar uma experiência inesquecível.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10">
+            <div>
+              <i data-lucide="flame" class="w-6 h-6 text-[#D95B26] mb-3"></i>
+              <h3 class="font-semibold text-[#F5F2EB] mb-1">Brasa Real</h3>
+              <p class="text-xs text-[#9E9583] leading-relaxed">Grelhado no carvão para sabor defumado inconfundível.</p>
+            </div>
+            <div>
+              <i data-lucide="chef-hat" class="w-6 h-6 text-[#D95B26] mb-3"></i>
+              <h3 class="font-semibold text-[#F5F2EB] mb-1">Blend Próprio</h3>
+              <p class="text-xs text-[#9E9583] leading-relaxed">Carne fresca moída todo dia, nunca congelada.</p>
+            </div>
+            <div>
+              <i data-lucide="sparkles" class="w-6 h-6 text-[#D95B26] mb-3"></i>
+              <h3 class="font-semibold text-[#F5F2EB] mb-1">Molhos da Casa</h3>
+              <p class="text-xs text-[#9E9583] leading-relaxed">Receitas exclusivas produzidas artesanalmente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- FOOTER                                                             -->
+  <!-- ================================================================== -->
+  <footer id="contato" class="scroll-mt-20 bg-[#0A0A0A] pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-full bg-[#D95B26] flex items-center justify-center text-white">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+            </div>
+            <span id="brand-name-footer" class="font-bold tracking-wider text-lg text-[#F5F2EB]">BRASA & BLEND</span>
+          </div>
+          <p class="text-sm text-[#9E9583] leading-relaxed mb-5">
+            Hambúrgueres artesanais preparados na brasa com ingredientes selecionados e entrega rápida.
+          </p>
+          <div class="flex items-center gap-3">
+            <a id="footer-wa-icon" href="#" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-full bg-white/5 hover:bg-[#D95B26] text-[#F5F2EB] transition-colors" aria-label="WhatsApp">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>
+            <a id="footer-ig-icon" href="#" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-full bg-white/5 hover:bg-[#D95B26] text-[#F5F2EB] transition-colors" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-[#E5DAC5] mb-4">Navegação</h4>
+          <ul class="space-y-2.5 text-sm text-[#9E9583]">
+            <li><button onclick="scrollToSection('inicio')" class="hover:text-[#F5F2EB] transition-colors">Início</button></li>
+            <li><button onclick="scrollToSection('cardapio')" class="hover:text-[#F5F2EB] transition-colors">Cardápio</button></li>
+            <li><button onclick="scrollToSection('sobre')" class="hover:text-[#F5F2EB] transition-colors">Sobre nós</button></li>
+            <li><button onclick="openCart()" class="hover:text-[#F5F2EB] transition-colors">Meu Pedido</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-[#E5DAC5] mb-4">Horários</h4>
+          <ul id="footer-hours" class="space-y-2.5 text-sm text-[#9E9583]"></ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-[#E5DAC5] mb-4">Onde Estamos</h4>
+          <div class="space-y-3 text-sm text-[#9E9583]">
+            <p class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#D95B26] shrink-0 mt-0.5"></i>
+              <span id="footer-address"></span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-[#D95B26] shrink-0"></i>
+              <span id="footer-phone"></span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i data-lucide="instagram" class="w-4 h-4 text-[#D95B26] shrink-0"></i>
+              <span id="footer-ig"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7A7365]">
+        <p id="footer-copy"></p>
+        <p>Feito com ingredientes frescos e paixão pela brasa.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE DO CARRINHO -->
+  <div id="floating-cart-btn" class="hidden fixed bottom-5 right-5 left-5 sm:left-auto z-30 animate-fade-up">
+    <button onclick="openCart()" class="w-full sm:w-auto flex items-center justify-between gap-6 px-6 py-4 rounded-full bg-[#D95B26] hover:bg-[#c24d1c] text-white shadow-2xl shadow-[#D95B26]/30 transition-all active:scale-95">
+      <div class="flex items-center gap-3">
+        <span id="floating-cart-count" class="w-7 h-7 rounded-full bg-white/20 text-xs font-bold flex items-center justify-center">0</span>
+        <span class="font-semibold text-sm">Ver meu pedido</span>
+      </div>
+      <span id="floating-cart-total" class="font-bold text-sm">R$ 0,00</span>
+    </button>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-20 right-5 z-50 px-4 py-3 rounded-xl bg-[#1A1A1A] border border-emerald-500/40 text-[#F5F2EB] text-sm font-medium flex items-center gap-2.5 shadow-xl animate-fade-up">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- GAVETA DO CARRINHO -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end">
+    <div onclick="closeCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+
+    <aside class="relative w-full max-w-md bg-[#121212] border-l border-white/10 h-full flex flex-col animate-slide-in">
+      <!-- Cabeçalho -->
+      <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-[#D95B26]"></i>
+          <h2 class="text-lg font-bold text-[#F5F2EB]">Seu Pedido</h2>
+          <span id="drawer-cart-badge" class="hidden text-xs px-2 py-0.5 rounded-full bg-white/10 text-[#E5DAC5]">0 itens</span>
+        </div>
+        <button onclick="closeCart()" class="p-2 rounded-full hover:bg-white/10 text-[#C9BFA9] hover:text-white transition-colors" aria-label="Fechar carrinho">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Conteúdo -->
+      <div id="cart-content" class="flex-1 overflow-y-auto px-6 py-5 space-y-6"></div>
+
+      <!-- Rodapé -->
+      <div id="cart-footer" class="hidden p-6 bg-[#0F0F0F] border-t border-white/10 space-y-3">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-[#9E9583]">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-[#9E9583]">
+            <span>Entrega</span>
+            <span id="summary-delivery">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-[#F5F2EB] pt-2 border-t border-white/10">
+            <span>Total</span>
+            <span id="summary-total" class="text-[#D95B26]">R$ 0,00</span>
+          </div>
+        </div>
+
+        <button onclick="submitOrderWhatsApp()" class="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#072110] font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          Finalizar pedido no WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- SCRIPT PRINCIPAL (Configuração, Cardápio, Carrinho e WhatsApp)     -->
+  <!-- ================================================================== -->
+  <script>
+    // CONFIGURAÇÃO DA MARCA (Edite aqui para personalizar)
+    const STORE_CONFIG = {
+      name: 'BRASA & BLEND',
+      tagline: 'Artesanal de verdade',
+      whatsappNumber: '5531999999999', // DDI + DDD + Número (apenas dígitos)
+      whatsappDisplay: '(31) 99999-9999',
+      instagramHandle: '@brasaeblend',
+      address: 'Av. do Contorno, 1420 — Savassi, Belo Horizonte - MG',
+      hours: [
+        { day: 'Terça a Quinta', time: '18h00 às 23h30' },
+        { day: 'Sexta e Sábado', time: '18h00 às 00h30' },
+        { day: 'Domingo', time: '18h00 às 23h00' },
+      ],
+      deliveryFee: 6.90,
+      freeDeliveryAbove: 120.00,
+    };
+
+    // CATÁLOGO DE PRODUTOS
+    const PRODUCTS = [
+      {
+        id: 'burg-1',
+        name: 'Brasa Signature',
+        category: 'Hambúrgueres',
+        description: 'Nosso clássico elevado à perfeição na brasa de carvão.',
+        ingredients: 'Blend Angus 180g, cheddar inglês maturado, bacon artesanal defumado, cebola caramelizada no uísque e maionese da casa no pão brioche.',
+        price: 38.90,
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85',
+        badge: 'Mais pedido',
+      },
+      {
+        id: 'burg-2',
+        name: 'Truffle Smash',
+        category: 'Hambúrgueres',
+        description: 'Dois discos prensados com crosta perfeita e toque trufado.',
+        ingredients: '2x Smash 90g, queijo gruyère, cogumelos salteados na manteiga, cebola crispy e aioli de trufas negras no pão brioche selado.',
+        price: 42.90,
+        image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85',
+        badge: 'Chef',
+      },
+      {
+        id: 'burg-3',
+        name: 'Smoky Double Bacon',
+        category: 'Hambúrgueres',
+        description: 'Defumação intensa, duplo queijo e bacon em dobro.',
+        ingredients: '2x Blend Angus 120g, duplo cheddar cremoso, fatias crocantes de bacon caramelizado e barbecue de café no pão australiano.',
+        price: 41.50,
+        image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=85',
+      },
+      {
+        id: 'burg-4',
+        name: 'Old School Smash',
+        category: 'Hambúrgueres',
+        description: 'A essência do burger americano sem excessos.',
+        ingredients: '2x Smash 80g, american cheese derretido, picles artesanal da casa, cebola roxa fininha, ketchup e mostarda dijon no pão potato.',
+        price: 29.90,
+        image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85',
+      },
+      {
+        id: 'burg-5',
+        name: 'Gorgonzola & Honey',
+        category: 'Hambúrgueres',
+        description: 'Contraste sofisticado entre o salgado intenso e o doce suave.',
+        ingredients: 'Blend Angus 180g, creme de gorgonzola dolce, mel picante artesanal, rúcula fresca e nozes tostadas no pão brioche.',
+        price: 44.00,
+        image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=85',
+      },
+      {
+        id: 'combo-1',
+        name: 'Combo Brasa Solo',
+        category: 'Combos',
+        description: 'A experiência completa para matar sua fome com estilo.',
+        ingredients: '1x Brasa Signature + 1x Batata Rústica Individual + 1x Refrigerante Lata (350ml) à sua escolha.',
+        price: 54.90,
+        image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=85',
+        badge: 'Economize R$ 8',
+      },
+      {
+        id: 'combo-2',
+        name: 'Combo Casal Premium',
+        category: 'Combos',
+        description: 'Perfeito para dividir uma noite especial sem sair de casa.',
+        ingredients: '2x Hambúrgueres (Brasa Signature ou Old School) + 1x Batata Trufada Grande + 2x Bebidas Lata.',
+        price: 98.90,
+        image: 'https://images.unsplash.com/photo-1610614819513-58e34989848b?auto=format&fit=crop&w=900&q=85',
+        badge: 'Favorito',
+      },
+      {
+        id: 'side-1',
+        name: 'Batata Rústica da Casa',
+        category: 'Acompanhamentos',
+        description: 'Corte artesanal, casca crocante e interior macio.',
+        ingredients: 'Batatas selecionadas com flor de sal, alecrim fresco e acompanhamento de maionese defumada da casa.',
+        price: 18.90,
+        image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85',
+      },
+      {
+        id: 'side-2',
+        name: 'Fritas Cheddar & Bacon',
+        category: 'Acompanhamentos',
+        description: 'Generosa porção coberta com nosso creme de queijo.',
+        ingredients: 'Batata frita palito crocante, molho cremoso de cheddar inglês e farofa de bacon defumado crocante.',
+        price: 26.90,
+        image: 'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=900&q=85',
+      },
+      {
+        id: 'side-3',
+        name: 'Onion Rings Empanadas',
+        category: 'Acompanhamentos',
+        description: 'Anéis de cebola dourados e extremamente crocantes.',
+        ingredients: 'Cebolas selecionadas empanadas em massa leve com páprica defumada e molho barbecue artesanal.',
+        price: 22.00,
+        image: 'https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=900&q=85',
+      },
+      {
+        id: 'drink-1',
+        name: 'Coca-Cola Original 350ml',
+        category: 'Bebidas',
+        description: 'Lata trincando de gelada.',
+        ingredients: 'Refrigerante Coca-Cola tradicional 350ml.',
+        price: 7.50,
+        image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=900&q=85',
+      },
+      {
+        id: 'drink-2',
+        name: 'Pink Lemonade Artesanal',
+        category: 'Bebidas',
+        description: 'Refrescante e levemente cítrica, feita na casa.',
+        ingredients: 'Suco de limão siciliano fresco, xarope artesanal de frutas vermelhas e água com gás (400ml).',
+        price: 14.90,
+        image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85',
+      },
+      {
+        id: 'drink-3',
+        name: 'Cerveja Artesanal IPA 355ml',
+        category: 'Bebidas',
+        description: 'Notas cítricas e amargor equilibrado para harmonizar.',
+        ingredients: 'Cerveja puro malte estilo India Pale Ale, servida gelada.',
+        price: 19.90,
+        image: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=900&q=85',
+      },
+    ];
+
+    const CATEGORIES = ['Todos', 'Hambúrgueres', 'Combos', 'Acompanhamentos', 'Bebidas'];
+
+    // ESTADO DA APLICAÇÃO
+    let selectedCategory = 'Todos';
+    let cart = [];
+    let deliveryType = 'entrega';
+    let addedFeedbackId = null;
+    let formError = null;
+    let customer = {
+      name: '',
+      phone: '',
+      address: '',
+      complement: '',
+      payment: 'Pix',
+      notes: '',
+    };
+
+    const formatBRL = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    // INICIALIZAÇÃO DA MARCA NO HTML
+    function initStoreInfo() {
+      document.title = `${STORE_CONFIG.name} — Hamburgueria Artesanal`;
+      document.getElementById('brand-name-header').textContent = STORE_CONFIG.name;
+      document.getElementById('brand-tagline-header').textContent = STORE_CONFIG.tagline;
+      document.getElementById('brand-name-about').textContent = STORE_CONFIG.name;
+      document.getElementById('brand-name-footer').textContent = STORE_CONFIG.name;
+      document.getElementById('footer-address').textContent = STORE_CONFIG.address;
+      document.getElementById('footer-phone').textContent = STORE_CONFIG.whatsappDisplay;
+      document.getElementById('footer-ig').textContent = STORE_CONFIG.instagramHandle;
+      document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${STORE_CONFIG.name}. Todos os direitos reservados.`;
+
+      document.getElementById('hero-whatsapp-link').href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent('Olá! Vim pelo site e gostaria de fazer um pedido.')}`;
+      document.getElementById('footer-wa-icon').href = `https://wa.me/${STORE_CONFIG.whatsappNumber}`;
+      document.getElementById('footer-ig-icon').href = `https://instagram.com/${STORE_CONFIG.instagramHandle.replace('@', '')}`;
+
+      document.getElementById('footer-hours').innerHTML = STORE_CONFIG.hours.map(item => `
+        <li class="flex items-start gap-2">
+          <i data-lucide="clock" class="w-4 h-4 text-[#D95B26] shrink-0 mt-0.5"></i>
+          <div>
+            <span class="text-[#E5DAC5] block">${item.day}</span>
+            <span>${item.time}</span>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    // SCROLL & HEADER
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('main-header');
+      if (window.scrollY > 40) {
+        header.className = 'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#0D0D0D]/90 backdrop-blur-md border-b border-white/10 py-3.5';
+      } else {
+        header.className = 'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent py-5';
+      }
+    });
+
+    function scrollToSection(id) {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      if (id === 'contato') {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        return;
+      }
+
+      const headerOffset = 80;
+      const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({ top: elementPosition - headerOffset, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // RENDERIZAR CATEGORIAS
+    function renderCategories() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = selectedCategory === cat;
+        return `
+          <button onclick="setCategory('${cat}')" class="px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+            isActive
+              ? 'bg-[#D95B26] text-white'
+              : 'bg-[#171717] text-[#C9BFA9] border border-white/10 hover:border-white/25 hover:text-[#F5F2EB]'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    // RENDERIZAR PRODUTOS
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const filtered = selectedCategory === 'Todos'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === selectedCategory);
+
+      grid.innerHTML = filtered.map(product => {
+        const isAdded = addedFeedbackId === product.id;
+        return `
+          <article class="group bg-[#141414] border border-white/8 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:border-[#D95B26]/50">
+            <div class="relative aspect-[4/3] overflow-hidden bg-[#1D1D1D]">
+              <img src="${product.image}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              ${product.badge ? `<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#0D0D0D]/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold uppercase tracking-wider text-[#E5DAC5]">${product.badge}</span>` : ''}
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <h3 class="text-xl font-bold text-[#F5F2EB] leading-snug">${product.name}</h3>
+                <span class="text-lg font-bold text-[#D95B26] whitespace-nowrap">${formatBRL(product.price)}</span>
+              </div>
+              <p class="text-sm font-medium text-[#E5DAC5]/90 mb-2">${product.description}</p>
+              <p class="text-xs text-[#9E9583] leading-relaxed mb-6 flex-1">${product.ingredients}</p>
+              <button onclick="addToCart('${product.id}')" class="w-full py-3.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] ${
+                isAdded
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-[#F5F2EB] hover:bg-[#D95B26] text-[#0D0D0D] hover:text-white'
+              }">
+                ${isAdded
+                  ? '<i data-lucide="check" class="w-4 h-4"></i> Adicionado!'
+                  : '<i data-lucide="plus" class="w-4 h-4"></i> Adicionar ao pedido'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // FUNÇÕES DO CARRINHO
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.product.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ product, quantity: 1 });
+      }
+
+      addedFeedbackId = productId;
+      renderProducts();
+      updateCartUI();
+      showToast(`${product.name} adicionado ao pedido`);
+
+      setTimeout(() => {
+        addedFeedbackId = null;
+        renderProducts();
+      }, 1100);
+    }
+
+    function updateQuantity(productId, delta) {
+      cart = cart
+        .map(item => item.product.id === productId ? { ...item, quantity: item.quantity + delta } : item)
+        .filter(item => item.quantity > 0);
+      updateCartUI();
+    }
+
+    function removeItem(productId) {
+      cart = cart.filter(item => item.product.id !== productId);
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+      const subtotal = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+      const appliedDeliveryFee = (deliveryType === 'retirada' || cart.length === 0 || subtotal >= STORE_CONFIG.freeDeliveryAbove)
+        ? 0
+        : STORE_CONFIG.deliveryFee;
+      const totalOrder = subtotal + appliedDeliveryFee;
+      return { totalItems, subtotal, appliedDeliveryFee, totalOrder };
+    }
+
+    function openCart() {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      updateCartUI();
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function setDeliveryType(type) {
+      deliveryType = type;
+      updateCartUI();
+    }
+
+    function setPaymentMethod(method) {
+      customer.payment = method;
+      updateCartUI();
+    }
+
+    function updateCustomerField(field, value) {
+      customer[field] = value;
+    }
+
+    function updateCartUI() {
+      const { totalItems, subtotal, appliedDeliveryFee, totalOrder } = getCartTotals();
+
+      // Badges e botão flutuante
+      const headerBadge = document.getElementById('header-cart-badge');
+      const drawerBadge = document.getElementById('drawer-cart-badge');
+      const floatingBtn = document.getElementById('floating-cart-btn');
+      const cartFooter = document.getElementById('cart-footer');
+
+      if (totalItems > 0) {
+        headerBadge.textContent = totalItems;
+        headerBadge.classList.remove('hidden');
+        drawerBadge.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`;
+        drawerBadge.classList.remove('hidden');
+        floatingBtn.classList.remove('hidden');
+        document.getElementById('floating-cart-count').textContent = totalItems;
+        document.getElementById('floating-cart-total').textContent = formatBRL(totalOrder);
+        cartFooter.classList.remove('hidden');
+      } else {
+        headerBadge.classList.add('hidden');
+        drawerBadge.classList.add('hidden');
+        floatingBtn.classList.add('hidden');
+        cartFooter.classList.add('hidden');
+      }
+
+      // Resumo
+      document.getElementById('summary-subtotal').textContent = formatBRL(subtotal);
+      document.getElementById('summary-delivery').textContent = deliveryType === 'retirada'
+        ? 'Retirada (Grátis)'
+        : appliedDeliveryFee === 0 ? 'Grátis' : formatBRL(appliedDeliveryFee);
+      document.getElementById('summary-total').textContent = formatBRL(totalOrder);
+
+      // Conteúdo do Drawer
+      const content = document.getElementById('cart-content');
+      if (cart.length === 0) {
+        content.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
+              <i data-lucide="shopping-bag" class="w-7 h-7 text-[#9E9583]"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-[#F5F2EB] mb-2">Seu carrinho está vazio</h3>
+            <p class="text-sm text-[#9E9583] max-w-xs mb-6">Explore nosso cardápio e escolha os melhores hambúrgueres artesanais da cidade.</p>
+            <button onclick="closeCart(); scrollToSection('cardapio');" class="px-6 py-3 rounded-full bg-[#D95B26] text-white text-sm font-semibold">
+              Ver cardápio
+            </button>
+          </div>
+        `;
+      } else {
+        const itemsHtml = cart.map(({ product, quantity }) => `
+          <div class="flex gap-3.5 p-3 rounded-xl bg-[#1A1A1A] border border-white/5">
+            <img src="${product.image}" alt="${product.name}" class="w-16 h-16 rounded-lg object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-sm font-semibold text-[#F5F2EB] truncate">${product.name}</h4>
+                <button onclick="removeItem('${product.id}')" class="text-[#9E9583] hover:text-red-400 transition-colors" aria-label="Remover item">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <p class="text-sm font-bold text-[#D95B26] mt-0.5">${formatBRL(product.price * quantity)}</p>
+              <div class="flex items-center gap-3 mt-2">
+                <div class="inline-flex items-center rounded-lg bg-[#0D0D0D] border border-white/10">
+                  <button onclick="updateQuantity('${product.id}', -1)" class="p-1.5 text-[#C9BFA9] hover:text-white" aria-label="Diminuir quantidade">
+                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span class="px-2.5 text-xs font-semibold text-[#F5F2EB]">${quantity}</span>
+                  <button onclick="updateQuantity('${product.id}', 1)" class="p-1.5 text-[#C9BFA9] hover:text-white" aria-label="Aumentar quantidade">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        const payments = [
+          { label: 'Pix', icon: 'qr-code' },
+          { label: 'Cartão de Crédito', icon: 'credit-card' },
+          { label: 'Cartão de Débito', icon: 'credit-card' },
+          { label: 'Dinheiro', icon: 'banknote' },
+        ];
+
+        content.innerHTML = `
+          <div class="space-y-4">${itemsHtml}</div>
+
+          <div class="space-y-4 pt-4 border-t border-white/10">
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wider text-[#C9BFA9] block mb-2">Como deseja receber?</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="setDeliveryType('entrega')" class="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium border transition-all ${deliveryType === 'entrega' ? 'bg-[#D95B26]/15 border-[#D95B26] text-[#F5F2EB]' : 'bg-[#1A1A1A] border-white/10 text-[#9E9583]'}">
+                  <i data-lucide="truck" class="w-4 h-4"></i> Entrega
+                </button>
+                <button type="button" onclick="setDeliveryType('retirada')" class="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium border transition-all ${deliveryType === 'retirada' ? 'bg-[#D95B26]/15 border-[#D95B26] text-[#F5F2EB]' : 'bg-[#1A1A1A] border-white/10 text-[#9E9583]'}">
+                  <i data-lucide="store" class="w-4 h-4"></i> Retirada
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="text-xs text-[#C9BFA9] block mb-1">Seu nome *</label>
+                <input type="text" value="${customer.name}" oninput="updateCustomerField('name', this.value)" placeholder="Ex: João Silva" class="w-full px-3.5 py-2.5 rounded-xl bg-[#1A1A1A] border border-white/10 text-sm text-[#F5F2EB] placeholder:text-[#6B6559] focus:outline-none focus:border-[#D95B26]" />
+              </div>
+
+              <div>
+                <label class="text-xs text-[#C9BFA9] block mb-1">Telefone / WhatsApp *</label>
+                <input type="tel" value="${customer.phone}" oninput="updateCustomerField('phone', this.value)" placeholder="(31) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-[#1A1A1A] border border-white/10 text-sm text-[#F5F2EB] placeholder:text-[#6B6559] focus:outline-none focus:border-[#D95B26]" />
+              </div>
+
+              ${deliveryType === 'entrega' ? `
+                <div>
+                  <label class="text-xs text-[#C9BFA9] block mb-1">Endereço completo *</label>
+                  <input type="text" value="${customer.address}" oninput="updateCustomerField('address', this.value)" placeholder="Rua, número e bairro" class="w-full px-3.5 py-2.5 rounded-xl bg-[#1A1A1A] border border-white/10 text-sm text-[#F5F2EB] placeholder:text-[#6B6559] focus:outline-none focus:border-[#D95B26]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#C9BFA9] block mb-1">Complemento / Referência</label>
+                  <input type="text" value="${customer.complement}" oninput="updateCustomerField('complement', this.value)" placeholder="Apto, bloco, ponto de referência" class="w-full px-3.5 py-2.5 rounded-xl bg-[#1A1A1A] border border-white/10 text-sm text-[#F5F2EB] placeholder:text-[#6B6559] focus:outline-none focus:border-[#D95B26]" />
+                </div>
+              ` : ''}
+
+              <div>
+                <label class="text-xs text-[#C9BFA9] block mb-1.5">Forma de pagamento</label>
+                <div class="grid grid-cols-2 gap-2">
+                  ${payments.map(p => `
+                    <button type="button" onclick="setPaymentMethod('${p.label}')" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium border transition-all ${customer.payment === p.label ? 'bg-[#D95B26]/15 border-[#D95B26] text-[#F5F2EB]' : 'bg-[#1A1A1A] border-white/10 text-[#9E9583]'}">
+                      <i data-lucide="${p.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+                      <span class="truncate">${p.label}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="text-xs text-[#C9BFA9] block mb-1">Observações (opcional)</label>
+                <textarea rows="2" oninput="updateCustomerField('notes', this.value)" placeholder="Ex: Sem cebola, ponto da carne bem passado, troco para R$ 100..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#1A1A1A] border border-white/10 text-sm text-[#F5F2EB] placeholder:text-[#6B6559] focus:outline-none focus:border-[#D95B26] resize-none">${customer.notes}</textarea>
+              </div>
+            </div>
+
+            ${formError ? `
+              <div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-300">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                ${formError}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    // FINALIZAÇÃO E ENVIO PARA O WHATSAPP
+    function submitOrderWhatsApp() {
+      formError = null;
+      const { subtotal, appliedDeliveryFee, totalOrder } = getCartTotals();
+
+      if (cart.length === 0) {
+        formError = 'Seu carrinho está vazio.';
+        updateCartUI();
+        return;
+      }
+      if (!customer.name.trim()) {
+        formError = 'Por favor, informe seu nome.';
+        updateCartUI();
+        return;
+      }
+      if (!customer.phone.trim()) {
+        formError = 'Por favor, informe seu telefone para contato.';
+        updateCartUI();
+        return;
+      }
+      if (deliveryType === 'entrega' && !customer.address.trim()) {
+        formError = 'Por favor, informe o endereço completo para entrega.';
+        updateCartUI();
+        return;
+      }
+
+      const itemsLines = cart
+        .map(item => `- ${item.quantity}x ${item.product.name} — ${formatBRL(item.product.price * item.quantity)}`)
+        .join('\n');
+
+      const lines = [
+        'Olá! Gostaria de fazer um pedido:',
+        '',
+        '*PEDIDO*',
+        itemsLines,
+        '',
+        `Subtotal: ${formatBRL(subtotal)}`,
+        deliveryType === 'entrega'
+          ? `Entrega: ${appliedDeliveryFee === 0 ? 'Grátis' : formatBRL(appliedDeliveryFee)}`
+          : 'Modalidade: Retirada no balcão',
+        `*Total: ${formatBRL(totalOrder)}*`,
+        '',
+        `Cliente: ${customer.name.trim()}`,
+        `Telefone: ${customer.phone.trim()}`,
+      ];
+
+      if (deliveryType === 'entrega') {
+        const fullAddress = customer.complement.trim()
+          ? `${customer.address.trim()} (${customer.complement.trim()})`
+          : customer.address.trim();
+        lines.push(`Endereço: ${fullAddress}`);
+      }
+
+      lines.push(`Pagamento: ${customer.payment}`);
+      if (customer.notes.trim()) {
+        lines.push(`Observações: ${customer.notes.trim()}`);
+      }
+      lines.push('', 'Aguardo confirmação. Obrigado!');
+
+      const encodedMessage = encodeURIComponent(lines.join('\n'));
+      const whatsappUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodedMessage}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // INICIALIZA TUDO
+    initStoreInfo();
+    renderCategories();
+    renderProducts();
+    updateCartUI();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

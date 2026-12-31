@@ -968,6 +968,182 @@
     window.addEventListener('hashchange', show);
     show();
   </script>
+  <script>
+    /* Bloco "Cheguei. O que faço?" na aba Hoje */
+(() => {
+  const min = t => { const [h, m] = t.split(':'); return +h * 60 + +m };
+  const hr = m => p2(Math.floor(m / 60) % 24) + ':' + p2(m % 60);
+
+  function plano() {
+    const w = NOW().getDay(), a = min(S.chg || '20:30');
+    let z = min(S.dorm || '23:00');
+    if (z < 720 && z < a) z += 1440; // dormir depois da meia-noite
+    const out = [];
+    let t = a;
+    const add = (nome, m, fixo) => { out.push({ nome, ini: t, fim: t + m, fixo }); t += m };
+    if (z - a < 30) return [{ nome: '😴 Só feche o dia e durma', ini: a, fim: a, fixo: 1 }];
+
+    add('🚿🍽️ Banho + comer', Math.min(40, z - a - 10), 1);
+    const jantar = a < 18 * 60;
+    const livre = z - 10 - t - (jantar ? 40 : 0);
+    const todos = [ // [nome, peso]
+      ['💻 AreaTIOmnitech', 25],
+      ['🚀 Empreender', 25],
+      ['🛡️ Concurso: ' + ['PRF', 'TI', 'PF', 'PRF', 'TI', 'PF', 'PRF'][w], 20],
+      ['📚 Escola: ' + ['português', 'português', 'inglês', 'matemática', 'português', 'inglês', 'matemática'][w], 15],
+      ['📩 Novo emprego', 15]
+    ];
+    const n = Math.min(5, Math.floor(livre / 20)); // pouco tempo = menos blocos, alternando por dia
+    const itens = Array.from({ length: n }, (_, i) => (w + i) % 5).sort().map(i => todos[i]);
+    if (n) {
+      const voltas = Math.ceil(livre / 200), pausa = livre >= 150 ? 5 : 0;
+      const util = livre - pausa * (n * voltas - 1);
+      const soma = itens.reduce((s, x) => s + x[1], 0);
+      let jantou = !jantar;
+      for (let v = 0; v < voltas; v++) itens.forEach(([nome, p], i) => {
+        if (!jantou && t >= 19 * 60) { add('🍽️ Jantar', 40, 1); jantou = true }
+        add(nome, Math.floor(util / voltas * p / soma / 5) * 5);
+        if (pausa && (v < voltas - 1 || i < n - 1)) add('☕ Pausa', pausa, 1);
+      });
+      if (!jantou) add('🍽️ Jantar', 40, 1);
+    }
+    add('🔚 Fechar o dia (até ' + hr(z) + ')', z - t, 1);
+    return out;
+  }
+
+  const linhas = () => plano().map(b => {
+    const key = 'ag:' + dk(NOW()) + ':' + b.nome + ':' + b.ini, ok = S.k[key];
+    return `<div class="rw${ok ? ' dn' : ''}"><label class="tx">${b.fixo ? '' : `<input type="checkbox" data-ag="${key}" ${ok ? 'checked' : ''}>`}<span>${b.nome}<small>${hr(b.ini)}–${hr(b.fim)} · ${b.fim - b.ini} min</small></span></label></div>`;
+  }).join('');
+
+  /* --- Seletor de hora próprio (hora + minuto, −/+ e digitação livre) --- */
+  const campo = (id, rotulo, v) => {
+    const [h, m] = v.split(':');
+    return `
+    <div class="tmf" data-tmf="${id}">
+      <span class="tmf-ic">🕐</span>
+      <span class="tmf-tx">
+        <small>${rotulo}</small>
+        <span class="tmf-vals">
+          <span class="tmf-part">
+            <button type="button" class="tmf-btn" data-step="-1" data-part="h" data-id="${id}" aria-label="menos hora">−</button>
+            <input type="text" inputmode="numeric" maxlength="2" class="tmf-num" data-part="h" data-id="${id}" value="${h}" aria-label="hora">
+            <button type="button" class="tmf-btn" data-step="1" data-part="h" data-id="${id}" aria-label="mais hora">+</button>
+          </span>
+          <span class="tmf-sep">:</span>
+          <span class="tmf-part">
+            <button type="button" class="tmf-btn" data-step="-1" data-part="m" data-id="${id}" aria-label="menos minuto">−</button>
+            <input type="text" inputmode="numeric" maxlength="2" class="tmf-num" data-part="m" data-id="${id}" value="${m}" aria-label="minuto">
+            <button type="button" class="tmf-btn" data-step="1" data-part="m" data-id="${id}" aria-label="mais minuto">+</button>
+          </span>
+        </span>
+      </span>
+    </div>`;
+  };
+
+  /* CSS injetado uma vez */
+  if (!document.getElementById('tmf-css')) {
+    const st = document.createElement('style');
+    st.id = 'tmf-css';
+    st.textContent = `
+      .tmf{
+        display:inline-flex;align-items:center;gap:10px;
+        padding:8px 14px;border-radius:14px;
+        background:var(--bg);border:1px solid var(--bd);
+        transition:border-color .15s,box-shadow .15s;
+      }
+      .tmf:focus-within{border-color:var(--ac,#6b8afd);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac,#6b8afd) 25%,transparent)}
+      .tmf-ic{font-size:18px;opacity:.75;line-height:1}
+      .tmf-tx{display:flex;flex-direction:column;line-height:1.15}
+      .tmf-tx small{font-size:11px;letter-spacing:.03em;text-transform:uppercase;opacity:.6;margin-bottom:2px}
+      .tmf-vals{display:inline-flex;align-items:center;gap:4px}
+      .tmf-part{display:inline-flex;align-items:center;gap:2px}
+      .tmf-sep{font-size:17px;font-weight:600;opacity:.7;padding:0 2px}
+      .tmf-num{
+        font:inherit;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;
+        color:inherit;background:transparent;border:0;outline:0;
+        width:2.1em;text-align:center;padding:2px 0;border-radius:6px;
+      }
+      .tmf-num:focus{background:color-mix(in srgb,var(--ac,#6b8afd) 14%,transparent)}
+      .tmf-btn{
+        font:inherit;font-size:15px;font-weight:700;line-height:1;
+        width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+        color:inherit;background:transparent;border:1px solid var(--bd);border-radius:50%;
+        cursor:pointer;opacity:.65;transition:opacity .15s,background .15s,transform .1s;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .tmf-btn:hover{opacity:1;background:color-mix(in srgb,var(--ac,#6b8afd) 14%,transparent)}
+      .tmf-btn:active{transform:scale(.9)}
+    `;
+    document.head.appendChild(st);
+  }
+
+  /* Normaliza e salva o valor de um campo tmf */
+  function commit(id) {
+    const box = document.querySelector(`[data-tmf="${id}"]`);
+    if (!box) return;
+    const hEl = box.querySelector('.tmf-num[data-part="h"]');
+    const mEl = box.querySelector('.tmf-num[data-part="m"]');
+    let h = parseInt(hEl.value, 10); if (isNaN(h)) h = 0;
+    let m = parseInt(mEl.value, 10); if (isNaN(m)) m = 0;
+    h = ((h % 24) + 24) % 24;
+    m = ((m % 60) + 60) % 60;
+    hEl.value = p2(h); mEl.value = p2(m);
+    S[id] = p2(h) + ':' + p2(m); sv();
+    $('#agl').innerHTML = linhas();
+  }
+
+  const hoje = PG[0][3];
+  let aberto = false;
+  PG[0][3] = () => `<section class="cd" style="margin-bottom:16px"><details id="agd" ${aberto ? 'open' : ''}><summary style="cursor:pointer;font-weight:600;padding-bottom:4px">Cheguei. O que faço?</summary><div class="rowc" style="justify-content:flex-start;gap:14px;flex-wrap:wrap;margin:10px 0">${campo('chg', 'Chego às', S.chg || '20:30')}${campo('dorm', 'Durmo às', S.dorm || '23:00')}</div><div id="agl">${linhas()}</div></details></section>` + hoje();
+
+  /* Botões −/+ */
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.tmf-btn'); if (!btn) return;
+    const { step, part, id } = btn.dataset;
+    const box = btn.closest('[data-tmf]');
+    const el = box.querySelector(`.tmf-num[data-part="${part}"]`);
+    let v = parseInt(el.value, 10); if (isNaN(v)) v = 0;
+    v += +step;
+    if (part === 'h') v = ((v % 24) + 24) % 24;
+    else v = ((v % 60) + 60) % 60;
+    el.value = p2(v);
+    commit(id);
+  });
+
+  /* Digitação livre + normalização ao sair/Enter */
+  document.addEventListener('input', e => {
+    const el = e.target.closest('.tmf-num'); if (!el) return;
+    el.value = el.value.replace(/\D/g, '').slice(0, 2);
+  });
+  document.addEventListener('change', e => {
+    const el = e.target.closest('.tmf-num'); if (!el) return;
+    commit(el.dataset.id);
+  });
+  document.addEventListener('keydown', e => {
+    const el = e.target.closest('.tmf-num'); if (!el) return;
+    if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
+  });
+
+  /* Checkboxes do plano */
+  document.addEventListener('change', e => {
+    const k = e.target.dataset.ag; if (!k) return;
+    S.k[k] = e.target.checked ? 1 : 0; sv(); $('#agl').innerHTML = linhas();
+  });
+
+  /* Abrir/fechar o bloco */
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#agd > summary')) return;
+    aberto = !aberto;
+    if (!aberto) return;
+    const d = NOW(); S.chg = p2(d.getHours()) + ':' + p2(d.getMinutes()); sv();
+    $('#agd [data-tmf="chg"] .tmf-num[data-part="h"]').value = p2(d.getHours());
+    $('#agd [data-tmf="chg"] .tmf-num[data-part="m"]').value = p2(d.getMinutes());
+    $('#agl').innerHTML = linhas();
+  });
+  show();
+})();
+  </script>
 </body>
 
 </html>

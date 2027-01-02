@@ -1144,6 +1144,119 @@
   show();
 })();
   </script>
+
+  <script>
+    /* Revisão diária, semanal, mensal e anual */
+(() => {
+  const TIPOS = {
+    d: ['Diária', ['O que concluí hoje?', 'O que travou e por quê?', 'Top 3 de amanhã', 'Nota do dia (0–10)']],
+    w: ['Semanal', Q.slice(0, 8)],
+    m: ['Mensal', ['Carreira: GitHub, LinkedIn, currículo, vagas', 'Finanças: renda, gastos, saldo', 'Shape: evolução e treinos cumpridos', 'Educação: concurso, faculdade, inglês', 'Postura, confiança e disciplina', 'Principal meta do próximo mês', 'Nota do mês (0–10)']],
+    y: ['Anual', ['Maiores conquistas do ano', 'O que não funcionou?', 'O que aprendi sobre mim?', 'Carreira e finanças: onde comecei e onde estou', 'Saúde e shape: o que mudou?', 'Projeto Homem: o que concluí e o que falta?', '3 metas para o próximo ano', 'Nota do ano (0–10)']]
+  };
+  let tipo = 'd', off = 0; // off: 0 = período atual, -1 = anterior
+
+  function periodo() {
+    const d = NOW();
+    if (tipo === 'd') { d.setDate(d.getDate() + off); return [dk(d), d.toLocaleDateString('pt-BR'), x => x === dk(d)] }
+    if (tipo === 'w') {
+      d.setDate(d.getDate() - (d.getDay() + 6) % 7 + off * 7);
+      const f = new Date(d); f.setDate(f.getDate() + 6);
+      const a = dk(d), b = dk(f);
+      return [a, d.toLocaleDateString('pt-BR') + ' a ' + f.toLocaleDateString('pt-BR'), x => x >= a && x <= b];
+    }
+    if (tipo === 'm') {
+      d.setDate(1); d.setMonth(d.getMonth() + off);
+      const k = dk(d).slice(0, 7);
+      return [k, d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }), x => x.startsWith(k)];
+    }
+    const k = String(d.getFullYear() + off);
+    return [k, k, x => x.startsWith(k)];
+  }
+
+  function dados() {
+    if (!S.rv2) {
+      S.rv2 = { d: {}, w: {}, m: {}, y: {} };
+      // aproveita o que já estava escrito na revisão antiga
+      const t = tipo, o = off; off = 0;
+      if (Object.values(S.rev).some(Boolean)) {
+        tipo = 'w'; const w = S.rv2.w[periodo()[0]] = {};
+        for (let i = 0; i < 8; i++) if (S.rev[i]) w[i] = S.rev[i];
+        if (S.rev[8]) { tipo = 'm'; S.rv2.m[periodo()[0]] = { 6: S.rev[8] } }
+      }
+      tipo = t; off = o; sv();
+    }
+    return S.rv2[tipo];
+  }
+
+  function resumo() {
+    const media = ds => ds.length ? Math.round(ds.reduce((s, x) => s + S.h[x], 0) / ds.length) : null;
+    const [, titulo, dentro] = periodo();
+    off--; const antes = media(Object.keys(S.h).filter(periodo()[2])); off++;
+    const dias = Object.keys(S.h).filter(dentro), m = media(dias);
+    if (m === null) return { titulo, linhas: ['Sem registros neste período. Marque seus hábitos na aba Hoje.'] };
+    const hab = getL('hab').map(h => ({ nome: h.c[0], n: dias.filter(x => S.k[x + ':' + h.id]).length }));
+    const blocos = {};
+    Object.keys(S.k).forEach(key => {
+      const [p, data, nome] = key.split(':');
+      if (p === 'ag' && S.k[key] && dentro(data)) blocos[nome] = (blocos[nome] || 0) + 1;
+    });
+    const linhas = [(m >= 80 ? '🟢 Ótimo' : m >= 50 ? '🟡 No caminho' : '🔴 Abaixo do esperado') + `: ${m}% dos hábitos, em ${dias.length} dia(s) com registro.`];
+    if (antes !== null) linhas.push(m > antes ? `📈 Subiu ${m - antes} pontos em relação ao período anterior.` : m < antes ? `📉 Caiu ${antes - m} pontos em relação ao período anterior.` : '➡️ Igual ao período anterior.');
+    const ord = [...hab].sort((a, b) => b.n - a.n);
+    const fortes = ord.filter(h => h.n / dias.length >= 0.8).slice(0, 3);
+    const fracos = ord.filter(h => h.n / dias.length < 0.5).reverse().slice(0, 3);
+    if (fortes.length) linhas.push('💪 Pontos fortes: ' + fortes.map(h => h.nome).join(', ') + '.');
+    if (fracos.length) {
+      linhas.push((tipo === 'd' ? '⏳ Ainda falta: ' : '⚠️ Mais falhados: ') + fracos.map(h => h.nome).join(', ') + '.');
+      linhas.push(`🎯 Foco ${tipo === 'd' ? 'agora' : 'no próximo período'}: ${fracos[0].nome}. Escolha um horário fixo para ele.`);
+    }
+    const b = Object.entries(blocos).map(([n, q]) => `${n} (${q}x)`);
+    if (b.length) linhas.push('✅ Blocos concluídos: ' + b.join(', ') + '.');
+    return { titulo, linhas };
+  }
+
+  function pagina() {
+    const [k, titulo, dentro] = periodo(), r = dados()[k] || {}, qs = TIPOS[tipo][1];
+    const dias = Object.keys(S.h).filter(dentro);
+    const media = dias.length ? Math.round(dias.reduce((s, x) => s + S.h[x], 0) / dias.length) : 0;
+    const salvas = Object.keys(dados()).filter(x => Object.values(dados()[x]).some(Boolean)).sort().reverse();
+    return `<div class="seg">${Object.entries(TIPOS).map(([t, v]) => `<button class="bt${t === tipo ? ' on' : ''}" data-rt="${t}">${v[0]}</button>`).join('')}</div>
+    <div class="g">
+      <section class="cd"><header><h2>Feedback automático</h2><span class="sp"></span><button class="bt" data-ria>Pedir à IA</button></header>${resumo().linhas.map(l => `<p style="margin:8px 0">${esc(l)}</p>`).join('')}</section>
+      <section class="cd"><header><h2>Revisão ${TIPOS[tipo][0].toLowerCase()}</h2><span class="sp"></span><button class="bt" data-rclear>Limpar</button></header>
+        <div class="rowc" style="justify-content:space-between;align-items:center"><button class="bt" data-rn="-1" aria-label="Anterior">‹</button><b>${titulo}</b><button class="bt" data-rn="1" aria-label="Próximo" ${off ? '' : 'disabled style="opacity:.3"'}>›</button></div>
+        ${qs.map((q, i) => `<div class="mu sm">${q}</div><textarea rows="2" data-rq="${i}">${esc(r[i] || '')}</textarea>`).join('')}
+        <p class="mu sm">Salva sozinho enquanto você digita.</p>
+      </section>
+      <section class="cd"><header><h2>Hábitos no período</h2><span class="sp"></span><span class="bg">média ${media}%</span></header>
+        <div class="bars">${bars()}</div><p class="mu sm">Gráfico: últimos 7 dias. ${streak()}.</p>
+        <p class="mu sm">Revisões salvas (${salvas.length}): ${salvas.slice(0, 12).map(x => x.split('-').reverse().join('/')).join(' · ') || 'nenhuma ainda'}</p>
+      </section>
+    </div>`;
+  }
+
+  PG.find(x => x[0] === 'revisao')[3] = pagina;
+
+  document.addEventListener('input', e => {
+    const i = e.target.dataset.rq; if (i === undefined) return;
+    const k = periodo()[0];
+    (dados()[k] || (dados()[k] = {}))[i] = e.target.value; sv();
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-rt],[data-rn],[data-rclear],[data-ria]'); if (!b) return;
+    if (b.dataset.rt) { tipo = b.dataset.rt; off = 0; show() }
+    else if (b.dataset.rn) { off = Math.min(0, off + +b.dataset.rn); show() }
+    else if (b.hasAttribute('data-ria')) {
+      const x = resumo(), resp = dados()[periodo()[0]] || {};
+      const texto = `Faça minha revisão ${TIPOS[tipo][0].toLowerCase()} (${x.titulo}). Dê um feedback direto e 3 ações.\n\n${x.linhas.join('\n')}\n\n${TIPOS[tipo][1].map((q, i) => q + ' ' + (resp[i] || '-')).join('\n')}`;
+      openM('Feedback com IA', ['#Copie este texto e cole no Claude'], [texto], () => { }, 'Fechar');
+    }
+    else openM('Limpar revisão', [], [], () => { delete dados()[periodo()[0]]; show() }, 'Limpar', 'Apaga só as respostas deste período.');
+  });
+  show();
+})();
+  </script>
 </body>
 
 </html>

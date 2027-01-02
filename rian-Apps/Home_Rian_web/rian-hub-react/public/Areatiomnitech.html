@@ -697,7 +697,8 @@
   <nav>
     <div class="wrap">
       <a class="back" href="./Hub.html">← Hub</a>
-      <a href="#map">Map</a><a href="#separacoes">Separações</a><a href="#superfaculdade">Superfaculdade</a><a href="#phases">Roadmap</a>
+      <a href="#map">Map</a><a href="#separacoes">Separações</a><a href="#superfaculdade">Superfaculdade</a><a
+        href="#phases">Roadmap</a>
     </div>
   </nav>
   <div class="wrap">
@@ -1796,6 +1797,105 @@
       tool.append(btn(edit ? "✓ Done editing" : "✏️ Edit", edit ? "on" : "", () => { edit = !edit; render() }));
     }
     render();
+  </script>
+  <script>
+    (() => {
+      const ord = n => n + (n == 1 ? "st" : n == 2 ? "nd" : n == 3 ? "rd" : "th");
+      // [semester title, ...courses], same order as the original page
+      const FAC = [
+        ["IT and Math Fundamentals", "Introduction to Computing and IT History", "Programming Logic (Python/JavaScript)", "Discrete Mathematics", "Linear Algebra I", "Technical English and Scientific Communication", "Hardware and Operating Systems Fundamentals"],
+        ["Programming Foundations", "Object-Oriented Programming (Java or TypeScript)", "Algorithms and Data Structures I", "Calculus I and II", "Linear Algebra II", "Computer Networks I (OSI Model, TCP/IP)", "Ethics, Law and Digital Society"],
+        ["Data Structures and Web", "Algorithms and Data Structures II", "Relational Databases (SQL + Normalization)", "Software Engineering I (Requirements, UML, Agile)", "Probability and Statistics I", "Computer Networks II (Security, Routing)", "Web Development I (HTML, CSS, JavaScript, basic Node.js)"],
+        ["Software and Systems", "NoSQL Databases (MongoDB, Redis)", "Software Engineering II (Design Patterns, Testing, TDD)", "Advanced Operating Systems (Processes, Concurrency)", "Probability and Statistics II", "Web Development II (advanced Node.js, REST APIs, MVC)", "Functional Programming (Haskell/Scala or advanced JS/TS)"],
+        ["Mobile and Cloud Foundations", "Data Science I (Python for Data Science, Pandas, NumPy)", "Data Visualization and Data Analysis (Excel, Power BI)", "Mobile Development I (React Native or Flutter, SQLite, APIs)", "Cloud Computing I (AWS, GCP, Azure fundamentals)", "Software Engineering III (DevOps, GitHub Actions, basic Docker)"],
+        ["AI and Mobile II", "Artificial Intelligence I (Agents, Search, Intro to ML)", "Machine Learning I (Supervised, Scikit-learn)", "Mobile Development II (Push Notifications, Offline First, API Authentication)", "Big Data (Hadoop, Spark, Data Lakes)", "Cloud Computing II (advanced Docker, basic Kubernetes, Serverless)", "Data Science II (Predictive Modeling, Applied Statistics)"],
+        ["Advanced Topics and Mobile III", "Information Security I (Cryptography, Authentication, basic Pentesting)", "Artificial Intelligence II (Neural Networks, Deep Learning)", "Mobile Development III (Microservices, Cloud and app store publishing)", "Blockchain and Cryptocurrencies (Ethereum, Smart Contracts, Web3)", "Parallel and Distributed Computing", "Game Development I (Unity/Unreal fundamentals)"],
+        ["Cloud, AI and Games", "Cybersecurity II (Digital Forensics, Ethical Hacking, Cyber Defense)", "Data Science III (applied Deep Learning, NLP, Computer Vision)", "Cloud Computing III (advanced Kubernetes, Multi-cloud, FinOps, Observability)", "Software Engineering IV (Software Architecture, Microservices, Clean Architecture)", "Game Development II (Physics, Multiplayer, Game AI)", "IT Entrepreneurship and Startup Management"],
+        ["Specializations and Final Project I", "Advanced Mobile IV (Performance, MVVM/MVI, automated testing)", "Artificial Intelligence III (Generative AI, LLMs, Transformers)", "Data Engineering (ETL, Data Warehouses, MLOps)", "Advanced Blockchain (DAOs, DeFi, Web3)", "Cloud Native Applications (Kubernetes + Microservices + Serverless)", "Capstone Project I (complete SaaS platform: Web + Mobile + Cloud)"],
+        ["Mastery and Final Project II", "Cybersecurity III (Red Teams, Blue Teams, Zero Trust, Cloud Security)", "Quantum Computing for Cryptography and AI", "Virtual and Augmented Reality (VR/AR in Games and Apps)", "Advanced Cloud Topics (Edge Computing, IoT, 5G)", "Advanced Data Science (AutoML, Reinforcement Learning)", "Final Capstone (Tech Startup: Web + Mobile + AI + Cloud + Blockchain + Security)"]
+      ];
+      const map = new Map([["Recursos principais", "Main Resources"]]);
+      map.set(DEF.phases[1].subs[0].tasks[0][0], "IT History and Computing Fundamentals (hardware/software/data pillars, origins, 1st to 7th generation, present/future, the IT iceberg)");
+      DEF.faculdade.forEach((s, i) => {
+        map.set(s.num, ord(i + 1) + " Semester");
+        map.set(s.title, FAC[i][0]);
+        s.tasks.forEach((t, j) => map.set(t[0], FAC[i][j + 1]));
+      });
+      DEF.separacoes.forEach((s, i) => {
+        map.set(s.sem, `${ord(i + 1)} Sem. — ${FAC[i][0]}`);
+        map.set(s.rm, s.rm.replaceAll("parte", "part"));
+      });
+      const translate = o => {
+        for (const k in o) {
+          if (typeof o[k] === "string") o[k] = map.get(o[k]) ?? o[k];
+          else if (o[k] && typeof o[k] === "object") translate(o[k]);
+        }
+      };
+      translate(DEF); translate(D); save();
+
+      // Semester of each sub-phase
+      const SUB = { "1.0": 1, "1.1": 1, "1.2": 1, "1.3": 2, "1.4": 2, "1.5": 2, "1.6": 2, "2.1": 2, "2.1.1": 3, "2.2": 3, "3.1": 3, "3.2": 3, "4.0": 4, "4.1": 4, "4.2": 5, "4.3": 5, "4.4": 5, "4.5": 5, "5.1": 3, "5.2": 4, "6.1": 5, "6.2": 6, "7.0": 6, "7.1": 6, "7.2": 7, "7.3": 7, "8.1": 6, "8.2": [5, 7], "9.1": 7, "9.2": 8, "9.3": 8, "10.1": 8, "10.2": 8, "11.1": 8, "11.2": 9, "12.1": 9, "12.2": 10, "12.3": 10, "13.1": 9, "13.2": 9, "13.3": 10, "13.4": 10, "13.5": 10, "13.6": 10 };
+      const label = list => {
+        const u = [...new Set(list)].sort((a, b) => a - b);
+        return u.length == 1 ? `${ord(u[0])} Sem. — ${FAC[u[0] - 1][0]}` : u.map(ord).join(", ") + " Sem.";
+      };
+      const tag = text => {
+        const s = document.createElement("span");
+        s.textContent = `(${text})`;
+        s.style.cssText = "font-size:.8rem;font-weight:600;color:var(--gold)";
+        return s;
+      };
+      const text = (sel, value) => { const e = document.querySelector(sel); if (e) e.textContent = value; };
+
+      const original = render;
+      render = function () {
+        original();
+        document.querySelectorAll("#phasesBox .phase-block").forEach((block, i) => {
+          const all = [];
+          block.querySelectorAll(".subphase").forEach(sh => {
+            const n = sh.firstChild.textContent.match(/^\d+(\.\d+)+/);
+            if (!n || !SUB[n[0]]) return;
+            const sems = [SUB[n[0]]].flat();
+            all.push(...sems);
+            sh.insertBefore(tag(label(sems)), sh.querySelector(".ctl"));
+          });
+          const num = D.phases[i].num;
+          if (num === "Phase 0") all.push(1);
+          if (num === "Phase 14") all.push(10);
+          if (all.length) block.querySelector(".phase-banner h2").after(tag(label(all)));
+        });
+        document.querySelectorAll("#facBox .phase-meta").forEach(e => e.textContent = e.textContent.replace("disciplinas", "courses"));
+        document.querySelectorAll(".sep-item .pp").forEach(e => e.textContent = e.textContent.replace("pág.", "pp."));
+      };
+
+      const backup = abrirBackup;
+      abrirBackup = function () {
+        backup();
+        const m = [...document.querySelectorAll(".ov .md")].pop();
+        m.querySelector("p").textContent = "Copy the text below to keep it. To restore, paste a backup and save.";
+        const [cancel, ok] = m.querySelectorAll(".row button");
+        cancel.textContent = "Cancel";
+        ok.textContent = "Save / Restore";
+        const run = ok.onclick;
+        ok.onclick = e => {
+          const warn = window.alert;
+          window.alert = () => warn("Invalid JSON!");
+          run(e);
+          window.alert = warn;
+        };
+      };
+
+      document.documentElement.lang = "en";
+      text('nav a[href="#separacoes"]', "Semester Plan");
+      text('nav a[href="#superfaculdade"]', "Super College");
+      text("#separacoes h2", "📚 Semester Plan (Roadmap + SC)");
+      text("#separacoes .sub", "10 fixed blocks, each pairing a Super College semester with Roadmap phases.");
+      text("#superfaculdade h2", "🎓 Super College");
+      text("#superfaculdade .sub", "Full AreaTi College curriculum: 10 semesters, from zero to the final project.");
+      const foot = document.querySelector("footer .wrap");
+      foot.innerHTML = '💻 AreaTIOmnitech · 1% every day · discipline &amp; consistency<br><a href="./Hub.html">← Back to Hub</a>';
+      render();
+    })();
   </script>
 </body>
 

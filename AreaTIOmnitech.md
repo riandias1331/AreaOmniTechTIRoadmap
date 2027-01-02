@@ -55,7 +55,7 @@ Recursos principais
 
 - [x] Learn computer components (CPU, GPU, RAM, motherboard, storage..)
 - [ ] Computer architecture (Von Neumann, registers, and memory hierarchy)
-- [ ] Eletrônica básicaBasic electronics
+- [ ] Basic electronics
 - [x] Number systems (Study binary and hexadecimal systems for low-level computing) 
 - [x] Understand operating systems (Windows, Linux, macOS)
 - [x] Explore virtualization concepts (e.g., VMs, hypervisors  like VirtualBox).
